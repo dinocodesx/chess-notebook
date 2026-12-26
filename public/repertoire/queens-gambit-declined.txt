@@ -1,0 +1,297 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "qgd-1",
+      "name": "Queen's Gambit Declined",
+      "vari": "Exchange Variation: Main Line (4.cxd5 exd5 5.Bg5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nf3 Re8 O-O Nf8 Rab1 a5",
+      "notes": "Approach:\nAgainst the Exchange Variation, your goal is to neutralize White's queenside minority attack while keeping your king rock-solid and activating your light-squared bishop on f5 whenever possible. Maneuver calmly with ...c6, ...Be7, ...O-O, ...Re8, and ...Nbd7–f8, and use ...a5 or ...Ne4 to slow down b4–b5.\n\nWhat to keep in mind:\n• After ...Re8 and ...Nbd7–f8, your f8-knight guards h7 and prepares ...Ne6–g7 or ...g6–...Ng7–...Bf5 to trade off White's strong d3-bishop.\n• If White plays an early Qc2 and leaves f5 uncovered, consider ...Bf5! after ...g6 or ...Ng6 so you solve your classic bad-bishop problem cleanly.\n• Stopping White's minority attack with ...a5 forces White to insert a3 before pushing b4; stay alert for queenside tactics on b6 and c6 once b4–b5 eventually arrives.\n• If White puts the dark-squared bishop on f4 instead of g5, mirror actively with ...Bd6 or ...g6 and ...Bf5 to contest the central light squares.\n• When White allows ...h6 Bh4 followed by ...Nh5, be ready to trade off White's dark-squared bishop and reposition your knight to f4 or e6.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Qc2 O-O Bd3 Nbd7 Nge2 Re8 O-O Nf8",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 Be7 e3 Nbd7 Bd3 O-O Nf3 Re8 O-O Nf8 Rab1 Ne4",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 h6 Bh4 Nh5 Bxe7 Qxe7 Nge2 O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Nf3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 O-O"
+      ]
+    },
+    {
+      "id": "qgd-2",
+      "name": "Queen's Gambit Declined",
+      "vari": "Exchange Variation: 5.Nge2 and 5.Nf3",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Nge2 O-O Qc2 Re8 O-O Nf8 f3 Be6",
+      "notes": "Approach:\nWhen White chooses Nge2 instead of Nf3, White is gearing up for a central steamroller with f3 and e4—so your job is to keep the d5-pawn steady, finish kingside safety, and counterattack the center before White takes over. Against 5.Nf3, prepare the classic ...c6, ...Bf5, and ...Nbd7–f8 defensive fortress.\n\nWhat to keep in mind:\n• Against Nge2 and f3, develop ...Re8, ...Nf8, and ...Be6 (or ...Nh5) to keep e4 under close watch and prepare ...c5 or ...Nfd7–f8 counterplay if White overextends.\n• If White chooses the direct 5.Nf3, meet it with 5...c6 and ...Bf5 whenever feasible (or ...Bd6 after 6.Qc2), trading off White's active light-squared bishop on d3.\n• Watch out for early 8.Nge2 Nh5 ideas: trading 9.Bxe7 Qxe7 removes White's pinning bishop and gives your queen active central control while setting up ...g6 and ...Ng7–f5.\n• When White plays 5.Bf4 (skipping Bg5), answer comfortably with ...c6, ...Bf5, or ...Bd6 to keep the position super solid and free of weaknesses.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Nge2 Nh5 Bxe7 Qxe7 O-O O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Nf3 c6 Qc2 Be7 Bf4 O-O e3 Nbd7 Bd3 Re8",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bf4 c6 e3 Bf5 Nge2 Bd6 Bxd6 Qxd6 Ng3 Bg6 Bd3 O-O"
+      ]
+    },
+    {
+      "id": "qgd-3",
+      "name": "Queen's Gambit Declined",
+      "vari": "Tartakower Defense (7...b6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5",
+      "notes": "Approach:\nThe Tartakower is one of the most dynamic, respected defenses in chess: you solve your light-squared bishop problem with ...b6 and ...Bb7 (or ...Be6 after cxd5 Nxd5), then strike back centrally with ...c5. Accept hanging pawns on c5 and d5 gladly—your active bishops, rooks, and central breaks (...d4 or ...c4) give you vibrant counterplay.\n\nWhat to keep in mind:\n• After 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1, develop ...Be6 and hit back immediately with ...c5 (followed by ...Rc8 and ...Nd7 or ...a5) so White never dominates the c-file.\n• If White keeps bishops on with 8.Be2 Bb7 9.O-O, finish development smoothly with ...Nbd7 and ...c5, aiming for lively piece play and dynamic central tension.\n• Against 8.Rc1 Bb7, keep your recapture flexible: 9...Nxd5 lets you trade minor pieces smoothly, and if White leaves your queen alone on e7, push ...c5 before White clamps down.\n• When White attacks with 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6 12.Bd3, answer 12...c5! without fear—after 13.dxc5 bxc5 you gain healthy active pawns and open files.\n• Always keep tabs on White's Qa4 ideas hitting a7 and c5; ...Rc8 or ...a5 keeps the queenside neatly secured.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7 O-O Nbd7 cxd5 exd5",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Rc1 Bb7 cxd5 Nxd5 Bxe7 Qxe7",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Bd3 c5",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qc2 c5"
+      ]
+    },
+    {
+      "id": "qgd-4",
+      "name": "Queen's Gambit Declined",
+      "vari": "Lasker Defense (7...Ne4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 Qb3 Rd8 c4 dxc4",
+      "notes": "Approach:\nCapablanca's favorite weapon, the Lasker Defense uses ...Ne4 to trade off two pairs of minor pieces and take all the sting out of White's space advantage. Once the board clears, you calmly solidify d5 with ...c6, develop your knight to d7, and aim for a balanced, easy-to-play middlegame or endgame.\n\nWhat to keep in mind:\n• After 8.Bxe7 Qxe7 9.cxd5 Nxc3 10.bxc3 exd5, if White tries 11.Qb3 to hit d5 and b7, stay calm with 11...Rd8 (or 11...Qd6) and prepare ...c5 to dissolve White's central mass.\n• If White avoids doubled pawns with 9.Rc1, reinforce d5 firmly with 9...c6!—after 10.Bd3 Nxc3 11.Rxc3 Nd7 (or ...dxc4), your structure is rock-solid and ready for ...e5 or ...c5.\n• Against 9.Qc2 Nxc3 10.Qxc3, respond 10...c6 (or ...Be6) keeping your d5-pawn immune while preparing ...Nd7 and ...Nb6 or ...c5.\n• Watch White's ...c4 break after 11.Qb3—if you recapture ...dxc4 Bxc4, develop ...Nc6 or ...Nd7 quickly so your bishop escapes via e6 or b7 before White hits f7.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 Nxc3 Rxc3 Nd7",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2 Nxc3 Qxc3 c6",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 Qb3 Qd6 c4"
+      ]
+    },
+    {
+      "id": "qgd-5",
+      "name": "Queen's Gambit Declined",
+      "vari": "Orthodox Defense (6...Nbd7 7.Rc1)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5",
+      "notes": "Approach:\nThe Orthodox Defense is the bedrock of classical Queen's Gambit play: you stay unbreakable with ...c6, ...Nbd7, and ...O-O, wait for White to commit Bd3 and Rc1, then execute Capablanca's liberating maneuver ...dxc4, ...Nd5, ...Nxc3, and ...e5! Once ...e5 lands cleanly, you equalize with effortless harmony.\n\nWhat to keep in mind:\n• Check the classic Elephant Trap! If White gets greedy with 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5??, punish it brutally with 6...Nxd5! 7.Bxd8 Bb4+ winning a full piece.\n• After 9...Nd5 10.Bxe7 Qxe7 11.O-O Nxc3 12.Rxc3, push 12...e5 immediately to unlock your c8-bishop and fight for central equality.\n• If White sidesteps 7.Rc1 with 7.Qc2 instead, stay patient with 7...h6 8.Bh4 a6 (or ...c5!), keeping ...dxc4 and ...Nd5/ ...c5 in reserve.\n• Against 10.Bxe7 Qxe7 11.O-O Nxc3 12.bxc3, ...e5 is just as strong—White's center becomes a target after ...exd4 or ...Re8 and ...Nb6.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 bxc3 e5",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Qc2 c6 a3 Re8 Rd1 dxc4 Bxc4 Nd5",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8"
+      ]
+    },
+    {
+      "id": "qgd-6",
+      "name": "Queen's Gambit Declined",
+      "vari": "Capablanca Variation (7...dxc4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 e5 dxe5 Nxe5",
+      "notes": "Approach:\nCapablanca's Variation is your ultra-reliable blueprint to untangle the QGD without positional headaches: capture ...dxc4 to lure White's bishop out, hop into d5 to trade dark-squared bishops and knights, and immediately launch ...e5 to open the c8-bishop's diagonal.\n\nWhat to keep in mind:\n• After 12...e5 13.dxe5 Nxe5 14.Nxe5 Qxe5, stay vigilant against White's f4–f5 kingside shove—reposition cleanly with ...Qe7 or ...Be6 to trade off White's active c4-bishop.\n• If White recaptures 12.bxc3 instead of Rxc3, still push 12...e5 right away—White's expanded pawn center becomes a target after ...exd4 or ...Re8 and ...Nb6.\n• If White avoids trading knights with 11.Ne4 instead of O-O, step actively with 11...N5f6 or 11...N7f6 to keep your position completely solid and counterplay-rich.\n• Playing 12...b6 instead of ...e5 is a sturdy alternative when you want to fianchetto ...Bb7 and clamp down on the c5- and e4-squares before breaking centrally.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 bxc3 e5",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 Ne4 N5f6",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O Nxc3 Rxc3 b6"
+      ]
+    },
+    {
+      "id": "qgd-7",
+      "name": "Queen's Gambit Declined",
+      "vari": "Ragozin Defense (4...Bb4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5 Bg5 h6 Bh4 c5 e3 c4 Nd2 Be6 Be2 Nc6 O-O",
+      "notes": "Approach:\nThe Ragozin injects Nimzo-Indian venom straight into the QGD by pinning the c3-knight with 4...Bb4! Your aim is rapid kingside castling, immediate central pressure via ...c5 or ...dxc4, and lively piece play—often grabbing the bishop pair if White tries to punish the pin aggressively.\n\nWhat to keep in mind:\n• After 5.cxd5 exd5 6.Bg5 h6 7.Bh4, hitting back with 7...c5 and 8...c4 cramps White's queenside, though be ready for White's eventual e4 central break.\n• Against 5.Bg5 h6 6.Bxf6 Qxf6 7.Qa4+ Nc6, you get the bishop pair comfortably after ...O-O and can prepare ...dxc4 or ...e5 counterplay.\n• If White plays the sharp 5.Qb3 hitting b4 and d5 at once, calmly defend with 5...Nc6—if White takes 6.Bxf6 Qxf6, your bishop pair and speedy development give you great chances.\n• Against 5.cxd5 exd5 6.Bg5 h6 7.Bh4, the ultra-sharp 7...g5 8.Bg3 Ne4 forces White to make concessions around c3 and the center, as long as you keep your king safety carefully calculated.\n• Never let White keep an unchallenged pin after 5.cxd5 exd5 6.Bg5 without asking ...h6; keeping the position dynamic plays straight into the Ragozin's strengths.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5 Bg5 h6 Bh4 g5 Bg3 Ne4 Nd2 Nxc3",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 Bg5 h6 Bxf6 Qxf6 Qa4+ Nc6 e3 O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 Qb3 Nc6 Bg5 h6 Bxf6 Qxf6 e3 O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5 Bg5 h6 Bxf6 Qxf6 e3 O-O Rc1 Be6"
+      ]
+    },
+    {
+      "id": "qgd-8",
+      "name": "Queen's Gambit Declined",
+      "vari": "Vienna Variation (4...dxc4 5.e4 Bb4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e4 Bb4 Bg5 c5 Bxc4 cxd4 Nxd4 Bxc3+ bxc3 Qa5 Bb5+ Bd7 O-O",
+      "notes": "Approach:\nThe Vienna Variation is your sharpest weapon in the QGD—instead of passively defending, you snatch c4, pin c3 with ...Bb4, and rip the center open with ...c5! Know your tactical counterstrikes well, because one accurate ...Qa5 or ...cxd4 turns White's big center into a liability.\n\nWhat to keep in mind:\n• After 4...dxc4 5.e4 Bb4 6.Bg5 c5 7.Bxc4 cxd4 8.Nxd4 Bxc3+ 9.bxc3 Qa5, you fork c3 and g5 while forcing 10.Bb5+ Bd7 (or ...Nbd7) into dizzying complications where activity is king.\n• If White sidesteps the wildest lines with 5.e3 instead of e4, stay happy and steer into a super comfortable QGA with 5...a6 6.Bxc4 c5 7.O-O b5 8.Bd3 Bb7.\n• Against 6.Bxc4 (before Bg5), counter immediately with 6...c5 or ...Nxe4? No—stick with 6...c5! hitting d4 and undermining White's central duo.\n• Always verify king safety in the sharp 10.Bb5+ lines; when White trades Bxf6, calculate whether ...gxf6 or ...Qxc3+ leaves you with concrete attacking chances.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e3 a6 Bxc4 c5 O-O b5 Bd3 Bb7 Qe2",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e4 Bb4 Bxc4 Nxe4 O-O Nxc3 bxc3 Be7",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 dxc4 e4 Bb4 Bg5 c5 e5 cxd4 Qa4+ Nc6 O-O-O Bd7"
+      ]
+    },
+    {
+      "id": "qgd-9",
+      "name": "Queen's Gambit Declined",
+      "vari": "Cambridge Springs Defense (6...Qa5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2 dxc4 Bxf6 Nxf6 Nxc4 Qc7",
+      "notes": "Approach:\nWith the Cambridge Springs, you turn White's Bg5 pin back against White: ...Qa5 and ...Bb4 gang up on the pinned c3-knight while eyeing a surprise ...Ne4! Aim for dynamic piece play, pressure along the a5–e1 diagonal, and timely ...dxc4 or ...c5 breaks.\n\nWhat to keep in mind:\n• Remember the classic trap: if White forgets about the pin with 7.Bd3?? or careless development, ...Ne4! and ...dxc4 smash White's center and win material on c3 or g5.\n• Against White's best reply 7.Nd2, calmly keep the pressure on with 7...Bb4 8.Qc2 O-O; once White defends c3, take 9...dxc4 to gain easy play with ...Qc7 and ...e5 or ...c5.\n• If White sidesteps tactics with 7.cxd5, recapture 7...Nxd5! immediately attacking c3—after 8.Rc1 Nxc3 9.bxc3 Ba3 10.Rc2 you enjoy a flexible position and great light-square control.\n• Against 7.Bxf6 Nxf6 8.Nd2, keep your bishop pair safely and prepare ...Bb4, ...O-O, and ...c5 (or ...e5) to open diagonals for both bishops.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 cxd5 Nxd5 Rc1 Nxc3 bxc3 Ba3 Rc2",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 dxc4 Bxf6 Nxf6 Nxc4 Qc7 g3",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Bxf6 Nxf6 Nd2 Bb4 Qc2 O-O"
+      ]
+    },
+    {
+      "id": "qgd-10",
+      "name": "Queen's Gambit Declined",
+      "vari": "Semi-Tarrasch Defense",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bc4",
+      "notes": "Approach:\nThe Semi-Tarrasch is your modern, ultra-solid dynamic option: by meeting cxd5 with ...Nxd5 (instead of ...exd5), you avoid an isolated d5-pawn and trade off White's c3-knight before attacking White's ambitious center with ...cxd4, ...Bb4+, and piece pressure against d4.\n\nWhat to keep in mind:\n• Against 6.e4 Nxc3 7.bxc3 cxd4 8.cxd4 Bb4+ 9.Bd2 Bxd2+ 10.Qxd2 O-O, stay calm against White's broad center—follow with ...Nc6, ...b6, and ...Bb7 to pile relentless pressure onto d4 and stop d5!\n• If White plays the positional 6.e3 instead of e4, develop smoothly with ...Nc6 and ...cxd4; after 7.Bd3 Be7 8.O-O O-O, you reach a rich, balanced battle against White's isolated d4-pawn.\n• In the 6.e4 line, trading bishops on d2 simplifies the position right away so you have less to fear from White's attacking pieces.\n• Watch White's d5 break carefully—timing ...b6, ...Bb7, and ...Na5 or ...Rc8 ensures you meet d5 from a position of strength rather than getting pushed backward.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e3 Nc6 Bd3 cxd4 exd4 Be7 O-O O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Bd3 Nc6 O-O b6",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e4 Nxc3 bxc3 cxd4 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 Nc6 Be2"
+      ]
+    },
+    {
+      "id": "qgd-11",
+      "name": "Queen's Gambit Declined",
+      "vari": "Tarrasch Defense",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6 Be3",
+      "notes": "Approach:\nWith the Tarrasch Defense, you choose freedom and activity over pawn-structure perfection: you gladly accept an isolated d5-pawn (IQP) in return for open diagonals, active minor pieces, and easy development. Use your pieces dynamically to target e4, b2, and White's king before White simplifies into a quiet endgame.\n\nWhat to keep in mind:\n• Against the critical fianchetto setup (g3, Bg2, O-O), keep active counterplay with ...cxd4, ...Re8, ...h6, and ...Bg4 or ...Bf8–...Bb4 ideas—never sit passively waiting for White to blockade d4 forever.\n• An ambitious alternative against Bg2 is 8...c4, locking the queenside and grabbing space, though you must be ready to defend c4 against b3 and Ne5.\n• Keep trades to a minimum when you hold an isolated d5-pawn: queens and rooks on the board amplify your attacking energy and turn the extra open files into weapons.\n• If White sidesteps the main fianchetto and takes 9.dxc5 Bxc5, your d5-pawn becomes dynamic and your dark-squared bishop controls the a7–g1 diagonal powerfully.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 c4 O-O Be7 Ne5 O-O",
+        "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Bg5",
+        "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 Re8"
+      ]
+    },
+    {
+      "id": "qgd-12",
+      "name": "Queen's Gambit Declined",
+      "vari": "Janowski Variation (4...a6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 a6 cxd5 exd5 e3 Be6 Bd3 Nbd7 Nf3 Bd6 O-O O-O",
+      "notes": "Approach:\nThe Janowski Variation (4...a6) is a clever, slightly provocative QGD sideline that prepares ...dxc4 followed by ...b5 and ...Bb7 (or waits for White to take cxd5). You avoid classic cramping lines while fighting actively for queenside space and flexible piece development.\n\nWhat to keep in mind:\n• After 5.cxd5 exd5 6.e3, develop smoothly with ...Be6, ...Bd6, ...Nbd7, and ...O-O—keeping ...c6 in reserve until you know where White places the rooks and queen.\n• Against 5.e3, capture 5...dxc4? or stay solid with 5...Be7 or 5...h6; waiting for ...dxc4 followed by ...b5 gives you a super active QGA-style setup with a tempo to spare.\n• If White pushes 5.Nf3 dxc4 6.e4 b5, hold the queenside bravely—counterattack White's center with ...Bb7 and ...h6 or ...c5.\n• Remember that ...a6 can leave b6 slightly sensitive if you play ...c5 too early, so castle safely before ripping open the center.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 a6 e3 dxc4 Bxc4 b5 Bd3 Bb7 Nf3 Nbd7",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 a6 e3 Be7 Nf3 O-O Rc1 dxc4 Bxc4 b5 Bd3",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 a6 Nf3 dxc4 e4 b5 e5 h6 Bh4 g5"
+      ]
+    },
+    {
+      "id": "qgd-13",
+      "name": "Queen's Gambit Declined",
+      "vari": "Westphalia Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Bb4 Nf3 c5 cxd5 Qa5 Qb3 Nxd5",
+      "notes": "Approach:\nThe Westphalia Variation mixes Orthodox solidity with instant counterattacking fire: you meet 4.Bg5 Nbd7 5.e3 with ...Bb4 and ...c5! rather than burying yourself behind ...c6. Your goal is to challenge White's center directly, exploit the pin on c3, and keep maximum piece energy.\n\nWhat to keep in mind:\n• After 5...Bb4 6.Nf3 c5, answer 7.cxd5 with the sharp 7...Qa5! attacking c3 and keeping your pieces buzzing around White's uncastled king.\n• If White plays 7.Qb3 directly to defend c3, reinforce your pressure with 7...Qa5 or 7...Nxd5, fighting vigorously for the dark squares.\n• Against 6.cxd5 exd5 7.Bd3, shift cleanly with 7...c5! or 7...c6, staying active and ready to trade off White's bishop via ...Qa5 or ...h6.\n• Because ...Bb4 steps outside the pawn chain, watch out for tempo hits like a3 or cxd5 exd5 Bd3 followed by Ne2—keep d5 and c5 tightly coordinated.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Bb4 cxd5 exd5 Bd3 c5 Nf3 Qa5 O-O",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Bb4 Nf3 c5 Bd3 Qa5 O-O cxd4 exd4",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Bb4 Nf3 c5 a3 Bxc3+ bxc3 Qa5 Qb3"
+      ]
+    },
+    {
+      "id": "qgd-14",
+      "name": "Queen's Gambit Declined",
+      "vari": "Main Line: 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5",
+      "notes": "Approach:\nThe 6...h6 gateway is the heart of modern QGD defense! By nudging White's bishop back to h4 right after castling, you give yourself the freedom to choose either the dynamic Tartakower (...b6) or the ultra-solid Lasker (...Ne4)—both proven equalizers at world-championship level.\n\nWhat to keep in mind:\n• After 7.Bh4, 7...b6 launches the Tartakower Defense with active bishop development on b7 and an eventual ...c5 central break.\n• Whenever you prefer simplified, calm equality, choose 7...Ne4 instead (the Lasker Defense), swapping dark-squared bishops and knights to erase White's cramp.\n• If White surprises you by giving up the bishop pair with 7.Bxf6 Bxf6, accept happily—your two bishops and flexible ...c5/...b6 breaks give you an effortless game.\n• Keep an eye on White's immediate 8.Rc1 or 8.Be2 after ...b6; answer smoothly with ...Bb7, staying ready to strike with ...c5 before White builds a slow bind.\n• When White answers 7...b6 with 8.Qc2 or 8.Qa4, make sure your c7/a7 pawns stay protected and don't delay ...Bb7 and ...Nbd7.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 cxd5 exd5 Bd3 c6",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7 O-O Nbd7",
+        "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Qc2 Bb7 Bxf6 Bxf6 cxd5 exd5"
+      ]
+    },
+    {
+      "id": "qgd-15",
+      "name": "Queen's Gambit Declined",
+      "vari": "4.Nf3 Anti-Ragozin (4...Be7 5.Bf4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 Nbd7 c5 Nh5 Bd3 Nxf4 exf4 b6",
+      "notes": "Approach:\nWhen White plays 4.Nf3 before Bg5 (dodging some Cambridge Springs or Lasker lines) and brings the bishop to f4, stay calm and hit back actively! Castle smoothly, then challenge White's ambitious queenside/center with ...Nbd7, ...Nh5 (snatching the bishop pair), or ...c5.\n\nWhat to keep in mind:\n• Against 5.Bf4 O-O 6.e3 Nbd7 7.c5, seize the initiative immediately with 7...Nh5! followed by ...Nxf4 exf4 and the undermining ...b6! break.\n• If White avoids c5 and plays 7.Rc1 (or 7.Qc2), strike back with 7...c5! opening diagonals and trading down into a balanced middlegame.\n• When White skips Bf4 and plays 5.Bg5, transpose neatly back into your favorite Main Line (...h6), Tartakower, or Lasker setups.\n• Always keep an eye on the b8–h2 diagonal whenever White's bishop lands on f4—a timely ...Bd6 or ...Nh5 prevents White from clamping down permanently on e5 and c7.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 a3",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 Nbd7 Rc1 c5 dxc5 Nxc5 cxd5",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 b6 cxd5 Nxd5 Nxd5 Qxd5"
+      ]
+    },
+    {
+      "id": "qgd-16",
+      "name": "Queen's Gambit Declined",
+      "vari": "Harrwitz Attack (5.Bf4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 b6 cxd5 Nxd5 Nxd5 Qxd5 Bxc7 Bb4+",
+      "notes": "Approach:\nThe Harrwitz Attack (5.Bf4) aims to control e5 and stop you from freeing easily with ...Ne4. Counter it with concrete activity: strike back with ...c5, ...b6 (using the famous ...Bb4+ trap if White grabs c7!), or ...Nbd7 and ...Nh5 to dismantle White's proud bishop pair.\n\nWhat to keep in mind:\n• Famous tactical trap: after 5...O-O 6.e3 b6 7.cxd5 Nxd5 8.Nxd5 Qxd5, if White greedily grabs 9.Bxc7?, check 9...Bb4+! 10.Nd2 forcing awkward concessions and giving you a roaring attack.\n• If you want a rock-solid dynamic setup against 5.Bf4, play 5...O-O 6.e3 c5! immediately challenging d4—after 7.dxc5 Bxc5 you have smooth, classical piece activity.\n• Against 6.Rc1 c5 7.dxc5 Bxc5, continue with ...Nc6 and ...Qa5 (or ...Be6), hitting back down the open files.\n• When White answers 5...O-O 6.e3 Nbd7 with 7.c5, jump straight into 7...Nh5! hunting down the f4-bishop and preparing ...b6 to crack White's space wedge.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 Nbd7 c5 Nh5 Be5 f6 Bg3",
+        "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 b6 Be2 Bb7 O-O dxc4 Bxc4"
+      ]
+    },
+    {
+      "id": "qgd-17",
+      "name": "Queen's Gambit Declined",
+      "vari": "Alatortsev Move Order (3...Be7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 e3 Bf5 g4 Be6 h3 Nd7 Nf3",
+      "notes": "Approach:\nThe Alatortsev Move Order (3...Be7 before ...Nf6!) is a brilliant grandmaster finesse: it takes away White's dreaded pinning Bg5 Exchange line and lets you answer 4.cxd5 exd5 with an active light-squared bishop outing (...Bf5) right away.\n\nWhat to keep in mind:\n• Against 4.cxd5 exd5 5.Bf4, jump immediately with 5...c6 6.e3 Bf5!—if White tries to chase you with 7.g4, retreat calmly to e6 (or g6) where your position remains super solid and White's kingside is loosened.\n• If White plays 4.Nf3 instead of cxd5, transpose comfortably with 4...Nf6 into your favorite QGD structures—now White's knight is committed to f3, ruling out the Nge2/f3 Exchange plan!\n• Against 4.cxd5 exd5 5.Qc2, pause ...Bf5 for a moment and play 5...g6! threatening ...Bf5 on the very next move anyway.\n• Watch White's Bd3 ideas after 5...Bf5—trading 6.Bd3 Bxd3 7.Qxd3 simplifies into a peaceful, healthy Exchange structure with no bad bishop left on the board.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 e3 Bf5 Bd3 Bxd3 Qxd3 Nf6",
+        "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bg5 h6 Bh4 O-O e3 b6",
+        "d4 d5 c4 e6 Nc3 Be7 cxd5 exd5 Bf4 c6 Qc2 g6 e3 Bf5 Bd3 Bxd3"
+      ]
+    },
+    {
+      "id": "qgd-18",
+      "name": "Queen's Gambit Declined",
+      "vari": "Anti-Exchange: Modern ...c6 Setup",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Bf5 Qf3 Bg6 Bxf6 Qxf6 Qxf6 gxf6",
+      "notes": "Approach:\nTired of getting ground down slowly by White's minority attack? The Modern ...c6 + ...Bf5 Anti-Exchange setup disrupts White's Carlsbad dreams early by forcing the light-squared bishop out onto the h7–b1 diagonal before White can comfortably stop it.\n\nWhat to keep in mind:\n• Against 4.cxd5 exd5 5.Bg5 c6 6.e3, pop out with 6...Bf5!—if White tries 7.Qf3 hitting f5 and f7, tuck back calmly to g6 (7...Bg6 8.Bxf6 Qxf6 9.Qxf6 gxf6), where the bishop pair and solid pawn cluster compensate handsomely for doubled f-pawns.\n• If White instead plays 6.Qc2 to prevent ...Bf5 right away, use the classic ...g6! preparation (6...g6 7.e3 Bf5 8.Bd3 Bxd3 9.Qxd3 Nbd7) to trade off the light-squared bishops anyway.\n• Against 7.Bd3 Bxd3 8.Qxd3, follow smoothly with ...Nbd7, ...Be7, and ...O-O, reaching an easy Carlsbad game completely free of bad-bishop headaches.\n• Keep an eye on White's ...h4–h5 tries against ...Bg6—stay alert with ...h6 or ...h5 so your bishop always keeps a safe escape square.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Bf5 Bd3 Bxd3 Qxd3 Nbd7 Nf3 Be7",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 Qc2 g6 e3 Bf5 Bd3 Bxd3 Qxd3 Bg7",
+        "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Bf5 Qf3 Bg6 Nh3 Nbd7 Nf4 Qb6"
+      ]
+    }
+  ]
+}

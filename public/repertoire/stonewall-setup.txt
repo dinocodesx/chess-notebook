@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "stw-1",
+      "name": "Stonewall Attack",
+      "vari": "Main Line: Classical Formation (Bd3, f4, c3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Bd6 O-O O-O Ne5 Qc7 Nd2 b6 Rf3 Bb7 Rh3 g6",
+      "notes": "Approach:\nThis is the dream White Stonewall Attack: clamp down on e5 with pawns on d4 and f4, plant your knight on the monster e5-outpost backed by Nd2 and Nf3, and unleash the signature Rf3–h3 rook lift straight at h7. Keep d4 reinforced with c3 and aim Bd3 right at Black's castled king.\n\nWhat to keep in mind:\n• If Black develops ...Nc6 early and hops into ...Ne4 later, trade calmly with Nxe4 dxe4 Bxe4—you snatch a central pawn while opening crisp diagonals right toward Black's king.\n• Playing Nd2 before Nf3 helps prevent early ...Ne4 clashes and keeps your f4-reinforcement flexible while heading smoothly into the same Ngf3/O-O/Ne5 setup.\n• Once Ne5, Bd3, O-O, and f4 are in place, start looking immediately for Rf3–h3 and Bxh7+ tactics; if Black meets Rh3 with ...g6, watch for softened dark squares around Black's king (Qh5/g4 ideas).\n• Guard against early ...b6/...Ba6 trades trying to eliminate your attacking d3-bishop—don't forget your dark-square defense once f4 pushes.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 Bd3 e6 f4 Nc6 Nd2 Be7 Ngf3 O-O O-O Ne4 Nxe4 dxe4 Bxe4",
+        "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nd2 Bd6 Ngf3 O-O O-O b6 Ne5"
+      ]
+    },
+    {
+      "id": "stw-2",
+      "name": "Stonewall Attack",
+      "vari": "Classical Line vs ...c5 & ...Bg4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 f4 c5 c3 Nc6 Bd3 Bg4 Nf3 e6 O-O Bd6 Nbd2 cxd4 cxd4 O-O a3 Rc8 Qe1",
+      "notes": "Approach:\nThe instant Black attacks d4 with ...c5, reinforce it immediately with c3! to preserve the Stonewall pyramid. Stay patient against ...Bg4 or ...Qb6, completing Bd3, Nf3, O-O, and Nbd2 harmoniously so your pieces are coordinated for Ne5 and a kingside swing via Qe1–h4.\n\nWhat to keep in mind:\n• When Black releases tension with ...cxd4 after 5...e6 6.Nf3 Bd6 7.O-O O-O 8.Nbd2, prefer recapturing 9.exd4!—it keeps the e-file semi-open, stops ...Nb4 tricks, and frees your c1-bishop along its natural diagonal.\n• Against the ...Qb6 counterattack hitting b2 and d4, keep your c1-bishop at home temporarily to defend b2 while smoothly finishing Nf3, Nbd2, Bd3, O-O, and Ne5 (or answer with Qb3 offering a queen trade).\n• Playing a3 in the ...Bg4 line takes away ...Nb4 harassment against your d3-bishop and buys time for the Qe1–h4 kingside maneuver.\n• Remember that taking exd4 gives Black fewer c-file threats than cxd4—choose the recapture that best preserves your attacking tempo and king safety.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 f4 c5 c3 Nc6 Bd3 e6 Nf3 Bd6 O-O O-O Nbd2 cxd4 exd4",
+        "d4 d5 e3 Nf6 f4 c5 c3 Nc6 Bd3 Qb6 Nf3 e6 Nbd2 Bd6 O-O O-O Ne5"
+      ]
+    },
+    {
+      "id": "stw-3",
+      "name": "Stonewall Attack",
+      "vari": "Anti-Bf5 Exchange Line (Bxd3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 f4 Bf5 Nf3 e6 Bd3 Bxd3 Qxd3 c6 O-O Nbd7 Nbd2 Be7 Ne5 O-O c3 c5 b3",
+      "notes": "Approach:\nAn early ...Bf5 controls the dark squares and fights directly against your attacking diagonal. Challenge it immediately with Bd3!—removing Black's best bishop gives you clean queen activation on d3, smoother Ne5 control, and easier access to kingside play.\n\nWhat to keep in mind:\n• If Black refuses the trade and drops back to ...Bg6, calmly finish Nf3, O-O, Nbd2, and Ne5; you can always capture Bxg6 hxg6 later to double pawns or exploit the newly opened h-file.\n• When Black trades ...Bxd3, recapturing Qxd3 keeps attacking flexibility and opens room for Nbd2, c3, and b3, while recapturing cxd3 is a quieter alternative that opens the c-file and reinforces e4.\n• Remember that without Black's light-squared bishop on the board, your e5-outpost and light-square control become much easier to maintain permanently.\n• Watch out for Black's ...c5 counterpunch after ...Bxd3—keep c3 ready so your d4 anchor stays rock-solid.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 f4 Bf5 Nf3 e6 Bd3 Bg6 O-O Nbd7 Nbd2 Bd6 Ne5 O-O b3",
+        "d4 d5 e3 Nf6 f4 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6 O-O Be7 Nbd2"
+      ]
+    },
+    {
+      "id": "stw-4",
+      "name": "Stonewall Attack",
+      "vari": "King’s Indian Setup (1...Nf6 2...g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 e3 g6 f4 Bg7 Nf3 O-O Bd3 d6 O-O Nbd7 Nbd2 c5 c3 Qc7 Qe1 e5 Qh4 exd4 exd4",
+      "notes": "Approach:\nWithout a ...d5 pawn blocking the center, standard Stonewall Ne5 attacks lose punch against Black's fianchettoed g7-bishop. Adapt flexibly: anchor d4 with c3, swing the queen via Qe1–h4, or launch a central f-file/e-file clash using fxe5 or e4!\n\nWhat to keep in mind:\n• If Black challenges d4 directly with ...c5 and ...Nc6, pivot smoothly to Qe1 followed by ...e5 and fxe5 dxe5, ripping open the f-file toward Black's castled king (or play Qh4! against ...e5).\n• Bringing Bd3 out before f4 gives you the option of meeting ...d6 with c3, Nbd2, and e4! seizing full central space before Black gets comfortable with ...e5.\n• Don't force a mindless Ne5/Rf3–h3 plan against a ...g6 fianchetto—the g7-bishop and ...e5 break neutralize classic Stonewall mating motifs.\n• Keep an eye on Black's ...e5–...e4 push attacking your f3-knight and d3-bishop; stay ready to meet ...e5 actively with fxe5 or Qh4.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 e3 g6 f4 Bg7 Nf3 O-O Bd3 d6 O-O c5 c3 Nc6 Qe1 e5 fxe5 dxe5",
+        "d4 Nf6 e3 g6 Bd3 Bg7 f4 O-O Nf3 d6 c3 Nbd7 e4 e5 fxe5 dxe5 O-O"
+      ]
+    },
+    {
+      "id": "stw-5",
+      "name": "Stonewall Attack",
+      "vari": "Fianchetto Setup (1...d5 4...g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 Bd3 g6 f4 Bg7 Nd2 O-O Ngf3 c5 c3 b6 Qe2 a5 O-O Ba6 Bxa6 Nxa6",
+      "notes": "Approach:\nEven after ...d5, Black may fianchetto ...g6 and ...Bg7 to fight your Stonewall structure and aim ...Ba6 at your d3-bishop. Stay calm, keep d4 rock-solid with c3, and rely on your strong central outpost on e5 and active knights if Black manages to trade off light-squared bishops.\n\nWhat to keep in mind:\n• Developing Nf3 before Nd2 speeds up kingside castling and prepares an immediate Ne5! right after ...c5, c3, and ...b6.\n• If Black skips ...b6 and ...Ba6 in favor of ...Nc6 and ...Bf5, welcome Bxf5 gxf5—Black's kingside pawn structure stays permanently fractured, giving you long-term attacking and structural targets.\n• Against ...b6 and ...Ba6 trading off your prized d3-bishop (Qe2 a5 O-O Ba6 Bxa6 Nxa6), don't panic: you keep a lasting grip on e5 and can maneuver your knights and rooks actively against Black's dark squares.\n• Keep ...e5 counterbreaks in mind; solid c3–d4–f4 structure keeps Black cramped if you stay alert.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 Bd3 g6 f4 Bg7 Nf3 O-O O-O c5 c3 b6 Ne5 Bb7 Nd2",
+        "d4 d5 e3 Nf6 Bd3 g6 f4 Bg7 Nd2 O-O Ngf3 c5 c3 Nc6 O-O Bf5 Bxf5 gxf5"
+      ]
+    },
+    {
+      "id": "stw-6",
+      "name": "Stonewall Attack",
+      "vari": "Early ...Bg4 Pin Line",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 f4 Bg4 Nf3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Qe1 Bf5 Bxf5 exf5 Ne5",
+      "notes": "Approach:\nBlack uses an early ...Bg4 to pin your f3-knight and disrupt your Ne5 jump. Stay composed and unpin cleanly with Bd3, c3, Nbd2, and Qe1!—once the pin is broken, you glide straight back into Ne5, Qh4, or a timely Rf3–h3 rook lift.\n\nWhat to keep in mind:\n• You can ask the bishop the question right away with h3! If Black trades ...Bxf3 Qxf3, you pocket the bishop pair and can generate sharp attacking play down the g- and h-files.\n• For the safest, most solid unpinning route, develop Be2 instead of Bd3 before castling, preparing Ne5 with complete control over the e4-square (after ...Bxe2 Qxe2).\n• In the Qe1 unpinning line, if Black swings ...Bf5 trying to trade off your d3-bishop, swap Bxf5 exf5 and plant Ne5—Black's light squares and doubled f-pawns become long-term targets.\n• Always check that Black doesn't win a pawn or weaken your center with ...cxd4 or ...Nxd4 tactics while your knight is pinned.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 f4 Bg4 Nf3 e6 h3 Bxf3 Qxf3 c5 c3 Nc6 Nd2 Bd6 Bd3",
+        "d4 d5 e3 Nf6 f4 Bg4 Nf3 e6 Be2 c5 c3 Nc6 O-O Bd6 Ne5 Bxe2 Qxe2"
+      ]
+    },
+    {
+      "id": "stw-7",
+      "name": "Stonewall Attack",
+      "vari": "Queenside Fianchetto (...b6 & ...Ba6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 b6 Qe2 Be7 Nf3 O-O Nbd2 a5 Ne5 Ba6 Bxa6 Nxa6",
+      "notes": "Approach:\nBlack's ...b6 and ...Ba6 setup aims directly to eliminate your attacking d3-bishop—the crown jewel of the Stonewall. Try to keep flexibility with Qe2 or a quick Nd2, and remember that even if the light-squared bishops come off, Black's weakened light squares and your permanent e5-outpost still fuel a dangerous attack.\n\nWhat to keep in mind:\n• If Black puts the bishop on b7 instead of a6 after 6.Qe2, you get a dream Stonewall setup: complete Nd2, Ngf3, O-O, and plant Ne5 aimed directly at Black's kingside.\n• If you go ahead and allow 6.Nd2 Ba6 7.Bxa6 Nxa6, embrace the bishop trade positively—with Black's light-squared bishop gone, press your enduring e5-outpost and attack with Rf3–h3 or g4–g5.\n• Keep your knight coordination crisp (bringing Nd2 and Nf3 smoothly toward e5) so Black doesn't win tempos pushing ...a4 or invading on c4.\n• Remember that without your d3-bishop, Greek Gift sacrifices are off the table, so shift from quick mate tricks toward positional clamping and slow kingside expansion.",
+      "marks": {},
+      "branches": [
+        "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 b6 Qe2 Bb7 Nd2 Be7 Ngf3 O-O Ne5",
+        "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 b6 Nd2 Ba6 Bxa6 Nxa6 Ngf3 Nb8 Ne5"
+      ]
+    },
+    {
+      "id": "stw-8",
+      "name": "Stonewall Attack",
+      "vari": "Colle–Stonewall Transposition",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Ne5 Qc7 f4 b6 Rf3 Bb7 Rh3",
+      "notes": "Approach:\nWhen you open with the Colle System and Black allows your f3-knight to land on e5 after castling, you can seamlessly shift gears into a deadly Stonewall Attack simply by throwing f4! behind it. Now unleash Rf3–h3 targeting h7 while Black struggles to reorganize defenses.\n\nWhat to keep in mind:\n• If Black immediately swaps off your prized outpost knight with 8...Bxe5, recapture 9.dxe5 Nd7 10.f4!—you cement the e5-pawn permanently and gain a huge attacking wedge pointing straight at Black's king.\n• When Black pressures b2 and d4 with 8...Qb6, push 9.f4! right away to reinforce e5 and welcome ...cxd4 exd4, opening lines in your favor.\n• The timing of f4 matters: wait until Black has committed ...Qc7 or ...Bd6 and you're castled, so your king stays safe while your rooks fly to h3.\n• Keep an eye on Black's ...b6 and ...Bb7 counter-fianchetto—if Black guards h7 with ...g6, pivot toward dark-square threats around f6 and h6.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Ne5 Bxe5 dxe5 Nd7 f4",
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Ne5 Qb6 f4 cxd4 exd4"
+      ]
+    }
+  ]
+}

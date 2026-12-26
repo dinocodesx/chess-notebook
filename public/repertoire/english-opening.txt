@@ -1,0 +1,140 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "eng-1",
+      "name": "English Opening",
+      "vari": "Reversed Sicilian: Main Line (1.c4 e5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 a3 O-O b4 Be6 d3 f6 Ne4 a5",
+      "notes": "Approach:\nThe Reversed Sicilian Dragon gives you the power of a Sicilian Dragon with a full extra tempo! Open the c-file cleanly with cxd5 Nxd5, put your light-squared bishop on g2 hammering the long diagonal, castle early, and expand on the queenside with a3 and b4 while pressuring Black's e5-pawn.\n\nWhat to keep in mind:\n• Against a closed reply (2.Nc3 Nc6 3.g3 g6), keep the center flexible with Bg2, Rb1, and b4–b5 expansion (pushing a4 to back it up) rather than committing d4 early.\n• When Black plays the sharp Rossolimo-style pin with 4...Bb4, answer energetically with Bg2, O-O, and after 6...e4 7.Ng5 Bxc3 8.bxc3 Re8, blast open the f-file with 9.f3! for roaring piece activity.\n• Watch Black's ...f6 and ...a5 tries slowing down your b4 expansion—keep your e4-knight and c-file rooks active so you can pivot against Black's center or queenside weaknesses.\n• Never drift passively in a Reversed Sicilian; make that extra tempo count through rapid development and timely b4 or f3 breaks.",
+      "marks": {},
+      "branches": [
+        "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 Rb1 d6 b4 a6 a4 Nf6 b5",
+        "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5 Bxc3 bxc3 Re8 f3"
+      ]
+    },
+    {
+      "id": "eng-2",
+      "name": "English Opening",
+      "vari": "Four Knights Variation (1.c4 e5 2.Nc3 Nf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 e5 Nc3 Nf6 Nf3 Nc6 e3 Bb4 Qc2 Bxc3 Qxc3 Qe7 a3 d5 cxd5 Nxd5 Qc2 O-O Bd3",
+      "notes": "Approach:\nThe Four Knights English mixes rock-solid development with sharp positional venom. You keep central pawns flexible while putting immediate pressure on Black's pieces—guarding c3 carefully against ...Bb4 pins so you emerge with clean pawns and active minor pieces.\n\nWhat to keep in mind:\n• Against 4...Bb4, developing 5.Qc2 covers c3 cleanly so that ...Bxc3 Qxc3 leaves your pawn structure spotless while handing you the bishop pair and pressure on g7 and e5.\n• For a strong central clamp, switch to 4.e4! clamping down on d5 (a Reversed Sveshnikov/Botvinnik structure), following up smoothly with d3, g3, and Bg2; against ...Bg4, calmly play h3 and trade Bxf3.\n• If you prefer sidestepping ...Bb4 pins entirely, transpose straight into fianchetto Dragon lines with 4.g3 d5 5.cxd5 Nxd5 6.Bg2 Nb6 7.O-O Be7 8.d3 O-O 9.Be3.\n• Keep checking Black's ...d5 break in the e3/Qc2 line—make sure Qxc3 or Bd3 coordinates cleanly before opening the center.",
+      "marks": {},
+      "branches": [
+        "c4 e5 Nc3 Nf6 Nf3 Nc6 e4 Bb4 d3 d6 g3 O-O Bg2 Bg4 h3 Bxf3 Bxf3",
+        "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3 O-O Be3"
+      ]
+    },
+    {
+      "id": "eng-3",
+      "name": "English Opening",
+      "vari": "Botvinnik System (c4, g3, e4, d3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e4 f5 Nge2 Nf6 O-O O-O Nd5 Be6 Bg5",
+      "notes": "Approach:\nMikhail Botvinnik's famous triangle (c4–d3–e4 backed by Bg2, Nc3, and Nge2) clamps down on the d5-square like a vice. From this rock-solid foundation, stay completely flexible: attack on the kingside with f4 when Black overextends, or squeeze the queenside with Rb1, a3, and b4.\n\nWhat to keep in mind:\n• Playing e4 before d3 keeps the exact same triangle while meeting ...Nge7 smoothly with Nge2, O-O, and planting Nd5 (challenging Black's coordination right in the center).\n• When Black develops the king's knight naturally to f6 instead of playing ...f5 immediately, stay patient with Nge2, O-O, h3, and Kh2—prepare Nd5 or f4 once Black reveals their active plan.\n• Don't give up your d5 control cheaply: trade on d5 only if you can recapture strongly (exd5 or cxd5) to open winning squares or lines for your rooks and g2-bishop.\n• In the ...f5 lines, watch the f-file and dark squares closely—trading Nd5 or meeting ...f5 with Bg5 keeps Black's counterplay firmly under wraps.",
+      "marks": {},
+      "branches": [
+        "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 d3 Nge7 Nge2 O-O O-O Be6 Nd5 Qd7",
+        "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 e4 Nf6 Nge2 O-O O-O Be6 h3 Qd7 Kh2"
+      ]
+    },
+    {
+      "id": "eng-4",
+      "name": "English Opening",
+      "vari": "Symmetrical Variation: Main Line (1.c4 c5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 c5 Nc3 Nc6 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Qd3",
+      "notes": "Approach:\nIn the Symmetrical English main line, patiently complete Nc3, Nf3, g3, Bg2, and O-O before striking centrally with d4! After trading on d4 and recapturing Nxd4 Nxd4 Qxd4, your centralized queen and sweeping g2-bishop dominate the board while clamping Black's queenside.\n\nWhat to keep in mind:\n• If Black challenges the center early with 4...d5, punish it after 5.cxd5 Nxd5 6.Bg2 Nc7 7.O-O e5 8.d3 Be7 9.Nd2! hitting c6 and setting up dark-square domination.\n• When Black strikes early with 3...d5 after Nc3 Nf6 Nf3, answer sharply with 4.cxd5 Nxd5 5.e4! Nb4 6.Bc4—if Black greedily grabs ...Nd3+, sidestep Ke2 Nxc1+ Rxc1 for a blistering lead in development.\n• After Qxd4 in the main line, retreat smoothly to Qd3 if Black chases the queen, then build positional pressure with b3, Bb2/Bd2, and Rc1.\n• Always keep an eye on Black's ...e5 or ...d5 breaks in symmetrical positions—be the one who dictates when the center opens.",
+      "marks": {},
+      "branches": [
+        "c4 c5 Nc3 Nc6 Nf3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nc7 O-O e5 d3 Be7 Nd2",
+        "c4 c5 Nc3 Nf6 Nf3 d5 cxd5 Nxd5 e4 Nb4 Bc4 Nd3+ Ke2 Nxc1+ Rxc1"
+      ]
+    },
+    {
+      "id": "eng-5",
+      "name": "English Opening",
+      "vari": "Symmetrical Variation: Hedgehog System",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 c5 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 Nc3 Be7 d4 cxd4 Qxd4 d6 Rd1 a6 b3 O-O e4",
+      "notes": "Approach:\nFacing Black's flexible Hedgehog setup (...a6, ...b6, ...d6, ...e6), don't get intimidated by its patience—claim maximum space cleanly with d4, Qxd4, Rd1, b3, and e4! Keep your heavy pieces disciplined on central files while staying hyper-alert to Black's two coiled liberating breaks: ...b5 and ...d5.\n\nWhat to keep in mind:\n• If you prefer a classic Maroczy Bind instead of recapturing Qxd4, take 8.Nxd4!—after Bxg2 Kxg2, the c4 and e4 pawns permanently restrict Black's minor pieces and open play against d6.\n• Developing Nc3 early before g3 reaches the exact same space-grabbing Hedgehog structures while keeping your move order flexible.\n• Against a Hedgehog, resist launching premature pawn pushes that create weak squares behind them—improve your pieces slowly and keep c4 and e4 rock-solid.\n• Before making any quiet prophylactic move, always calculate whether Black can safely break with ...d5 or ...b5 next turn.",
+      "marks": {},
+      "branches": [
+        "c4 c5 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 Nc3 Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 Qc8",
+        "c4 c5 Nf3 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 d6 e4"
+      ]
+    },
+    {
+      "id": "eng-6",
+      "name": "English Opening",
+      "vari": "Anglo-Indian: Flohr–Mikenas Attack (1...Nf6 2.Nc3 e6 3.e4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6 d4 c5 Nf3 cxd4 Bg5 Qf5 Bd3",
+      "notes": "Approach:\nThe venomous Flohr–Mikenas Attack (1.c4 Nf6 2.Nc3 e6 3.e4) throws down the gauntlet immediately against Black's flexible move order! Stake a huge central claim with e4 and answer ...d5 ruthlessly with e5!, driving Black's knight away and launching fast, tactical piece play.\n\nWhat to keep in mind:\n• After 3...d5 4.e5 d4 5.exf6 dxc3 6.bxc3 Qxf6 7.d4, follow up swiftly with Nf3, Bg5, and Bd3—your massive central presence and rapid development give you dangerous attacking threats.\n• If Black responds 3...c5 instead of ...d5, seize huge central space immediately with 4.e5! Ng8 5.Nf3 Nc6 6.d4 cxd4 7.Nxd4—Black's pieces get driven backwards, and ...Nxe5 even runs into Ndb5!\n• Should Black pivot into a Reversed Sicilian right after 2.Nc3 with 2...e5, drop comfortably back into your main Four Knights / Reversed Dragon English setup (Nf3, g3, Bg2).\n• Precision is key in the sharp 3...d5 line: prioritize opening lines toward Black's king while checking ...Qxf6/...Qf5 queen swings.",
+      "marks": {},
+      "branches": [
+        "c4 Nf6 Nc3 e6 e4 c5 e5 Ng8 Nf3 Nc6 d4 cxd4 Nxd4 Nxe5 Ndb5",
+        "c4 Nf6 Nc3 e5 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 a3 O-O b4"
+      ]
+    },
+    {
+      "id": "eng-7",
+      "name": "English Opening",
+      "vari": "Anglo-Grünfeld Variation (1...Nf6 2.Nc3 d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 Nf6 Nc3 d5 cxd5 Nxd5 g3 g6 Bg2 Nb6 Nf3 Bg7 O-O O-O d3 Nc6 Be3 e5 Rc1",
+      "notes": "Approach:\nAgainst Black's Grünfeld-style 2...d5, calmly swap cxd5 Nxd5 and build the dependable English fianchetto shell (g3, Bg2, d3, Be3, Rc1). Think of it as a Reversed Dragon with an extra tempo—your bishops slice down the center while you prepare active queenside play against c6 and b7.\n\nWhat to keep in mind:\n• If you prefer fighting for a huge classical pawn center instead of fianchetto pressure, push 3.d4! right after 2...d5 to transpose straight into mainstream Grünfeld Defense territory (e4 Nxc3 bxc3).\n• Developing Nf3 before Nc3/g3 keeps maximum flexibility against ...e5 or ...c5 while smoothly returning to the exact same Bg2/O-O/d3 setup.\n• When Black castles and expands with ...e5, pressure c6 and d5 with Rc1 and Ne4–c5 outposts rather than rushing d4 prematurely.\n• Keep an eye on Black's ...Nc6 and ...Nd4 leaps once your knight steps to f3—answer actively so your g2-bishop stays dominant.",
+      "marks": {},
+      "branches": [
+        "c4 Nf6 Nc3 d5 cxd5 Nxd5 d4 g6 e4 Nxc3 bxc3 Bg7 Nf3 c5 Be3 O-O",
+        "c4 Nf6 Nf3 g6 Nc3 d5 cxd5 Nxd5 g3 Bg7 Bg2 O-O O-O Nb6 d3 Nc6"
+      ]
+    },
+    {
+      "id": "eng-8",
+      "name": "English Opening",
+      "vari": "Anglo-Slav Variation (1...c6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 c6 Nf3 d5 e3 Nf6 Nc3 e6 b3 Bd6 Bb2 O-O Qc2 Nbd7 Rg1 Qe7 g4",
+      "notes": "Approach:\nAgainst the solid 1...c6 and ...d5 setup, avoid slipping into passive drifting. You can seize the initiative right away with an energetic anti-Slav setup (e3, b3, Bb2, Qc2) geared toward dynamic kingside expansion with Rg1 and g4!, or pivot seamlessly into your favorite 1.d4 or 1.e4 lines.\n\nWhat to keep in mind:\n• Want a sharp, open fight? Meet 1...c6 immediately with 2.e4! inviting transposition into the Panov Attack / Caro-Kann Exchange-style structures after 2...d5 3.exd5 cxd5 4.d4.\n• Prefer rock-solid 1.d4 territory? Simply play 2.d4 d5 3.Nf3 Nf6 4.Nc3—transposing directly into the mainstream Slav Defense with total repertoire control.\n• In the ambitious Rg1 + g4! line, wait until Black commits ...O-O and ...Nbd7 before throwing the g-pawn forward, keeping your own king safe in the center or on the queenside.\n• Watch for Black's ...e5 or ...c5 counter-strikes when your king hasn't castled yet—don't launch g4 without ensuring the center won't blow up first.",
+      "marks": {},
+      "branches": [
+        "c4 c6 e4 d5 exd5 cxd5 d4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6",
+        "c4 c6 d4 d5 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O"
+      ]
+    },
+    {
+      "id": "eng-9",
+      "name": "English Opening",
+      "vari": "Anglo-Dutch Variation (1...f5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "c4 f5 Nf3 Nf6 g3 d6 d4 g6 Bg2 Bg7 O-O O-O Nc3 c6 d5 e5 dxe6 Bxe6",
+      "notes": "Approach:\nThe English fianchetto is a positional nightmare for the Dutch Defense (1...f5)! Pairing c4 with g3, Bg2, Nf3, and d4 slices directly across Black's weakened kingside dark squares along the h1–a8 diagonal, clamping down permanently on ...e5 and central counterplay.\n\nWhat to keep in mind:\n• Playing 2.g3 right away before Nf3 keeps Stonewall ambitions firmly under control; against ...d5, line up d4, b3, and Ba3! to trade off Black's prized dark-squared bishop.\n• Opening with 2.Nc3 before Nf3 clamps down immediately on d5, discouraging Stonewall setups and meeting Leningrad setups (...d6, ...g6) with a forceful d5 push driving Black's knight off-balance.\n• Once you land d5 against the Leningrad setup, watch Black's ...e5 break—taking dxe6 Bxe6 leaves Black's kingside and central dark squares permanently vulnerable to your active pieces.\n• Keep patience on the queenside: you don't need a risky attack when Black's weakened e6/g7/d5 squares naturally yield positional domination.",
+      "marks": {},
+      "branches": [
+        "c4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O d4 d5 b3 c6 Ba3",
+        "c4 f5 Nc3 Nf6 Nf3 d6 d4 g6 g3 Bg7 Bg2 O-O O-O Nc6 d5 Ne5"
+      ]
+    }
+  ]
+}

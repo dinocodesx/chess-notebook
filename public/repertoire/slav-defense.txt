@@ -1,0 +1,140 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "sla-1",
+      "name": "Slav Defense",
+      "vari": "Open Slav: Main Line (5.a4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7 e4 Bg6 Bd3 Bh5",
+      "notes": "Approach:\nBy capturing 4...dxc4 and bringing the bishop out with 5...Bf5, you solve the classic Slav problem before closing the center with ...e6. Pair that with ...Bb4, ...O-O, and ...Nbd7 to build a sturdy, active setup aimed at undermining White's center with ...e5 or ...c5.\n\nWhat to keep in mind:\n• After 10.e4 Bg6 11.Bd3, retreat 11...Bh5 rather than going passive. It keeps an annoying pin on the f3-knight and sets up central breaks with ...e5 or ...c5.\n• If White tries the sharp Geller Gambit with 5.e4, accept the challenge with 5...b5 and meet 6.e5 with 6...Nd5. Against 7.a4, trade 7...Nxc3 8.bxc3 and solidify with ...e6 before castling.\n• If White plays quietly with 5.e3 to win the pawn back directly, defend it ambitiously with 5...b5. After 6.a4 b4 7.Na2 e6 8.Bxc4, you have gained queenside space and can finish smoothly with ...Be7, ...O-O, and ...c5.\n• Never play ...e6 before getting the c8-bishop outside the pawn chain unless you are intentionally aiming for a Semi-Slav structure.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e4 b5 e5 Nd5 a4 Nxc3 bxc3 e6",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 e3 b5 a4 b4 Na2 e6 Bxc4 Be7"
+      ]
+    },
+    {
+      "id": "sla-2",
+      "name": "Slav Defense",
+      "vari": "Czech Variation (5...Bf5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5 dxe5 Nxe5 Bf4 Nfd7 Bg2 f6",
+      "notes": "Approach:\nIn the Czech Variation against the Krause Attack (6.Ne5), stay active and fight for the center immediately instead of clinging passively to c4. Your main goal is to challenge White's knight with ...Nbd7, coordinate with ...Qc7, and unleash the ...e5 pawn break.\n\nWhat to keep in mind:\n• When White piles up on e5 with 10.Bf4 after 8...e5 9.dxe5 Nxe5, reinforce everything calmly with 10...Nfd7 and 11...f6. That holds the center together and clears the path for ...O-O-O or ...Be6 with lively piece play.\n• If you prefer a sharper, tactical route after 6.Ne5, try 6...e6. Against the aggressive 7.f3, counter with 7...Bb4; after 8.e4 Bxe4 9.fxe4 Nxe4, you sacrifice a piece for two pawns and a vicious pin targeting c3 and White's king.\n• If White chases the bishop with 6.Nh4, strike back in the center with 6...Be4. After 7.f3 Bg6 8.e4, meet it with 8...e5 9.dxe5 Qxd1+ 10.Kxd1 Nfd7 to trade queens and immediately attack the overextended e5-pawn.\n• Keep an eye on f7 and e6 whenever White combines Ne5 with early f3 or Bf4, especially before your king is castled.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 e6 f3 Bb4 e4 Bxe4 fxe4 Nxe4",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Nh4 Be4 f3 Bg6 e4 e5 dxe5 Qxd1+ Kxd1 Nfd7"
+      ]
+    },
+    {
+      "id": "sla-3",
+      "name": "Slav Defense",
+      "vari": "Dutch Variation (6...e6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2 Bg6 Nh4 O-O Nxg6 hxg6",
+      "notes": "Approach:\nAfter 6.e3 e6 7.Bxc4 Bb4, your dark-squared bishop works overtime contesting e4 and slowing down White's central expansion. You want a harmonious middlegame where your pieces pressure the center and prepare timely ...e5 or ...c5 breaks.\n\nWhat to keep in mind:\n• If White hunts your f5-bishop with 10.Nh4 after 8.O-O Nbd7 9.Qe2 Bg6, stay calm, castle, and recapture 11...hxg6. The semi-open h-file gives your rook natural counterplay while you line up ...e5 or ...c5.\n• If you castle earlier on move 8 (8...O-O) and White plays 9.Qe2 Nbd7 10.e4, tuck the bishop back to g6. You keep central tension alive and stay ready to drop to h5 if pushed further.\n• When White launches 9.Nh4 before Qe2, react actively with 9...Bg4 10.f3 Bh5. That provokes a slight loosening of White's kingside pawns before you complete development with ...Nbd7 and strike with ...c5 or ...e5.\n• Watch for White capturing on c4 or pushing e4 quickly—keep the b4-bishop ready to neutralize the f3-knight and e4 square.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Nbd7 e4 Bg6",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Nh4 Bg4 f3 Bh5"
+      ]
+    },
+    {
+      "id": "sla-4",
+      "name": "Slav Defense",
+      "vari": "Quiet / Slow Slav (4.e3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7 O-O Bd6",
+      "notes": "Approach:\nAgainst the quiet 4.e3, seize the chance to activate your light-squared bishop immediately with 4...Bf5 before locking the diagonal with ...e6. You are aiming for an active, reversed-London setup with easy piece flow, central solidity, and natural pressure on White's kingside.\n\nWhat to keep in mind:\n• If White trades off your bishop with 6.Nh4 Bg6 7.Nxg6 hxg6, welcome it—you gain a semi-open h-file and target h2 once you bring out ...Nbd7, ...Bd6, and later ...Qc7.\n• If White releases central tension early with 5.cxd5, recapture 5...cxd5 for a comfortable symmetrical structure with ...Nc6, ...e6, and ...Bd6. Watch for Qb3 hitting b7; jumping 7...Na5 answers 8.Qa4+ with 8...Nc6 while gaining tempo.\n• When White hits b7 and d5 right away with 5.Qb3, stay calm and defend both with 5...Qb6. After 6.c5 Qc7, continue with ...e6 (meeting 8.Nh4 with 8...Bg4) and build toward ...Nbd7 and ...e5.\n• Remember that stepping out with ...Bf5 always leaves b7 undefended, so mentally check Qb3 on every move until the pawn is covered.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 cxd5 cxd5 Nc3 Nc6 Qb3 Na5 Qa4+ Nc6",
+        "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Qb3 Qb6 c5 Qc7 Nc3 e6 Nh4 Bg4"
+      ]
+    },
+    {
+      "id": "sla-5",
+      "name": "Slav Defense",
+      "vari": "Exchange Slav (3.cxd5 cxd5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Bb5 Nd7 O-O Be7",
+      "notes": "Approach:\nIn the symmetrical Exchange Slav, mirror White's active development with ...Nf6, ...Nc6, and ...Bf5 before shutting the door with ...e6. Your plan is to neutralize White's small first-move edge, prevent doubled pawns, and generate easy play down the c-file with ...Rc8 and ...Na5–c4.\n\nWhat to keep in mind:\n• When White pins the knight with 8.Bb5, reply 8...Nd7. It breaks the pin, avoids doubled c-pawns after any capture on c6, and sets up smooth development with ...Be7, ...O-O, ...Rc8, and ...a6.\n• If White goes after b7 aggressively with 8.Qb3, counter actively with 8...Bb4. Against 9.Bb5, simply castle (9...O-O) and keep ...Bxc3+ ready if White gets greedy on b7.\n• Against 8.Bd3 challenging your light-squared bishop, swap calmly with 8...Bxd3 9.Qxd3 Be7. After both sides castle, the position is completely equal and easy to navigate down the c-file.\n• Stay alert to tactical jumps like Nb5 or Qb3 when your f5-bishop leaves b7 unguarded—keep ...a6 or ...Bb4 in mind before drifting into autopilot.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Qb3 Bb4 Bb5 O-O",
+        "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Bd3 Bxd3 Qxd3 Be7"
+      ]
+    },
+    {
+      "id": "sla-6",
+      "name": "Slav Defense",
+      "vari": "Semi-Slav: Meran Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 a6 e4 c5 e5 cxd4 Nxb5 axb5 exf6 gxf6",
+      "notes": "Approach:\nThe Meran trades central space for fast, ambitious queenside counterplay with ...b5, ...a6, and ...c5. You are aiming to seize the initiative on the flank and hit White's center before White finishes coordinating the attack.\n\nWhat to keep in mind:\n• In the sharp tactical clash after 8.Bd3 a6 9.e4 c5 10.e5 cxd4 11.Nxb5 axb5 12.exf6, recapturing 12...gxf6 keeps the center fluid and opens active lines for your bishops and rooks.\n• If you prefer to develop the bishop before ...a6, 8...Bb7 contests e4 straight away. After 9.O-O a6 10.e4 c5, you strike the center right on schedule while keeping castling safe after ...Bd6 or ...Qc7.\n• When White sidesteps sharp theory with the modest 8.Be2, keep pushing the exact same plan: 8...Bb7, ...a6, and ...c5. Your queenside pawn majority secures easy equality and natural piece placement.\n• Delay ...c5 only as long as your development allows—if White puts too much pressure on the center, timely ...c5 is what stops White from steamrolling with e5.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6 e4 c5",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Be2 Bb7 O-O a6"
+      ]
+    },
+    {
+      "id": "sla-7",
+      "name": "Slav Defense",
+      "vari": "Semi-Slav: Botvinnik Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Nbd7",
+      "notes": "Approach:\nWhen White jumps straight into the fight with 5.Bg5, you have two worlds: invite maximum chaos in the Botvinnik by grabbing c4 and pushing ...h6 and ...g5, or steer into cleaner positional waters with 5...h6 first. Either way, stay concrete and prioritize piece activity over routine development.\n\nWhat to keep in mind:\n• In the wild Botvinnik main path after 5...dxc4 6.e4 b5 7.e5 h6 8.Bh4 g5 9.Nxg5 hxg5 10.Bxg5, play 10...Nbd7. It defends f6 tactically and sets up ...Bb7 and ...Qb6 in a razor-sharp mutual attack.\n• If White answers 5...h6 with 6.Bxf6 (the Moscow Variation), happily recapture 6...Qxf6. You gain the bishop pair in a rock-solid position that opens up nicely once you strike with ...dxc4 or ...c5.\n• If you play 5...h6 and White drops back with 6.Bh4 (the Anti-Moscow Gambit), 6...dxc4 7.e4 g5 8.Bg3 b5 grabs the pawn while anchoring the queenside. Follow with ...Bb7 and ...Nbd7 to blunt White's central compensation.\n• In all sharp Botvinnik/Anti-Moscow lines, track king safety move by move—one tempo wasted in a mutual attack can decide the game.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 b5 Be2 Bb7"
+      ]
+    },
+    {
+      "id": "sla-8",
+      "name": "Slav Defense",
+      "vari": "Semi-Slav: Noteboom Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 e6 Nc3 dxc4 a4 Bb4 e3 b5 Bd2 a5 axb5 Bxc3 Bxc3 cxb5 b3 Bb7",
+      "notes": "Approach:\nBy delaying ...Nf6 and playing 4...dxc4, the Noteboom aims to hold onto the extra pawn with ...Bb4 and ...b5, building a menacing queenside pawn roller. Accept that White will win central space and try to pry open files—your compensation lies in those dangerous connected passed pawns on the flank.\n\nWhat to keep in mind:\n• When White undermines the chain with 5.a4 Bb4 6.e3 b5 7.Bd2 a5 8.axb5 Bxc3 9.Bxc3 cxb5 10.b3, counterattack actively with 10...Bb7. That threatens ...b4 and activates your queenside majority immediately.\n• If White plays 6.Bd2 before e3, stick to the exact same blueprint with 6...b5. After 7.axb5 Bxc3 8.Bxc3 cxb5 9.b3, bring out 9...Nf6 and prepare ...O-O or ...Bb7 to keep the flank dynamic.\n• Against 5.e3, defend c4 right away with 5...b5. After 6.a4 b4 7.Nb1 (or 7.Na2), White's knight is awkwardly placed—clamp down with 7...Ba6 and follow up with ...Qd5 and ...Nf6.\n• Remember that trading your dark-squared bishop on c3 is part of the plan: it stops White from grabbing b5 and speeds up your ...cxb5 pawn roller.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 e6 Nc3 dxc4 a4 Bb4 Bd2 b5 axb5 Bxc3 Bxc3 cxb5 b3 Nf6",
+        "d4 d5 c4 c6 Nf3 e6 Nc3 dxc4 e3 b5 a4 b4 Nb1 Ba6 Qc2 Qd5"
+      ]
+    },
+    {
+      "id": "sla-9",
+      "name": "Slav Defense",
+      "vari": "Schlechter Variation (4...g6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 g6 e3 Bg7 Bd3 O-O O-O Bg4 h3 Bxf3 Qxf3 e6",
+      "notes": "Approach:\nThe Schlechter pairs the tough c6-d5 Slav base with a flexible kingside fianchetto (...g6 and ...Bg7). You aim for a resilient, low-maintenance structure where trading off or neutralizing your light-squared bishop leaves every remaining piece harmonious and ready for ...e5, ...dxc4, or ...c5.\n\nWhat to keep in mind:\n• In the quiet 5.e3 setup after castling on both sides, 7...Bg4 8.h3 Bxf3 9.Qxf3 trades off your problem bishop cleanly. Follow with 9...e6, ...Nbd7, and central counterplay with ...e5 or ...dxc4.\n• If White releases the tension with 5.cxd5, recapture 5...cxd5 to reach a comfortable Carlsbad/Grünfeld-Slav hybrid. Develop with ...Bg7, ...O-O, and ...Nc6 to pressure d4 actively instead of defending passively.\n• Against the ambitious 5.Bg5, jump straight into 5...Ne4. After 6.Bh4 Bg7 7.e3 Nxc3 8.bxc3 O-O, White's c-pawns are slightly compromised and you can undermine the center with ...c5.\n• Keep your knight development flexible—...Nbd7 works well after ...e6, while ...Nc6 shines whenever the c-file opens after cxd5.",
+      "marks": {},
+      "branches": [
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 g6 cxd5 cxd5 Bf4 Bg7 e3 O-O Be2 Nc6",
+        "d4 d5 c4 c6 Nf3 Nf6 Nc3 g6 Bg5 Ne4 Bh4 Bg7 e3 Nxc3 bxc3 O-O"
+      ]
+    }
+  ]
+}

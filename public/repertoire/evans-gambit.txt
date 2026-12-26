@@ -1,0 +1,133 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "eva-1",
+      "name": "Evans Gambit",
+      "vari": "Accepted: Main Line (5...Ba5 6.d4 d6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 O-O Bb6 Bb5 a6 Ba4 Ba7 dxe5 b5",
+      "notes": "Approach:\nThe heart of the Evans Gambit: sacrifice the b-pawn to seize a commanding c3-d4 center with gain of tempo. Swing Qb3 to threaten f7 and d5, castle rapidly, and open central files with dxe5 before Black's king finds safety.\n\nWhat to keep in mind:\n• After 6...d6 7. Qb3 Qd7 8. O-O Bb6 9. Bb5 a6 10. Ba4 Ba7 11. dxe5 b5, keep driving open the central lines while Black's king lags behind.\n• Opening the d-file sooner with 8. dxe5 Bb6 9. O-O maintains fierce pressure against both f7 and d7—follow up rapidly with Rd1.\n• If Black protects f7 with 7...Qe7 instead of ...Qd7, seize more space with O-O and dxe5 (or d5 attacking the pinned c6-knight) to keep Black cramped.\n• Choosing 8. Nbd2 stays flexible with central tension intact while preparing Nc4 or Ba3 to clamp down on Black's castling wing.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qe7 O-O Bb6 dxe5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 dxe5 Bb6 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 Nbd2 Bb6"
+      ]
+    },
+    {
+      "id": "eva-2",
+      "name": "Evans Gambit",
+      "vari": "Accepted: 5...Ba5 6.d4 exd4 7.O-O",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7 cxd4 d5 exd5 Nxd5 Ba3 Be6 Qb3",
+      "notes": "Approach:\nOffering a second pawn with 7. O-O! creates blistering development and ruthless diagonal control. Your ideal setup plants Ba3! to slice through Black's castling square while Qb3 piles onto both f7 and b7 at once.\n\nWhat to keep in mind:\n• After 7...Nge7 8. cxd4 d5 9. exd5 Nxd5 10. Ba3 Be6 11. Qb3, Black struggles to castle safely while guarding b7 and f7 simultaneously.\n• Against Black's safer reply 7...d6, recapture 8. cxd4 Bb6 9. Nc3 into the classic Normal Position, where your central pawn duo and active minor pieces provide rich long-term compensation.\n• If Black grabs greedily with 7...dxc3, punish it directly with 8. Qb3 Qf6 9. e5 Qg6 10. Nxc3, overwhelming Black with relentless piece activity and open lines.\n• If Black develops calmly with 7...Nf6, drop 8. Ba3! straight onto the diagonal to slice off castling and trap Black's king in the center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d6 cxd4 Bb6 Nc3",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Qb3 Qf6 e5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nf6 Ba3 d6"
+      ]
+    },
+    {
+      "id": "eva-3",
+      "name": "Evans Gambit",
+      "vari": "Accepted: Lasker Defense (5...Be7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Nxe5 Nxc4 Nxc4 d5 exd5 Qxd5 Ne3 Qd8 O-O",
+      "notes": "Approach:\nLasker's practical defense returns the extra pawn early to calm the storm and trade off your dangerous c4-bishop. Your plan is either accurate simplification into an active middlegame with a development edge, or preserving your bishop on e2/d3 to keep attacking energy high.\n\nWhat to keep in mind:\n• After 5...Be7 6. d4 Na5 7. Nxe5 Nxc4 8. Nxc4 d5 9. exd5 Qxd5 10. Ne3 Qd8 11. O-O, enjoy a clean, active middlegame with a clear lead in development.\n• If you want to avoid trading off the c4-bishop after 6...Na5, drop it back to 7. Be2 to keep attacking pieces on the board as Black scrambles to castle.\n• Choosing 7. Bd3 preserves your prized light-squared bishop on a sharp diagonal aimed straight at h7, keeping kingside attacking energy high.\n• If Black defends passively with 6...d6 instead of ...Na5, swing 7. Qb3! immediately to hit f7 and b7 while dominating the center (meeting 7...Na5 with 8. Bxf7+ Kf8).",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Be2 exd4 Qxd4 Nf6",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 d6 Qb3 Na5 Bxf7+ Kf8",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3 exd4 cxd4 d5"
+      ]
+    },
+    {
+      "id": "eva-4",
+      "name": "Evans Gambit",
+      "vari": "Accepted: Classical Retreat (5...Bc5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 exd4 O-O d6 cxd4 Bb6 Nc3 Bg4 Bb5 Kf8",
+      "notes": "Approach:\nWhen Black retreats straight back to c5, you gain a free tempo with d4! to establish a commanding pawn center. Castle rapidly, activate Nc3 and Bb5 to pin the knight, and stay ready to smash open f7 if Black gets greedy.\n\nWhat to keep in mind:\n• After 5...Bc5 6. d4 exd4 7. O-O d6 8. cxd4 Bb6 9. Nc3 Bg4, hit back sharply with 10. Bb5! pinning c6 and forcing awkward king placement like ...Kf8.\n• If Black develops 9...Nf6 instead of pinning f3, push ahead with d5 or Ba3 to keep Black's king cut off and maximize your central pawn roller.\n• If Black grabs the second pawn with 7...dxc3, smash straight through along the weakened diagonal with 8. Bxf7+! Kxf7 9. Qd5+!, forking Black's king and bishop.\n• Retreating 6...Bb6 without trading pawns leaves you with dominant central space; keep pressuring right away with dxe5 (targeting f7 and e7 after ...Qe7 Qd5).",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 exd4 O-O dxc3 Bxf7+ Kxf7 Qd5+",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 Bb6 dxe5 Qe7 Qd5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bc5 d4 exd4 O-O d6 cxd4 Bb6 Nc3 Nf6"
+      ]
+    },
+    {
+      "id": "eva-5",
+      "name": "Evans Gambit",
+      "vari": "Accepted: Compromised Defense (7...dxc3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Qb3 Qf6 e5 Qg6 Nxc3 Nge7 Ba3 O-O Rad1",
+      "notes": "Approach:\nIn the Compromised Defense, Black grabs three pawns and dares you to prove your compensation. Rely on ruthless coordination—Qb3, e5, Nxc3, Ba3, and Rad1—so every White piece storms forward while Black's queenside stays frozen.\n\nWhat to keep in mind:\n• After 7...dxc3 8. Qb3 Qf6 9. e5 Qg6 10. Nxc3 Nge7 11. Ba3 O-O 12. Rad1, keep piling pressure down the open central files and avoid trading queens early.\n• Playing 8. Ba3 before 8. Qb3 slices off Black's castling immediately; keep developing fast and driving pieces toward the center.\n• If Black snatches the e5-pawn with 9...Nxe5, open the e-file decisively with 10. Nxe5 followed by Re1 and Ba3 to overwhelm the king.\n• If Black stops grabbing pawns and drops back with 7...Bb6, recapture 8. cxd4 and transition into a powerhouse Normal Position with Nc3 and d5 threats.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Ba3 d6 Qb3 Qf6",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Bb6 cxd4 d6 Nc3 Na5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O dxc3 Qb3 Qf6 e5 Nxe5"
+      ]
+    },
+    {
+      "id": "eva-6",
+      "name": "Evans Gambit",
+      "vari": "Accepted: Stone-Ware Defense (5...Bd6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bd6 d4 Nf6 O-O O-O Re1 Re8 Nbd2 h6",
+      "notes": "Approach:\nBlocking the d-pawn with 5...Bd6 cramps Black's c8-bishop and entire position severely. Seize the full center with d4, castle swiftly, and activate Re1 and Nbd2 calmly—there's no need to rush wild sacrifices when Black can barely untangle.\n\nWhat to keep in mind:\n• After 5...Bd6 6. d4 Nf6 7. O-O O-O 8. Re1 Re8 9. Nbd2 h6, keep disciplined central control and let Black struggle with the cramped queenside.\n• If Black trades in the center with 7...exd4, recapture 8. cxd4 and look straight for the fork motif e5!, hitting both the d6-bishop and f6-knight.\n• If Black guards e5 and f7 with 6...Qe7, castle swiftly and build with Nbd2, planning d5 or Re1 while Black stays cramped.\n• Trying 6. Qb3 hits f7 immediately before Black castles, forcing awkward replies like ...Qe7 or ...Na5 while keeping high attacking tempo.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bd6 d4 Qe7 O-O Nf6 Nbd2 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bd6 Qb3 Qe7 d4 Nf6 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Bd6 d4 Nf6 O-O exd4 cxd4"
+      ]
+    },
+    {
+      "id": "eva-7",
+      "name": "Evans Gambit",
+      "vari": "Declined: Main Line (4...Bb6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 Nc3 Nf6 Nd5 Nxd5 exd5 e4 dxc6 exf3 Qxf3 O-O O-O dxc6",
+      "notes": "Approach:\nWhen Black refuses the gambit, enjoy free queenside space and immediate initiative. Push 5. a4! to threaten trapping the bishop on b6, then disrupt Black's center dynamically with Nc3, Nd5, or b5 while maintaining strong pressure against f7.\n\nWhat to keep in mind:\n• After 5. a4 a6 6. Nc3 Nf6 7. Nd5 Nxd5 8. exd5 e4 9. dxc6 exf3 10. Qxf3 O-O 11. O-O dxc6, keep active piece play down the open central files with sharp chances against Black's king.\n• For a calmer Italian middlegame after 5. a4 a6, castle with 6. O-O and expand comfortably with c3 and d3.\n• If Black stops your bishop trap with 5...a5, advance right past with 6. b5! kicking the knight and locking in permanent queenside space (after 6...Nd4 7. Nxd4 Bxd4 8. c3 Bb6 9. d4).\n• Expanding straight away with 5. b5 attacks c6 immediately; against 5...Na5, snatch 6. Nxe5 with active threats against f7 (meeting 6...Nh6 with 7. d4).",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a5 b5 Nd4 Nxd4 Bxd4 c3 Bb6 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 b5 Na5 Nxe5 Nh6 d4 d6 Bxh6 dxe5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 O-O d6 c3 Nf6 d3"
+      ]
+    },
+    {
+      "id": "eva-8",
+      "name": "Evans Gambit",
+      "vari": "Evans Countergambit (4...d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 d5 exd5 Nxb4 O-O Nf6 Nxe5 O-O d4 Bd6 Nc3",
+      "notes": "Approach:\nBlack tries to seize the initiative with a central countergambit. Stay calm, capture on d5, and prioritize fast castling and solid central anchoring with Nxe5 and d4—you emerge harmoniously developed with a clean extra pawn.\n\nWhat to keep in mind:\n• After 4...d5 5. exd5 Nxb4 6. O-O Nf6 7. Nxe5 O-O 8. d4 Bd6 9. Nc3, anchor your center solidly and keep steady pressure while remaining a pawn up.\n• Kicking the knight first with 6. c3 Nxd5 7. d4 exd4 8. O-O grabs central tempo and constructs the classic c3-d4 pawn duo.\n• Capturing 5. Bxd5 simplifies straight into a favorable open game with an extra pawn and harmonious piece play (Bb3, O-O, d3).\n• If you grab 6. Nxe5 immediately, stay alert for 6...Bd4 attacking e5 and a1; deflect cleanly with 7. c3 Bxe5 8. Qa4+! to stay comfortably ahead.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 d5 exd5 Nxb4 c3 Nxd5 d4 exd4 O-O Nge7",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 d5 Bxd5 Nxb4 Bb3 Nf6 O-O O-O d3",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 d5 exd5 Nxb4 Nxe5 Bd4 c3 Bxe5 Qa4+"
+      ]
+    }
+  ]
+}

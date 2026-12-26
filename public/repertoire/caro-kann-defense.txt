@@ -1,0 +1,495 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "ckd-1",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 c5 c3 Nc6 Nf3 cxd4 cxd4 Bg4 Be2 e6 O-O Nge7 Nc3 Nf5 Be3 Be7 a3 Rc8",
+      "notes": "Approach:\nUndermine White's Advance pawn chain early with 3...c5, aiming to put relentless pressure on d4 while keeping your light-squared bishop active outside the chain on g4. Your ideal setup places the knight on f5 (via ...Nge7), the dark-squared bishop on e7, and rooks on the c-file. Once castled, keep both the ...f6 central break and the ...Na5-c4 knight reroute ready.\n\nWhat to keep in mind:\n• After 6.Nf3 cxd4 7.cxd4 Bg4 8.Be2 e6 9.O-O Nge7 10.Nc3 Nf5 11.Be3 Be7 12.a3, complete development with 12...Rc8. If White asks with h3, trade cleanly with ...Bxf3 and consider ...Bg5, while looking for ...f6 or ...Na5-c4 to crack White's center.\n• If White tries the early 5.Bb5 pin before Nf3, sidestep cleanly with 5...Qa5 to break any discovered attacks. After 6.Bxc6+ bxc6 7.Bd2, drop back to 7...Qb6 hitting both b2 and d4 while focusing on smooth development and king safety.\n• Against 7.Bb5 pinning the c6-knight after cxd4, ignore the pin calmly with 7...e6. Route the knight ...Nge7-f5 right on schedule, pressure d4, capture ...Bxf3 if White plays h3, and castle cleanly into safety.\n• If White grabs on c5 with 5.Nf3 Bg4 6.dxc5, play 6...e6! and after 7.b4 trade on f3 before winning the e5-pawn or exploiting the pin along the diagonal with ...Nxe5 and ...Nf6.\n• Against the quiet 5.Be3, lock the structure with 5...e6 and answer 6.Nf3 with 6...Qb6 attacking b2 immediately, keeping classic ...cxd4 and ...Nge7-f5 pressure on d4.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 c5 c3 Nc6 Bb5 Qa5 Bxc6+ bxc6 Bd2 Qb6",
+        "e4 c6 d4 d5 e5 c5 c3 Nc6 Nf3 cxd4 cxd4 Bg4 Bb5 e6 O-O Ne7 Nc3 Nf5 Be3 Be7 h3 Bxf3 Qxf3 O-O",
+        "e4 c6 d4 d5 e5 c5 c3 Nc6 Nf3 Bg4 dxc5 e6 b4 Bxf3 Qxf3 Nxe5 Bb5+ Nc6 O-O Nf6",
+        "e4 c6 d4 d5 e5 c5 c3 Nc6 Be3 e6 Nf3 Qb6 Qd2 cxd4 cxd4 Nge7 Nc3 Nf5"
+      ]
+    },
+    {
+      "id": "ckd-2",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 c5 c4 Nc6 Nf3 cxd4 Nxd4 e6 Nc3 Bc5 Nxc6 bxc6 cxd5 cxd5 Bb5+ Bd7",
+      "notes": "Approach:\nMeet White's aggressive 4.c4 push against 3...c5 with active piece development rather than clinging passively to pawns. Bring your dark-squared bishop actively to c5, accept slight structural compromises for booming open-file play down the b- and c-files, and stay ready to sacrifice pawns when White falls dangerously behind in development.\n\nWhat to keep in mind:\n• In the open tactical sequence after 6.Nf3 cxd4 7.Nxd4 e6 8.Nc3 Bc5 9.Nxc6 bxc6 10.cxd5 cxd5, greet 11.Bb5+ cleanly with 11...Bd7! Trading off the slightly restricted light-squared bishop helps you develop; follow up with ...Ne7, ...O-O, and counterplay down the open b- and c-files.\n• If White gets greedy with 9.Qg4 instead of taking on d5, ignore the kingside pawns and race ahead with 9...Ne7 10.Qxg7 Rg8 11.Qxh7 Rb8! Even two pawns down, your huge lead in development and open b- and g-files make White's moves genuinely hard to find.\n• Against 5.dxc5 e6 6.cxd5 exd5 7.Nf3 Bxc5 8.Bb5 Ne7 9.O-O O-O 10.Nc3, pin the knight with 10...Bg4! to remove a defender of e5. Enjoy steady pressure against e5, ...Re8 ideas, and a useful passed d-pawn.\n• If White trades immediately with 5.cxd5 Qxd5 6.Nf3, bring the bishop out actively with 6...Bg4! pinning f3 and pressuring d4; dropping back to ...Qd8 after ...e6 and Nc3 keeps your structure completely sound.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 c5 c4 Nc6 Nf3 cxd4 Nxd4 e6 Nc3 Bc5 Nxc6 bxc6 Qg4 Ne7 Qxg7 Rg8 Qxh7 Rb8",
+        "e4 c6 d4 d5 e5 c5 c4 Nc6 dxc5 e6 cxd5 exd5 Nf3 Bxc5 Bb5 Ne7 O-O O-O Nc3 Bg4",
+        "e4 c6 d4 d5 e5 c5 c4 Nc6 cxd5 Qxd5 Nf3 Bg4 Be2 e6 Nc3 Qd8 Be3 cxd4 Nxd4 Bxe2 Ndxe2 Qxd1+ Rxd1 Bb4"
+      ]
+    },
+    {
+      "id": "ckd-3",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Nxd4 Nc6 Nxc6 bxc6 Bd3 e6 O-O Ne7 Nd2 Ng6 Nf3 a5 Qe2 Be7",
+      "notes": "Approach:\nTake advantage of White's 4.Nf3 move order by recapturing on d4 and building a sturdy, dynamic pawn center backed up by ...c6 and ...e6. Develop smoothly with ...Ne7-g6 to pressure e5, castle safely, and keep the long-term plan of activating your light-squared bishop, seizing the open b-file with ...Rb8, and chipping away at e5 with ...f6.\n\nWhat to keep in mind:\n• After 5.Nxd4 Nc6 6.Nxc6 bxc6 7.Bd3 e6 8.O-O Ne7 9.Nd2 Ng6 10.Nf3 a5 11.Qe2, develop 11...Be7 to finish castling. Once your king is safe, look for ...f6 to open lines for your dark-squared bishop, then bring the light-squared bishop out and claim the b-file with ...Rb8.\n• If White recaptures with the queen (5.Qxd4) and pins your knight with 6.Bb5, tuck in 6...e6 and 7...Ne7. When White plays 8.Bg5, push back actively with 8...h6 9.Bh4 g5 10.Bg3 a6 to force retreats or trades before castling.\n• Against an immediate 6.Bb5 pin after 5.Nxd4 Nc6, block solidly with 6...Bd7. After 7.Bxc6 bxc6, you get a rock-solid pawn center backing up d5, followed by ...e6, ...Ne7-g6, and strong activity down the b-file with ...Rb8 and ...c5.\n• If you develop 4...Nc6 before capturing on d4 and White answers with 5.Bb5, resolve the tension cleanly with 5...cxd4 6.Nxd4 Bd7, reaching the same durable structure with effortless ...e6 and ...Ne7 development.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Qxd4 Nc6 Bb5 e6 O-O Ne7 Bg5 h6 Bh4 g5 Bg3 a6",
+        "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Bxc6 bxc6 O-O e6 c4 Ne7 Nc3 Ng6",
+        "e4 c6 d4 d5 e5 c5 Nf3 Nc6 Bb5 cxd4 Nxd4 Bd7 Nxc6 bxc6 Bd3 e6 O-O Ne7"
+      ]
+    },
+    {
+      "id": "ckd-4",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Short System Overview (3...Bf5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O Qxb2 Qe1 cxd4 Nxd4 Nxd4 Bxd4 a6",
+      "notes": "Approach:\nGet your light-squared bishop safely outside the pawn chain with 3...Bf5 before playing ...e6. Because White can immediately chase the bishop with h4 or g4, always prioritize creating an escape square on h6 or h7 when needed, then strike back forcefully at the d4-base with ...c5 and active piece play via ...Nc6 and ...Qb6.\n\nWhat to keep in mind:\n• Against the calm Short System (4.Nf3 e6 5.Be2), strike immediately with 5...c5! and attack b2 via 6...Qb6 after 6.Be3. Taking on b2 only gets dangerous if you neglect development—after 9...cxd4 10.Nxd4 Nxd4 11.Bxd4 a6, White's initiative fizzles out cleanly.\n• Beware the fiery Tal Variation (4.h4), which threatens to trap your bishop with g4 and h5. ALWAYS build an escape hatch immediately with 4...h5 (or 4...h6) before playing ...e6, then proceed calmly with ...e6, ...c5, and ...Nc6.\n• Against the aggressive Shirov Attack (4.Nc3 e6 5.g4), tuck the bishop safely back to g6 and rip open White's overextended center with ...c5, ...Nc6, and ...Nge7 while White's king stays dangerously exposed.\n• When White castles quietly with 6.O-O instead of 6.Be3, complete development with 6...Nc6 and resolve the center after 7.Be3 cxd4 8.Nxd4 Nge7, keeping solid control over d4.\n• Against 4.Bd3, gladly swap light-squared bishops with 4...Bxd3 5.Qxd3 e6 and immediately target White's center with ...c5, ...Nc6, and queenside space via ...Qb6 and ...c4.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 e6 Bg5 Be7 Nf3 c5",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h6 Be3 Nc6",
+        "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6 Be3 cxd4 Nxd4 Nge7 f4 Nxd4 Bxd4 Nc6",
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Ne2 c5 c3 Nc6 O-O Qb6 a3 c4 Qc2 Na5"
+      ]
+    },
+    {
+      "id": "ckd-5",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical Variation: Main Line (3.Nc3 dxe4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Qa5+",
+      "notes": "Approach:\nEmbrace the ultra-solid Classical Caro-Kann by capturing 3...dxe4 and immediately posting your light-squared bishop actively on f5. Accept White's space-gaining h4-h5 march by safeguarding your bishop with ...h6 and ...Bh7, gladly trading off the light-squared bishops on d3 to reach an exceptionally durable, trouble-free middlegame and endgame.\n\nWhat to keep in mind:\n• Against 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4, ALWAYS insert 6...h6! right away so the bishop retreats safely to h7 after 7.h5. After 8.Bd3 Bxd3 9.Qxd3 e6, follow up actively with ...Qa5+ (if White puts the bishop on f4), ...Ngf6, ...Be7, and castling.\n• If White guards against the check with 11.Bd2 preparing queenside castling, tuck your queen neatly onto c7! Develop ...Ngf6 and ...Be7, keeping both ...O-O and ...O-O-O flexible depending on where White's king goes.\n• Against 3.Nd2, use the exact same 3...dxe4 4.Nxe4 Bf5 blueprint so your repertoire stays compact and consistent against both Classical move orders.\n• After 10.Qxd3, developing 10...Ngf6 before ...e6 is a crisp alternative that controls e5 immediately and leads smoothly into 11.Bd2 e6 12.O-O-O Be7.\n• When White delays ...e6 by inserting 7.h5 Bh7 8.Nf3 Nd7, 10...Qc7 is a crisp alternative that controls e5 immediately and prepares rapid ...O-O-O or ...Ngf6.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Qc7",
+        "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 Ngf6 Bd2 e6 O-O-O Be7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 h5 Bh7 Nf3 Nd7 Bd3 Bxd3 Qxd3 Qc7 Bd2 e6 O-O-O Ngf6"
+      ]
+    },
+    {
+      "id": "ckd-6",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: Overview (3.exd5 cxd5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6 Bxd6 Qxd6",
+      "notes": "Approach:\nKeep the Exchange Caro-Kann simple and principled: knights before bishops, resolve your light-squared bishop actively outside the chain before locking in ...e6, and stay alert for queenside Qb3 pressure on b7. Once you neutralize White's minor-piece pressure and castle, launch the classic minority attack (...Rab8, ...b5, ...b4) to create lasting endgame targets.\n\nWhat to keep in mind:\n• Against 4.Bd3 Nc6 5.c3 Nf6 6.Bf4, pin the future f3-knight actively with 6...Bg4. When White hits b7 with 7.Qb3, guard cleanly with 7...Qd7! (avoiding ...e6 traps), then trade on f3 and d6 for effortless equality.\n• If White avoids Qb3 pressure, play 6...e6 solidly and trade dark-squared bishops on d6 (or place the light-squared bishop on f5). After castling, roll the minority attack down the queenside with ...Rab8, ...b5, and ...b4.\n• Against the slow 4.c3 setup, develop calmly with 4...Nc6 5.Bf4 Nf6 (or ...Bf5), followed by ...Bg4, ...Qc8 if Qb3 comes, ...e6, and ...Be7/...Bd6, aiming for active play down the c-file and queenside.\n• If White prevents ...Bg4 with the prophylactic 6.h3, strike back boldly in the center with 6...e5! trading off your light-squared bishop's blockage and liberating every piece immediately.\n• Another flexible weapon against 4.Bd3 Nc6 5.c3 is 5...Qc7, immediately eyeing f4 and e5 while preparing ...Bg4, ...e6, and smooth queenside coordination.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 e6 Nf3 Bd6 Bxd6 Qxd6 O-O O-O Nbd2 Rb8",
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nc6 Bf4 Nf6 Bd3 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 e5 dxe5 Nxe5 Nf3 Nxd3+ Qxd3 Be7 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Qc7 Ne2 Bg4 O-O e6 Qe1 Bxe2 Qxe2 Bd6"
+      ]
+    },
+    {
+      "id": "ckd-7",
+      "name": "Caro-Kann Defense",
+      "vari": "Panov–Botvinnik Attack (4.c4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 exd5 Bd3 O-O O-O Nc6 h3 Be6 Re1 Rc8",
+      "notes": "Approach:\nHandle White's aggressive 4.c4 assault by stabilizing the d5-square first with ...Nf6, then choosing whether you prefer maximum solidity with ...e6 or dynamic piece pressure against White's isolated queen's pawn (IQP). In every case, prioritize fast castling, active rook placement on the c-file, and firm control over the d5- and c4-squares.\n\nWhat to keep in mind:\n• In the rock-solid 4...Nf6 5.Nc3 e6 setup, recapture 7...exd5 after 7.cxd5 to eliminate any isolated-pawn worries entirely. Castle quickly, put your bishop on e6, bring the rook to the c-file, and steer knights toward b4 or c4.\n• For sharper play against White's IQP, challenge d4 directly with 5...Nc6 6.Bg5 dxc4 7.Bxc4, followed by ...e6, ...Be7, ...O-O, and blockading pieces on d5.\n• Dragon and Slav players can instead fianchetto with 5...g6 to pressure d4 down the long diagonal. After 6.cxd5 Bg7 7.Bc4 O-O, you gain lively tactical compensation and easy development with ...Nbd7.\n• After 5...e6 6.Nf3, pinning the knight with 6...Bb4 creates immediate counterpressure on e4 and allows you to neutralize White's kingside setup quickly with ...Bg4 and ...Bh5.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Bg5 dxc4 Bxc4 e6 Nf3 Be7 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Bg7 Bc4 O-O Nge2 Nbd7",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 exd5 Bd3 O-O O-O Bg4 h3 Bh5"
+      ]
+    },
+    {
+      "id": "ckd-8",
+      "name": "Caro-Kann Defense",
+      "vari": "Fantasy Variation (3.f3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7 O-O Ngf6 c3 Bd6 Qb3 O-O Qxb7 Rb8 Qxc6 Rb6",
+      "notes": "Approach:\nPunish the Fantasy Variation's weakened e1-h4 diagonal and lagging development by striking back immediately in the center—either with 3...dxe4 and ...e5 or by chipping straight at d4 with a positional fianchetto. Stay sharp around f7 tactics early, castle swiftly, and look to trap or harass White's queen if they get greedy grabbing b7.\n\nWhat to keep in mind:\n• Against 3...dxe4 4.fxe4 e5 5.Nf3 Bg4 6.Bc4, develop 6...Nd7 (always checking Bxf7+ tactics if f6 isn't covered), castle smoothly, and when White grabs Qxb7, counter ruthlessly with ...Rb8 and ...Rb6 to kick the queen while your attack explodes.\n• For a safer, lower-calculation path after 3...dxe4 4.fxe4 e5, play 5...Be6! to protect d5 and blunt White's Bc4 diagonal right away. Finish smoothly with ...Nd7, ...Ngf6, and ...Bd6 while keeping e4 tied down.\n• If you prefer avoiding sharp tactical lines completely, answer 3.f3 with the positional 3...g6 and ...Bg7 setup to chip steadily at d4 (even inviting Qb6 hitting b2), castling fast and undermining the center later with ...c5 or ...e5.\n• French Defense enthusiasts can also meet 3.f3 with 3...e6! inviting 4.Nc3 Nf6 5.Be3 Bb4 6.e5 Nfd7, where ...c5 and ...Qa5 dismantle White's overextended center.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 f3 g6 Nc3 Bg7 Be3 Qb6 Qd2 Qxb2 Rb1 Qa3",
+        "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Be6 c3 Nd7 Bd3 Ngf6 O-O Bd6",
+        "e4 c6 d4 d5 f3 e6 Nc3 Nf6 Be3 Bb4 e5 Nfd7 f4 c5 Nf3 Nc6 a3 Bxc3+ bxc3 Qa5"
+      ]
+    },
+    {
+      "id": "ckd-9",
+      "name": "Caro-Kann Defense",
+      "vari": "Two Knights Attack (2.Nf3 d5 3.Nc3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 Bd3 dxe4 Nxe4 Nxe4 Qxe4 Nd7",
+      "notes": "Approach:\nMeet White's Two Knights detour (2.Nf3 d5 3.Nc3) with calm, accurate simplification. Pinning White's f3-knight with 3...Bg4 avoids heavy theory and removes an active attacker, while capturing immediately on e4 transposes straight into a dream Classical structure. Either way, keep development smooth with ...e6, ...Nf6, and timely castling.\n\nWhat to keep in mind:\n• Against 3...Bg4 4.h3, trade gladly with 4...Bxf3 5.Qxf3, then lock in ...e6, ...Nf6, and simplify cleanly with ...dxe4. Complete development with ...Nd7, ...Be7, and ...O-O for ironclad equality.\n• If you prefer keeping your light-squared bishop, capture immediately with 3...dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6! Watch out for aggressive 7.Ne5 Bh7 8.Qh5 tricks—defend solidly with 8...g6! and ...e6.\n• When White avoids h3 and plays 4.Be2 (or 4.d4) after 3...Bg4, stay solid with 4...e6 and 5...Nf6, meeting e5 with ...Nfd7 and attacking the d4-base with ...c5 just like a comfortable French structure.\n• If White follows 4.h3 Bxf3 5.Qxf3 e6 with the quiet fianchetto 6.g3, develop harmoniously with ...Nf6, ...Be7, and ...O-O, seizing central space with ...d4 whenever White plays d3.",
+      "marks": {},
+      "branches": [
+        "e4 c6 Nf3 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Ne5 Bh7 Qh5 g6 Bc4 e6",
+        "e4 c6 Nf3 d5 Nc3 Bg4 Be2 e6 d4 Nf6 e5 Nfd7 O-O c5",
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 g3 Nf6 Bg2 Be7 O-O O-O d3 d4"
+      ]
+    },
+    {
+      "id": "ckd-10",
+      "name": "Caro-Kann Defense",
+      "vari": "Tartakower Variation (4...Nf6 5.Nxf6+ exf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qc2 Re8+ Ne2 h5",
+      "notes": "Approach:\nDon't fear doubled pawns in the Tartakower/Korchnoi (4...Nf6 5.Nxf6+ exf6): you trade minor structural blemishes for effortless piece activity, zero bishop traps, and rock-solid kingside safety. Depending on your taste, you can recapture cleanly toward the center, open the g-file dynamically, or avoid doubled pawns altogether with the Karpov setup.\n\nWhat to keep in mind:\n• After 5.Nxf6+ exf6 6.c3 Bd6 7.Bd3 O-O 8.Qc2, gain an important tempo with 8...Re8+! Tuck ...h5 in early to keep White's queen off g4 and open up ...h4 or ...Nd7-f8 plans.\n• In the sharper Bronstein–Larsen option (5...gxf6), embrace open g-file counterplay with ...Rg8. Develop swiftly with ...Bf5, ...e6, ...Bd6, and ...Qc7, staying ready to castle long when it targets White's king.\n• If you prefer keeping your pawns intact via the Modern/Karpov move order (4...Nd7), be alert to the infamous smothered-mate trap: NEVER rush ...Ngf6 without ensuring Nd6# isn't hanging! With ...e6 played solidly first (and ...h6 against Qe2/Ng5), the setup is pure positional gold.\n• Against the active 6.Bc4 development, meet 7.Qe2+ calmly with 7...Be7 (not walking into tactics), castle immediately, put the rook on e8, and route the knight to d7-f8 or b6.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 c3 Bf5 Nf3 e6 g3 Bd6 Bg2 Qc7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 Qe2 h6 Ne4 Nxe4 Qxe4",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Bc4 Bd6 Qe2+ Be7 Nf3 O-O O-O Re8 Re1 Nd7"
+      ]
+    },
+    {
+      "id": "ckd-11",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Short System — 6.Be3 (4.Nf3 e6 5.Be2 c5 6.Be3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O Nbc6 Bb5 Qc7 c4 dxc4 Na3 Bd3",
+      "notes": "Approach:\nWhen White aims for fast, classical development with 4.Nf3 e6 5.Be2 c5 6.Be3, you have a trio of rich, proven replies targeting d4 and b2. Whether you liquidate the center immediately with 6...cxd4, hit b2 via 6...Qb6, or stay hyper-flexible with 6...Ne7 or 6...Nd7, prioritize harassing the d4-knight and completing kingside development promptly.\n\nWhat to keep in mind:\n• Capturing 6...cxd4 7.Nxd4 immediately clears space for ...Ne7 and ...Nbc6; against 8.O-O Nbc6 9.Bb5, tuck the queen onto c7 to defend the knight and unpin, keeping ...Bd3 or ...dxc4 active against c4.\n• Pushing 6...Qb6 forces White to defend b2 carefully. Against 7.Nc3 Nc6 8.Na4 Qa5+ 9.c3, shut down the queenside with 9...c4 and slide back to c7, maintaining a rock-solid bind.\n• If White meets 6...Qb6 7.Nc3 c4 with 8.Rb1 instead of trading, develop calmly with ...Nc6, ...h6, and ...Bh7 so your light-squared bishop stays safe from Nh4.\n• The flexible 6...Ne7 keeps central tension intact. If White captures 7.dxc5, jump in with ...Nbc6, ...Bg4, and ...Nf5 to win back the pawn with active piece pressure.\n• Quiet 6...Nd7 also works cleanly: after 7.O-O Ne7 8.c4 dxc4 9.Bxc4 Nc6, White's d4-pawn becomes a constant positional target.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 Na4 Qa5+ c3 c4 b4 Qc7",
+        "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Ne7 dxc5 Nbc6 c3 Bg4 Nbd2 Nf5 Bd4 Nfxd4 cxd4 Be7",
+        "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 c4 Rb1 Nc6 O-O h6 Nh4 Bh7",
+        "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Nd7 O-O Ne7 c4 dxc4 Bxc4 Nc6 Nc3 cxd4"
+      ]
+    },
+    {
+      "id": "ckd-12",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Tal Variation (4.h4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6 O-O Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5",
+      "notes": "Approach:\nNeutralize Mikhail Tal's sharp 4.h4 lunge by immediately creating breathing room for your light-squared bishop with 4...h5 (or 4...h6). Once the bishop trap is off the board, White's advanced h-pawn becomes a permanent kingside weakness—follow the standard Advance blueprint of ...e6, ...c5, ...Nc6, and mounting pressure directly against d4.\n\nWhat to keep in mind:\n• After 4...h5 5.Bd3 Bxd3 6.Qxd3 e6, you have traded off your potentially targeted bishop for White's best attacker. Strike with ...c5, ...Nc6, and ...Qb6, and route your knight ...Nh6-f5 to hammer d4.\n• Preferring 4...h6 is slightly more flexible against 5.c4, though you must be ready to tuck the bishop back to d7 if White launches 5.g4 and 6.h5; answer promptly with ...c5, ...Nc6, and ...Qb6 hitting d4 and b2.\n• Against 5.Bg5, answer energetically with 5...Qb6! pinning White's queenside down while preparing ...Bxd3 and ...c5 once White defends b2.\n• When White switches to 5.c4 right away after 4...h5, capture 6...dxc4 after ...e6 and Nc3, maneuvering your knight via ...Nd7-b6 to blockade d5 and control the light squares.\n• If White combines 5.Bd3 Bxd3 6.Qxd3 e6 with 7.Bg5, keep your cool with 7...Qb6 hitting b2; grabbing on b2 after c4 is sound when White lags in development.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 h4 h6 g4 Bd7 h5 c5 c3 Nc6 f4 Qb6 a3 e6",
+        "e4 c6 d4 d5 e5 Bf5 h4 h5 Bg5 Qb6 Bd3 Bxd3 Qxd3 e6 Nd2 c5 c3 Nc6 Ngf3 cxd4 cxd4 Nge7",
+        "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 dxc4 Bxc4 Nd7 Nge2 Nb6 Bb3 Be7 g3 Nh6",
+        "e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 e6 Bg5 Qb6 Nd2 c5 c4 Qxb2 Rb1 Qxd4"
+      ]
+    },
+    {
+      "id": "ckd-13",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Bayonet & Shirov Attack (4.g4 / 4.Nc3 e6 5.g4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 h4 h5 Nge2 hxg4 Nf4 Bf5 Bd3 Bxd3 Qxd3 c5",
+      "notes": "Approach:\nMeet White's kingside pawn storms with calm prophylaxis and immediate central counterplay. Overextending g4 and h4 leaves White's king without safe shelter and weakens the dark squares—safeguard your bishop on g6 (or d7), stop the h5-h6 clamp with ...h5 or ...h6, and rip open the center immediately with ...c5.\n\nWhat to keep in mind:\n• Against 4.Nc3 e6 5.g4 Bg6 6.h4, the energetic 6...h5! challenges White's kingside structure on the spot. After 7.Nge2 hxg4 8.Nf4 Bf5, trade light-squared bishops on d3 and blow open the center with ...c5.\n• If White jumps in immediately with the Bayonet 4.g4, retreat cleanly to 4...Bd7 so your bishop stays useful on the queenside; follow up with ...e6, ...c5, ...Nc6, and ...Qb6.\n• Alternatively, 4.g4 Be4!? forces 5.f3 Bg6, inducing a slight weakening of the e1-h4 diagonal before retreating and counterattacking with ...e6 and ...Qd6 against White's e6-pawn thrusts.\n• Choosing 6...h6 against 6.h4 keeps the kingside slightly more closed; retreat to ...Bh7 after 7.h5, swap bishops on d3, and hit White's extended center straight away with ...c5.\n• When White locks the g-file with 7.g5 instead of capturing on h5, stay alert around tactical motifs—strike with ...c5 and ...Nc6 while keeping ...Bxc2 tactics in mind if White neglects the center.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 g4 Bd7 h3 e6 Nf3 c5 c3 Nc6 Be3 Qb6 Qd2 h5",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 c5 dxc5 Bxc5",
+        "e4 c6 d4 d5 e5 Bf5 g4 Be4 f3 Bg6 h4 h5 e6 Qd6 exf7+ Bxf7 Ne2 Nd7",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 h4 h5 g5 c5 Nge2 Nc6 Be3 Nge7 Nf4 cxd4 Bxd4 Bxc2"
+      ]
+    },
+    {
+      "id": "ckd-14",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Van der Wiel Attack (4.Nc3 e6 5.g4 Bg6 6.Nge2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h6 Be3 Nc6 f4 h5 f5 exf5 gxf5 Bxf5",
+      "notes": "Approach:\nStand firm against the sharp Van der Wiel Attack (4.Nc3 e6 5.g4 Bg6 6.Nge2), where White threatens to trap or harass the g6-bishop with Nf4 and h4-h5. Counter actively in the center before White consolidates: strike immediately with ...c5 (or the daring ...f6 break) so White's king stays stranded in the middle of the board.\n\nWhat to keep in mind:\n• After 6...c5 7.h4 h6 8.Be3 Nc6 9.f4, halt White's pawn avalanche with 9...h5! If White presses on with 10.f5, recapture calmly with 10...exf5 and 11...Bxf5, emerging with a sturdy extra pawn and open lines.\n• Against the direct 7.h4 h5 8.Nf4, retreat cleanly to 8...Bh7! Allowing 9.Nxh5 doesn't frighten Black at all because 9...cxd4 destroys White's center and unleashes ...Nc6 against both e5 and d4.\n• The bold 6...f6! break challenges the e5-head immediately before White even plays Nf4. After 7.Nf4 fxe5 8.Nxg6 hxg6, Black gains rapid piece development, a half-open h-file, and immediate pressure on d4.\n• When White slows down with 7.Be3 instead of h4, bring out ...Nc6 and ...Nh6 (heading to f5 or g4 if needed), maintaining strong central pressure and keeping White's kingside pawns overextended.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7 Nxh5 cxd4 Qxd4 Nc6 Bb5 Ne7",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 f6 Nf4 fxe5 Nxg6 hxg6 dxe5 Nd7",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 f4 Nh6 h3 cxd4 Nxd4 Nxd4 Bxd4 Be7"
+      ]
+    },
+    {
+      "id": "ckd-15",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: 4.Bd3 Exchange Line (3...Bf5 4.Bd3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6 O-O Qb6 a3 c4 Qe2 Na5 Nbd2 Ne7",
+      "notes": "Approach:\nWelcome White's early 4.Bd3 trade offer—trading off your light-squared bishop eliminates the main headache of the Caro-Kann Advance while giving you a textbook French structure without any bad bishop! Immediately pressure d4 with ...c5, ...Nc6, and ...Qb6, grabbing queenside space with ...c4 whenever White ignores the threat.\n\nWhat to keep in mind:\n• After 4.Bd3 Bxd3 5.Qxd3 e6 6.Nf3 c5 7.c3 Nc6 8.O-O Qb6 9.a3, push 9...c4! right away to clamp White's queenside and plant a dream knight on b3 via ...Na5.\n• Against 6.Ne2, swap cleanly with 8...cxd4 9.cxd4 Nge7 so your knight jumps straight to f5, putting lasting pressure on d4 with zero worries about White's kingside attack.\n• When White plays 6.Nd2 and 8.Ne2, maintain maximum flexibility with ...Qb6 and ...cxd4; routing your knight ...Nh6-f5 gives you a harmonious French-style game with equal or better chances.\n• Against the slower 6.c3, keep applying queenside pressure with ...c5, ...Qb6, and ...Nc6—once White defends d4 with c3 and e5, your dark squares are rock-solid and ...Nge7-f5 completes a dream setup.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Ne2 c5 c3 Nc6 O-O cxd4 cxd4 Nge7 Nbc3 Nf5",
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nd2 c5 c3 Nc6 Ne2 Qb6 O-O cxd4 cxd4 Nh6 Nf3 Nf5",
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 c3 c5 Ne2 Qb6 O-O Nc6 a3 cxd4 cxd4 Nge7"
+      ]
+    },
+    {
+      "id": "ckd-16",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: 4.c4 & 4.Be3 Lines (3...Bf5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 c4 e6 Nc3 Ne7 Nf3 dxc4 Bxc4 Nd7 O-O Nb6 Bb3 Ned5 Nxd5 Nxd5",
+      "notes": "Approach:\nHandle two tricky positional tries against 3...Bf5—the space-grabbing 4.c4 and the solid 4.Be3—by anchoring your control over the d5-outpost and undermining White's center cleanly. Against 4.c4, aim to blockade d5 with your knights; against 4.Be3, prepare both ...c5 and ...Ne7-f5 to turn White's central chain into a target.\n\nWhat to keep in mind:\n• Against 4.c4 e6 5.Nc3 Ne7 6.Nf3, trade with 6...dxc4 7.Bxc4 Nd7 and reroute via ...Nb6 and ...Ned5! A knight planted permanently on d5 shuts down White's entire attack.\n• If White pushes 6.c5 trying to freeze the queenside, strike right back at the base with 6...b6! opening the a- and b-files and preparing ...h6 and ...c5 later.\n• Against 4.Be3 e6 5.Nd2, calmly keep your bishop safe with ...h6 and ...Bh7, developing ...Nd7 and ...Ne7-f5 while eyeing the ...c5 break.\n• Playing 5...c5 immediately after 4.Be3 e6 5.Nd2 puts direct pressure on d4; follow up with ...Nc6, ...cxd4, and ...Nge7-f5 (or ...Bg4 pinning f3).\n• Bringing the queen out early with 5...Qb6 is another lively weapon against 4.Be3, putting immediate heat on b2 and d4 and forcing White's queen to defend passively on c1.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 c4 e6 Nc3 Ne7 c5 b6 cxb6 axb6 Nf3 h6 Be2 c5",
+        "e4 c6 d4 d5 e5 Bf5 Be3 e6 Nd2 Nd7 Ngf3 Ne7 Be2 h6 O-O Bh7 c4 Nf5",
+        "e4 c6 d4 d5 e5 Bf5 Be3 e6 Nd2 c5 c3 Nc6 Ngf3 cxd4 cxd4 Nge7 Be2 Bg4",
+        "e4 c6 d4 d5 e5 Bf5 Be3 e6 Nd2 Qb6 Qc1 c5 c3 Nc6 Ngf3 cxd4 Nxd4 Nxd4 Bxd4 Bc5"
+      ]
+    },
+    {
+      "id": "ckd-17",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: Main Line 7.Qb3 (4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qc8 Nd2 e6 Ngf3 Be7 O-O O-O Rfe1 Bh5",
+      "notes": "Approach:\nMaster the most critical test of the Exchange Caro-Kann: 7.Qb3 hitting b7 after 6.Bf4 Bg4. Rather than panicking over your queenside pawn, choose among three battle-tested setups—the ultra-solid 7...Qc8, the dynamic 7...Na5, or the endgame-friendly 7...Qb6 (alongside 7...Qd7)—all yielding comfortable equality and classic minority-attack plans.\n\nWhat to keep in mind:\n• Tucking the queen to 7...Qc8 keeps your position rock-solid without blocking your dark-squared bishop or trading off pieces prematurely; after ...e6, ...Be7, and ...O-O, tuck the bishop to h5 heading for g6 to trade off White's Bf4.\n• The active 7...Na5 forces White's queen to move again (8.Qa4+ Bd7 9.Qc2), winning time to redeploy your light-squared bishop cleanly to b5 via ...e6, ...Qb6, and ...Bb5 to exchange off White's strong d3-bishop.\n• If you welcome an early queen trade, 7...Qb6 gives White an open a-file after 8.Qxb6 axb6, where ...Nd7, ...e6, and ...Be7 easily neutralize 9.Bc7 and seize queenside counterplay.\n• When choosing 7...Qd7, stay alert for 10.Ne5 jumping into the center—trade cleanly with 10...Nxe5 11.Bxe5 O-O and challenge White's control down the c- and b-files.\n• Against 7...Qd7 8.Nd2 e6 9.Ngf3 Bxf3 10.Nxf3 Bd6, if White sidesteps the bishop trade with 11.Ne5, step back smartly with 11...Qc7 eyeing the e5-knight twice.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Na5 Qa4+ Bd7 Qc2 e6 Nf3 Qb6 O-O Bb5",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qb6 Qxb6 axb6 Bc7 Nd7 Nd2 e6",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Be7 Ne5 Nxe5 Bxe5 O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6 Ne5 Qc7"
+      ]
+    },
+    {
+      "id": "ckd-18",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: Quiet 6.h3 & 6.Nf3 (4.Bd3 Nc6 5.c3 Nf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 e6 Nf3 Bd6 O-O O-O Re1 Qc7 Bg5 Nd7",
+      "notes": "Approach:\nStay patient and principled when White avoids the sharp 6.Bf4 Qb3 battle and opts for quieter lines like 6.h3 or 6.Nf3. Focus on smooth development, contesting the key e5- and f4-squares, and keeping the classic ...e5 central break or ...Rb8-...b5 minority attack ready once your king is castled.\n\nWhat to keep in mind:\n• Against 6.h3, playing 6...e6 followed by ...Bd6, ...O-O, and ...Qc7 prepares the liberating ...e5 push at the right moment; if White pins your f6-knight with Bg5, drop cleanly back to d7 to support ...f6 or ...e5.\n• When White develops 6.Nf3 without h3, bring your bishop immediately outside the chain with 6...Bg4! Follow with ...e6, ...Bd6, and gladly trade bishops on d6 and d6 after Bf4 and Nbd2.\n• If White nudges your pinned bishop with 7.h3 after 6.Nf3 Bg4, maintain tension with 7...Bh5 rather than rushing ...Bxf3, keeping ...Bg6 trades in reserve and preparing ...Bd6 and ...O-O.\n• For a more imbalanced fight against 6.h3, consider the fianchetto 6...g6! aiming for ...Bg7, ...O-O, and ...Bf5 to neutralize White's light-squared bishop cleanly (accepting doubled f-pawns that control e4 and g4).",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3 Bg4 Bf4 e6 Nbd2 Bd6 Bxd6 Qxd6 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3 Bg4 h3 Bh5 Bf4 e6 Nbd2 Bd6 Bxd6 Qxd6 Qb3 O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 g6 Bf4 Bg7 Nf3 O-O O-O Bf5 Bxf5 gxf5"
+      ]
+    },
+    {
+      "id": "ckd-19",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: Rubinstein Setup (4.c3 Nf6 5.Bd3 Bg4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bd3 Bg4 Nf3 e6 Bf4 Nc6 Nbd2 Bd6 Bxd6 Qxd6 O-O O-O",
+      "notes": "Approach:\nWhen White adopts the ultra-solid Rubinstein move order (4.c3), take advantage of the delayed Bd3/Bf4 to bring your light-squared bishop out smoothly to g4 or f5 before shutting the door with ...e6. Aim for harmonious minor-piece development, neutralising White's kingside ambitions with ...Bd6 trades before shifting toward queenside minority-attack play.\n\nWhat to keep in mind:\n• Against 4.c3 Nf6 5.Bd3, jump right out with 5...Bg4! pinning f3 if White plays Nf3; then follow the textbook Exchange recipe of ...e6, ...Nc6, ...Bd6, trading bishops on d6, and castling.\n• If White plays 4.c3 Nc6 5.Bf4, you can clamp the e4-square immediately with 5...Bf5! meeting 6.Qb3 with 6...Qd7 and following up with ...e6, ...f6 (blunting e5), and ...Nge7.\n• Should White test b7 early with 6.Qb3 after 4.c3 Nf6 5.Bd3 Bg4, shield b7 actively with 6...Qc7 rather than retreating passively—your bishop stays outside, your rook reaches c8, and ...e6 comes next.\n• Against 4.c3 Nf6 5.Bf4, hitting b2 yourself with 5...Qb6! trades off queens early (6.Qb3 Qxb3 7.axb3) into a super-comfortable endgame where White's doubled b-pawns become long-term targets.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nc6 Bf4 Bf5 Qb3 Qd7 Nf3 e6 Nbd2 f6 Be2 Nge7",
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bd3 Bg4 Qb3 Qc7 Ne2 Nc6 Bf4 Qd7 Nd2 e6",
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bf4 Qb6 Qb3 Qxb3 axb3 Nc6 Nf3 Bf5 b4 e6"
+      ]
+    },
+    {
+      "id": "ckd-20",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: 4.Nf3 Nf6 5.Bd3",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Bd3 Bg4 O-O Nc6 c3 e6 Bf4 Bd6 Bxd6 Qxd6 Nbd2 O-O",
+      "notes": "Approach:\nMeet White's flexible 4.Nf3 move order cleanly with 4...Nf6, developing your light-squared bishop actively to g4 right after 5.Bd3. Because White hasn't placed the bishop on f4 or threatened b7 yet, you enjoy completely effortless development, smooth castling, and an easy middlegame plan built around ...Rab8, ...b5, and ...b4.\n\nWhat to keep in mind:\n• After 4.Nf3 Nf6 5.Bd3 Bg4 6.O-O Nc6 7.c3 e6, finish smoothly with ...Bd6, exchanging dark-squared bishops after Bf4 so White loses their attacking piece right away.\n• If White prefers 6.O-O Bg4 7.c3 e6 8.Re1 before Bf4, bring your queen to c7 and tuck the bishop back to h5 after h3, keeping both ...O-O and ...O-O-O flexible while restraining e5.\n• Against the cautious 5.c3 Nc6 6.Bf4 Bg4, sidestep Qb3 tricks simply with ...Qc8 after ...e6, then develop ...Be7 and castle safely.\n• If White tries a Ruy-Lopez-style pin with 4.Nf3 Nc6 5.Bb5, pin right back with 5...Bg4! Trade cleanly with ...Bxf3 after h3, reinforce the center with ...e6, ...Nf6, and ...Be7, and enjoy a stress-free position.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Bd3 Nc6 O-O Bg4 c3 e6 Re1 Bd6 Nbd2 Qc7 h3 Bh5",
+        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 c3 Nc6 Bf4 Bg4 Nbd2 e6 Qb3 Qc8 Bd3 Be7 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nc6 Bb5 Bg4 h3 Bxf3 Qxf3 e6 O-O Nf6 c3 Be7"
+      ]
+    },
+    {
+      "id": "ckd-21",
+      "name": "Caro-Kann Defense",
+      "vari": "Panov–Exchange Hybrid (4.c4 Nf6 5.Nc3 g6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Qb3 Bg7 cxd5 O-O Be2 Nbd7 Bf3 Nb6 Nge2 Bg4",
+      "notes": "Approach:\nSurprise Panov players who expect solid ...e6 structures by launching the hyper-active fianchetto 5...g6! Putting your dark-squared bishop on g7 transforms the position into a dynamic Grünfeld-style battle where White's d5-pawn becomes a juicy long-term target while your pieces burst into active squares immediately.\n\nWhat to keep in mind:\n• Against the sharpest test 6.Qb3, stay completely calm and castle with 6...Bg7 7.cxd5 O-O. Route your queenside knight ...Nbd7-b6 to blockade and attack d5, followed by ...Bg4 eliminating White's f3-defender.\n• If White develops 6.Nf3 Bg7 7.cxd5, recapture cleanly with 7...Nxd5! After 8.Qb3 Nxc3 9.bxc3 O-O, White's hanging pawns on c3 and d4 give you classic target-rich play with ...Nc6, ...e5, or ...b6.\n• Against 6.Bg5, dive straight into White's center with 6...Ne4! Trading knights on c3 leaves your queen centralized on d5 after 7.cxd5 Nxc3 8.bxc3 Qxd5 with a fantastic grip on the dark squares.\n• When White recaptures immediately with 6.cxd5 Nxd5 7.Bc4, retreat smartly to 7...Nb6 hitting the bishop back to b3, then develop ...Bg7, ...O-O, and ...Nc6 to pile relentless pressure onto d4.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Nf3 Bg7 cxd5 Nxd5 Qb3 Nxc3 bxc3 O-O Be2 Nc6",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Bg5 Ne4 cxd5 Nxc3 bxc3 Qxd5 Nf3 Bg7 Be2 Nc6",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Nxd5 Bc4 Nb6 Bb3 Bg7 Nf3 O-O O-O Nc6"
+      ]
+    },
+    {
+      "id": "ckd-22",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical Variation: 11.Bf4 & 11.Bd2 Deep Lines (4...Bf5 5.Ng3 Bg6 6.h4 h6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Qa5+ Bd2 Bb4 c3 Be7",
+      "notes": "Approach:\nGo deep inside the flagship tabiya of the Classical Caro-Kann after 10.Qxd3 e6. Your positional foundation is ironclad—focus on accurately meeting White's two main setups (11.Bf4 and 11.Bd2 preparing opposite-side castling), using ...Qa5+ to slightly misplace White's pieces, and coordinating ...Ngf6, ...Qc7, and timely ...c5 central breaks.\n\nWhat to keep in mind:\n• After 11.Bf4 Qa5+ 12.Bd2 Bb4 13.c3 Be7, White's pawn on c3 slightly blocks their own queenside attack and weakens d3, setting up comfortable play with ...Ngf6, ...Qc7, and ...c5.\n• Against 11.Bd2, immediately contest the center and prepare castling with 11...Ngf6 and 12...Be7 (keeping both kingside and queenside castling ready while eyeing ...c5).\n• If White inserts 11.Bf4 Ngf6 12.O-O-O, activate your queen swiftly with 12...Qa5! threatening a2 and keeping White's king uneasy before completing development with ...Be7.\n• Alternatively, 11.Bd2 Qc7 keeps a tight grip on the e5-square and prepares rapid ...O-O-O counterplay against White's kingside ambitions.\n• Whenever White omits Qa5+ disruption and plays 11.Bf4 Ngf6 12.O-O-O, stay flexible with 12...Be7 so you can castle safely and launch queenside pawn storms or ...c5 straight away.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6 O-O-O Qa5",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Qc7 O-O-O Ngf6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6 O-O-O Be7"
+      ]
+    },
+    {
+      "id": "ckd-23",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical Variation: 8.Ne5 Attack (4...Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Ne5 Nxe5 dxe5 Qxd1+ Kxd1 O-O-O+",
+      "notes": "Approach:\nStay cool against White's aggressive 8.Ne5 leap (the classic Spassky/Short idea after 7.Nf3), which puts immediate pressure on f7 and threatens Qh5. Defend carefully with ...Bh7, ...e6, and ...g6—or simply trade knights immediately when possible—and once White's early initiative is blunted, Black enjoys an ultra-solid position or a dream endgame.\n\nWhat to keep in mind:\n• Against 7.Nf3 Nd7 8.Ne5, immediately trade off the intruder with 8...Nxe5 9.dxe5, happily trading queens on d1 and castling queenside with check for a rock-solid endgame.\n• If White jumps in after 7.Nf3 e6 8.Ne5 Bh7, never panic at 9.Qh5 threatening mate on f7! Answer crisply with 9...g6! shutting down the attack cold, then kick the queen away with ...Nf6 and ...Qb6.\n• Against 7.Nf3 e6 8.Ne5 Bh7 9.Bd3 Bxd3 10.Qxd3, follow up actively with 10...Nd7 to trade off White's active knight and simplify into a completely comfortable Classical structure.\n• When White answers 7.Nf3 Nd7 8.Ne5 Bh7 with 9.Nxd7 Qxd7, develop cleanly with ...Nf6, ...e6, and ...Be7/Bd6, keeping effortless king safety and zero weaknesses.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 e6 Ne5 Bh7 Qh5 g6 Qf3 Nf6 Qb3 Qb6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 e6 Ne5 Bh7 Bd3 Bxd3 Qxd3 Nd7 Nxd7 Qxd7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Ne5 Bh7 Nxd7 Qxd7 Bc4 Nf6 O-O e6"
+      ]
+    },
+    {
+      "id": "ckd-24",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical Variation: Delaying h4 (4...Bf5 5.Ng3 Bg6 6.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bc4 e6 O-O Ngf6 Re1 Be7 c3 O-O",
+      "notes": "Approach:\nHandle White's calm 6.Nf3 move order—which delays or skips the h4-h5 march—with disciplined, flexible development. Always start with 6...Nd7 to stop Ne5 jumps before deciding on ...e6 and ...Ngf6. If White later plays h4, reply with ...h6 as usual; if they castle kingside instead, enjoy rapid piece coordination and zero kingside weaknesses.\n\nWhat to keep in mind:\n• After 6.Nf3 Nd7 7.Bc4 e6 8.O-O Ngf6, you have a dream solid setup: develop ...Be7, castle kingside, and keep the ...c5 central break ready as soon as White shifts pieces away from d4.\n• When White decides to push 7.h4 after 6.Nf3 Nd7, step cleanly back into the main Classical script with 7...h6! 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6, maintaining complete control.\n• If you choose 6...e6 instead of ...Nd7, be ready to answer 7.h4 h6 8.Ne5 Bh7 cleanly with 9.Bd3 Bxd3 10.Qxd3 Nd7, trading off White's active knight whenever convenient.\n• Against 7.Bd3 e6 8.O-O Ngf6, keep recapturing ...hxg6 if White ever plays Bxg6! The open h-file gives your rook free activity while your g6-pawn controls f5 and h5.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 e6 h4 h6 Ne5 Bh7 Bd3 Bxd3 Qxd3 Nd7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 e6 O-O Ngf6 Re1 Bd6 Bxg6 hxg6"
+      ]
+    },
+    {
+      "id": "ckd-25",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical Variation: 5th & 6th Move Sidelines (6.Bc4, 6.Nh3, 5.Bd3, 5.Nc5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 e6 N1e2 Nf6 Nf4 Bd6 O-O O-O Nxg6 hxg6",
+      "notes": "Approach:\nStay unfazed when White detours off the beaten Classical track with rare 5th or 6th moves like 6.Bc4, 6.Nh3, 5.Bd3, or 5.Nc5. Because your light-squared bishop is already active and your center is rock-solid, simple developing moves and smart captures neutralize every early trick cleanly.\n\nWhat to keep in mind:\n• Against 6.Bc4 e6 7.N1e2, route your knights naturally via ...Nf6 and ...Bd6. Welcome White trading with Nxg6—recapturing 10...hxg6! opens the h-file for your rook and fortifies your center.\n• If White aims for a fast Nf4 via 6.Nh3, complete development calmly with 6...e6 7.Nf4 Bd6 8.Bc4 Nf6, eyeing ...Qc7 (or ...Nbd7) to fight actively for e5 and f4.\n• Watch out for the tricky 5.Bd3 gambit—moving the bishop blocks White's queen from defending d4, so you can snatch the center pawn safely with 5...Qxd4! Retreat smoothly with ...Qd8 after Nf3 and stay a clean pawn up.\n• Against the offbeat 5.Nc5, simply kick the knight back with 5...b6! before developing ...e6, ...Bd6, and ...Nf6, gaining free queenside tempo and effortless equality.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nh3 e6 Nf4 Bd6 Bc4 Nf6 O-O Qc7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Bd3 Qxd4 Nf3 Qd8 Qe2 Bxe4 Qxe4 Nf6 Qe2 e6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 b6 Nb3 e6 Nf3 Bd6 Bd3 Bxd3 Qxd3 Nf6"
+      ]
+    },
+    {
+      "id": "ckd-26",
+      "name": "Caro-Kann Defense",
+      "vari": "Karpov / Smyslov System (4...Nd7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 Qe2 h6 Ne4 Nxe4 Qxe4 Nf6 Qe2 b6",
+      "notes": "Approach:\nChoose the rock-solid Karpov/Smyslov system (4...Nd7) when you want a zero-weakness, ultra-flexible middlegame without risking doubled pawns or trapped bishops. Always guard against the infamous smothered-mate motif on d6 early, then unfold patiently with ...Ngf6, ...e6, ...Bd6, and ...c5 or ...b6 to activate your light-squared bishop.\n\nWhat to keep in mind:\n• Against 5.Ng5 Ngf6 6.Bd3, ALWAYS play 6...e6! first (never ...h6?? allowing Ne6!). Once ...e6 is in place, finish safely with ...Bd6, ...h6 against Qe2, and ...Nf6-b6/c5.\n• When White goes for the classic 5.Nf3 Ngf6 6.Nxf6+ Nxf6, you get Karpov's dream structure: develop your light-squared bishop actively to f5, lock in ...e6, ...Bd6, and castle safely with zero weaknesses.\n• Against the aggressive 5.Bc4 Ngf6 6.Ng5, block immediately with 6...e6 and push White's bishop back after 7.Qe2 with 7...Nb6! followed by ...h6 and a sharp ...c5 strike.\n• If White plays 7.Qe2 right after 5.Ng5 Ngf6 6.Bd3 e6, ...Bd6 and ...h6 keep the kingside airtight before opening the position in your favor with ...c5.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bc4 Bf5 O-O e6 c3 Bd6 Re1 O-O",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 Ngf6 Ng5 e6 Qe2 Nb6 Bb3 h6 N5f3 c5",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 Qe2 Bd6 N1f3 h6 Ne4 Nxe4 Qxe4 Nf6 Qe2 c5"
+      ]
+    },
+    {
+      "id": "ckd-27",
+      "name": "Caro-Kann Defense",
+      "vari": "Bronstein–Larsen Variation (4...Nf6 5.Nxf6+ gxf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 c3 Bf5 Nf3 Qc7 g3 e6 Bg2 Bd6 O-O Nd7",
+      "notes": "Approach:\nTurn the tables with the fighting Bronstein–Larsen Variation (4...Nf6 5.Nxf6+ gxf6). Accepting doubled f-pawns hands you an immediate open g-file for your rook, extra central control over e5 and e4, and completely smooth development for both bishops—making it a dream surprise weapon for dynamic players.\n\nWhat to keep in mind:\n• After 6.c3 Bf5 7.Nf3, place your queen actively on c7 to control e5 and prepare ...O-O-O or ...O-O depending on where White commits their king, completing development with ...e6, ...Bd6, and ...Nd7.\n• Against 6.Nf3, bring your bishop straight out to 6...Bg4! pinning f3 and reinforcing your light-square control before rolling out ...e6, ...Bd6, and ...Nd7.\n• When White develops 6.Bc4, stick to the exact same blueprint with 6...Bf5, ...e6, ...Bd6, and ...Qc7—White's bishop on c4 lacks bite against your sturdy pawn shell.\n• Against 6.Ne2 Bg4 7.h3 Bh5, welcome 8.g4 Bg6 as it overextends White's kingside pawns while giving your bishop a commanding diagonal and future ...h5 counterplay.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Nf3 Bg4 Be2 e6 O-O Bd6 c4 Nd7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Bc4 Bf5 Ne2 e6 O-O Bd6 Bf4 Qc7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Ne2 Bg4 h3 Bh5 g4 Bg6 Nf4 Nd7"
+      ]
+    },
+    {
+      "id": "ckd-28",
+      "name": "Caro-Kann Defense",
+      "vari": "Panov–Botvinnik Attack: 5...e6 Deep Lines (6.Nf3 Bb4 / 6...Be7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3 O-O O-O Be7 Re1 Bf6",
+      "notes": "Approach:\nGo deeper into the most popular modern defense against the Panov–Botvinnik: 5...e6. Whether you challenge White's c3-knight immediately with 6...Bb4 or stay ultra-solid with 6...Be7, your goal is identical—trade pieces into a comfortable structure against White's isolated d4-pawn and put permanent pressure down the center.\n\nWhat to keep in mind:\n• After 6.Nf3 Bb4 7.cxd5, recapture actively with 7...Nxd5! targeting c3 right away. Once White defends with 8.Bd2, finish swiftly with ...Nc6, ...O-O, and maneuver your bishop back to f6 to pile up on d4.\n• Choosing 6...Be7 keeps things exceptionally solid against White's kingside threats; recapture 7...Nxd5 after 7.cxd5, castle fast, and steer your bishop to f6 to blockade and attack d4.\n• Against 6.Nf3 Bb4 7.Bd3 dxc4 8.Bxc4 O-O, expand smoothly on the queenside with ...b6 and ...Bb7 so your light-squared bishop controls the long diagonal directly toward White's kingside.\n• If White tries to lock the center and gain space with 6.c5, undermine the advanced pawn chain immediately with ...Be7, ...O-O, ...b6!, and ...a5, opening the queenside before White gets started.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 O-O O-O Nc6 Re1 Bf6",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 Bd3 dxc4 Bxc4 O-O O-O b6 Bg5 Bb7",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 c5 Be7 Nf3 O-O Rb1 b6 b4 a5"
+      ]
+    },
+    {
+      "id": "ckd-29",
+      "name": "Caro-Kann Defense",
+      "vari": "Two Knights Attack: 3...Bg4 Deep Lines (4.h3 Bxf3 / 4...Bh5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 d3 Nf6 Bd2 Be7 O-O-O O-O g4 d4",
+      "notes": "Approach:\nSharpen your defense against the Two Knights Attack (2.Nf3 d5 3.Nc3 Bg4) by knowing exactly when to trade on f3 versus keeping your light-squared bishop alive with 4...Bh5. Both plans neutralize White's kingside momentum cleanly while delivering rapid piece development and strong central counterplay.\n\nWhat to keep in mind:\n• After 4.h3 Bxf3 5.Qxf3 e6, White often prepares queenside castling with 6.d3 and 7.Bd2. Develop fast with ...Nf6, ...Be7, and ...O-O, and answer White's g4 lunge boldly with ...d4! knocking the c3-knight off balance.\n• Keeping the bishop with 4.h3 Bh5 invites the critical test 5.exd5 cxd5 6.Bb5+ Nc6 7.g4 Bg6 8.Ne5; defend calmly with 8...Rc8! and ...e6—your position stays rock-solid despite the pressure on c6.\n• Against the calmer 4.h3 Bxf3 5.Qxf3 e6 6.Be2, aim for effortless equality with ...Nf6, ...Be7, ...O-O, and tucking the king safely to h8 if White slides Qg3 over.\n• If White avoids Bb5+ after 4...Bh5 5.exd5 cxd5 6.d4, simply follow up with ...Nc6, ...e6, and ...Rc8 after ...Bg6 and Ne5, maintaining complete structural harmony.",
+      "marks": {},
+      "branches": [
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 Bb5+ Nc6 g4 Bg6 Ne5 Rc8 d4 e6",
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 Be2 Nf6 O-O Be7 d3 O-O Qg3 Kh8",
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 d4 Nc6 Bb5 e6 g4 Bg6 Ne5 Rc8"
+      ]
+    },
+    {
+      "id": "ckd-30",
+      "name": "Caro-Kann Defense",
+      "vari": "Gurgenidze System (3.Nc3 g6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 g6 Nf3 Bg7 h3 Nf6 e5 Ne4 Bd3 Nxc3 bxc3 O-O O-O c5",
+      "notes": "Approach:\nAdd a potent, offbeat surprise weapon to your Caro-Kann toolkit with the hypermodern Gurgenidze System (3.Nc3 g6). By fianchettoing your dark-squared bishop immediately, you sidestep mountains of Classical theory and create dynamic, Modern-Defense-style counterplay against White's center with ...Bg7, ...Nf6, ...Bg4, and timely ...c5 breaks.\n\nWhat to keep in mind:\n• Against 4.Nf3 Bg7 5.h3 Nf6 6.e5, plant your knight boldly on e4! After 7.Bd3 Nxc3 8.bxc3, castle swiftly and smash straight into White's center with 9...c5 while White's doubled c-pawns create clear targets.\n• If White grabs space early with 4.e5 Bg7 5.f4, halt any kingside expansion with 5...h5! Bring your light-squared bishop out to g4, trade on f3 if White plays h3, and lock down the light squares with ...e6 and ...h4.\n• Against the prophylactic 4.h3 Bg7 5.Nf3, trade cleanly with 5...dxe4 6.Nxe4, develop ...Nf6, recapture ...Bxf6 after Nxf6+, and finish smoothly with ...O-O and ...Nd7.\n• When White launches the ambitious Austrian-style 4.f4, respond actively with 4...Bg7 5.Nf3 Bg4! pinning f3 and challenging d4 right away, routing ...Nh6-f5 after ...e6 and ...h5.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 g6 e5 Bg7 f4 h5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Be3 h4",
+        "e4 c6 d4 d5 Nc3 g6 h3 Bg7 Nf3 dxe4 Nxe4 Nf6 Nxf6+ Bxf6 c3 O-O Bc4 Nd7",
+        "e4 c6 d4 d5 Nc3 g6 f4 Bg7 Nf3 Bg4 e5 e6 h3 Bxf3 Qxf3 h5 Be3 Nh6"
+      ]
+    }
+  ]
+}

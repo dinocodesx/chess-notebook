@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "pet-1",
+      "name": "Petrov's Defense",
+      "vari": "Classical Attack: Main Line (5.d4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 c6 Re1 Bf5 Qb3 Qd7 cxd5 cxd5",
+      "notes": "Approach:\nUse Petrov's Defense as an ironclad counterpunching shield against 1.e4. Your absolute first rule is to kick White's knight off e5 with 3...d6 before recapturing on e4. From there, build rock-solid central harmony by planting your pawn on d5, anchoring your active knight on e4, reinforcing with ...c6 or ...Nc6, and neutralizing White's c4 pressure cleanly.\n\nWhat to keep in mind:\n• Tactical warning: NEVER play the copycat blunder 3...Nxe4??—4.Qe2! immediately traps your knight or wins your queen after Nc6+. Always insert 3...d6! first.\n• In the Marshall setup (5.d4 d5 6.Bd3 Bd6), firmly reinforce e4 and point your bishop at White's kingside. Support d5 solidly with ...c6, develop ...Bf5, and stay unfazed by White's c4 and Qb3 pressure.\n• For a super-solid World Championship alternative, play the Jaenisch (6...Be7), avoiding any Bxh7/c4 tactics, and follow up with ...Nc6, ...O-O, and ...Bg4 or ...Re8 for dead-equal reliability.\n• You can also put immediate pressure on d4 with 6...Nc6 before placing your dark-squared bishop—meeting 7.O-O Be7 8.c4 with 8...Nb4! to eliminate White's active d3-bishop and keep your e4-knight firmly planted.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Be7 O-O Nc6 c4 Nb4 Be2 O-O",
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2 O-O"
+      ]
+    },
+    {
+      "id": "pet-2",
+      "name": "Petrov's Defense",
+      "vari": "Classical Attack: Queen Line (5.Qe2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Bg5 Qxe2+ Bxe2 Be7 Nc3 h6 Bh4 Nc6",
+      "notes": "Approach:\nWhen White steers into the quiet Queen Line (5.Qe2) hoping to squeeze a risk-free endgame edge, mirror the queen move immediately with 5...Qe7! Neutralizing the e-file pin strips all venom out of White's setup and lets you transition smoothly into dead-equal, stress-free positions where every piece develops naturally.\n\nWhat to keep in mind:\n• After 5.Qe2 Qe7 6.d3 Nf6 7.Bg5, trade queens immediately with 7...Qxe2+ 8.Bxe2 and calmly unpin with 8...Be7. Follow up with ...h6, ...Nc6, and ...Be6 or castling for completely equal, comfortable chess.\n• If White delays Bg5 and plays 7.Nc3, still trade queens right away with 7...Qxe2+ 8.Bxe2 Nc6 9.O-O Be7, then fight actively for the open e-file with ...Re8.\n• When White takes first with 7.Qxe7+, recapture with your dark-squared bishop (7...Bxe7) to keep both knights flexible, then castle, claim the e-file with ...Re8, and develop ...Nc6 effortlessly.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Nc3 Qxe2+ Bxe2 Nc6 O-O Be7",
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3 Nf6 Qxe7+ Bxe7 Nc3 O-O Be2 Re8"
+      ]
+    },
+    {
+      "id": "pet-3",
+      "name": "Petrov's Defense",
+      "vari": "Cozio / French Attack (5.d3 & 5.Bd3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 Bd3 Bd6 O-O O-O Bg5 Bg4 Nbd2 Nbd7",
+      "notes": "Approach:\nWelcome White's peaceful Cozio/French Attack setups (5.d3 or 5.Bd3), which eliminate sharp tactical battles and offer easy symmetry. Stake your claim in the center immediately with ...d5, harmonize your bishops and knights around the open e-file, and gladly grab active piece play and clean d5-outposts whenever White pushes c4.\n\nWhat to keep in mind:\n• After 5.d3 Nf6 6.d4 d5, mirror smoothly in Exchange-French style with ...Bd6, ...O-O, ...Bg4, and ...Nbd7, preparing ...Re8 or ...c6 to keep the open e-file firmly contested.\n• If White plays 5.Bd3 directly (leaving d3 open for pawns or bishops), plant 5...d5! immediately to anchor the e4-knight. Follow up with ...Be7 and ...O-O, meeting c4 calmly with ...O-O and ...Nf6 or ...c6/...Nb4.\n• When White tries to create imbalance with 8.c4 after 5.d3 Nf6 6.d4 d5 7.Bd3 Bd6, stay completely relaxed: 8...O-O 9.O-O dxc4 10.Bxc4 Nc6 grants active minor pieces and a beautiful central outpost on d5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Bd3 d5 O-O Be7 c4 O-O Re1 Nf6 cxd5 Nxd5",
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 Bd3 Bd6 O-O O-O c4 dxc4 Bxc4 Nc6"
+      ]
+    },
+    {
+      "id": "pet-4",
+      "name": "Petrov's Defense",
+      "vari": "Modern / Steinitz Attack (3.d4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O Bd6 c4 c6 cxd5 cxd5 Nc3 Nxc3 bxc3 O-O",
+      "notes": "Approach:\nAnswer White's early central strike (3.d4) with crisp central play instead of getting pushed back. Whether you grab on e4 and firmly anchor your knight with ...d5, or eliminate White's d4-pawn immediately with ...exd4, focus on rapid minor-piece development, trading off White's active e5-knight, and maintaining a spotless pawn structure.\n\nWhat to keep in mind:\n• After 3.d4 Nxe4 4.Bd3 d5 5.Nxe5, challenge White's centralized knight right away with 5...Nd7! After 6.Nxd7 Bxd7 7.O-O Bd6 8.c4 c6, anchor d5 firmly and castle cleanly for a totally healthy, active position.\n• As an equally sound alternative, eliminate the tension immediately with 3...exd4 4.e5 Ne4 5.Qxd4 d5 6.exd6 Nxd6, reaching a lively, balanced middlegame with zero pawn weaknesses and easy development (...Nc6).\n• If White tries the careless 4.dxe5? instead of 4.Bd3, seize strong central play right away with 4...d5! (or ...Bc5 attacking f2), followed by ...Be7, ...O-O, and a lively ...c5 break.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 d4 exd4 e5 Ne4 Qxd4 d5 exd6 Nxd6 Nc3 Nc6 Qf4 g6",
+        "e4 e5 Nf3 Nf6 d4 Nxe4 dxe5 d5 Nbd2 Nxd2 Bxd2 Be7 Bd3 O-O O-O c5"
+      ]
+    },
+    {
+      "id": "pet-5",
+      "name": "Petrov's Defense",
+      "vari": "Stafford Gambit (3.Nxe5 Nc6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5 c3 Ng4 d4 Qh4 g3 Qf6",
+      "notes": "Approach:\nTreat the notorious Stafford Gambit (3...Nc6) as an ultra-trappy blitz surprise rather than an objectively bulletproof defense. By sacrificing a pawn on move 3, you trade material for blazing open bishop diagonals and lethal tactical threats against f2. Keep the momentum rolling with ...Bc5, ...h5, ...Ng4, and ...Qh4—and stay endlessly resourceful if White defends accurately.\n\nWhat to keep in mind:\n• Against disciplined defense (5.d3 Bc5 6.Be2 h5 7.c3 Ng4 8.d4 Qh4 9.g3 Qf6), recognize that White has consolidated and you must keep creating practical problems with every piece rather than running out of steam.\n• Punish a pushy 5.e5? instantly with 5...Ne4! If White grabs the knight with 6.d3 Bc5 7.dxe4??, unleash 7...Bxf2+! 8.Kxf2 Qxd1 winning White's queen on the spot.\n• When White quickly guards e4 with 5.Nc3, aim straight at f2 with 5...Bc5, ...h5, and ...Ng4 (ready to open the h-file if Bxg4 hxg4). Watch out for White blundering 6.Bg5??—that loses on the spot to 6...Nxe4! setting up a Legal's-style mate on f2.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4 d3 Bc5 dxe4 Bxf2+ Kxf2 Qxd1",
+        "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5 Be2 h5 d3 Ng4 Bxg4 hxg4"
+      ]
+    },
+    {
+      "id": "pet-6",
+      "name": "Petrov's Defense",
+      "vari": "Three Knights Game Transposition (3.Nc3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nc3 Bb4 Nxe5 O-O Nd3 Bxc3 dxc3 Nxe4 Be2 d5 O-O Re8",
+      "notes": "Approach:\nWhen White sidesteps 3.Nxe5 with 3.Nc3, stay true to your Petrov mindset with the energetic 3...Bb4! (or calmly enter a rock-solid Four Knights with 3...Nc6). Use pins down the e-file and classic center-fork tricks to keep White honest, reclaim any temporarily sacrificed pawns effortlessly, and enjoy open lines with zero structural weaknesses.\n\nWhat to keep in mind:\n• Against 3.Nc3 Bb4 4.Nxe5, stay calm and castle immediately with 4...O-O! eyeing the pinned e-file. After 5.Nd3 Bxc3 6.dxc3 Nxe4, you win the pawn right back with open lines, an easy ...d5 push, and ...Re8 pressure.\n• If you prefer the classic Four Knights (3...Nc6), meet the Spanish version (4.Bb5) solidly with 4...Bb4 5.O-O O-O 6.d3 d6, trading on c3 when needed for a dead-solid maneuvering battle.\n• Against 3...Nc6 4.Bc4, always spring the famous center-fork trick: 4...Nxe4! 5.Nxe4 d5! forking both bishop and knight to win back the piece cleanly with strong central control.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nc3 Nc6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+        "e4 e5 Nf3 Nf6 Nc3 Nc6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 d4 exd4"
+      ]
+    },
+    {
+      "id": "pet-7",
+      "name": "Petrov's Defense",
+      "vari": "Boden–Kieseritzky / Urusov Gambit (3.Bc4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3 f6 O-O Nc6 Nh4 g6 f4 Qe7",
+      "notes": "Approach:\nMeet White's aggressive 3.Bc4 aiming at f7 boldly by grabbing the pawn with 3...Nxe4! Whether you face the sharp Boden–Kieseritzky Gambit (4.Nc3) or the Urusov Gambit (4.d4), choose between safely returning the pawn for effortless equality or keeping the material while carefully shutting down White's diagonal threats against f7 and h5.\n\nWhat to keep in mind:\n• In the Boden–Kieseritzky (3...Nxe4 4.Nc3), trading with 4...Nxc3 5.dxc3 lets you keep the extra pawn safely if you immediately blunt the f7-diagonal with 5...f6! Watch out for Nh4/Qh5 threats and defend solidly with ...g6, ...Nc6, and ...Qe7.\n• If you prefer zero gambit fireworks against 4.Nc3, simply return the pawn using the classic center-fork trick: 4...Nc6! 5.Nxe4 d5! forking bishop and knight to reach a completely equal game with the bishop pair.\n• Against the Urusov Gambit (4.d4), punch back in the center right away with 4...d5! attacking White's bishop. After 5.Bb3 exd4, develop harmoniously with ...c6, ...Nf6, and ...Be7 to keep control.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Bc4 Nxe4 d4 d5 Bb3 exd4 Qxd4 c6 O-O Nf6 c4 Be7",
+        "e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nc6 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 d4 exd4"
+      ]
+    },
+    {
+      "id": "pet-8",
+      "name": "Petrov's Defense",
+      "vari": "Nimzowitsch Attack (5.Nc3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nd7 O-O-O Nf6 Bd3 c5",
+      "notes": "Approach:\nAdapt smoothly to the sharp opposite-side castling battles invited by the Nimzowitsch Attack (5.Nc3). Trading on c3 inflicts doubled c-pawns on White in return for open lines and faster piece activity—so keep your kingside rock-solid with ...Be7 and ...O-O, maneuver your knight actively via ...Nd7, and counter fast with ...c5 or ...d5.\n\nWhat to keep in mind:\n• After 5.Nc3 Nxc3 6.dxc3 Be7 7.Be3 O-O 8.Qd2 Nd7 9.O-O-O, route the knight actively via ...Nf6 and launch timely central/queenside counterplay with ...c5 and ...Be6 while keeping your king tightly shielded.\n• When White brings the dark-squared bishop aggressively to 7.Bf4 preparing Qd2 and O-O-O, reroute ...Nd7-c5! eyeing e6 and the bishops, and prepare ...d5 or ...Be6 to blunt White's kingside ambitions.\n• If you prefer avoiding sharp opposite-side castling entirely, skip ...Nxc3 and calmly drop back with 5...Nf6! transposing straight into a peaceful French/Exchange-style structure after 6.d4 d5 7.Bd3 Be7 8.O-O O-O.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Bf4 O-O Qd2 Nd7 O-O-O Nc5",
+        "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nf6 d4 d5 Bd3 Be7 O-O O-O h3 Nc6"
+      ]
+    }
+  ]
+}

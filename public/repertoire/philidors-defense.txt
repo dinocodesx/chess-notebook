@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "phi-1",
+      "name": "Philidor's Defense",
+      "vari": "Hanham Variation (Main Line)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 Nbd7 Nf3 e5 Bc4 Be7 O-O O-O a4 c6 Re1 b6 h3 a6 Be3 Bb7 Ba2 Qc7",
+      "notes": "Approach:\nThe Hanham is one of the sturdiest defensive structures in chess—compact, patient, and very hard to break down. Your goal is to tuck the pieces harmoniously behind the e5/d6 pawns with ...Be7, ...O-O, ...c6, ...b6, and ...Qc7, avoid weakening trades, and choose the exact right moment to expand with ...b5 or liquidate the center with ...exd4.\n\nWhat to keep in mind:\n• Using the 1...d6 move order avoids early 3.dxe5 exchanges and gets you cleanly into 5.Bc4 Be7 6.O-O O-O; follow up with ...c6, ...b6, ...a6, ...Bb7, and ...Qc7 to keep everything overprotected.\n• If you reach the setup via 1.e4 e5 2.Nf3 d6 3.d4 Nf6 4.Nc3 Nbd7, stay accurate against 5.Bc4 Be7 6.O-O O-O—wait for the right moment (like after Re1 c6 a4) before trading ...exd4 Nxd4 and jumping ...Nc5 with tempo.\n• Facing the ambitious bayonet thrust 5.g4, don't panic; respond calmly with 5...h6 to blunt White's attack while preparing ...c6, ...b5, and ...a6 for strong queenside counterplay.\n• Keep the e5-pawn firmly defended with ...Nbd7 and resist premature ...exd4 trades that simply hand White extra activity.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4 exd4 Nxd4 Nc5",
+        "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 g4 h6 Rg1 c6 Be3 b5 a3 a6 h4"
+      ]
+    },
+    {
+      "id": "phi-2",
+      "name": "Philidor's Defense",
+      "vari": "Exchange Variation (3...exd4 4.Nxd4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8 f4 Bf8 Bf3 c6",
+      "notes": "Approach:\nTrading on d4 immediately relieves the classic Philidor cramp and opens clean lanes for your pieces. Your modern game plan is to castle early, overprotect the kingside and pressure e4 with ...Re8 and ...Bf8 (keeping g7 rock-solid), and then fight actively with ...c6, ...Nbd7, or a timely ...d5 break whenever White overreaches or plays too slowly.\n\nWhat to keep in mind:\n• Against 6.Be2 and 8.f4, tuck the bishop safely back with ...Re8 and ...Bf8 before reinforcing with ...c6—you stay solid against any kingside push while preparing ...Nc5 or ...Qc7 to target e4.\n• If White builds an English-style f3 clamp with 6.f3, castle immediately and hit back with 7...d5! after 7.Be3—opening the center punishes White's slower development, and after 8.e5 Ne8 9.f4 c5 you seize strong counterplay.\n• Facing 6.Bf4 intending Qd2 and O-O-O, castle quickly and launch ...c6, ...b5, and ...b4 (or ...d5) to attack White's queenside before their kingside pieces line up.\n• Watch for moments when ...d5 cracks open the center while White's king is still uncastled or committed opposite your rooks.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 f3 O-O Be3 d5 e5 Ne8 f4 c5",
+        "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 c6 O-O-O b5 f3 b4"
+      ]
+    },
+    {
+      "id": "phi-3",
+      "name": "Philidor's Defense",
+      "vari": "Lion Variation (3...Nbd7 4.Bc4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 Nbd7 Nf3 e5 Bc4 Be7 Ng5 O-O Bxf7+ Rxf7 Ne6 Qe8 Nxc7 Qd8 Nxa8",
+      "notes": "Approach:\nThe Lion setup (1.e4 d6 2.d4 Nf6 3.Nc3 Nbd7 4.Nf3 e5) aims for a rock-solid Hanham fortress without allowing early dxe5 trades, yet it demands strict move-order accuracy against 5.Bc4. Your goal is to neutralize the dangerous Ng5/Bxf7+ fork tactic with ...c6 first, then safely transition into your sturdy ...Be7, ...O-O, and queenside maneuvering plan.\n\nWhat to keep in mind:\n• Never answer 5.Bc4 with 5...Be7?—that walks straight into 6.Ng5! O-O 7.Bxf7+ Rxf7 8.Ne6 Qe8 9.Nxc7 Qd8 10.Nxa8, losing the rook and leaving Black busted.\n• The real antidote is 5...c6!, cutting out Ne6/Nd5 jumps and taking the sting out of Ng5. If White tries 6.Ng5 anyway, strike immediately with 6...d5! 7.exd5 Nb6 to tear White's setup apart.\n• When White prevents ...b5 with 6.a4 after 5...c6, finish comfortably with 6...Be7, 7...O-O, ...b6, and ...a6—a dream Hanham position with zero tactical headaches.\n• Treat the Ng5 + Bxf7+ + Ne6 fork as a permanent red flag whenever White's bishop sits on c4 and your c-pawn hasn't moved to c6.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 Nbd7 Nf3 e5 Bc4 c6 Ng5 d5 exd5 Nb6 Bb3 exd4 Qxd4 c5",
+        "e4 d6 d4 Nf6 Nc3 Nbd7 Nf3 e5 Bc4 c6 a4 Be7 O-O O-O h3 b6 Re1 a6"
+      ]
+    },
+    {
+      "id": "phi-4",
+      "name": "Philidor's Defense",
+      "vari": "Philidor Countergambit (3...f5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 d4 f5 dxe5 fxe4 Ng5 d5 e6 Bc5 Nxe4 dxe4 Qh5+ g6 Qxc5",
+      "notes": "Approach:\nThe Philidor Countergambit (3...f5) trades safety for wild complications, trying to rip open the f-file and hijack the center immediately. Because pushing the f-pawn weakens both the a2–g8 and h5–e8 diagonals, your priority is calculating every tactical check around f7 and h5 before trying to hold the center.\n\nWhat to keep in mind:\n• Avoid the devastating trap after 4.dxe5 fxe4 5.Ng5 d5 6.e6 Bc5?—White blasts through with 7.Nxe4! dxe4 8.Qh5+, forking king and bishop and winning material immediately.\n• If you want to fight on in the 4.dxe5 line, 6...Nh6 keeps f7 and the h5-entry covered better than ...Bc5, preparing ...c6 and ...Nc6—though you still have to navigate sharp tactics like 8.Ngxe4 dxe4 9.Qh5+ g6.\n• Against players who avoid the sharpest theory with 4.Nc3, respond actively with 4...fxe4 5.Nxe4 d5!, gaining central space with tempo on the knight and seizing an energetic game.\n• In this gambit, every single tempo around the e8-king matters—never develop the dark-squared bishop without checking Qh5+ forks first.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 d4 f5 dxe5 fxe4 Ng5 d5 e6 Nh6 Nc3 c6 Ngxe4 dxe4 Qh5+ g6",
+        "e4 e5 Nf3 d6 d4 f5 Nc3 fxe4 Nxe4 d5 Ng3 e4 Ne5 Nf6 f3 exf3 Qxf3"
+      ]
+    },
+    {
+      "id": "phi-5",
+      "name": "Philidor's Defense",
+      "vari": "Antoshin Variation (4...Nf6 5.Nc3 Be7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 g3 d5 e5 Ng4 Bg2 c6 O-O O-O",
+      "notes": "Approach:\nThe Antoshin (3...exd4 4.Nxd4 Nf6) gives you an active, clutter-free Philidor where your pieces enter the center smoothly while staying flexible about your bishop setup. Your goal is to challenge White's space quickly with a well-timed ...d5 strike—or spring the center fork tactic if White leaves the c4-bishop loose.\n\nWhat to keep in mind:\n• Against the positional fianchetto 6.g3 after 5.Nc3 Be7, break in the center right away with 6...d5! before White consolidates; after 7.e5 Ng4, you pressure e5 and reach a lively, balanced middlegame.\n• When White puts the bishop actively on 6.Bc4, castle calmly and stay ready for the classic center fork trick: after 6...O-O 7.O-O, grab 7...Nxe4! 8.Nxe4 d5, recovering the piece cleanly and winning space.\n• Facing 6.f3 intending Be3 and a tight grip, castle and crack open the center with 7...d5!—trading off pieces relieves pressure and keeps White from building a slow attack.\n• In Exchange Philidor positions, always check whether ...d5 works tactically before settling for passive maneuvering.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bc4 O-O O-O Nxe4 Nxe4 d5 Bd3 dxe4",
+        "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 f3 O-O Be3 d5 exd5 Nxd5 Nxd5 Qxd5"
+      ]
+    },
+    {
+      "id": "phi-6",
+      "name": "Philidor's Defense",
+      "vari": "Classical Bishop Line (3.Bc4 Be7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nc3 O-O O-O c6 Re1 b5 Bf1 b4 Nb1 Re8",
+      "notes": "Approach:\nAnswering 3.Bc4 with 3...Be7! is the safest, cleanest way to neutralize early threats against f7 without walking into mating traps. Your game plan is to trade cleanly on d4 when White pushes d4, castle early, and then grab active queenside space with ...c6, ...b5, and ...b4 while keeping your king completely secure.\n\nWhat to keep in mind:\n• After 3...Be7 4.d4 exd4 5.Nxd4 Nf6 6.Nc3 O-O 7.O-O, expand actively with ...c6, ...b5, and ...b4, chasing White's knight all the way back to b1 and putting ...Re8 into motion.\n• Never play the reckless pin 3...Bg4?! followed by 4.Nc3 Nc6?—that allows Legal's Mate after 5.Nxe5! Bxd1?? 6.Bxf7+ Ke7 7.Nd5#. If White ever plays Nxe5 there, never take the poisoned queen!\n• Against the quiet 4.c3 preparing d4 later, develop smoothly with 4...Nf6, castle early, and build comfortably with ...c6, ...Nbd7, and ...b5 while keeping pressure on e4.\n• Calm prophylactic moves like ...Be7 take all the tactical wind out of White's sails before your queenside play even starts.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#",
+        "e4 e5 Nf3 d6 Bc4 Be7 c3 Nf6 d3 O-O O-O c6 Nbd2 Nbd7 Re1 b5"
+      ]
+    },
+    {
+      "id": "phi-7",
+      "name": "Philidor's Defense",
+      "vari": "Improved Hanham vs 3.Bc4",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 Bc4 Be7 d4 Nd7 dxe5 dxe5 Qd5 Nh6 Bxh6 O-O Be3 c6 Qd2 Qc7",
+      "notes": "Approach:\nAgainst 3.Bc4, trying to reach a Hanham setup on autopilot can cost a pawn instantly if you leave f7 vulnerable. Your goal is to steer into a solid Exchange or ...c6 Hanham shell with accurate move order, always keeping f7 and e5 safely shielded from queen sorties down the a2–g8 diagonal.\n\nWhat to keep in mind:\n• After 3...Be7 4.d4, be careful not to play 4...Nd7?! intending 5.dxe5 dxe5?—White hits both f7 and e5 with 6.Qd5!, picking up a clean pawn after 6...Nh6 7.Bxh6 O-O 8.Be3. Recapture with ...Nxe5 or avoid the trap altogether.\n• The cleanest detour after 3...Be7 4.d4 is 4...exd4 5.Nxd4 Nf6, castling into a dependable Exchange Philidor with ...Re8, ...Bf8, and ...c6.\n• Starting with 3...c6 also works reliably, taking away d5 and preparing ...Nd7 and ...Be7; once ...c6 is on the board, White's queen cannot bother f7 from d5, and you transition smoothly into ...Ngf6, ...O-O, and ...h6.\n• Before playing ...dxe5 with White's bishop on c4, always glance at the d5 square for a Qd5 double attack on f7 and e5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nc3 O-O O-O Re8 Re1 Bf8 a4 c6",
+        "e4 e5 Nf3 d6 Bc4 c6 d4 Nd7 O-O Be7 a4 Ngf6 Nc3 O-O Re1 h6 h3 Re8"
+      ]
+    },
+    {
+      "id": "phi-8",
+      "name": "Philidor's Defense",
+      "vari": "Shirov–Larsen Variation (4.Bc4 c6 5.g4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d6 d4 Nd7 Bc4 c6 g4 h6 Rg1 Ngf6 Nc3 b5 Bd3 Be7 g5 hxg5",
+      "notes": "Approach:\nIn this meeting of aggressive flank ideas and hypermodern flexibility, your goal is to stay calm under early wing attacks and rely on solid structure plus timely counterplay. Against the compact Hanham ...Nd7/...c6 setup, blunt premature g-pawn pushes cleanly before expanding on the queenside; or switch gears into a fianchetto fortress after 3...exd4.\n\nWhat to keep in mind:\n• When White unleashes the sharp Shirov lunge 5.g4 against 4.Bc4 c6, don't flinch—anchor the kingside with 5...h6, bring out ...Ngf6, and expand with ...b5 and ...Be7, greeting g5 with calm trades on g5.\n• If you want a hypermodern alternative on move three, try the Larsen setup: 3...exd4 4.Nxd4 g6 followed by ...Bg7, ...Nf6, ...O-O, ...Re8, and ...c6, creating a resilient fortress with long-diagonal pressure.\n• Against positional play like 5.O-O after 4.Bc4 c6, finish smoothly with ...Be7, ...Ngf6, ...O-O, ...b6, and ...a6, securing roomy queenside maneuvering space behind a rock-solid e5–d6 chain.\n• Against early wing thrusts like 5.g4, resist weakening your center—a simple ...h6 keeps White's rook busy while your pieces continue developing.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2 O-O O-O-O Re8 f3 c6",
+        "e4 e5 Nf3 d6 d4 Nd7 Bc4 c6 O-O Be7 a4 Ngf6 Re1 O-O Nc3 b6 h3 a6"
+      ]
+    }
+  ]
+}

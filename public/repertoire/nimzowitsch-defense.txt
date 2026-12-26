@@ -1,0 +1,126 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "nzd-1",
+      "name": "Nimzowitsch Defense",
+      "vari": "Scandinavian Variation (2.d4 d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 Bg4 Be2 O-O-O c4 Qf5 Be3 Bxf3 Bxf3 Nxd4 Bxd4 Qe6+ Kf1 Qxc4+",
+      "notes": "Approach:\nThe Scandinavian Variation immediately challenges White's center with 2...d5, inviting sharp opposite-side castling battles with heavy pressure down the d-file. Your plan is to place the queen actively, pin the f3-knight with ...Bg4, castle queenside when allowed, and pile tactical pressure onto White's d4-pawn before White consolidates.\n\nWhat to keep in mind:\n• After 4.Nf3 Bg4 5.Be2 O-O-O, stay alert for greedy pushes—if White overextends with 6.c4 Qf5 7.Be3 Bxf3 8.Bxf3, you crash through with 8...Nxd4! 9.Bxd4 Qe6+ 10.Kf1 Qxc4+, winning material.\n• When White kicks the queen with 5.Nc3 after 4...Bg4, step neatly back to 5...Qa5. Against 6.d5, castle long and meet 7.Bd2 with 7...Ne5, hitting f3 and keeping lively piece play.\n• If White challenges the queen a move earlier with 4.Nc3, retreat to 4...Qa5 and keep piling on d4 with ...Bg4. After 6.h3 Bxf3 7.Qxf3 Nxd4!, White's counter-raid 8.Qxb7 runs into 8...Rd8, protecting the rook and threatening deadly forks on c2.\n• For an aggressive alternative to pinning, try 4...e5 hitting d4 directly; after 5.Nc3 Bb4 6.Bd2 Bxc3 7.Bxc3 e4, you scramble White's coordination and seize active piece play.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 Bg4 Nc3 Qa5 d5 O-O-O Bd2 Ne5 Be2 Bxf3",
+        "e4 Nc6 d4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Bg4 h3 Bxf3 Qxf3 Nxd4 Qxb7 Rd8",
+        "e4 Nc6 d4 d5 exd5 Qxd5 Nf3 e5 Nc3 Bb4 Bd2 Bxc3 Bxc3 e4 Ne5 Nxe5"
+      ]
+    },
+    {
+      "id": "nzd-2",
+      "name": "Nimzowitsch Defense",
+      "vari": "Kennedy Variation (2.d4 e5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 d4 e5 dxe5 Nxe5 Nf3 Qf6 Be2 Bc5 O-O d6 Nc3 Ne7 Kh1 O-O Bg5 Qe6",
+      "notes": "Approach:\nThe Kennedy Variation answers 2.d4 with the bold 2...e5, aiming for lively piece play around the e5 outpost rather than rigid pawn chains. Your goal is to bring the pieces out fast—pairing the active queen with ...Bc5, ...Ne7, and early castling—or calmly reroute into a reversed-style middlegame if White pushes past with d5.\n\nWhat to keep in mind:\n• After 3.dxe5 Nxe5 4.Nf3, recapturing with 4...Qf6 keeps your kingside pawns clean; develop with ...Bc5, ...d6, ...Ne7, and ...O-O, and simply tuck the queen back to e6 when Bg5 arrives.\n• Facing White's most ambitious space grab 3.d5, retreat 3...Nce7 and maneuver smoothly with ...Ng6, ...Bc5, ...Nf6, and ...d6, preparing ...h5 to blunt h4 and planning later breaks against the center.\n• If White plays 3.Nf3, trading 3...exd4 4.Nxd4 steers straight into a lively Scotch-style game; hit back immediately with ...Bc5, ...Qf6, ...Nge7, and ...O-O for smooth coordination.\n• Keep an eye on f7 and the open central files—early castling lets you safely enjoy the dynamic queen placement on f6.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 d4 e5 d5 Nce7 Nf3 Ng6 h4 h5 Nc3 Bc5 Bg5 Nf6 Qd2 d6",
+        "e4 Nc6 d4 e5 Nf3 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O Bb6"
+      ]
+    },
+    {
+      "id": "nzd-3",
+      "name": "Nimzowitsch Defense",
+      "vari": "Franco-Nimzowitsch Variation (2.d4 e6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 d4 e6 Nf3 d5 e5 Nge7 Bd3 Nb4 Be2 c5 c3 Nbc6 O-O cxd4 cxd4 Nf5",
+      "notes": "Approach:\nThe Franco-Nimzowitsch channels French Defense strategy from a flexible Nimzowitsch move order where the c6-knight joins the fight against d4 right away. Your plan is to meet e5 space grabs by attacking White's d3-bishop and piling onto the d4-pawn with ...c5, ...Nge7–f5, and active dark-squared pressure.\n\nWhat to keep in mind:\n• After 3.Nf3 d5 4.e5 Nge7 5.Bd3, harass the bishop immediately with 5...Nb4, drop back to c6 after Be2, strike 6...c5, and bring the other knight to f5 to heap pressure onto d4.\n• When White develops with 3.Nc3, pin immediately with 3...Bb4 before committing the center; after 4.Nf3 d5 5.e5 Nge7, use ...b6, ...Bxc3, and ...a5 (or ...Ba6) to clamp down on the dark squares.\n• Against 3.c4 trying to discourage ...d5, strike back anyway with 3...d5! 4.cxd5 exd5; if White pushes 5.e5, develop your light-squared bishop cleanly outside the chain with 5...Bf5 before adding ...Bb4 and ...Nge7.\n• Even though Nc6 sits in front of your c-pawn at first, make sure you reroute it soon so ...c5 can hit the base of White's pawn chain.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 d4 e6 Nc3 Bb4 Nf3 d5 e5 Nge7 Bd3 b6 O-O Bxc3 bxc3 a5",
+        "e4 Nc6 d4 e6 c4 d5 cxd5 exd5 e5 Bf5 Nc3 Bb4 a3 Bxc3+ bxc3 Nge7"
+      ]
+    },
+    {
+      "id": "nzd-4",
+      "name": "Nimzowitsch Defense",
+      "vari": "Colorado Gambit (2.Nf3 f5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 Nf3 f5 exf5 d5 d4 Bxf5 Bb5 e6 Ne5 Ne7 g4 Bg6 h4 Qd6",
+      "notes": "Approach:\nThe daring Colorado Gambit (2...f5!) fights fire with fire, immediately challenging White's e4-pawn and opening the f-file for energetic counterplay. Your goal is to seize the center with ...d5 or ...e5, recover the gambit pawn with tempo whenever possible, and keep your king tucked safely away while navigating tactical complications.\n\nWhat to keep in mind:\n• If White accepts with 3.exf5, take the center with 3...d5 and recover cleanly with 4...Bxf5 and 5...e6. Stay cool against the sharp 5.Bb5 and 6.Ne5 raid—meet it with 6...Ne7 and 8...Qd6 to keep c6 guarded.\n• When White declines with 3.e5, strike right away with 3...d6 4.exd6 Qxd6 5.d4 e5!, liquidating the center into a lively queen-trade position where ...Be6 and ...O-O-O+ seize strong initiative.\n• Against the modest 3.d3, play 3...e5 and ...d5, answering a g4 lunge with ...h5 so your bishops swing actively onto f5 and you keep full central momentum.\n• Opening the f-file demands precise defense of the e8–h5 diagonal—always watch knight jumps to e5 and pins along a4–e8 before chasing pawns.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 Nf3 f5 e5 d6 exd6 Qxd6 d4 e5 dxe5 Qxd1+ Kxd1 Be6 Bb5 O-O-O+",
+        "e4 Nc6 Nf3 f5 d3 e5 exf5 d5 g4 h5 gxh5 Bxf5 Bg5 Qd7 Nc3 Nf6"
+      ]
+    },
+    {
+      "id": "nzd-5",
+      "name": "Nimzowitsch Defense",
+      "vari": "El Columpio Variation (2.Nf3 Nf6 3.e5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 Nf3 Nf6 e5 Ng4 d4 d6 h3 Nh6 exd6 exd6 Bb5 Bd7 O-O Be7 Re1 O-O",
+      "notes": "Approach:\nIn the El Columpio line (2.Nf3 Nf6 3.e5 Ng4!), you willingly detour the knight to provoke White's center pawns forward and then challenge them immediately with ...d6. Aim for calm development, safe castling, and solid pawn breaks rather than letting White's temporary space advantage intimidate you.\n\nWhat to keep in mind:\n• After 4.d4 d6 5.h3, swing the knight to the rim with 5...Nh6—it looks unusual, yet after 6.exd6 exd6 7.Bb5 Bd7 8.O-O Be7 9.Re1 O-O, your pieces coordinate safely and you have a resilient game.\n• If White pins early with 6.Bb5 after 5...Nh6, break the pin cleanly with 6...Bd7; even if White pushes 7.e6 fxe6 8.Bxh6 gxh6, your central pawns are sturdy and you get open lines to fight back.\n• Watch the key structural rule in the Advance Nimzowitsch (2.d4 d5 3.e5): because Nc6 blocks your c-pawn, develop the light-squared bishop OUTSIDE the chain with 3...Bf5, play ...e6 and ...Ne7, and undermine White's center with the essential ...f6 pawn break.\n• Don't leave the knight stranded on g4 or h6 without a plan—timely trades with ...d6 and ...f6 give all your pieces room to breathe.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 Nf3 Nf6 e5 Ng4 d4 d6 h3 Nh6 Bb5 Bd7 e6 fxe6 Bxh6 gxh6",
+        "e4 Nc6 d4 d5 e5 Bf5 c3 e6 Nf3 f6 Bb5 Ne7 O-O a6 Bd3 Bxd3"
+      ]
+    },
+    {
+      "id": "nzd-6",
+      "name": "Nimzowitsch Defense",
+      "vari": "Declined Variation (2.Nf3 d6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 Bg4 Be3 e6 h3 Bh5 Bb5 a6 Bxc6+ bxc6",
+      "notes": "Approach:\nWhen White declines 2.d4 with 2.Nf3, you keep maximum flexibility by steering into sturdy Pirc/Philidor hybrids or classic 1...e5 structures with your c6-knight already active. Your plan is to pressure White's center smoothly with ...Nf6, ...Bg4, and ...e6, welcoming trades that give you the bishop pair and solid central pawns.\n\nWhat to keep in mind:\n• After 2...d6 3.d4 Nf6 4.Nc3, develop actively with 4...Bg4 to pressure d4 through the f3-knight; if White trades with Bb5 a6 Bxc6+ bxc6, your bishop pair and strengthened center give you rich play.\n• If you already enjoy classical King's Pawn positions, answering 2.Nf3 with 2...e5 transposes cleanly into mainstream Ruy Lopez, Italian, or Scotch territory—a super practical shortcut.\n• Against the anti-Nimzowitsch pin 3.Bb5 after 2...d6, break the pin cleanly with 3...Bd7. Follow with ...Nf6, ...a6, and ...e5 after Bxc6 Bxc6 d5 Bd7 to maintain a solid, flexible center.\n• Keep the position balanced and avoid weakening your kingside early; both the ...Bg4 pin and ...e5 plans give you low-stress middlegames.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 Nf3 e5 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O",
+        "e4 Nc6 Nf3 d6 Bb5 Bd7 d4 Nf6 Nc3 a6 Bxc6 Bxc6 d5 Bd7 O-O e5"
+      ]
+    },
+    {
+      "id": "nzd-7",
+      "name": "Nimzowitsch Defense",
+      "vari": "Bogoljubow Variation (2.d4 d5 3.Nc3 dxe4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 d4 d5 Nc3 dxe4 d5 Ne5 Qd4 Ng6 Qxe4 Nf6 Qa4+ Bd7 Qb3 Rb8 Nf3",
+      "notes": "Approach:\nAgainst the Bogoljubow Variation (3.Nc3), your goal is to liquidate central tension right away with 3...dxe4 and punish any premature queen sortie. By sidestepping White's tempo grabs calmly and developing your knights and bishops efficiently, you quickly neutralize White's space advantage and challenge the advanced d5-pawn.\n\nWhat to keep in mind:\n• After 4.d5 Ne5 5.Qd4, tuck the knight cleanly to 5...Ng6; when White scoops the pawn with 6.Qxe4, attack immediately with 6...Nf6 and follow up with ...Bd7 and ...Rb8, turning White's queen into a tempo target.\n• If White captures simply with 5.Nxe4 instead of Qd4, hit the center straight away with 5...e6!—after 6.Bb5+ c6 7.dxc6 Qxd1+ 8.Kxd1 bxc6, you liquidate comfortably and enjoy active piece play.\n• Against 4.Nxe4 avoiding d5 altogether, bring the light-squared bishop out cleanly with 4...Bf5 5.Ng3 Bg6, then build a rock-solid Caro-Kann-style shell with ...e6 and ...h6.\n• Don't fear White's early d5 push—staying calm with ...Ng6 and undermining the center with ...e6 leaves that pawn exposed once development catches up.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 d4 d5 Nc3 dxe4 d5 Ne5 Nxe4 e6 Bb5+ c6 dxc6 Qxd1+ Kxd1 bxc6",
+        "e4 Nc6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 e6 h4 h6 h5 Bh7"
+      ]
+    },
+    {
+      "id": "nzd-8",
+      "name": "Nimzowitsch Defense",
+      "vari": "Williams / 2.Nc3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 Nc6 Nc3 Nf6 d4 d5 e5 Ne4 Nxe4 dxe4 c3 Bf5 Ne2 e6 Ng3 Bg6 Qe2",
+      "notes": "Approach:\nWhen White opens flexibly with 2.Nc3, invite central tension right away with 2...Nf6 (or transpose into a classical Vienna with 2...e5). Your plan is to meet d4 pushes with active counterplay in the center—landing a strong outpost or opening lines—and punish any reckless f4 gambit immediately.\n\nWhat to keep in mind:\n• After 2...Nf6 3.d4 d5 4.e5, plant the knight actively with 4...Ne4! Once White trades on e4, recapture ...dxe4 and protect your new wedge solidly with ...Bf5, ...e6, and ...Bg6, gaining harmonious dark-square play.\n• Prefer a classical feel? Play 2...e5 to enter standard Vienna Game territory with ...Nf6, ...Bb4, and early castling, seizing straightforward equality after ...d6 and ...Bxc3.\n• Against the Vienna-style lunge 3.f4 after 2...Nf6, strike the center immediately with 3...d5!. After 4.e5 d4 5.exf6 dxc3 6.fxg7 cxd2+ 7.Qxd2 Qxd2+ 8.Bxd2 Bxg7, you emerge from the tactical storm with active bishops and great structure.\n• Always keep ...d5 ready against 2.Nc3 setups—it's your sharpest equalizer whenever White pushes f4 or commits d4.",
+      "marks": {},
+      "branches": [
+        "e4 Nc6 Nc3 e5 Nf3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7",
+        "e4 Nc6 Nc3 Nf6 f4 d5 e5 d4 exf6 dxc3 fxg7 cxd2+ Qxd2 Qxd2+ Bxd2 Bxg7"
+      ]
+    }
+  ]
+}

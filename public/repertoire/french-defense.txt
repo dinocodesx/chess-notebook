@@ -1,0 +1,155 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "fre-1",
+      "name": "French Defense",
+      "vari": "Advance Variation: Main Line (5...Qb6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2 Bd7 O-O O-O-O Rb1 Kb8 b3 cxb3",
+      "notes": "Approach:\nAttack the base of White's pawn chain right away with 3...c5, then pile pressure onto d4 with ...Nc6 and ...Qb6. Your core plan is to force White's queenside into awkward defensive shapes—either locking it down with ...c4 and rerouting the knight via ...Na5, or adding piece pressure against d4 with ...Bd7 and ...Nh6-f5.\n\nWhat to keep in mind:\n• After 6.a3, close the queenside with 6...c4! to cramp White's b1-knight and clamp down on b3. Reroute ...Na5, develop ...Bd7, castle long (...O-O-O) tucking the king safely to b8, and meet White's b3 break with ...cxb3.\n• Watch out for the Milner-Barry trap after 6.Bd3: do NOT grab d4 with 6...cxd4 7.cxd4 Nxd4?? because 8.Nxd4 Qxd4 9.Bb5+! wins your queen by discovered check. Play 6...cxd4 7.cxd4 Bd7! first to block the check—now d4 genuinely hangs and White has to watch out.\n• Against the quiet 6.Be2, pile up even more pressure on d4 with 6...cxd4 7.cxd4 Nh6! heading straight to f5. Do not fear 8.Bxh6 gxh6, since you gain the bishop pair and an open g-file; if White ignores it, ...Nf5 hits d4 relentlessly.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Bd7 O-O Nxd4 Nxd4 Qxd4 Nc3 Qxe5",
+        "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 O-O Nf5 Nc3 Nfxd4"
+      ]
+    },
+    {
+      "id": "fre-2",
+      "name": "French Defense",
+      "vari": "Advance Variation: Euwe / ...Nh6–f5 Line",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Be2 Nge7 O-O Nf5 dxc5 Bxc5 Bd3 Nh4 Nxh4 Qxh4 Qe2 O-O",
+      "notes": "Approach:\nTurn the ...Nf5 outpost into your signature positional weapon against the Advance French. Instead of rushing ...Qb6 right away, develop solidly to keep Bb5 tricks off the board, route the kingside knight to f5 via e7 or h6, and combine d4 pressure with active dark-squared bishop play.\n\nWhat to keep in mind:\n• With 5...Bd7 and 6...Nge7, you prepare ...Nf5 while preventing Bb5 pins. If White releases tension with 8.dxc5, recapture 8...Bxc5 actively; maneuvering ...Nh4 trades off White's key f3-defender and activates your queen cleanly before castling.\n• If you route the knight directly via 5...Nh6 (keeping the f8-bishop unblocked), welcome 6.Bxh6 gxh6: although your pawns double, White loses their dark-squared bishop, b2 grows sensitive after ...Qb6, and the open g-file fuels ...Rg8 counterplay.\n• Against the calm 6.Na3 setup defending the queenside early, keep the plan simple: play 6...Nf5 7.Nc2 cxd4 8.cxd4 Be7, castle safely, and build slowly with ...Rc8, ...Na5-c4, or a timely ...f6 break.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 Nh6 O-O cxd4 cxd4 Nf5 Nc3 Nfxd4 Nxd4 Nxd4",
+        "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Bd7 Na3 Nge7 Be2 Nf5 Nc2 cxd4 cxd4 Be7"
+      ]
+    },
+    {
+      "id": "fre-3",
+      "name": "French Defense",
+      "vari": "Exchange Variation (3.exd5 exd5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 exd5 exd5 Nf3 Bd6 c4 Nf6 c5 Be7 Bd3 O-O O-O b6 cxb6 axb6 Nc3 c5 Bf4 Nc6",
+      "notes": "Approach:\nDo not let the Exchange French lull you into passive copying. Keep your development harmonious and look for ways to create imbalances—either undermining an advanced c5-pawn with ...b6 and ...c5, or opting for opposite-side castling attacks when White mirrors passively with 4.Bd3.\n\nWhat to keep in mind:\n• Against 4.Nf3 Bd6 5.c4, stay active with 5...Nf6. If White pushes past with 6.c5, drop cleanly back to e7, castle early, and undermine the c5-wedge immediately with ...b6! After 9.cxb6 axb6, the open a-file and ...c5 break give you smooth dynamic equality.\n• When White plays quietly with 4.Bd3, keep the game rich and unbalanced with 4...Nc6 5.c3 Bg4, then ...Qd7 and ...O-O-O (shielding the e-file with ...Ne7) so you can launch ...f6, ...g5, and ...h5 on the kingside.\n• Against an immediate 4.c4, develop effortlessly with 4...Nf6 5.Nc3 Be7 6.Nf3 O-O. You pressure the e-file comfortably and happily accept an isolated d5-pawn or recapture ...dxc4 with active minor-piece play (like ...Nbd7-b6).",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 exd5 exd5 Bd3 Nc6 c3 Bg4 Nf3 Bd6 O-O Nge7 Re1 Qd7 Nbd2 O-O-O",
+        "e4 e6 d4 d5 exd5 exd5 c4 Nf6 Nc3 Be7 Nf3 O-O Bd3 dxc4 Bxc4 Nbd7 O-O Nb6"
+      ]
+    },
+    {
+      "id": "fre-4",
+      "name": "French Defense",
+      "vari": "Rubinstein Variation (3...dxe4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 dxc5 Bxc5 O-O O-O Qe2 b6 Bg5 Bb7",
+      "notes": "Approach:\nUse the Rubinstein (3...dxe4) as an airtight, low-maintenance answer to both 3.Nc3 and 3.Nd2. Trade off White's active central knight with ...Nd7 and ...Ngf6, immediately strike White's center with ...c5, and solve the classic French bishop problem cleanly by fianchettoing with ...b6 and ...Bb7.\n\nWhat to keep in mind:\n• After 3.Nc3 dxe4 4.Nxe4 Nd7 5.Nf3 Ngf6 6.Nxf6+ Nxf6, hit the center with ...c5 once White develops Bd3. Recapture ...Bxc5 if White takes dxc5, or play ...cxd4 if White castles, keeping your structure compact and active.\n• Against the Tarrasch move order (3.Nd2 dxe4 4.Nxe4), use the exact same ...Nd7 and ...Ngf6 blueprint. Because the knight sits on d7 rather than c6, White has no annoying pins, leaving ...Be7, ...O-O, ...b6, and ...Bb7 effortless.\n• If White delays Nf3 with 5.Bd3 Ngf6 6.Nxf6+ Nxf6 7.Nf3, stick strictly to the same formula: strike with ...c5! and follow up with ...Be7, ...O-O, ...b6, and ...Bb7 for rock-solid equality.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nd2 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bd3 c5 O-O cxd4 Nxd4 Be7",
+        "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bd3 Ngf6 Nxf6+ Nxf6 Nf3 c5 O-O cxd4 Nxd4 Be7"
+      ]
+    },
+    {
+      "id": "fre-5",
+      "name": "French Defense",
+      "vari": "Fort Knox Variation (4...Bd7 & ...Bc6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Bd7 Nf3 Bc6 Bd3 Nd7 O-O Ngf6 Nxf6+ Nxf6 c3 Be7 Ne5 Qd5 Nxc6 Qxc6",
+      "notes": "Approach:\nSolve the passive French light-squared bishop problem immediately with the Fort Knox (4...Bd7 and 5...Bc6). By eyeing the centralized e4-knight and happily trading light-squared bishops, you reach ultra-compact, resilient positions with very little theory across both 3.Nc3 and 3.Nd2.\n\nWhat to keep in mind:\n• After 4...Bd7 5.Nf3 Bc6 6.Bd3 Nd7 7.O-O Ngf6 8.Nxf6+ Nxf6, meet White's active 10.Ne5 jump head-on with 10...Qd5! threatening mate on g2 and forcing a favorable trade into a rock-solid middlegame.\n• If White plays 5.Bd3 first, continue 5...Bc6 6.Nf3 Nd7 7.O-O Ngf6 8.Qe2 and simplify with 8...Nxe4 9.Bxe4 Bxe4 10.Qxe4 c6, creating an ironclad c6-e6 fortress free of bishop headaches.\n• Against 3.Nd2 dxe4 4.Nxe4, deploy the exact same 4...Bd7 and 5...Bc6 setup to slash your study load while surprising opponents with sturdy, active piece trades.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nc3 dxe4 Nxe4 Bd7 Bd3 Bc6 Nf3 Nd7 O-O Ngf6 Qe2 Nxe4 Bxe4 Bxe4 Qxe4 c6",
+        "e4 e6 d4 d5 Nd2 dxe4 Nxe4 Bd7 Nf3 Bc6 Bd3 Nd7 O-O Ngf6 Qe2 Nxe4 Bxe4 Bxe4 Qxe4 c6"
+      ]
+    },
+    {
+      "id": "fre-6",
+      "name": "French Defense",
+      "vari": "Tarrasch Variation (3.Nd2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Ne7 Nb3 Bd6 Re1 O-O Bg5 Qc7",
+      "notes": "Approach:\nChallenge 3.Nd2 immediately with the principled 3...c5! Aim for active piece play down the open e- and c-files—either gladly accepting an isolated d5-pawn with rapid development, or recapturing with the queen to keep your pawn structure spotless while guarding against tempo loss.\n\nWhat to keep in mind:\n• After 4.exd5 exd5, develop ...Nc6, ...Bd6, and ...Ne7 (defending d5 and keeping your bishop pair alive). Castle early, then ramp up pressure with ...Qc7, ...Bg4, and rook play on the open e- and c-files.\n• If you prefer avoiding an isolated pawn altogether, recapture 4...Qxd5! After 5.Ngf3 cxd4 6.Bc4 Qd6 7.O-O Nf6 8.Nb3 Nc6, stay vigilant about completing development quickly since your queen can become a target if you linger.\n• When White maintains tension with 4.Ngf3 instead of exd5, you can either play 4...Nc6 (transposing after exd5) or go dynamic with 4...Nf6 5.exd5 Nxd5 (or 5.e5 Nfd7 6.c3 Nc6), hitting d4 while keeping White's d2-knight slightly cramped.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6",
+        "e4 e6 d4 d5 Nd2 c5 Ngf3 Nf6 exd5 Nxd5 Nb3 cxd4 Nbxd4 Be7 Be2 O-O"
+      ]
+    },
+    {
+      "id": "fre-7",
+      "name": "French Defense",
+      "vari": "Winawer Variation (3.Nc3 Bb4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O Bd3 Nbc6 Qh5 Ng6 Nf3 Qc7",
+      "notes": "Approach:\nEmbrace sharp, double-edged structural warfare with 3...Bb4. You willingly trade off your prized dark-squared bishop on c3 to permanently fracture White's queenside pawns, then batter the center with ...c5 and ...Ne7. Respect White's bishop pair and kingside attack—keep the center locked when needed and relentlessly target the sick c3- and c4-squares.\n\nWhat to keep in mind:\n• Against the fierce 7.Qg4 attack, if you castle kingside (7...O-O), be prepared for 8.Bd3 Nbc6 9.Qh5—shut down the h7-mate threat calmly with ...Ng6 and activate ...Qc7 eyeing c2 and c3.\n• For maximum chaos against 7.Qg4, the Poisoned Pawn line (7...Qc7 8.Qxg7 Rg8 9.Qxh7 cxd4) sacrifices both kingside pawns for a ferocious counterattack down the c- and g-files. Develop fast with ...Ne2-free counterplay via ...Nbc6 and ...Bd7, and castle long only once your king is safe.\n• When White avoids Qg4 for the positional 7.Nf3, slow the game down and feast on White's queenside weaknesses with 7...Bd7 (aiming for ...Ba4 against c2), ...Qa5, and ...Nbc6.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6",
+        "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Bd7 a4 Qa5 Bd2 Nbc6"
+      ]
+    },
+    {
+      "id": "fre-8",
+      "name": "French Defense",
+      "vari": "Classical: Steinitz Variation (3.Nc3 Nf6 4.e5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 a6 Qd2 b5 dxc5 Bxc5 Bd3 Qb6",
+      "notes": "Approach:\nMeet 3.Nc3 Nf6 with classic French counterplay against the d4-base. Whether White pushes past into the Steinitz (4.e5) or keeps central tension with 4.Bg5, focus on undermining d4 with ...c5, claiming queenside space, and timing simplifying trades so your position stays active and uncramped.\n\nWhat to keep in mind:\n• Against the Steinitz (4.e5 Nfd7 5.f4 c5 6.Nf3 Nc6 7.Be3), expand aggressively with 7...a6 and ...b5 to grab queenside space, trade off dark-squared bishops actively on c5, and strike down the a7-g1 diagonal with ...Qb6.\n• If you prefer faster simplification after 7.Be3, play 7...cxd4 8.Nxd4 Bc5 (or 8...Qb6, pinning the knight and hitting b2 and d4, meeting 9.Na4 Qa5+ 10.c3 Nxd4 11.Bxd4 b5 to pressure White's misplaced knights).\n• When White plays the sharp Classical 4.Bg5 instead of 4.e5, stay ultra-reliable with the Burn Variation (4...dxe4 5.Nxe4 Be7): trade pieces on f6 or e4 to relieve the cramp, castle cleanly, and break with ...c5 and ...b6.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O",
+        "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O c3 Nd7"
+      ]
+    },
+    {
+      "id": "fre-9",
+      "name": "French Defense",
+      "vari": "MacCutcheon Variation (4.Bg5 Bb4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4 g6 Bd3 Nxd2 Kxd2 c5",
+      "notes": "Approach:\nCounter White's aggressive 4.Bg5 pin with the daring MacCutcheon counter-pin (4...Bb4). Refuse to retreat passively—trade your bishop for the c3-knight, plant your knight aggressively on e4, and rip open White's center with ...c5 while their king is stuck or displaced on d2.\n\nWhat to keep in mind:\n• After 5.e5 h6 6.Bd2 Bxc3 7.bxc3 Ne4!, greet 8.Qg4 with 8...g6 (blunting the kingside and keeping g7 safe). After 9.Bd3 Nxd2 10.Kxd2, you have snagged White's bishop pair and immediately slam the center with ...c5.\n• If White tries to win a piece with 6.exf6, stay calm through the mayhem: 6...hxg5 7.fxg7 Rg8 lets you reclaim the g7-pawn, build a sturdy central mass, and fire up ...Qf6, ...Nc6, and ...Bd7 while your king stays tucked safely away.\n• As an equally resilient alternative to 8...g6 against 8.Qg4, play 8...Kf8 keeping your g-pawn intact. Your king shields safely behind the pawns while you execute the same ...Nxd2, ...c5, ...Nc6, and ...Qa5 pressure against c3.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 exf6 hxg5 fxg7 Rg8 h4 gxh4 Qh5 Qf6",
+        "e4 e6 d4 d5 Nc3 Nf6 Bg5 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4 Kf8 Bd3 Nxd2 Kxd2 c5"
+      ]
+    },
+    {
+      "id": "fre-10",
+      "name": "French Defense",
+      "vari": "King’s Indian Attack vs French",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7 Nf1 a5",
+      "notes": "Approach:\nRefuse to play passively against the King's Indian Attack (2.d3). Claim central space right away with ...d5 and ...c5, finish development smoothly with ...Nc6, ...Be7, and castling, and once White commits to e5 pushing your knight to d7, unleash a fast queenside pawn storm (...b5, ...a5, ...b4, ...Ba6) to crash through before White's kingside attack arrives.\n\nWhat to keep in mind:\n• In the standard KIA setup after 2.d3 d5 3.Nd2 Nf6 4.Ngf3 c5 5.g3 Nc6 6.Bg2 Be7 7.O-O O-O 8.Re1 b5 9.e5 Nd7, keep pushing ...a5, ...b4, and ...Ba6 so your queenside play lands before Nf1-h2-g4 or h4-h5 gets rolling.\n• Against the 3.Qe2 move order eyeing early exd5 pin tricks, stay calm and flexible with 3...Nf6 4.Ngf3 Be7 5.g3 O-O 6.Bg2 c5, keeping your space advantage and meeting e5 with ...Nfd7, ...Nc6, and ...b5.\n• If White gives up central tension early with 4.exd5 exd5, enjoy effortless piece play with ...Be7, ...O-O, ...Nc6, and ...Re8 down the open e-file while White's g2-bishop bites into granite.",
+      "marks": {},
+      "branches": [
+        "e4 e6 d3 d5 Qe2 Nf6 Nf3 Be7 g3 O-O Bg2 c5 O-O Nc6 e5 Nd7 Re1 b5",
+        "e4 e6 d3 d5 Nd2 c5 Ngf3 Nc6 g3 Bd6 Bg2 Nge7 O-O O-O exd5 exd5"
+      ]
+    }
+  ]
+}

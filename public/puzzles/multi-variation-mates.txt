@@ -1,0 +1,1555 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "puz-mv-001",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#001 Mate in 2 · 3 Lines (1526)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2kr2n1/pppnqp2/6p1/4p2r/3BNP1p/3P1Q1P/P1P3B1/R5K1 w - - 0 17",
+      "moves": "Nd6+ cxd6 Qxb7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1526). Black just blundered with dxe5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Mate in 2, Queenside Attack, Sacrifice.\n• After Nd6+, be ready for alternative defenses: Kb8 runs into Qxb7#; Qxd6 runs into Qxb7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Hungarian Opening structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nd6+ Kb8 Qxb7#",
+        "Nd6+ Qxd6 Qxb7#"
+      ]
+    },
+    {
+      "id": "puz-mv-002",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#002 Mate in 2 · 3 Lines (1374)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1bq1rk1/ppp2pp1/1bnp1n1p/3Np1N1/1PP5/P3P3/2QP1PPP/R1B1KB1R w KQ - 0 10",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1374). Black just blundered with h6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a English Opening structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Kh8 Qh7#",
+        "Nxf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-003",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#003 Mate in 2 · 6 Lines (1931)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4br1/1R2pp1p/p1kp2p1/8/3B1P2/2P5/P5PP/1R4K1 w - - 0 20",
+      "moves": "c4 a5 R1b6#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1931). Black just blundered with g6. Every single one of the opponent’s 18 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Quiet Move.\n• After c4, be ready for alternative defenses: Bg7 runs into R1b6#; Bh6 runs into R1b6#; d5 runs into R1b6#; e5 runs into R1b6#.\n• Not every winning move is a check or capture — watch for slow threats of mate or unstoppable double attacks.\n• Source: real Lichess game (lichess.org/r5GppQuP/black#38).",
+      "marks": {},
+      "branches": [
+        "c4 Bg7 R1b6#",
+        "c4 Bh6 R1b6#",
+        "c4 d5 R1b6#",
+        "c4 e5 R1b6#",
+        "c4 e6 R1b6#"
+      ]
+    },
+    {
+      "id": "puz-mv-004",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#004 Mate in 2 · 3 Lines (1169)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/p2Qq2p/4P1p1/8/5n2/1B3P2/PP3P2/4R1K1 b - - 2 40",
+      "moves": "Qg5+ Kf1 Qg2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1169). White just blundered with Qd7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qg5+, be ready for alternative defenses: Kh1 runs into Qg2#; Kh2 runs into Qg2#.\n• Source: real Lichess game (lichess.org/RccCdOgC#79).",
+      "marks": {},
+      "branches": [
+        "Qg5+ Kh1 Qg2#",
+        "Qg5+ Kh2 Qg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-005",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#005 Mate in 2 · 3 Lines (1080)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "rn2r1k1/ppp2ppp/2b1p3/4b3/2P1N2R/BP2q1P1/P1Q1P1BP/1N5K w - - 2 18",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1080). Black just blundered with Bc6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Rxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a English Opening structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Rxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-006",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#006 Mate in 2 · 3 Lines (969)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1b2rk1/ppq1bnpp/4p3/8/1n2N3/1P1Q1N1P/P1B2PP1/3RR1K1 w - - 2 23",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 969). Black just blundered with Nb4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/VUKuMoJS/black#44).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-007",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#007 Mate in 2 · 3 Lines (1256)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/pp2q1p1/1npR2Qp/5p2/4rP1P/1P6/PB5P/6K1 w - - 6 28",
+      "moves": "Rd8+ Qxd8 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1256). Black just blundered with Kg8. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 2, Sacrifice.\n• After Rd8+, be ready for alternative defenses: Qe8 runs into Qxg7#; Qf8 runs into Qxg7#.\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/LiXmGqvw/black#54).",
+      "marks": {},
+      "branches": [
+        "Rd8+ Qe8 Qxg7#",
+        "Rd8+ Qf8 Qxg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-008",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#008 Mate in 2 · 3 Lines (1029)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r4rk1/p1b2ppp/1p1q1n2/1N1Pn3/8/P3BN2/5PPP/2RQ1RK1 b - - 4 17",
+      "moves": "Nxf3+ gxf3 Qxh2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1029). White just blundered with Nb5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2.\n• After Nxf3+, be ready for alternative defenses: Kh1 runs into Qxh2#; Qxf3 runs into Qxh2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Queens Gambit Declined structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf3+ Kh1 Qxh2#",
+        "Nxf3+ Qxf3 Qxh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-009",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#009 Mate in 2 · 3 Lines (1010)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3q1rk1/pb2bppp/1r2p3/7Q/3pN3/3B3P/1PP2PP1/1R3RK1 w - - 2 20",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1010). Black just blundered with Be7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/NgzXcb3F/black#38).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-010",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#010 Mate in 2 · 3 Lines (769)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1b2rk1/1pq1bppp/p3pn2/8/1n1PN3/2NQBP2/PPB3PP/R4RK1 w - - 4 15",
+      "moves": "Nxf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 769). Black just blundered with Nb4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Sicilian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Bxf6 Qxh7#",
+        "Nxf6+ Kh8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-011",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#011 Mate in 2 · 3 Lines (831)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r2q1rk1/1pp2ppp/p2p4/3N4/4P3/1B2PP1b/PP6/R2QR1K1 b - - 0 17",
+      "moves": "Qg5+ Kh2 Qg2#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 831). White just blundered with Nxd5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Qg5+, be ready for alternative defenses: Kf2 runs into Qg2#; Kh1 runs into Qg2#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Ruy Lopez structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Qg5+ Kf2 Qg2#",
+        "Qg5+ Kh1 Qg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-012",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#012 Mate in 2 · 3 Lines (1097)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1b2rk1/1pq1bppp/p3p3/4n3/4N3/3B3Q/PPP3PP/R3R2K w - - 8 18",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1097). Black just blundered with Ne5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Sicilian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-013",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#013 Mate in 2 · 3 Lines (1216)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4bk1/1b4p1/pqnNr2B/1pp1n3/8/2NP1RQ1/PPP3PP/R6K w - - 0 20",
+      "moves": "Rxf8+ Rxf8 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1216). Black just blundered with Rxe6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2, Pin.\n• After Rxf8+, be ready for alternative defenses: Kh7 runs into Qxg7#; Kxf8 runs into Qxg7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/O3zRjE2I/black#38).",
+      "marks": {},
+      "branches": [
+        "Rxf8+ Kh7 Qxg7#",
+        "Rxf8+ Kxf8 Qxg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-014",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#014 Mate in 2 · 3 Lines (1345)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r5k1/2p1R1br/p1qp1pQB/1p2n3/8/8/PPP2PPP/R5K1 w - - 1 27",
+      "moves": "Rxg7+ Rxg7 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1345). Black just blundered with Ne5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Rxg7+, be ready for alternative defenses: Kf8 runs into Rxh7#; Kh8 runs into Rxh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/q3YtTWEp/black#52).",
+      "marks": {},
+      "branches": [
+        "Rxg7+ Kf8 Rxh7#",
+        "Rxg7+ Kh8 Rxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-015",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#015 Mate in 2 · 3 Lines (1187)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/2q2ppp/p3p3/1p1Q4/8/2P2N1P/PP3PP1/4n1K1 w - - 0 29",
+      "moves": "Qa8+ Qb8 Qxb8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1187). Black just blundered with Nxe1. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 2.\n• After Qa8+, be ready for alternative defenses: Qc8 runs into Qxc8#; Qd8 runs into Qxd8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/qmkJ9OHV/black#56).",
+      "marks": {},
+      "branches": [
+        "Qa8+ Qc8 Qxc8#",
+        "Qa8+ Qd8 Qxd8#"
+      ]
+    },
+    {
+      "id": "puz-mv-016",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#016 Mate in 2 · 3 Lines (792)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/6pk/2pBp2p/3PPq2/3P4/8/4Q1PP/1R5K b - - 0 38",
+      "moves": "Qxb1+ Qd1 Qxd1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 792). White just blundered with Qxe2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Hanging Piece, Mate in 2.\n• After Qxb1+, be ready for alternative defenses: Qe1 runs into Qxe1#; Qf1 runs into Qxf1#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/fyVr0ohL#75).",
+      "marks": {},
+      "branches": [
+        "Qxb1+ Qe1 Qxe1#",
+        "Qxb1+ Qf1 Qxf1#"
+      ]
+    },
+    {
+      "id": "puz-mv-017",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#017 Mate in 2 · 3 Lines (884)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "rb2r1k1/ppq2p1p/2p2p2/4n1p1/8/2PP3P/PP1QBPPB/R4RK1 b - - 1 16",
+      "moves": "Nf3+ gxf3 Qxh2#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 884). White just blundered with Bh2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2.\n• After Nf3+, be ready for alternative defenses: Bxf3 runs into Qxh2#; Kh1 runs into Qxh2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Caro-Kann Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf3+ Bxf3 Qxh2#",
+        "Nf3+ Kh1 Qxh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-018",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#018 Mate in 2 · 6 Lines (1432)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/2p3pp/3ppr2/1P3p2/2PP2Pq/4PB2/3Q1PP1/5RK1 b - - 0 22",
+      "moves": "Rh6 g3 Qh2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1432). White just blundered with hxg4. Every single one of the opponent’s 30 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Quiet Move.\n• After Rh6, be ready for alternative defenses: b6 runs into Qh2#; Ba8 runs into Qh2#; Bb7 runs into Qh2#; Bc6 runs into Qh2#.\n• Not every winning move is a check or capture — watch for slow threats of mate or unstoppable double attacks.\n• Source: real Lichess game (lichess.org/UMVCNNws#43).",
+      "marks": {},
+      "branches": [
+        "Rh6 b6 Qh2#",
+        "Rh6 Ba8 Qh2#",
+        "Rh6 Bb7 Qh2#",
+        "Rh6 Bc6 Qh2#",
+        "Rh6 Bd1 Qh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-019",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#019 Mate in 2 · 3 Lines (471)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r3qrk1/pb1n4/1p2p3/2p3p1/2P5/1P1P4/PB1QBPP1/R5K1 w - - 0 23",
+      "moves": "Qxg5+ Qg6 Qxg6#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 471). Black just blundered with fxg5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Qxg5+, be ready for alternative defenses: Kf7 runs into Qg7#; Kh7 runs into Qg7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/UZWymv7u/black#44).",
+      "marks": {},
+      "branches": [
+        "Qxg5+ Kf7 Qg7#",
+        "Qxg5+ Kh7 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-020",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#020 Mate in 2 · 3 Lines (936)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1rk1/1bp2pp1/4pb1p/pn4N1/3PN2P/2P5/PPQ2PP1/1K1R3R w - - 0 16",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 936). Black just blundered with Nxb5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a French Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Kh8 Qh7#",
+        "Nxf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-021",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#021 Mate in 2 · 3 Lines (878)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1bq1rk1/1p2bpp1/2p1p2p/p7/Pn1PN3/3QPN2/1PB2PPP/3R1RK1 w - - 4 16",
+      "moves": "Nf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 878). Black just blundered with Nb4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qh7#; Kh8 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Slav Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qh7#",
+        "Nf6+ Kh8 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-022",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#022 Mate in 2 · 3 Lines (1128)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/1p1q2pp/p4p2/3P4/4nQ2/7P/1P3PP1/6K1 w - - 0 35",
+      "moves": "Qb8+ Qc8 Qxc8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1128). Black just blundered with Nxe4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 2.\n• After Qb8+, be ready for alternative defenses: Qd8 runs into Qxd8#; Qe8 runs into Qxe8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/YKmasUcE/black#68).",
+      "marks": {},
+      "branches": [
+        "Qb8+ Qd8 Qxd8#",
+        "Qb8+ Qe8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-023",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#023 Mate in 2 · 3 Lines (1240)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/1Q4pr/2p2r1p/p3qP2/4p3/3p4/PPP2PR1/2K3R1 w - - 0 33",
+      "moves": "Rxg7+ Rxg7 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1240). Black just blundered with Rxh7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Rxg7+, be ready for alternative defenses: Kf8 runs into Rg8#; Kh8 runs into Rg8#.\n• Source: real Lichess game (lichess.org/L0o6kEP0/black#64).",
+      "marks": {},
+      "branches": [
+        "Rxg7+ Kf8 Rg8#",
+        "Rxg7+ Kh8 Rg8#"
+      ]
+    },
+    {
+      "id": "puz-mv-024",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#024 Mate in 2 · 3 Lines (1263)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2rq1rk1/1p3pp1/p3pn1p/1b6/1P1P2N1/P2Q1P2/2B3PP/2R1R1K1 w - - 2 24",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1263). Black just blundered with Bb5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/DN3pumPj/black#46).",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Kh8 Qh7#",
+        "Nxf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-025",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#025 Mate in 2 · 3 Lines (714)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/2pq3p/1b3pp1/2p1pN2/1P2P3/3P3P/5PP1/Q5K1 w - - 0 30",
+      "moves": "Qa8+ Qc8 Qxc8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 714). Black just blundered with g6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qa8+, be ready for alternative defenses: Qd8 runs into Qxd8#; Qe8 runs into Qxe8#.\n• Source: real Lichess game (lichess.org/PuTNf5bO/black#58).",
+      "marks": {},
+      "branches": [
+        "Qa8+ Qd8 Qxd8#",
+        "Qa8+ Qe8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-026",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#026 Mate in 2 · 3 Lines (1752)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1R5r/P3k3/P3p3/3pP3/3P2p1/2P1q1Pp/8/5K1R w - - 0 39",
+      "moves": "Rb7+ Kf8 a8=Q#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1752). Black just blundered with Kxe7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 2, Promotion, Queen & Rook Endgame.\n• After Rb7+, be ready for alternative defenses: Kd8 runs into a8=Q#; Ke8 runs into a8=Q#.\n• Clear the promotion square, block defender checks, and calculate pawn races carefully.\n• Source: real Lichess game (lichess.org/l5wlDtLe/black#76).",
+      "marks": {},
+      "branches": [
+        "Rb7+ Kd8 a8=Q#",
+        "Rb7+ Ke8 a8=Q#"
+      ]
+    },
+    {
+      "id": "puz-mv-027",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#027 Mate in 2 · 3 Lines (509)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/pq3ppp/3p1b2/2pPp3/4B3/P2P4/2PQ1PPP/6K1 b - - 2 22",
+      "moves": "Qb1+ Qc1 Qxc1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 509). White just blundered with Be4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 2.\n• After Qb1+, be ready for alternative defenses: Qd1 runs into Qxd1#; Qe1 runs into Qxe1#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/Hspzo4y1#43).",
+      "marks": {},
+      "branches": [
+        "Qb1+ Qd1 Qxd1#",
+        "Qb1+ Qe1 Qxe1#"
+      ]
+    },
+    {
+      "id": "puz-mv-028",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#028 Mate in 2 · 3 Lines (919)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r1k1/1p3p2/7p/p4qp1/8/P6P/1P1Q1RP1/1R3K2 b - - 2 28",
+      "moves": "Qxb1+ Qc1 Qxc1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 919). White just blundered with Rf2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Hanging Piece, Mate in 2.\n• After Qxb1+, be ready for alternative defenses: Qd1 runs into Qxd1#; Qe1 runs into Rxe1#.\n• Always scan undefended enemy pieces and loose defenders before committing to a quiet positional move.\n• Source: real Lichess game (lichess.org/QK9O2Wfx#55).",
+      "marks": {},
+      "branches": [
+        "Qxb1+ Qd1 Qxd1#",
+        "Qxb1+ Qe1 Rxe1#"
+      ]
+    },
+    {
+      "id": "puz-mv-029",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#029 Mate in 2 · 3 Lines (875)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/5pkp/1R6/3b4/P2P1n2/3r1PNP/6P1/6K1 w - - 1 34",
+      "moves": "Nf5+ Kh8 Rb8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 875). Black just blundered with Nf4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Nf5+, be ready for alternative defenses: Kf8 runs into Rb8#; Kg8 runs into Rb8#.\n• Source: real Lichess game (lichess.org/IRrmdq2m/black#66).",
+      "marks": {},
+      "branches": [
+        "Nf5+ Kf8 Rb8#",
+        "Nf5+ Kg8 Rb8#"
+      ]
+    },
+    {
+      "id": "puz-mv-030",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#030 Mate in 2 · 3 Lines (978)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/5pkp/4p1p1/3pPPK1/p7/1r6/7r/2R5 w - - 0 36",
+      "moves": "f6+ Kh8 Rc8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 978). Black just blundered with a4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After f6+, be ready for alternative defenses: Kf8 runs into Rc8#; Kg8 runs into Rc8#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/rXyBQTub/black#70).",
+      "marks": {},
+      "branches": [
+        "f6+ Kf8 Rc8#",
+        "f6+ Kg8 Rc8#"
+      ]
+    },
+    {
+      "id": "puz-mv-031",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#031 Mate in 2 · 3 Lines (1274)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4k2r/1bq2ppp/p3p3/3Bn3/1p4n1/1N3N2/PQP2PPP/1R3RK1 b k - 0 20",
+      "moves": "Nxf3+ gxf3 Qxh2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1274). White just blundered with Bxd5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2.\n• After Nxf3+, be ready for alternative defenses: Bxf3 runs into Qxh2#; Kh1 runs into Qxh2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/xiT3uCUC#39).",
+      "marks": {},
+      "branches": [
+        "Nxf3+ Bxf3 Qxh2#",
+        "Nxf3+ Kh1 Qxh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-032",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#032 Mate in 2 · 5 Lines (1498)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/P7/2p5/2P5/2P1Pk1p/7p/6p1/6K1 b - - 0 43",
+      "moves": "Kg3 e5 h2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1498). White just blundered with a7. Every single one of the opponent’s 5 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 2, Pawn Endgame.\n• After Kg3, be ready for alternative defenses: a8=B runs into h2#; a8=N runs into h2#; a8=Q runs into h2#; a8=R runs into h2#.\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/TRKE6TxS#85).",
+      "marks": {},
+      "branches": [
+        "Kg3 a8=B h2#",
+        "Kg3 a8=N h2#",
+        "Kg3 a8=Q h2#",
+        "Kg3 a8=R h2#"
+      ]
+    },
+    {
+      "id": "puz-mv-033",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#033 Mate in 2 · 3 Lines (903)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2r5/ppq2p1k/4p1pP/4p3/8/3R1P2/PPn4Q/1KR5 b - - 0 31",
+      "moves": "Na3+ bxa3 Qxc1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 903). White just blundered with Rxd3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Mate in 2, Queenside Attack.\n• After Na3+, be ready for alternative defenses: Ka1 runs into Qxc1#; Rxa3 runs into Qxc1#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/R5nFbN44#61).",
+      "marks": {},
+      "branches": [
+        "Na3+ Ka1 Qxc1#",
+        "Na3+ Rxa3 Qxc1#"
+      ]
+    },
+    {
+      "id": "puz-mv-034",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#034 Mate in 2 · 3 Lines (932)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4rrk1/ppp1qpp1/7p/6N1/4N1P1/b2Q3P/P4P2/1R4K1 w - - 0 25",
+      "moves": "Nf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 932). Black just blundered with h6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/2D65uUUV/black#48).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Kh8 Qh7#",
+        "Nf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-035",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#035 Mate in 2 · 3 Lines (1642)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3rk2r/1Bq2p2/p3pQ2/Pp2n3/8/1NN1b3/1PP2BP1/R4RK1 b k - 0 30",
+      "moves": "Nf3+ gxf3 Qh2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1642). White just blundered with Qxf6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf3+, be ready for alternative defenses: Bxf3 runs into Qh2#; Qxf3 runs into Qh2#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/9LFCw4Ax#59).",
+      "marks": {},
+      "branches": [
+        "Nf3+ Bxf3 Qh2#",
+        "Nf3+ Qxf3 Qh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-036",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#036 Mate in 2 · 4 Lines (1595)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "rn3rk1/ppp2ppp/8/3P1b2/2B2Bn1/3N2P1/PPPN1P1q/R2QRK2 b - - 8 15",
+      "moves": "Bxd3+ cxd3 Qxf2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1595). White just blundered with Nd2. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Bxd3+, be ready for alternative defenses: Bxd3 runs into Qxf2#; Qe2 runs into Qh1#; Re2 runs into Qh1#.\n• Arises from a Petrovs Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bxd3+ Bxd3 Qxf2#",
+        "Bxd3+ Qe2 Qh1#",
+        "Bxd3+ Re2 Qh1#"
+      ]
+    },
+    {
+      "id": "puz-mv-037",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#037 Mate in 2 · 3 Lines (1893)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r4kb/3n3p/ppb1q1pB/2pN4/P1P2Q2/7P/1P3R2/6K1 w - - 0 29",
+      "moves": "Qxb8+ Nxb8 Rf8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1893). Black just blundered with Nxd7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Master Game, Mate in 2, Opera Mate.\n• After Qxb8+, be ready for alternative defenses: Nf8 runs into Qxf8#; Qe8 runs into Ne7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/7uQ4y3w4/black#56).",
+      "marks": {},
+      "branches": [
+        "Qxb8+ Nf8 Qxf8#",
+        "Qxb8+ Qe8 Ne7#"
+      ]
+    },
+    {
+      "id": "puz-mv-038",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#038 Mate in 2 · 3 Lines (1356)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "rq2k1nr/4ppbp/2Np2p1/6P1/p3P2P/1p2BPNR/PPPQ4/1K1R4 b kq - 0 18",
+      "moves": "bxa2+ Ka1 Qxb2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1356). White just blundered with Nxc6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Discovered Attack, Mate in 2, Queenside Attack.\n• After bxa2+, be ready for alternative defenses: Kc1 runs into Qxb2#; Kxa2 runs into Qxb2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Sicilian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "bxa2+ Kc1 Qxb2#",
+        "bxa2+ Kxa2 Qxb2#"
+      ]
+    },
+    {
+      "id": "puz-mv-039",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#039 Mate in 2 · 3 Lines (772)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4rk1/pbp1qpp1/1p2pn1p/4n3/1P1PN3/P3P3/2Q2PPP/RB3RK1 w - - 0 19",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 772). Black just blundered with Nxe5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Queens Gambit Declined structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Kh8 Qh7#",
+        "Nxf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-040",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#040 Mate in 2 · 3 Lines (971)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r1rbk1/1n3pp1/2b4p/1p2p2P/1P2Nn1q/2PQ2N1/1BB2PP1/R3R1K1 w - - 4 25",
+      "moves": "Nf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 971). Black just blundered with Nf4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/X2nZTKPN/black#48).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Kh8 Qh7#",
+        "Nf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-041",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#041 Mate in 2 · 3 Lines (924)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/pR3pkp/6p1/5PK1/8/8/7r/8 w - - 0 40",
+      "moves": "f6+ Kh8 Rb8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 924). Black just blundered with Rxh2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After f6+, be ready for alternative defenses: Kf8 runs into Rb8#; Kg8 runs into Rb8#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/eSO6GPxH/black#78).",
+      "marks": {},
+      "branches": [
+        "f6+ Kf8 Rb8#",
+        "f6+ Kg8 Rb8#"
+      ]
+    },
+    {
+      "id": "puz-mv-042",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#042 Mate in 2 · 3 Lines (917)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4rk1/pp1bbpp1/4pn1p/4n1N1/1Pq1N2P/P3B3/5PP1/RQ2K2R w KQ - 0 18",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 917). Black just blundered with Qxc4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Bxf6 runs into Qh7#; Kh8 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Sicilian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Bxf6 Qh7#",
+        "Nxf6+ Kh8 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-043",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#043 Mate in 2 · 3 Lines (1445)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/pp2qpp1/2p5/3p2P1/3P3K/2P4P/PP1Q1R2/6r1 b - - 0 30",
+      "moves": "Qe4+ Qf4 Qh7#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1445). White just blundered with fxg5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qe4+, be ready for alternative defenses: Kh5 runs into Qh7#; Rf4 runs into Qh7#.\n• Source: real Lichess game (lichess.org/VRRpBdC9#59).",
+      "marks": {},
+      "branches": [
+        "Qe4+ Kh5 Qh7#",
+        "Qe4+ Rf4 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-044",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#044 Mate in 2 · 3 Lines (1561)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r2q1rk1/ppp2pp1/3b4/7p/2B2n2/1QPP3P/PP1N1P2/R1B1R1K1 b - - 0 15",
+      "moves": "Qg5+ Kf1 Qg2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1561). White just blundered with gxh3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Qg5+, be ready for alternative defenses: Kh1 runs into Qg2#; Kh2 runs into Qg2#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Italian Game structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Qg5+ Kh1 Qg2#",
+        "Qg5+ Kh2 Qg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-045",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#045 Mate in 2 · 6 Lines (1636)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/1R6/6P1/6K1/8/8/6pr/8 w - - 0 65",
+      "moves": "Kf6 g1=Q Rb8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1636). Black just blundered with g2. Every single one of the opponent’s 13 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After Kf6, be ready for alternative defenses: g1=B runs into Rb8#; g1=N runs into Rb8#; g1=R runs into Rb8#; Kf8 runs into Rb8#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/HlJwGkeq/black#128).",
+      "marks": {},
+      "branches": [
+        "Kf6 g1=B Rb8#",
+        "Kf6 g1=N Rb8#",
+        "Kf6 g1=R Rb8#",
+        "Kf6 Kf8 Rb8#",
+        "Kf6 Kh8 Rb8#"
+      ]
+    },
+    {
+      "id": "puz-mv-046",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#046 Mate in 2 · 3 Lines (1391)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/6p1/p4pQ1/1p2bP2/3pN3/3P2P1/1qr1R2P/6K1 w - - 0 33",
+      "moves": "Nxf6+ Kh8 Qe8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1391). Black just blundered with Rxc2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Pin.\n• After Nxf6+, be ready for alternative defenses: Bxf6 runs into Re8#; Kf8 runs into Qe8#.\n• Exploit an absolute or relative pin by piling pressure onto the immobilized piece or attacking behind it.\n• Source: real Lichess game (lichess.org/AmbbAiRy/black#64).",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Bxf6 Re8#",
+        "Nxf6+ Kf8 Qe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-047",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#047 Mate in 2 · 4 Lines (1127)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r1rk1/pb2bppp/1p2n3/4q3/P3N3/3QB3/1PB2PPP/2RR2K1 w - - 8 23",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1127). Black just blundered with Rad8. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#; Qxf6 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/EZ39PFjF/black#44).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Qxh7#",
+        "Nf6+ Qxf6 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-048",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#048 Mate in 2 · 3 Lines (1793)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r5/p3n3/1p1RP3/4k3/7Q/4K3/Pq3r1P/6R1 w - - 7 33",
+      "moves": "Qg3+ Rf4 Qxf4#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1793). Black just blundered with Ke5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qg3+, be ready for alternative defenses: Kf5 runs into Qg5#; Kf6 runs into Qg5#.\n• Source: real Lichess game (lichess.org/4vzrV0RE/black#64).",
+      "marks": {},
+      "branches": [
+        "Qg3+ Kf5 Qg5#",
+        "Qg3+ Kf6 Qg5#"
+      ]
+    },
+    {
+      "id": "puz-mv-049",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#049 Mate in 2 · 3 Lines (1179)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1rk1/pp2bpp1/2p1b2p/4P3/3PNn2/1P1Q3P/P4BP1/1BR2RK1 w - - 5 26",
+      "moves": "Nf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1179). Black just blundered with Nf4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qh7#; Kh8 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/teDm3wIz/black#50).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qh7#",
+        "Nf6+ Kh8 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-050",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#050 Mate in 2 · 4 Lines (907)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5rk1/ppb3pp/2p1pr2/2Pp4/1P1Pn1Bq/P3P2P/R4PQ1/2B2KR1 w - - 3 22",
+      "moves": "Bxe6+ Rxe6 Qxg7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 907). Black just blundered with Raf8. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2.\n• After Bxe6+, be ready for alternative defenses: Kh8 runs into Qxg7#; R6f7 runs into Qxg7#; R8f7 runs into Qxg7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/kxMLDaSm/black#42).",
+      "marks": {},
+      "branches": [
+        "Bxe6+ Kh8 Qxg7#",
+        "Bxe6+ R6f7 Qxg7#",
+        "Bxe6+ R8f7 Qxg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-051",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#051 Mate in 2 · 3 Lines (665)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/3q2r1/6p1/1p4Np/p7/2P3QP/PP4PK/8 w - - 2 50",
+      "moves": "Qb8+ Qc8 Qxc8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 665). Black just blundered with Kg8. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Mate in 2.\n• After Qb8+, be ready for alternative defenses: Qd8 runs into Qxd8#; Qe8 runs into Qxe8#.\n• Source: real Lichess game (lichess.org/xpE90Kep/black#98).",
+      "marks": {},
+      "branches": [
+        "Qb8+ Qd8 Qxd8#",
+        "Qb8+ Qe8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-052",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#052 Mate in 2 · 3 Lines (1278)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r2qk2r/ppp2pp1/2p2n2/7p/3bP1b1/2N3QP/PPP2PP1/R1B1KB1R b KQkq - 0 9",
+      "moves": "Bxc3+ Qxc3 Qd1#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1278). White just blundered with h3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Mate in 2.\n• After Bxc3+, be ready for alternative defenses: Bd2 runs into Qxd2#; bxc3 runs into Qd1#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Russian Game structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bxc3+ Bd2 Qxd2#",
+        "Bxc3+ bxc3 Qd1#"
+      ]
+    },
+    {
+      "id": "puz-mv-053",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#053 Mate in 2 · 6 Lines (1460)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "k7/P7/1K6/1N6/2n5/4p1p1/8/8 w - - 2 60",
+      "moves": "Ka6 e2 Nc7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1460). Black just blundered with Nc4+. Every single one of the opponent’s 9 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Defensive Move, Knight Endgame, Mate in 2.\n• After Ka6, be ready for alternative defenses: g2 runs into Nc7#; Na3 runs into Nc7#; Na5 runs into Nc7#; Nb2 runs into Nc7#.\n• When under fire, look for the exact counter-threat, block, or simplification that kills the opponent’s attack.\n• Source: real Lichess game (lichess.org/fRO3U43N/black#118).",
+      "marks": {},
+      "branches": [
+        "Ka6 g2 Nc7#",
+        "Ka6 Na3 Nc7#",
+        "Ka6 Na5 Nc7#",
+        "Ka6 Nb2 Nc7#",
+        "Ka6 Nb6 Nc7#"
+      ]
+    },
+    {
+      "id": "puz-mv-054",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#054 Mate in 2 · 3 Lines (1725)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3k3r/2p1n1p1/p1Qbbq1p/8/4p3/4B3/PPP2PPP/2KR3R w - - 4 18",
+      "moves": "Rxd6+ cxd6 Bb6#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1725). Black just blundered with Ne7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Sacrifice.\n• After Rxd6+, be ready for alternative defenses: Bd7 runs into Qxd7#; Kc8 runs into Qa8#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Arises from a Italian Game structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Rxd6+ Bd7 Qxd7#",
+        "Rxd6+ Kc8 Qa8#"
+      ]
+    },
+    {
+      "id": "puz-mv-055",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#055 Mate in 2 · 3 Lines (1653)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/5Kpk/p1Q5/1p3P2/8/2p3q1/P7/8 w - - 4 47",
+      "moves": "Qh1+ Qh2 Qxh2#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1653). Black just blundered with Qg3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Mate in 2, Queen Endgame.\n• After Qh1+, be ready for alternative defenses: Qh3 runs into Qxh3#; Qh4 runs into Qxh4#.\n• Beware perpetual check! Centralize your queen, cover checking lanes, and coordinate checks with pawn advances.\n• Source: real Lichess game (lichess.org/08C3ZLOU/black#92).",
+      "marks": {},
+      "branches": [
+        "Qh1+ Qh3 Qxh3#",
+        "Qh1+ Qh4 Qxh4#"
+      ]
+    },
+    {
+      "id": "puz-mv-056",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#056 Mate in 2 · 3 Lines (1098)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r7/1p2b1k1/3p1p1p/2pP1PpB/2P4P/1PQ1PRR1/5KP1/r7 b - - 2 32",
+      "moves": "R8a2+ Qd2 Rxd2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1098). White just blundered with Qc3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After R8a2+, be ready for alternative defenses: Qb2 runs into Rxb2#; Qc2 runs into Rxc2#.\n• Source: real Lichess game (lichess.org/e8l9cFRg#63).",
+      "marks": {},
+      "branches": [
+        "R8a2+ Qb2 Rxb2#",
+        "R8a2+ Qc2 Rxc2#"
+      ]
+    },
+    {
+      "id": "puz-mv-057",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#057 Mate in 2 · 3 Lines (1764)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4r3/4qpk1/p2p1n1p/1ppP2P1/2P1r3/6QP/1P1Bb1K1/4R1N1 w - - 0 30",
+      "moves": "gxh6+ Kh8 Qg7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1764). Black just blundered with Bxe2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Check, Double Check, Mate in 2.\n• After gxh6+, be ready for alternative defenses: Kf8 runs into Qg7#; Kh7 runs into Qg7#.\n• Use the revealed check to win material or deliver mate with the moving piece on a free turn.\n• Source: real Lichess game (lichess.org/WPkO7UvH/black#58).",
+      "marks": {},
+      "branches": [
+        "gxh6+ Kf8 Qg7#",
+        "gxh6+ Kh7 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-058",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#058 Mate in 2 · 3 Lines (1756)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/pp3r1p/2p1Q3/7q/3Pp2p/P1P3P1/1P4K1/3R3R b - - 0 29",
+      "moves": "Qf3+ Kh3 Qxg3#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1756). White just blundered with fxg3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qf3+, be ready for alternative defenses: Kg1 runs into Qxg3#; Kh2 runs into Qxg3#.\n• Source: real Lichess game (lichess.org/TIPSGDF8#57).",
+      "marks": {},
+      "branches": [
+        "Qf3+ Kg1 Qxg3#",
+        "Qf3+ Kh2 Qxg3#"
+      ]
+    },
+    {
+      "id": "puz-mv-059",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#059 Mate in 2 · 6 Lines (1915)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/1P6/8/7p/3P4/3k1p1P/4p3/4K3 b - - 1 49",
+      "moves": "Ke3 h4 f2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1915). White just blundered with Ke1. Every single one of the opponent’s 6 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 2, Pawn Endgame.\n• After Ke3, be ready for alternative defenses: b8=B runs into f2#; b8=N runs into f2#; b8=Q runs into f2#; b8=R runs into f2#.\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/C4mOV5Og#97).",
+      "marks": {},
+      "branches": [
+        "Ke3 b8=B f2#",
+        "Ke3 b8=N f2#",
+        "Ke3 b8=Q f2#",
+        "Ke3 b8=R f2#",
+        "Ke3 d5 f2#"
+      ]
+    },
+    {
+      "id": "puz-mv-060",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#060 Mate in 2 · 6 Lines (1569)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r7/8/8/5p1p/p5kP/R5P1/5KP1/8 w - - 0 55",
+      "moves": "Rf3 a3 Rf4#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1569). Black just blundered with f5. Every single one of the opponent’s 12 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After Rf3, be ready for alternative defenses: f4 runs into Rxf4#; Ra5 runs into Rf4#; Ra6 runs into Rf4#; Ra7 runs into Rf4#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/1cyq4NCu/black#108).",
+      "marks": {},
+      "branches": [
+        "Rf3 f4 Rxf4#",
+        "Rf3 Ra5 Rf4#",
+        "Rf3 Ra6 Rf4#",
+        "Rf3 Ra7 Rf4#",
+        "Rf3 Rb8 Rf4#"
+      ]
+    },
+    {
+      "id": "puz-mv-061",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#061 Mate in 2 · 3 Lines (1861)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/6pk/1p3p1p/1P3N2/2P2P2/5NPP/3q1nQK/4n3 b - - 16 48",
+      "moves": "Ng4+ hxg4 Qxg2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1861). White just blundered with Nf3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Mate in 2.\n• After Ng4+, be ready for alternative defenses: Kg1 runs into Qxg2#; Kh1 runs into Qxg2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/niOMYecY#95).",
+      "marks": {},
+      "branches": [
+        "Ng4+ Kg1 Qxg2#",
+        "Ng4+ Kh1 Qxg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-062",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#062 Mate in 2 · 6 Lines (1938)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/5pk1/4p1p1/p5K1/1b3P1P/8/R7/8 b - - 2 50",
+      "moves": "f5 h5 Be7#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1938). White just blundered with Kg5. Every single one of the opponent’s 12 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Quiet Move.\n• After f5, be ready for alternative defenses: Ra1 runs into Be7#; Ra3 runs into Be7#; Ra4 runs into Be7#; Rb2 runs into Be7#.\n• Not every winning move is a check or capture — watch for slow threats of mate or unstoppable double attacks.\n• Source: real Lichess game (lichess.org/PF8RMWkQ#99).",
+      "marks": {},
+      "branches": [
+        "f5 Ra1 Be7#",
+        "f5 Ra3 Be7#",
+        "f5 Ra4 Be7#",
+        "f5 Rb2 Be7#",
+        "f5 Rc2 Be7#"
+      ]
+    },
+    {
+      "id": "puz-mv-063",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#063 Mate in 2 · 6 Lines (1827)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/1R6/6p1/5p2/5P1k/4P3/1p2KP2/1r6 w - - 0 42",
+      "moves": "Kf3 g5 Rh7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1827). Black just blundered with Kxh4. Every single one of the opponent’s 10 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After Kf3, be ready for alternative defenses: Kh3 runs into Rh7#; Kh5 runs into Rh7#; Ra1 runs into Rh7#; Rc1 runs into Rh7#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/v8lEmlBG/black#82).",
+      "marks": {},
+      "branches": [
+        "Kf3 Kh3 Rh7#",
+        "Kf3 Kh5 Rh7#",
+        "Kf3 Ra1 Rh7#",
+        "Kf3 Rc1 Rh7#",
+        "Kf3 Rd1 Rh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-064",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#064 Mate in 2 · 3 Lines (959)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1rk1/4bppp/p3pn2/1p6/3PNn2/3B3Q/PP3PPP/R4RK1 w - - 0 17",
+      "moves": "Nxf6+ Kh8 Qxh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 959). Black just blundered with Nxf4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; gxf6 runs into Qxh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Queens Gambit Declined structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Bxf6 Qxh7#",
+        "Nxf6+ gxf6 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-065",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#065 Mate in 2 · 6 Lines (1337)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/8/8/7p/p1b4k/P6P/2p3P1/2B3K1 w - - 8 47",
+      "moves": "Kh2 Bf1 g3#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1337). Black just blundered with Kh4. Every single one of the opponent’s 11 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Bishop Endgame, Mate in 2.\n• After Kh2, be ready for alternative defenses: Ba2 runs into g3#; Ba6 runs into g3#; Bb3 runs into g3#; Bb5 runs into g3#.\n• Watch square-color dominance, outside passed pawns, and whether your king can invade around the enemy pawn chain.\n• Source: real Lichess game (lichess.org/wqBVso2E/black#92).",
+      "marks": {},
+      "branches": [
+        "Kh2 Ba2 g3#",
+        "Kh2 Ba6 g3#",
+        "Kh2 Bb3 g3#",
+        "Kh2 Bb5 g3#",
+        "Kh2 Bd3 g3#"
+      ]
+    },
+    {
+      "id": "puz-mv-066",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#066 Mate in 2 · 3 Lines (1845)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3kr3/ppR3p1/5pQ1/3p3p/1q1PnB1P/6P1/PP6/6K1 w - - 4 30",
+      "moves": "Rc8+ Kxc8 Qxe8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1845). Black just blundered with Qb4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Deflection, Mate in 2.\n• After Rc8+, be ready for alternative defenses: Kd7 runs into Qxe8#; Ke7 runs into Qxe8#.\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/HKGACS7s/black#58).",
+      "marks": {},
+      "branches": [
+        "Rc8+ Kd7 Qxe8#",
+        "Rc8+ Ke7 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-067",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#067 Mate in 2 · 4 Lines (1826)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3k4/3P4/P2KP3/1PPr4/2P5/8/5p2/8 w - - 0 74",
+      "moves": "cxd5 f1=Q e7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1826). Black just blundered with Rxd5+. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 2.\n• After cxd5, be ready for alternative defenses: f1=B runs into e7#; f1=N runs into e7#; f1=R runs into e7#.\n• Source: real Lichess game (lichess.org/hL5ZURQa/black#146).",
+      "marks": {},
+      "branches": [
+        "cxd5 f1=B e7#",
+        "cxd5 f1=N e7#",
+        "cxd5 f1=R e7#"
+      ]
+    },
+    {
+      "id": "puz-mv-068",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#068 Mate in 2 · 4 Lines (1895)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2k3r1/ppp2p2/2p2pqp/4P1r1/5Q2/3B4/PPP2PR1/R6K b - - 0 22",
+      "moves": "Rh5+ Rh2 Qg2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1895). White just blundered with Rxg2. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Master Game, Mate in 2.\n• After Rh5+, be ready for alternative defenses: Kg1 runs into Qxg2#; Qh2 runs into Qxg2#; Qh4 runs into Qxg2#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/jwfCHSXN#43).",
+      "marks": {},
+      "branches": [
+        "Rh5+ Kg1 Qxg2#",
+        "Rh5+ Qh2 Qxg2#",
+        "Rh5+ Qh4 Qxg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-069",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#069 Mate in 2 · 3 Lines (1653)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "rn3rk1/ppp1nppp/4p3/4N3/2PPNq2/5b2/PPQ5/1K2R2R w - - 4 17",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1653). Black just blundered with Bf3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Kh8 runs into Qxh7#; Qxf6 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Scandinavian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Kh8 Qxh7#",
+        "Nf6+ Qxf6 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-070",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#070 Mate in 2 · 5 Lines (1854)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3k4/3P4/2P1K3/5p2/7p/7P/6p1/8 w - - 0 50",
+      "moves": "Kd6 f4 c7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1854). Black just blundered with g2. Every single one of the opponent’s 5 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 2, Pawn Endgame.\n• After Kd6, be ready for alternative defenses: g1=B runs into c7#; g1=N runs into c7#; g1=Q runs into c7#; g1=R runs into c7#.\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/EXWexVpF/black#98).",
+      "marks": {},
+      "branches": [
+        "Kd6 g1=B c7#",
+        "Kd6 g1=N c7#",
+        "Kd6 g1=Q c7#",
+        "Kd6 g1=R c7#"
+      ]
+    },
+    {
+      "id": "puz-mv-071",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#071 Mate in 2 · 3 Lines (1030)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r1b2rk1/pp3pp1/3b3p/3Bn3/P4q2/2P4P/1P2NPP1/RN1Q1RK1 b - - 2 17",
+      "moves": "Nf3+ gxf3 Qh2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1030). White just blundered with Ne2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2, Sacrifice.\n• After Nf3+, be ready for alternative defenses: Bxf3 runs into Qh2#; Kh1 runs into Qh2#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Philidor Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf3+ Bxf3 Qh2#",
+        "Nf3+ Kh1 Qh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-072",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#072 Mate in 2 · 6 Lines (1417)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r1r1k1/5p1p/p2Q2pB/4p3/P7/1q6/5PPP/5bK1 w - - 0 29",
+      "moves": "Qf6 e4 Qg7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1417). Black just blundered with Bxf1. Every single one of the opponent’s 43 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qf6, be ready for alternative defenses: a5 runs into Qg7#; Bb5 runs into Qg7#; Bc4 runs into Qg7#; Bd3 runs into Qg7#.\n• Source: real Lichess game (lichess.org/Exf8ZCLa/black#56).",
+      "marks": {},
+      "branches": [
+        "Qf6 a5 Qg7#",
+        "Qf6 Bb5 Qg7#",
+        "Qf6 Bc4 Qg7#",
+        "Qf6 Bd3 Qg7#",
+        "Qf6 Be2 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-073",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#073 Mate in 2 · 3 Lines (680)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r6k/2q3pp/8/2p5/R1np4/7P/2PB1PP1/6K1 w - - 0 33",
+      "moves": "Rxa8+ Qb8 Rxb8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 680). Black just blundered with Nxc4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Hanging Piece, Mate in 2.\n• After Rxa8+, be ready for alternative defenses: Qc8 runs into Rxc8#; Qd8 runs into Rxd8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/jxZhmGhg/black#64).",
+      "marks": {},
+      "branches": [
+        "Rxa8+ Qc8 Rxc8#",
+        "Rxa8+ Qd8 Rxd8#"
+      ]
+    },
+    {
+      "id": "puz-mv-074",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#074 Mate in 2 · 4 Lines (1150)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1rk1/pb1n2p1/1p6/3ppp2/3P2Q1/7N/PP4BP/1K1R2R1 w - - 0 23",
+      "moves": "Bxd5+ Bxd5 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1150). Black just blundered with f5. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Bxd5+, be ready for alternative defenses: Kh7 runs into Qxg7#; Kh8 runs into Qxg7#; Rf7 runs into Qxg7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/lMC6qPtH/black#44).",
+      "marks": {},
+      "branches": [
+        "Bxd5+ Kh7 Qxg7#",
+        "Bxd5+ Kh8 Qxg7#",
+        "Bxd5+ Rf7 Qxg7#"
+      ]
+    },
+    {
+      "id": "puz-mv-075",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#075 Mate in 2 · 3 Lines (1185)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1b2rk1/pppp1pp1/5q1p/2bPpN2/4Q3/2NB4/PPPn1PPP/R5K1 w - - 2 15",
+      "moves": "Ne7+ Bxe7 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1185). Black just blundered with Nd2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Ne7+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxe7 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Nimzowitsch Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Ne7+ Kh8 Qh7#",
+        "Ne7+ Qxe7 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-076",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#076 Mate in 2 · 3 Lines (1197)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/4kp2/2KN3R/2P5/1r5P/8/7r/8 w - - 7 44",
+      "moves": "Nf5+ Kf8 Rh8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1197). Black just blundered with Rh2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Nf5+, be ready for alternative defenses: Kd8 runs into Rh8#; Ke8 runs into Rh8#.\n• Source: real Lichess game (lichess.org/WfyWGGNG/black#86).",
+      "marks": {},
+      "branches": [
+        "Nf5+ Kd8 Rh8#",
+        "Nf5+ Ke8 Rh8#"
+      ]
+    },
+    {
+      "id": "puz-mv-077",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#077 Mate in 2 · 3 Lines (829)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1rb3k1/p2q2bp/2p4r/2P1p1p1/3pPp2/1P1P1P2/PB1NN1KP/1R2QR2 b - - 0 22",
+      "moves": "Qh3+ Kg1 Qxh2#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 829). White just blundered with Kxg2. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qh3+, be ready for alternative defenses: Kf2 runs into Qxh2#; Kh1 runs into Qxh2#.\n• Source: real Lichess game (lichess.org/yArItGfX#43).",
+      "marks": {},
+      "branches": [
+        "Qh3+ Kf2 Qxh2#",
+        "Qh3+ Kh1 Qxh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-078",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#078 Mate in 2 · 3 Lines (449)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/3q1ppp/4p3/8/3P4/6P1/P3PP1P/1R4K1 w - - 0 28",
+      "moves": "Rb8+ Qc8 Rxc8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 449). Black just blundered with Qxd7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 2, Queen & Rook Endgame.\n• After Rb8+, be ready for alternative defenses: Qd8 runs into Rxd8#; Qe8 runs into Rxe8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/MDXPrWFj/black#54).",
+      "marks": {},
+      "branches": [
+        "Rb8+ Qd8 Rxd8#",
+        "Rb8+ Qe8 Rxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-079",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#079 Mate in 2 · 3 Lines (1132)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3r4/2P3p1/1Q3bbk/8/8/2P4P/1P6/K5R1 b - - 0 41",
+      "moves": "Ra8+ Qa5 Rxa5#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1132). White just blundered with c7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Pillsbury's Mate.\n• After Ra8+, be ready for alternative defenses: Qa6 runs into Rxa6#; Qa7 runs into Rxa7#.\n• Trap the cornered king behind its f- or g-pawn, deliver check with the rook on the g-file, and rely on your bishop cutting off the h-file/diagonal.\n• Source: real Lichess game (lichess.org/eODtfKSr#81).",
+      "marks": {},
+      "branches": [
+        "Ra8+ Qa6 Rxa6#",
+        "Ra8+ Qa7 Rxa7#"
+      ]
+    },
+    {
+      "id": "puz-mv-080",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#080 Mate in 2 · 4 Lines (1932)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2k2b2/1pp2p1p/p7/4QPpq/2b2p2/8/PPP1BKPP/R1Br3R b - - 5 18",
+      "moves": "Bc5+ Qxc5 Qxe2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1932). White just blundered with Kf2. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 2.\n• After Bc5+, be ready for alternative defenses: Be3 runs into Qxe2#; Qd4 runs into Qxe2#; Qe3 runs into Qxe2#.\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Arises from a Kings Gambit Accepted structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bc5+ Be3 Qxe2#",
+        "Bc5+ Qd4 Qxe2#",
+        "Bc5+ Qe3 Qxe2#"
+      ]
+    },
+    {
+      "id": "puz-mv-081",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#081 Mate in 2 · 3 Lines (1859)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3r3k/R5Rp/2p5/4n3/1B2P2P/1PP5/2r3P1/6K1 b - - 2 27",
+      "moves": "Nf3+ Kf1 Rd1#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1859). White just blundered with Rgg7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Nf3+, be ready for alternative defenses: gxf3 runs into Rd1#; Kh1 runs into Rd1#.\n• Source: real Lichess game (lichess.org/hSzp703L#53).",
+      "marks": {},
+      "branches": [
+        "Nf3+ gxf3 Rd1#",
+        "Nf3+ Kh1 Rd1#"
+      ]
+    },
+    {
+      "id": "puz-mv-082",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#082 Mate in 2 · 6 Lines (1346)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/p3B3/2b2bPQ/q1P5/8/P2rp3/8/5R1K w - - 0 40",
+      "moves": "Kg1 e2 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1346). Black just blundered with e3+. Every single one of the opponent’s 45 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Defensive Move, Mate in 2.\n• After Kg1, be ready for alternative defenses: a6 runs into Qf8#; Ba1 runs into Qf8#; Ba4 runs into Qf8#; Ba8 runs into Qf8#.\n• When under fire, look for the exact counter-threat, block, or simplification that kills the opponent’s attack.\n• Source: real Lichess game (lichess.org/l3PLeY67/black#78).",
+      "marks": {},
+      "branches": [
+        "Kg1 a6 Qf8#",
+        "Kg1 Ba1 Qf8#",
+        "Kg1 Ba4 Qf8#",
+        "Kg1 Ba8 Qf8#",
+        "Kg1 Bb2 Qf8#"
+      ]
+    },
+    {
+      "id": "puz-mv-083",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#083 Mate in 2 · 3 Lines (2209)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5k2/BR6/6r1/p3r3/8/1P1n2PK/P4p2/5R2 b - - 11 42",
+      "moves": "Nf4+ gxf4 Rh5#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2209). White just blundered with Kh3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Mate in 2, Sacrifice.\n• After Nf4+, be ready for alternative defenses: Kh2 runs into Rh6#; Kh4 runs into Rh5#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/9Yr7eO0i#83).",
+      "marks": {},
+      "branches": [
+        "Nf4+ Kh2 Rh6#",
+        "Nf4+ Kh4 Rh5#"
+      ]
+    },
+    {
+      "id": "puz-mv-084",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#084 Mate in 2 · 3 Lines (1172)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4k2/p1n4R/1p2p1p1/2ppPpP1/5P2/3PPK2/Pq4P1/7R w - - 2 29",
+      "moves": "Rh8+ Ke7 R1h7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1172). Black just blundered with Kf8. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Rh8+, be ready for alternative defenses: Kf7 runs into R1h7#; Kg7 runs into R1h7#.\n• Source: real Lichess game (lichess.org/U3HnIQ0j/black#56).",
+      "marks": {},
+      "branches": [
+        "Rh8+ Kf7 R1h7#",
+        "Rh8+ Kg7 R1h7#"
+      ]
+    },
+    {
+      "id": "puz-mv-085",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#085 Mate in 2 · 3 Lines (1555)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1br1r1k1/p1qb1ppp/5n2/1p1N4/1P1P3n/3QPN1P/3BBPP1/2R2RK1 b - - 0 20",
+      "moves": "Nxf3+ gxf3 Qh2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1555). White just blundered with Nxd5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Nxf3+, be ready for alternative defenses: Bxf3 runs into Qh2#; Kh1 runs into Qh2#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/YTCpW3ry#39).",
+      "marks": {},
+      "branches": [
+        "Nxf3+ Bxf3 Qh2#",
+        "Nxf3+ Kh1 Qh2#"
+      ]
+    },
+    {
+      "id": "puz-mv-086",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#086 Mate in 2 · 3 Lines (1599)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/6pk/8/5KP1/p1R5/8/8/r7 w - - 2 43",
+      "moves": "g6+ Kh8 Rc8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1599). Black just blundered with Ra1. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After g6+, be ready for alternative defenses: Kg8 runs into Rc8#; Kh6 runs into Rh4#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/TseM4rEy/black#84).",
+      "marks": {},
+      "branches": [
+        "g6+ Kg8 Rc8#",
+        "g6+ Kh6 Rh4#"
+      ]
+    },
+    {
+      "id": "puz-mv-087",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#087 Mate in 2 · 4 Lines (1020)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r1rk1/ppp1qppp/8/4p3/1PP1N1bb/P2Q1N2/2B3PP/R4K2 w - - 0 19",
+      "moves": "Nf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1020). Black just blundered with dxe5. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#; Qxf6 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Arises from a Danish Gambit structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Bxf6 Qxh7#",
+        "Nf6+ Kh8 Qxh7#",
+        "Nf6+ Qxf6 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-088",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#088 Mate in 2 · 3 Lines (1302)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1rk1/p1p1bppp/1p2pn2/6N1/3P2N1/3Q2P1/PP2PP1P/R4bK1 w - - 0 15",
+      "moves": "Nxf6+ gxf6 Qxh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1302). Black just blundered with Bxf1. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Bxf6 runs into Qxh7#; Kh8 runs into Qxh7#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Queens Pawn Game structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Bxf6 Qxh7#",
+        "Nxf6+ Kh8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-089",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#089 Mate in 2 · 3 Lines (1620)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1k6/1p2NR2/p7/6rp/3p4/b2b1K1P/8/4R3 w - - 0 36",
+      "moves": "Nc6+ bxc6 Re8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1620). Black just blundered with Bxa3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Master Game, Mate in 2, Sacrifice.\n• After Nc6+, be ready for alternative defenses: Ka8 runs into Re8#; Kc8 runs into Re8#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/HjANCbc9/black#70).",
+      "marks": {},
+      "branches": [
+        "Nc6+ Ka8 Re8#",
+        "Nc6+ Kc8 Re8#"
+      ]
+    },
+    {
+      "id": "puz-mv-090",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#090 Mate in 2 · 3 Lines (1041)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3rk2r/p1QNnppp/2p5/4pq2/8/8/PP3PPP/3R2K1 w k - 2 21",
+      "moves": "Nf6+ gxf6 Qxd8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1041). Black just blundered with Qf5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Nf6+, be ready for alternative defenses: Kf8 runs into Qxd8#; Qxf6 runs into Qxd8#.\n• Source: real Lichess game (lichess.org/I1k4HWrO/black#40).",
+      "marks": {},
+      "branches": [
+        "Nf6+ Kf8 Qxd8#",
+        "Nf6+ Qxf6 Qxd8#"
+      ]
+    },
+    {
+      "id": "puz-mv-091",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#091 Mate in 2 · 4 Lines (1681)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5q1k/6pp/4QB2/p7/R3P3/5P2/3r2PP/6K1 b - - 0 29",
+      "moves": "Qc5+ Bd4 Qc1#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1681). White just blundered with Bxf6. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qc5+, be ready for alternative defenses: Kf1 runs into Qf2#; Kh1 runs into Qc1#; Rd4 runs into Qc1#.\n• Source: real Lichess game (lichess.org/US93WcyO#57).",
+      "marks": {},
+      "branches": [
+        "Qc5+ Kf1 Qf2#",
+        "Qc5+ Kh1 Qc1#",
+        "Qc5+ Rd4 Qc1#"
+      ]
+    },
+    {
+      "id": "puz-mv-092",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#092 Mate in 2 · 3 Lines (1249)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/2pq1p1p/5K2/p5B1/4Q3/2P2P2/P5r1/8 w - - 6 38",
+      "moves": "Qa8+ Qc8 Qxc8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1249). Black just blundered with Qd7. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2.\n• After Qa8+, be ready for alternative defenses: Qd8+ runs into Qxd8#; Qe8 runs into Qxe8#.\n• Source: real Lichess game (lichess.org/NJxQjTlV/black#74).",
+      "marks": {},
+      "branches": [
+        "Qa8+ Qd8+ Qxd8#",
+        "Qa8+ Qe8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-mv-093",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#093 Mate in 2 · 3 Lines (1386)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/5p2/8/2Q3pk/PP4qp/6P1/5PKP/8 b - - 3 48",
+      "moves": "h3+ Kf1 Qd1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1386). White just blundered with Qc5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Queen Endgame.\n• After h3+, be ready for alternative defenses: Kg1 runs into Qd1#; Kh1 runs into Qd1#.\n• Beware perpetual check! Centralize your queen, cover checking lanes, and coordinate checks with pawn advances.\n• Source: real Lichess game (lichess.org/nHIZqqzx#95).",
+      "marks": {},
+      "branches": [
+        "h3+ Kg1 Qd1#",
+        "h3+ Kh1 Qd1#"
+      ]
+    },
+    {
+      "id": "puz-mv-094",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#094 Mate in 2 · 3 Lines (1162)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2rq1rk1/p4pp1/1p1bpn1p/6N1/3PN2P/P2QnP2/1P3P2/R3K2R w KQ - 0 18",
+      "moves": "Nxf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1162). Black just blundered with Nxe3. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2.\n• After Nxf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Caro-Kann Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nxf6+ Kh8 Qh7#",
+        "Nxf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-095",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#095 Mate in 2 · 3 Lines (1565)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r2r2/1p2bp2/p5pk/4qnNP/6Q1/PP2P2P/2P2P2/R3R1K1 w - - 0 27",
+      "moves": "Nxf7+ Rxf7 Qxg6#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1565). Black just blundered with Qxe5. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Mate in 2.\n• After Nxf7+, be ready for alternative defenses: Kg7 runs into Qxg6#; Kh7 runs into Qxg6#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/68c3fpbK/black#52).",
+      "marks": {},
+      "branches": [
+        "Nxf7+ Kg7 Qxg6#",
+        "Nxf7+ Kh7 Qxg6#"
+      ]
+    },
+    {
+      "id": "puz-mv-096",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#096 Mate in 2 · 3 Lines (1093)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r1rk1/ppp1qpp1/1nn1b2p/2b1p3/4N3/2PQ1N1P/PPB2PP1/R1B2RK1 w - - 8 15",
+      "moves": "Nf6+ gxf6 Qh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1093). Black just blundered with Rad8. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Kingside Attack, Mate in 2, Sacrifice.\n• After Nf6+, be ready for alternative defenses: Kh8 runs into Qh7#; Qxf6 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Arises from a Italian Game structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Nf6+ Kh8 Qh7#",
+        "Nf6+ Qxf6 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-097",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#097 Mate in 2 · 3 Lines (1691)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1bq1r1k/1p3ppB/p1n1p3/4P1b1/3N4/2NQ4/PPP3P1/1K5R w - - 3 20",
+      "moves": "Bg8+ Bh4 Qh7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1691). Black just blundered with Nc6. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Discovered Attack, Discovered Check, Kingside Attack.\n• After Bg8+, be ready for alternative defenses: Bh6 runs into Qh7#; Kxg8 runs into Qh7#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/7wpFWzVI/black#38).",
+      "marks": {},
+      "branches": [
+        "Bg8+ Bh6 Qh7#",
+        "Bg8+ Kxg8 Qh7#"
+      ]
+    },
+    {
+      "id": "puz-mv-098",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#098 Mate in 2 · 6 Lines (1262)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/8/4q3/8/8/4PkP1/p4P2/R2R2K1 b - - 7 58",
+      "moves": "Qh3 e4 Qg2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1262). White just blundered with Red1. Every single one of the opponent’s 16 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Queen & Rook Endgame.\n• After Qh3, be ready for alternative defenses: g4 runs into Qg2#; Rab1 runs into Qg2#; Rac1 runs into Qg2#; Rd2 runs into Qg2#.\n• Combine heavy pieces on open files against the king and guard against sudden back-rank or perpetual checks.\n• Source: real Lichess game (lichess.org/b1rGjVBD#115).",
+      "marks": {},
+      "branches": [
+        "Qh3 g4 Qg2#",
+        "Qh3 Rab1 Qg2#",
+        "Qh3 Rac1 Qg2#",
+        "Qh3 Rd2 Qg2#",
+        "Qh3 Rd3 Qg2#"
+      ]
+    },
+    {
+      "id": "puz-mv-099",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#099 Mate in 2 · 4 Lines (2046)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1r3rk1/p4p1p/5BpQ/1q1pP3/8/4N3/Pn1R1PPP/1K5R b - - 1 25",
+      "moves": "Nd1+ Ka1 Qb1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2046). White just blundered with Qh6. Every single one of the opponent’s 4 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Discovered Check, Master Game, Mate in 2.\n• After Nd1+, be ready for alternative defenses: Kc1 runs into Qb1#; Kc2 runs into Qb1#; Rb2 runs into Qxb2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/4aNKU4Oe#49).",
+      "marks": {},
+      "branches": [
+        "Nd1+ Kc1 Qb1#",
+        "Nd1+ Kc2 Qb1#",
+        "Nd1+ Rb2 Qxb2#"
+      ]
+    },
+    {
+      "id": "puz-mv-100",
+      "name": "Multi-Variation Forced Mates",
+      "vari": "#100 Mate in 2 · 3 Lines (1225)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r2r1/2p2R2/3p4/1p6/p5k1/P1P5/1P3K2/4R3 w - - 2 43",
+      "moves": "Rg1+ Kh5 Rh7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1225). Black just blundered with Kg4. Every single one of the opponent’s 3 legal replies leads to forced checkmate on move 2 once you find the key move.\n\nWhat to keep in mind:\n• Key motifs: Mate in 2, Rook Endgame.\n• After Rg1+, be ready for alternative defenses: Kh3 runs into Rh7#; Kh4 runs into Rh7#.\n• Prioritize rook activity behind passed pawns, cutting off the enemy king, and checking from the side or rear.\n• Source: real Lichess game (lichess.org/8b3WNViP/black#84).",
+      "marks": {},
+      "branches": [
+        "Rg1+ Kh3 Rh7#",
+        "Rg1+ Kh4 Rh7#"
+      ]
+    }
+  ]
+}

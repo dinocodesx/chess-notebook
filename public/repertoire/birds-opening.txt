@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "bir-1",
+      "name": "Bird's Opening",
+      "vari": "From’s Gambit: Main Line (4.Nf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 d4 g4 Ng5 f5 e4 h6 e5 Be7 Nh3 gxh3 Qh5+ Kf8",
+      "notes": "Approach:\nAgainst From's Gambit (1.f4 e5), take the pawn cleanly and switch straight into survival-and-consolidation mode: neutralize Black's violent kingside threats first, protect the f2–e1–h4 diagonal with Nf3, and then stake your claim to the center with d4 to convert a healthy extra pawn.\n\nWhat to keep in mind:\n• CRITICAL CHECKMATE TRAP: after 1.f4 e5 2.fxe5 d6 3.exd6 Bxd6, NEVER play 4.Nc3??—Black delivers instant mate via 4...Qh4+! 5.g3 Qxg3+! 6.hxg3 Bxg3#. Always play 4.Nf3! to block the h4-check completely.\n• Against the violent 4...g5, the calmest, safest refutation is 5.g3! g4 6.Nh4 Be7 7.Ng2 h5 8.d4—shutting down every mating idea while staying a clean pawn ahead.\n• If you prefer sharper active counterplay against 4...g5, strike with 5.d4 g4 6.Ng5! (ready to throw e4/e5 and Qh5+ against ...f5/...h6).\n• When Black develops calmly with 4...Nf6 instead of ...g5, take over the center immediately with 5.d4 O-O 6.Bg5 h6 7.Bxf6 Qxf6 8.Nc3, maintaining active play and your extra pawn.",
+      "marks": {},
+      "branches": [
+        "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 g3 g4 Nh4 Be7 Ng2 h5 d4",
+        "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nf6 d4 O-O Bg5 h6 Bxf6 Qxf6 Nc3"
+      ]
+    },
+    {
+      "id": "bir-2",
+      "name": "Bird's Opening",
+      "vari": "From’s Gambit: King’s Gambit Transposition (2.e4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 e5 e4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3 Qf6 e5 Qxe5 d3 Bh6 Nc3",
+      "notes": "Approach:\nDon't feel forced to memorize razor-sharp From's Gambit checkmate traps! Meeting 1...e5 with 2.e4! flips the tables completely by transposing straight into a King's Gambit—taking most From's Gambit specialists instantly out of their prep and handing you rapid kingside development.\n\nWhat to keep in mind:\n• Against the accepted line (2...exf4 3.Nf3 g5 4.Bc4 g4), launch the sharp Muzio-like initiative with 5.O-O gxf3 6.Qxf3, turning fast piece development and the open f-file into serious pressure against f7.\n• If Black declines with the Falkbeer Countergambit (2...d5), capture 3.exd5! exf4 (or ...e4) and develop briskly with Nf3, Bb5+, and Qe2+ keeping active control.\n• Against the passive 2...exf4 3.Nf3 d6, take a strong central grip with 4.d4 g5 5.h4 g4 6.Ng1—undermining Black's kingside pawn chain while smoothly preparing Nc3 and Nge2.\n• Stay focused on quick development and king safety: even in wild King's Gambit positions, castling fast and aiming at f7 beats grabbing minor pawns.",
+      "marks": {},
+      "branches": [
+        "f4 e5 e4 d5 exd5 exf4 Nf3 Nf6 Bb5+ Bd7 Qe2+ Be7 Nc3 O-O",
+        "f4 e5 e4 exf4 Nf3 d6 d4 g5 h4 g4 Ng1 Bh6 Nc3 Nc6 Nge2"
+      ]
+    },
+    {
+      "id": "bir-3",
+      "name": "Bird's Opening",
+      "vari": "Dutch Variation: Classical Fianchetto (1...d5 2.Nf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 d5 Nf3 Nf6 e3 g6 b3 Bg7 Bb2 O-O Be2 c5 O-O Nc6 Ne5 Qc7 Nxc6 Qxc6 d3 b6",
+      "notes": "Approach:\nThis is the signature positional Bird's Opening setup: pair f4 with a queenside fianchetto (b3 and Bb2) to aim a devastating laser straight at e5 and g7. Anchor a knight on the e5-outpost supported by f4, then build smooth kingside pressure with Be2/Bf3 or Qe1–h4.\n\nWhat to keep in mind:\n• If Black brings the light-squared bishop out early with 3...Bg4, stay calm and unpin with b3, Bb2, and Be2—Black often loses time chasing your dark-square control while you prepare Qe1.\n• Against an early 3...c5, combine b3 and Bb2 with Bb5! to put immediate heat on the c6-knight and e5-square, trading Bxc6 Bxc6 before planting Ne5 cleanly.\n• Once Ne5 sits solidly on the board, keep an eye on Black's ...Qc7 and ...Nxc6 swaps—you often gain open lines or lasting light-square grip around Black's center.\n• Don't neglect your own weakened e1–h4 diagonal or e3-pawn; keep castling high on the priority list before pushing queenside pawns.",
+      "marks": {},
+      "branches": [
+        "f4 d5 Nf3 Nf6 e3 Bg4 b3 Nbd7 Bb2 e6 Be2 Bd6 O-O O-O Qe1",
+        "f4 d5 Nf3 Nf6 e3 c5 b3 Nc6 Bb2 e6 Bb5 Bd7 O-O Be7 Bxc6 Bxc6 Ne5"
+      ]
+    },
+    {
+      "id": "bir-4",
+      "name": "Bird's Opening",
+      "vari": "Dutch Variation: Leningrad Setup (1...d5 2.Nf3 g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 d5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 c5 Qe1 Nc6 e4 dxe4 dxe4 e5",
+      "notes": "Approach:\nThis setup gives you the dynamic Leningrad Dutch as White—with a full extra tempo! Build g3, Bg2, O-O, d3, and Qe1 smoothly, then blast open the center with e4! while preparing f5/e5 kingside attacking storms backed by your g2-bishop.\n\nWhat to keep in mind:\n• Using Nc3 instead of Qe1 speeds up the e4! push even more; if Black shuts the center down with ...d4, drop back to Ne2 and play around f5 and kingside expansion.\n• Meeting an immediate 2...g6 fianchetto with your own g3/Bg2 shell guarantees rock-solid king safety and eliminates any e1–h4 diagonal check weaknesses.\n• Wait until your king is safely castled before launching e4! so Black can't punish your center with ...dxe4 and ...Qb6/...Ng4 tactics.\n• Remember your f-pawn already stands on f4—every time Black plays ...dxe4 dxe4, keep checking whether f5 or e5 rips open Black's king position.",
+      "marks": {},
+      "branches": [
+        "f4 d5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 c5 Nc3 Nc6 e4 d4 Ne2",
+        "f4 d5 Nf3 g6 g3 Bg7 Bg2 Nf6 O-O O-O d3 c5 c3 Nc6 Na3"
+      ]
+    },
+    {
+      "id": "bir-5",
+      "name": "Bird's Opening",
+      "vari": "Dutch Variation: Stonewall Setup (1...d5 2.e3 e6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 d5 Nf3 Nf6 e3 e6 d4 Bd6 Bd3 O-O O-O c5 c3 b6 Ne5 Ba6 Bxa6 Nxa6",
+      "notes": "Approach:\nHere you get the classic Dutch Stonewall Attack as White—with an extra tempo to boot! Lock down the e5-square with d4 and f4, plant Ne5 backed by Nd2/Nf3, and unleash the signature Rf3–h3 rook lift toward Black's h7-pawn.\n\nWhat to keep in mind:\n• Watch out for Black's ...b6 and ...Ba6 plan aiming to trade off your prized attacking d3-bishop; even after Bxa6 Nxa6, lean into your lasting e5-outpost and attack Black's dark squares with knights and rooks.\n• If Black plays naturally with ...Nc6 instead of ...b6, anchor Ne5 immediately, back it up with Nd2, and aim Rf3–h3 straight at Black's castled king.\n• When Black hits d4 early with 4...c5, reinforce immediately with c3! to preserve the Stonewall pyramid before sliding straight into Ne5 and kingside play.\n• Remember not to play lazily on autopilot—check for ...Qb6 hitting b2 and ...Ne4 tries trying to swap off your best attacking pieces.",
+      "marks": {},
+      "branches": [
+        "f4 d5 Nf3 Nf6 e3 e6 d4 Bd6 Bd3 O-O O-O c5 c3 Nc6 Ne5 Qc7 Nd2",
+        "f4 d5 Nf3 Nf6 e3 e6 d4 c5 c3 Nc6 Bd3 Bd6 O-O O-O Ne5"
+      ]
+    },
+    {
+      "id": "bir-6",
+      "name": "Bird's Opening",
+      "vari": "Indian Variation (1...Nf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 Nf6 Nf3 g6 b3 Bg7 Bb2 O-O e3 d6 Be2 c5 O-O Nc6 Bb5 Bd7 d3 a6 Bxc6 Bxc6",
+      "notes": "Approach:\nAgainst Black's flexible 1...Nf6, the Classical b3 + Bb2 fianchetto works like a dream, fighting immediately for the vital e5-square and neutralizing ...g6/...Bg7 along the long diagonal. From there, develop e3, Be2, and O-O cleanly before ramping up pressure with Bb5 or Ne5.\n\nWhat to keep in mind:\n• If you prefer fighting against ...g6 with your own king's fianchetto, pivot into a Reversed Leningrad (3.g3 Bg7 4.Bg2) to sidestep early ...e5 breaks and build smoothly toward d3, e4, and Nc3.\n• Against Black's Queen's Indian shell (2...b6), mirror harmoniously with e3, b3, Bb2, Be2, and O-O—clamping down on e5 before jumping Ne5.\n• Playing Bb5+ (or Bb5 attacking c6) often lets you trade off Black's defender of e5, cementing permanent control over the central dark squares.\n• Stay alert to Black's ...d5 and ...e5 central strikes—keep your f4-pawn working with your bishops rather than getting isolated.",
+      "marks": {},
+      "branches": [
+        "f4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O O-O d6 d3 c5 e4 Nc6 Nc3",
+        "f4 Nf6 Nf3 b6 e3 Bb7 b3 e6 Bb2 Be7 Be2 O-O O-O d5 Ne5"
+      ]
+    },
+    {
+      "id": "bir-7",
+      "name": "Bird's Opening",
+      "vari": "Sicilian–Bird Variation (1...c5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 c5 Nf3 Nc6 e4 g6 Bb5 Bg7 Bxc6 bxc6 d3 d6 O-O Nf6 Qe1 O-O Nc3",
+      "notes": "Approach:\nWhen Black meets 1.f4 with 1...c5, jump straight into a Grand Prix Attack with Nf3 and e4! You skip the usual tempo loss of pushing f2–f4 later and drive straight toward classic kingside mating attacks using Bb5, d3, Qe1–h4, and Nc3.\n\nWhat to keep in mind:\n• If Black steers away from Sicilian setups with 2...d5, calmly pivot back into your dependable Bird Classical (e3, b3, Bb2, Bb5) or a Reversed Leningrad.\n• You can also push 2.e4! immediately against 1...c5 to drop straight into a Closed or Grand Prix Sicilian repertoire on move 2 (welcoming ...Nd4 with O-O Nxb5 Nxb5).\n• In the main Bb5 Bxc6 bxc6 line, use Black's doubled c-pawns and weakened kingside as anchors while swinging Qe1–h4 and f5.\n• Remember to castle early before opening the center—Black's counterplay along the c-file can bite if your king stays stuck on e1.",
+      "marks": {},
+      "branches": [
+        "f4 c5 Nf3 d5 e3 Nf6 b3 Nc6 Bb2 e6 Bb5 Bd7 O-O Be7 Bxc6",
+        "f4 c5 e4 Nc6 Nf3 g6 Nc3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5"
+      ]
+    },
+    {
+      "id": "bir-8",
+      "name": "Bird's Opening",
+      "vari": "Modern Variation (1...g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "f4 g6 Nf3 Bg7 e4 d5 e5 c5 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 e6 d4 cxd4 cxd4",
+      "notes": "Approach:\nWhen Black starts lazily with 1...g6 and ignores the center, punish it aggressively by claiming space immediately with e4! and Nf3. Against ...d5, march forward with e5! carving out a huge space wedge that clamps down on Black's g7-bishop and sets up strong attacking chances.\n\nWhat to keep in mind:\n• After 1...g6 2.Nf3 Bg7 3.e4 d5 4.e5 c5, trade dark-squared bishops cleanly with Bb5+ Bd7 Bxd7+ Qxd7, castle, and lock down the center with c3 and d4.\n• If you prefer calm fianchetto play instead of pushing e4/e5 early, try 2.Nf3 Bg7 3.g3 heading into a solid Reversed Leningrad with Bg2, d3, and e4! once castled.\n• Against Modern Defense setups (...g6, ...Bg7, ...d6), meeting it with e4, Nf3, d4, and Nc3 lands you right inside an aggressive Austrian Attack—one of White's deadliest weapons against the Pirc/Modern.\n• Keep checking Black's ...c5 counterplay attacking your d4/e5 chain—anchor it properly with c3 so your extra space stays permanent.",
+      "marks": {},
+      "branches": [
+        "f4 g6 Nf3 Bg7 g3 d6 Bg2 Nf6 O-O O-O d3 c5 e4 Nc6 Nc3",
+        "f4 g6 e4 Bg7 Nf3 d6 d4 Nf6 Nc3 O-O Bd3 Nc6 O-O Bg4 Be3"
+      ]
+    }
+  ]
+}

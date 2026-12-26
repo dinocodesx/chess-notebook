@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "sca-1",
+      "name": "Scandinavian Defense",
+      "vari": "Mieses–Kotrč Variation (3...Qa5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5 Qd8 Nxf6+ Qxf6 Qe2 Nd7 O-O-O Bd6",
+      "notes": "Approach:\nKeep your queen active on the a5-e1 diagonal while quickly sliding into a rock-solid Caro-Kann pawn shell (...c6 and ...e6). Resolve your light-squared bishop actively to f5 outside the pawn chain, develop swiftly with ...Nf6 and ...Nd7, and neutralize White's knight jumps with calm retreats rather than chasing complications.\n\nWhat to keep in mind:\n• With 4...Nf6 5.Nf3 c6, tucking ...c6 in early gives your queen a safe retreat to c7 while preparing ...Bf5. If White unleashes 8.Nd5 discoveries, stay calm: drop back to ...Qd8, recapture ...Qxf6, and finish smoothly with ...Nd7, ...O-O-O, and ...Bd6.\n• Developing 5...Bf5 a tempo sooner before ...c6 also works smoothly: meet 6.Bc4 e6 7.Bd2 with 7...Bb4, trading off your bishop if needed (8.a3 Bxc3 9.Bxc3) and dropping the queen to ...Qb6.\n• Against an early 6.Ne5 aiming for tactical pressure or g4, hold firm with 6...Nbd7 7.Nc4 Qc7, then ...e6 and ...Qd8 if White hits c7 with Bf4—White's knights end up overextended with no concrete targets.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 Bf5 Bc4 e6 Bd2 Bb4 a3 Bxc3 Bxc3 Qb6",
+        "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4 Qc7 g3 e6 Bf4 Qd8"
+      ]
+    },
+    {
+      "id": "sca-2",
+      "name": "Scandinavian Defense",
+      "vari": "Gubinsky–Melts Variation (3...Qd6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4 Qc7 Qf3 Nb6 Bf4 Qd8",
+      "notes": "Approach:\nUse 3...Qd6 to shield e5 and c5 while neutralizing early Nd5 discovery tricks. Build the same resilient ...c6, ...Nf6, and ...e6 framework, accepting a calm queen retreat to c7 or d8 once White commits pieces forward—often leaving White slightly overextended and short of active plans.\n\nWhat to keep in mind:\n• Against 4.d4 Nf6 5.Nf3 c6, meet White's classic 6.Ne5 jump immediately with 6...Nbd7! When 7.Nc4 hits your queen, retreat cleanly to 7...Qc7, and only drop back to 8...Qd8 after White commits Qf3 and Bf4.\n• For a modern twist delaying ...c6, play 4...a6 to permanently rule out Nb5 and keep ...Nc6 open. Against 5.Nf3 Nf6 6.g3, develop actively with 6...Bg4 (or 6...Bf5), ...Nc6, and prepare safe queenside castling (...O-O-O).\n• When White fianchettoes calmly with 5.g3 intending Bf4, stay active with 5...c6 6.Bg2 Bg4 (or 6...Bf5) and look for ...Qb4 or ...Qb6 hitting b2 as soon as Bf4 steps away.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 a6 Nf3 Nf6 g3 Bg4 Bg2 Nc6 O-O O-O-O",
+        "e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 g3 Bg4 Bg2 e6 O-O Nbd7 Bf4 Qb4"
+      ]
+    },
+    {
+      "id": "sca-3",
+      "name": "Scandinavian Defense",
+      "vari": "Classical Variation (3...Qd8)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6 Be3 e6 Bd3 Nbd7 O-O Bd6",
+      "notes": "Approach:\nAccept the loss of two tempos with 3...Qd8 in exchange for completely eliminating queen harassment and leaving White with zero tactical targets. Rapidly build an ironclad Caro-Kann-style fortress using ...Nf6, ...c6, ...e6, ...Nbd7, and ...Bd6—solving your light-squared bishop cleanly by trading on f3 or posting it on f5.\n\nWhat to keep in mind:\n• After 4.d4 Nf6 5.Nf3 Bg4, gladly meet 6.h3 with 6...Bxf3 7.Qxf3, then lock in ...c6, ...e6, ...Nbd7, and ...Bd6 for a bulletproof structure that's very hard to crack.\n• If you prefer keeping the light-squared bishop instead of trading on f3, play 5...c6 followed by 6...Bf5. After ...e6, ...Be7, and ...O-O, even White's active Nh4 jump is met cleanly by dropping to ...Bg6.\n• Against an aggressive 4.Bc4 eyeing f7, stay disciplined with 4...Nf6 first (shutting down Qh5/Qf3 ideas) and 5...c6, waiting until White commits Nf3 before deciding between ...Bf5 and ...Bg4.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6 Re1 Be7 Nh4 Bg6",
+        "e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Bc4 c6 Nf3 Bf5 O-O e6 Re1 Nbd7"
+      ]
+    },
+    {
+      "id": "sca-4",
+      "name": "Scandinavian Defense",
+      "vari": "Modern Variation (2...Nf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 Be2 Bg7 O-O O-O c4 Nb6 Nc3 Nc6 d5 Ne5 Nxe5 Bxe5",
+      "notes": "Approach:\nSkip bringing the queen out early and challenge White's center with pieces instead. After recapturing on d5 with your knight, aim to undermine White's d4-pawn through steady pressure—either fianchettoing your bishop down the long diagonal with ...g6 and ...Bg7, or pinning f3 immediately with ...Bg4.\n\nWhat to keep in mind:\n• Against 3.d4 Nxd5 4.Nf3, fianchetto with 4...g6 and ...Bg7 aimed right at d4. Meet 7.c4 cleanly with 7...Nb6 and develop ...Nc6; after 9.d5 Ne5 10.Nxe5 Bxe5, you hold a crystal-clear long diagonal and easy ...e6 play.\n• If you prefer direct piece pressure against d4 and f3, develop 4...Bg4 right away to pin the knight, followed by ...e6, ...Be7, ...O-O, and ...Nc6 (meeting c4 calmly with ...Nb6).\n• When White chases the knight early with 4.c4, step cleanly to 4...Nb6 and continue with ...g6, ...Bg7, and ...O-O. If White pushes too far with c5, jump firmly back into ...Nd5—White's advanced pawns become prime targets for ...e6, ...Nc6, or ...c5.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Nf6 d4 Nxd5 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O Be3 Nc6",
+        "e4 d5 exd5 Nf6 d4 Nxd5 c4 Nb6 Nf3 g6 Nc3 Bg7 c5 Nd5 Bc4 Nxc3 bxc3 O-O"
+      ]
+    },
+    {
+      "id": "sca-5",
+      "name": "Scandinavian Defense",
+      "vari": "Portuguese Gambit (3...Bg4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Nf6 d4 Bg4 f3 Bf5 c4 e6 dxe6 Nc6 exf7+ Kxf7 Be3 Bb4+ Nc3 Re8 Kf2 Rxe3",
+      "notes": "Approach:\nTreat the Portuguese Gambit (3...Bg4) as a fierce blitz weapon rather than a risk-free classical opening. Ignore the d5-pawn to activate your bishop immediately with tempo; punish greedy kingside weakening ruthlessly, while staying ready to settle back into lively piece play if White answers calmly and solidly.\n\nWhat to keep in mind:\n• If White gets greedy with 4.f3 Bf5 5.c4 e6 6.dxe6, unleash 6...Nc6! sacrificing another pawn for blistering development. After 7.exf7+ Kxf7 8.Be3 Bb4+ 9.Nc3 Re8, White's stranded king gets hammered along the e-file.\n• White's cleanest, calmest reply is 4.Be2, refusing to weaken the kingside with f3. After 4...Bxe2 5.Qxe2 Qxd5, develop briskly with ...Nc6, ...Qf5, and ...O-O-O to stay active and playable.\n• Against the natural 4.Nf3, recapture 4...Qxd5 (or keep gambiting with 4...Nxd5). Follow up with ...Nc6, ...Qf5, ...O-O-O, and an energetic ...e5 break aiming straight at White's castled king.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Nf6 d4 Bg4 Be2 Bxe2 Qxe2 Qxd5 Nf3 Nc6 Nc3 Qf5 Be3 O-O-O",
+        "e4 d5 exd5 Nf6 d4 Bg4 Nf3 Qxd5 Be2 Nc6 c4 Qf5 O-O O-O-O Be3 e5"
+      ]
+    },
+    {
+      "id": "sca-6",
+      "name": "Scandinavian Defense",
+      "vari": "Icelandic–Palme Gambit (3...e6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 exd5 Nf6 d4 e6 dxe6 Bxe6 Nf3 Bd6 Be2 O-O O-O Nc6 c4 Re8 d5",
+      "notes": "Approach:\nUse the Icelandic–Palme Gambit (3...e6) to catch opponents off guard with rapid open-file development and sharp bishop diagonals. Sacrificing the pawn buys easy castling and immediate tactical threats down the e-file—just stay vigilant against White's c4-d5 pawn forks hitting your central minor pieces.\n\nWhat to keep in mind:\n• After 3.d4 e6 4.dxe6 Bxe6 5.Nf3 Bd6 6.Be2 O-O 7.O-O Nc6 8.c4 Re8, keep a sharp eye out for 9.d5! which forks your bishop on e6 and knight on c6—prevent it beforehand with moves like ...h6, ...Bg4, or precise timing.\n• Against White trying to cling to d5 with 3.c4, spring the true Icelandic Gambit 3...e6! 4.dxe6 Bxe6 5.d4 Bb4+ 6.Nc3 Qe7, firing immediately at White's exposed king with discovered check threats and ...Ng4 pressure.\n• When White meets 2...Nf6 with 3.Bb5+ Bd7 4.Bc4, counter energetically with 4...Bg4! 5.f3 Bf5, followed by ...Nbd7 and ...Nb6 to round up or heavily pressure the d5-pawn.",
+      "marks": {},
+      "branches": [
+        "e4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 d4 Bb4+ Nc3 Qe7 Be3 Ng4 Nf3 O-O",
+        "e4 d5 exd5 Nf6 Bb5+ Bd7 Bc4 Bg4 f3 Bf5 Nc3 Nbd7 Nge2 Nb6 Bb3 Nbxd5"
+      ]
+    },
+    {
+      "id": "sca-7",
+      "name": "Scandinavian Defense",
+      "vari": "Tennison Gambit (2.Nf3 dxe4 3.Ng5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 Nf3 dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8",
+      "notes": "Approach:\nStay cool against offbeat second-move gambits and sidelines like the Tennison Gambit (2.Nf3 dxe4 3.Ng5). Never grab pawns blindly if it opens diagonals to your king—instead, neutralize White's tactical threats with simple, principled development so you keep an extra pawn or easy space advantage with zero drama.\n\nWhat to keep in mind:\n• Memorize the lethal Tennison trap: after 2.Nf3 dxe4 3.Ng5 Nf6 4.d3 exd3 5.Bxd3, NEVER play 5...h6?? because 6.Nxf7! Kxf7 7.Bg6+! Kxg6 8.Qxd8 wins your queen outright! Always scan the b1-h7 and h5-e8 diagonals against gambiting knights.\n• Refute the Tennison safely with 5...e6! (or ...Bg4/...Nc6), shutting down the f7 diagonal cold. Follow up with ...Be7, ...Nc6, and ...O-O to stay cleanly up a healthy pawn with effortless development.\n• Against 2.Nc3, don't drift into passive exd5 positions—push 2...d4! right away to kick White's knight back, grab central space, and expand smoothly with ...e5, ...Be6, ...c6, and ...Nd7.",
+      "marks": {},
+      "branches": [
+        "e4 d5 Nf3 dxe4 Ng5 Nf6 d3 exd3 Bxd3 e6 O-O Be7 Nc3 Nc6 Qe2 O-O",
+        "e4 d5 Nc3 d4 Nce2 e5 Ng3 Be6 Nf3 f6 Bb5+ c6 Ba4 Nd7"
+      ]
+    },
+    {
+      "id": "sca-8",
+      "name": "Scandinavian Defense",
+      "vari": "Advance Variation (2.e5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d5 e5 c5 c3 Nc6 d4 Bf5 Nf3 e6 Be2 Qb6 O-O Nge7 Na3 cxd4 cxd4 Ng6",
+      "notes": "Approach:\nWelcome White's 2.e5 decline gladly—it hands you a dream French/Caro-Kann hybrid where your light-squared bishop escapes outside the chain immediately with ...Bf5. Hammer the d4-base relentlessly with ...c5, ...Nc6, ...Qb6, and ...Nge7-g6/f5. Against 2.d4 gambit sidelines, prioritize rapid piece development over greedily clinging to extra pawns.\n\nWhat to keep in mind:\n• After 2.e5 c5! 3.c3 Nc6 4.d4 Bf5 5.Nf3 e6 6.Be2, pile up immediately with 6...Qb6 and ...Nge7-g6/f5 so White's d4-pawn stays under heavy, lasting pressure.\n• Against the Blackmar–Diemer Gambit (2.d4 dxe4 3.Nc3), respond solidly with 3...Nf6 4.f3 exf3 5.Nxf3 Bf5! (getting the bishop out before ...e6), then ...Be7 and fast castling while White struggles to justify the missing pawn.\n• For an ultra-safe, zero-drama setup against the Blackmar–Diemer, develop the kingside fianchetto instead: 5...g6 6.Bc4 Bg7 7.O-O O-O, leaving White with no kingside targets at all.",
+      "marks": {},
+      "branches": [
+        "e4 d5 d4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bf5 Bc4 e6 O-O Be7 Ne5 Bg6",
+        "e4 d5 d4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O Qe1 Nc6"
+      ]
+    }
+  ]
+}

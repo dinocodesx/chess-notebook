@@ -1,0 +1,331 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "ita-1",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Polerio Defense (5...Na5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3 Qc7",
+      "notes": "Approach:\n4. Ng5 launches an immediate double attack against f7, and Black's strongest reply is sacrificing a pawn with 4...d5 5. exd5 Na5! for dynamic activity. Your plan is calm consolidation: retreat your bishop sensibly, castle promptly, avoid handing back needless tempos, and convert your extra pawn once Black's initiative fades.\n\nWhat to keep in mind:\n• After 8. Be2 h6 9. Nf3 e4 10. Ne5 Bd6 11. d4 exd3 12. Nxd3 Qc7, keep things tight, prioritize castling safely, and finish developing before trying to push forward.\n• If Black chases the e5-knight immediately with 10...Qd4, protect it and keep developing actively with 11. f4! or 11. Ng4.\n• Choosing 8. Qf3 pins the c6-pawn and avoids retreating to e2, though Black gets lively counterplay with ...Rb8; castle rapidly and consolidate the queenside.\n• Choosing 8. Bd3 keeps the bishop pointed at h7 after ...e4, leading to sharp central clashes where keeping your king safe on g1 is the top priority.\n• Against the classic 9. Nh3 retreat after 8. Be2 h6, stay solid with d3, O-O, and Nc3, banking the extra pawn carefully.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Rb8 Bd3 Be7",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 h6 Nf3 e4 Qe2",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Qd4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nh3 Bd6 d3"
+      ]
+    },
+    {
+      "id": "ita-2",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Fried Liver Attack (5...Nxd5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 Qe4 c6 d4",
+      "notes": "Approach:\nIf Black carelessly recaptures 5...Nxd5? against 4. Ng5 d5 5. exd5, unleash the classic Fried Liver sacrifice 6. Nxf7!. Your goal is dragging Black's king into the center and piling on relentlessly with Qf3+, Nc3, and d4 while every piece joins the attack before Black can untangle.\n\nWhat to keep in mind:\n• After 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3 Nb4 9. Qe4 c6 10. d4, keep pinning the d5-knight and blasting open central lines around the stranded king.\n• Against the common club defense 8...Ne7 reinforcing d5, stay relentless with 9. d4, fast castling (O-O), and Re1 while Black's king remains stuck on e6.\n• Meeting 8...Nb4 with 9. Bb3 reinforces c2 quietly before you blast open the center with d4.\n• If Black steps back with 7...Kg8 trying to hide, immediately win material with 8. Bxd5+ Qxd5 9. Qxd5+.\n• Be ready for the Ulvestad Variation (5...b5), which sidesteps both 5...Na5 and the Fried Liver; answer cleanly with 6. Bxb5 Qxd5 7. Nc3.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Ne7 d4 c6",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Kg8 Bxd5+ Qxd5 Qxd5+",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 Bb3 c6 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 Qxg2 Qf3 Qxf3 Nxf3 Bd7"
+      ]
+    },
+    {
+      "id": "ita-3",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Traxler Counterattack (4...Bc5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bd5 Rf8 O-O d6 c3 Qe8 d4",
+      "notes": "Approach:\nThe ultra-sharp Traxler ignores f7 to threaten ...Bxf2+!. Meet it calmly and accurately with 5. Bxf7+!, pocketing a clean pawn and stripping Black's castling rights without allowing the wild attacking chaos that 5. Nxf7 invites.\n\nWhat to keep in mind:\n• After 5. Bxf7+ Ke7 6. Bd5 Rf8 7. O-O d6 8. c3 Qe8 9. d4, safeguard your extra pawn with simple, solid development while Black's king remains exposed.\n• Retreating 6. Bb3 instead of 6. Bd5 denies tactics on d5 while keeping your extra pawn; follow up with d3, O-O, and Na3/Nd2 to neutralize f-file pressure.\n• Against 6. Bd5 Nxd5? 7. exd5 Nd4, calmly protect your extra material with 8. O-O or 8. c3 before opening the center.\n• For another safe alternative, 5. d4 opens your dark-squared bishop and hits c5 with tempo; prioritize development over greed.\n• Avoid grabbing 5. Nxf7?? unless you know the wild chaos deeply—it allows 5...Bxf2+! 6. Kf1 Qe7 7. Nxh8 d5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bb3 Rf8 O-O d6 d3 Qe8",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Bxf7+ Ke7 Bd5 Nxd5 exd5 Nd4 O-O d6 c3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 d5 exd5 Nxd4 c3 Nf5 O-O O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kf1 Qe7 Nxh8 d5 exd5 Nd4"
+      ]
+    },
+    {
+      "id": "ita-4",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Modern Bishop’s (4.d3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O d6 c3 a6 Re1 Ba7 a4 O-O h3 h6 Nbd2 Re8 Nf1 Be6",
+      "notes": "Approach:\n4. d3 bypasses heavy Two Knights and Traxler theory, steering smoothly into Giuoco Pianissimo plans. Castle early, prepare a safe a2 retreat for your light-squared bishop with c3 and a4, and complete the classic Nbd2-f1-g3 maneuver eyeing f5.\n\nWhat to keep in mind:\n• After 4...Bc5 5. O-O d6 6. c3 a6 7. Re1 Ba7 8. a4 O-O 9. h3 h6 10. Nbd2 Re8 11. Nf1 Be6, aim for patient maneuvering and delay d4 until your pieces coordinate.\n• Playing 5. c3 before castling keeps your options flexible against ...a6 and ...Na5 setups while waiting to see Black's exact plan.\n• Against the solid 4...Be7 setup, build harmoniously with O-O, Re1, c3, and Nbd2; if Black tries ...Na5, retreat Bb5/c2 comfortably and hold a gentle space edge.\n• Against prophylactic 4...h6 stopping Ng5 and Bg5, play just like a quiet Italian—castle early, add c3, and prepare Re1 or d4.\n• Pushing 5. a4 prophylactically freezes Black's ...b5 expansion before you complete c3, O-O, and Nbd2.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 d6 Nbd2 a6 O-O Ba7 a4 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5 Bb5 c6",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O d6 c3 Be7 Re1 O-O Nbd2",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 c3 O-O a4 a6 O-O d6 Re1"
+      ]
+    },
+    {
+      "id": "ita-5",
+      "name": "Italian Game",
+      "vari": "Hungarian Defense (3...Be7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4 Nxd4 Nf6 Nc3 O-O O-O Nxe4 Nxe4 d5 Nxc6 bxc6 Bd3",
+      "notes": "Approach:\nBlack opts for a solid, passive setup to avoid sharp Italian tactics. Claim an immediate space edge in the center with 4. d4!, free both bishops, and coordinate smoothly with Nc3, O-O, and Re1.\n\nWhat to keep in mind:\n• After 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 O-O 7. O-O Nxe4 8. Nxe4 d5 9. Nxc6 bxc6 10. Bd3, keep your pieces harmonized for a comfortable, active middlegame.\n• If Black reinforces e5 with 5...d6 instead of jumping ...Nxe4, develop cleanly with Nc3, O-O, and Re1 to maintain a steady central clamp.\n• Against 4...d6, simplifying with 5. dxe5 dxe5 6. Qxd8+ Bxd8 7. Nc3 Nf6 8. h3 O-O gives you an easy endgame targeting the cramped dark-squared bishop.\n• Closing the center with 5. d5 against 4...d6 drives the c6-knight back to b8 and claims lasting kingside space for smooth expansion.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 dxe5 dxe5 Qxd8+ Bxd8 Nc3 Nf6 h3 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6 d5 Nb8 O-O Nf6 Nc3 O-O Re1",
+        "e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4 Nxd4 d6 Nc3 Nf6 O-O O-O Re1"
+      ]
+    },
+    {
+      "id": "ita-6",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Fritz Variation (5...Nd4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 cxd4 Qxg5 Bxb5+ Kd8 O-O Bb7",
+      "notes": "Approach:\nBlack tries a sharp counter with 5...Nd4! instead of 5...Na5. Stay composed with 6. c3! and navigate the forcing complications accurately, aiming for a safer king and cleaner pawn structure.\n\nWhat to keep in mind:\n• After 6. c3 b5 7. Bf1 Nxd5 8. cxd4 Qxg5 9. Bxb5+ Kd8 10. O-O Bb7, you hold the better structure and king safety—just watch Black's ...Bb7 diagonal pressure carefully.\n• If you want to avoid ...Qxg5 chaos, play 8. Ne4 instead of 8. cxd4 to hit Black's queen immediately while maintaining central control.\n• Pushing 6. d6 opens diagonals directly toward f7; after 6...Qxd6 7. Bxf7+ Ke7 8. Bb3 Nxb3 9. axb3, you emerge with a safer king and cleaner structure.\n• Avoid 7. cxd4?? before retreating Bf1—after 7...bxc4 8. Nf3 exd4 you lose your bishop pair and leave the center unnecessarily messy.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 d6 Qxd6 Bxf7+ Ke7 Bb3 Nxb3 axb3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 Ne4 Qh4 Ng3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 cxd4 bxc4 Nf3 exd4"
+      ]
+    },
+    {
+      "id": "ita-7",
+      "name": "Italian Game",
+      "vari": "Blackburne Shilling Gambit (3...Nd4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 c3 Nf6 e5 d5 Bb5+ Nd7 cxd4 c6 Bd3",
+      "notes": "Approach:\nThis sneaky gambit tries to trap greedy players who grab e5. Refute it cleanly with 4. Nxd4! exd4, keeping a healthy center, rapid castling, and a clear lead in development with c3 and d4.\n\nWhat to keep in mind:\n• After 4. Nxd4 exd4 5. c3 Nf6 6. e5 d5 7. Bb5+ Nd7 8. cxd4 c6 9. Bd3, you claim solid central space and effortless coordination while Black lags behind.\n• Castling immediately with 5. O-O before hitting d4 is even simpler; follow up with c3, d4, and f4 to pile onto the center while Black scrambles to develop.\n• If Black rushes out 5...Bc5 neglecting ...d6, strike f7 immediately with 6. Bxf7+! Kxf7 7. Qh5+! g6 8. Qxc5, regaining the bishop with an extra pawn and exposed Black king.\n• Never fall for 4. Nxe5??—Black answers 4...Qg5!, attacking both g2 and e5 and winning material rapidly.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O d6 c3 dxc3 Nxc3 Nf6 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Bc5 Bxf7+ Kxf7 Qh5+ g6 Qxc5",
+        "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Bxf7+ Ke7 O-O Qxe5 Bxg8 Rxg8"
+      ]
+    },
+    {
+      "id": "ita-8",
+      "name": "Italian Game",
+      "vari": "Semi-Italian Game (3...d6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 O-O O-O Re1 Bd7 Bf4 Re8 h3",
+      "notes": "Approach:\nAgainst this Philidor-style setup where Black delays developing the dark-squared bishop, strike the center directly with 4. d4! to seize space and free both bishops. Keep your pieces centralized with Nc3, O-O, Re1, and Bf4 while watching for ...d5 breaks.\n\nWhat to keep in mind:\n• After 4. d4 exd4 5. Nxd4 Nf6 6. Nc3 Be7 7. O-O O-O 8. Re1 Bd7 9. Bf4 Re8 10. h3, use h3 prophylactically to stop ...Bg4 pins before maneuvering calmly.\n• Playing an earlier h3 right after castling keeps ...Bg4 off the board completely if you want zero pin harassment before Re1 and Bf4.\n• If you start with 4. c3 and Black carelessly pins with 4...Bg4, punish the unguarded b7-pawn immediately with 5. Qb3! hitting f7 and b7.\n• Meet an early 4. d4 Bg4 pin actively with 5. c3 Nf6 6. Qb3 Qd7 7. Qxb7, exploiting Black's weak light squares.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4 Qb3 Qd7 Bxf7+ Qxf7 Qxb7 Kd7 Qxa8",
+        "e4 e5 Nf3 Nc6 Bc4 d6 d4 Bg4 c3 Nf6 Qb3 Qd7 Qxb7 Rb8 Qa6",
+        "e4 e5 Nf3 Nc6 Bc4 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 O-O O-O h3"
+      ]
+    },
+    {
+      "id": "ita-9",
+      "name": "Italian Game",
+      "vari": "Two Knights Defense: Modern Variation (4.d4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qa5 Nxe4 Be6 Neg5",
+      "notes": "Approach:\n4. d4 turns the Italian against 3...Nf6 into an aggressive gambit targeting Black's uncastled king along the open e-file. Castle swiftly, activate Re1, and use pins against e6 and f7 to seize a commanding initiative.\n\nWhat to keep in mind:\n• After 4...exd4 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qa5 9. Nxe4 Be6 10. Neg5, the e-file pin wins back your piece with relentless pressure against e6 and f7.\n• If Black retreats 8...Qd8 straight back after 8. Nc3, recapture 9. Rxe4+ with check to keep a clear central lead and easy attack.\n• Against 5...Bc5, play enters the fiery Max Lange Attack; strike with 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 to blast open lines right in front of Black's king.\n• Pushing 5. e5 denies ...Nxe4 right away; after 5...d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O, you regain the pawn smoothly with active pieces.\n• Watch out for 8...Qh5 chasing safety after 8. Nc3—recapture 9. Nxe4 Be6 10. Bg5 targeting f7 and d7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qd8 Rxe4+",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3 Qh5 Nxe4 Be6 Bg5"
+      ]
+    },
+    {
+      "id": "ita-10",
+      "name": "Italian Game",
+      "vari": "Two Knights: Polerio 6.Bb5+ (8.Bd3 / 8.Be2 / 8.Qf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 Nd5 Nf3 Nf4 Bf1",
+      "notes": "Approach:\nAfter 5...Na5 6. Bb5+ c6 7. dxc6 bxc6, choosing your 8th-move bishop retreat defines the whole battleground. 8. Bd3 eyes h7 aggressively, 8. Be2 stays super solid and prepares Nf3 and O-O, and 8. Qf3 pins c6 immediately for forcing tactical play.\n\nWhat to keep in mind:\n• After 8. Bd3 Nd5 9. Nf3 Nf4, stay composed with 10. Bf1 (avoiding 10. O-O Nxd3 weakening your center) and untangle cleanly with d3, Nc3, and g3.\n• Meeting 8. Bd3 h6 9. Nf3 e4 with 10. Qe2 attacks the pinned e4-pawn directly and keeps your king safer than frantic knight jumps.\n• With 8. Be2 h6 9. Nf3 e4 10. Ne5 Qd4, answer with 11. f4! to anchor the knight and keep developing fast.\n• With 8. Qf3 Rb8 9. Bd3 Be7 10. O-O O-O, hold your extra pawn steadily and avoid leaving the b-file open without defense.\n• Against 8. Qf3 cxb5? you win the rook on a8 immediately via 9. Qxa8.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Qd4 f4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Rb8 Bd3 Be7 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 h6 Nf3 e4 Qe2 Be7",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 cxb5 Qxa8"
+      ]
+    },
+    {
+      "id": "ita-11",
+      "name": "Italian Game",
+      "vari": "Two Knights: Polerio (8...h6 9.Nf3 e4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 f4 exf3 Nxf3 O-O O-O",
+      "notes": "Approach:\nWhen Black kicks your knight immediately with 8...h6 9. Nf3 e4, your job is accurate stabilization while staying a clean pawn ahead. After 10. Ne5 Bd6, you can play 11. f4! (solidifying e5 before recapturing on f3) or the sharper 11. d4! opening central lines.\n\nWhat to keep in mind:\n• After 10. Ne5 Bd6 11. f4 exf3 12. Nxf3 O-O 13. O-O, enjoy a healthy extra pawn, safe king, and smooth development with d4, Nc3, and Be3.\n• Meeting 10. Ne5 with 10...Bc5 threatens ...Qd4; drop cleanly into 11. c3! stopping ...Qd4 and preparing b4 or d4 to push back the active pieces.\n• Playing 10. Ne5 Qc7 defends against ...Bc5 ideas and lets you strike right away with 11. d4 exd3 12. Nxd3.\n• If Black accepts 11. d4 exd3 12. Nxd3 Bxh2+?, don't panic—verify tactics first and play calmly, or choose 11. f4 to deny h2 sacrifices completely.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bc5 c3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Qc7 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6 d4 exd3 Nxd3"
+      ]
+    },
+    {
+      "id": "ita-12",
+      "name": "Italian Game",
+      "vari": "Two Knights: Ulvestad Variation (5...b5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 Qxg2 Qf3 Qxf3 Nxf3 Bd7 O-O",
+      "notes": "Approach:\nWith 5...b5, Black sacrifices a second pawn to deflect your bishop and keep tactics buzzing around c4 and g2. Take cleanly with 6. Bxb5! (or 6. Bf1 for a calmer edge), meet 6...Qxd5 with 7. Nc3!, and transition smoothly into a superior endgame where Black's queenside pawns are shattered.\n\nWhat to keep in mind:\n• After 6. Bxb5 Qxd5 7. Nc3 Qxg2 8. Qf3 Qxf3 9. Nxf3 Bd7 10. O-O, your lead in development and superior pawn structure hand you effortless endgame pressure.\n• If Black declines to grab g2 and saves the queen with 7...Qc5, develop briskly with 8. Qf3 Bb7 9. d3 targeting the pinned c6-knight.\n• Be ready for 6. Bxb5 Qxd5 7. Bxc6+ Qxc6 8. Qf3 Qxf3 9. Nxf3, trading cleanly into a risk-free position with an extra pawn.\n• Playing 6. Bf1 instead of 6. Bxb5 avoids wild bishop complications while holding a safe extra pawn after 6...Nxd5 7. Bxb5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Nc3 Qc5 Qf3 Bb7 d3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bxb5 Qxd5 Bxc6+ Qxc6 Qf3 Qxf3 Nxf3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 b5 Bf1 Nxd5 Bxb5 Bb7 d4"
+      ]
+    },
+    {
+      "id": "ita-13",
+      "name": "Italian Game",
+      "vari": "Two Knights: Fritz 6.c3 b5 7.Bf1",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 Ne4 Qh4 Ng3 Bb7 cxd4",
+      "notes": "Approach:\nWhen facing the tricky Fritz Variation (5...Nd4), staying disciplined on move 7 makes all the difference. Retreat 7. Bf1! after 6. c3 b5 to keep your bishop intact and deny Black free tempos, then meet 7...Nxd5 calmly with 8. Ne4 or 8. cxd4.\n\nWhat to keep in mind:\n• After 6. c3 b5 7. Bf1 Nxd5 8. Ne4 Qh4 9. Ng3 Bb7 10. cxd4, calculate ...exd4 carefully and prioritize king safety with Bxb5+ and O-O.\n• Grabbing 8. cxd4 Qxg5 9. Bxb5+ Kd8 10. O-O Bb7 is the classic main line—you keep solid central control while Black loses castling rights.\n• If Black plays 7...h6 instead of ...Nxd5, retreat 8. Nf3 Nxf3+ 9. Qxf3 to hold the extra pawn with safe development.\n• Never rush 7. cxd4?? before retreating Bf1, since 7...bxc4 hands Black the bishop pair and messy central initiative.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 cxd4 Qxg5 Bxb5+ Kd8 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 h6 Nf3 Nxf3+ Qxf3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 Ne4 Ne6 Bxb5+"
+      ]
+    },
+    {
+      "id": "ita-14",
+      "name": "Italian Game",
+      "vari": "Two Knights: Lolli Attack (6.d4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4 exd4 O-O Be7 Nxf7 Kxf7 Qf3+ Ke6 Re1+",
+      "notes": "Approach:\nThe Lolli Attack (6. d4) is a venomous alternative to the Fried Liver against 5...Nxd5. Instead of sacrificing immediately on f7, open the center and e-file first so that once Nxf7 or Re1+ lands, Black's king has zero safe hiding spots.\n\nWhat to keep in mind:\n• After 5...Nxd5 6. d4 exd4 7. O-O Be7 8. Nxf7 Kxf7 9. Qf3+ Ke6 10. Re1+, the pinned d5-knight and e-file attack create devastating mating threats.\n• If Black tries 6...Bb4+ to disrupt coordination, block cleanly with 7. c3 and continue piling pressure onto d5 and f7.\n• Against 6...Nxd4 defending f7 less rigidly, strike immediately with 7. c3! and castle into a fierce central initiative.\n• Meeting 6...Be7 directly with 7. Nxf7 Kxf7 8. Qf3+ Ke6 9. Nc3 transposes into an even sharper Fried Liver where Black lacks defensive time.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4 Bb4+ c3 Be7 Nxf7 Kxf7 Qf3+",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4 Be7 Nxf7 Kxf7 Qf3+ Ke6 Nc3",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4 exd4 O-O Be6 Re1 Qd7 Nxf7"
+      ]
+    },
+    {
+      "id": "ita-15",
+      "name": "Italian Game",
+      "vari": "Two Knights: Fried Liver (6.Nxf7 Kxf7 7.Qf3+)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 a3 Nxc2+ Kd1 Nd4 Bxd5+ Kd6",
+      "notes": "Approach:\nOnce you sacrifice on f7, precision with every check counts—especially against greedy lines like ...Nb4 aiming for c2. Push 9. a3? only when ready to meet ...Nxc2+ accurately, or rely on the safer 9. Qe4 and 9. O-O while Black's king stays stranded in the middle of the board.\n\nWhat to keep in mind:\n• After 7...Ke6 8. Nc3 Nb4 9. Qe4 c6 10. d4, you maintain a huge positional pin against d5 without gifting counterplay on c2.\n• If Black plays 7...Ke6 8. Nc3 Nb4 and you test 9. a3 Nxc2+ 10. Kd1 Nd4 11. Bxd5+ Kd6, stay sharp with 12. Qf7 or 12. Qe4 chasing the king.\n• Against 7...Ke6 8. Nc3 Nb4 9. Bb3, you guard c2 calmly while keeping relentless pressure on d5.\n• If Black retreats 7...Ke8 instead of walking forward to e6, recapture 8. Bxd5 cleanly for a free pawn and crushing attack.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 Qe4 c6 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 Nb4 Bb3 c6 d4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke8 Bxd5 Qd7 Bxc6"
+      ]
+    },
+    {
+      "id": "ita-16",
+      "name": "Italian Game",
+      "vari": "Two Knights: Traxler (5.d4 & 5.Nxf7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 d5 exd5 Nxd4 c3 Nf5 O-O O-O Qe2",
+      "notes": "Approach:\nWhile 5. Bxf7+ is the safest refutation of the Traxler, knowing both 5. d4 (positional counter-strike) and 5. Nxf7 (ultra-sharp tactical defense) ensures you never panic against 4...Bc5. 5. d4 immediately hits Black's bishop and opens your center cleanly.\n\nWhat to keep in mind:\n• After 5. d4 d5 6. exd5 Nxd4 7. c3 Nf5 8. O-O O-O 9. Qe2, you hold smooth central coordination with zero kingside danger.\n• If Black answers 5. d4 with 5...Bxd4?? trying to hold everything, snatch f7 via 6. Nxf7 (or 6. Bxf7+!) winning material on the spot.\n• Against 5. d4 exd4, simply castle or play 6. Bxf7+! Kf8 7. Bb3 for a safe, commanding lead.\n• Only play 5. Nxf7 when booked up on 5...Bxf2+! 6. Kf1 Qe7 7. Nxh8 d5—it's wild, though 6. Kxf2?? loses to 6...Nxe4+!.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 exd4 O-O O-O e5 d5 exf6 dxc4 fxg7",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 d4 Bxd4 Bxf7+ Kf8 Bb3 d5 O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kf1 Qe7 Nxh8 d5 exd5 Nd4 c3 Bg4"
+      ]
+    },
+    {
+      "id": "ita-17",
+      "name": "Italian Game",
+      "vari": "Giuoco Pianissimo: Canal Variation (5.Bg5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8 c3 O-O",
+      "notes": "Approach:\nThe Canal Variation adds positional teeth to the quiet Giuoco Pianissimo with an early Bg5 pin. After ...h6, trading Bxf6 Qxf6 earns the outpost d5 for your knight (hitting c7 and the queen), securing lasting central grip and smooth queenside maneuvering.\n\nWhat to keep in mind:\n• After 5. Bg5 h6 6. Bxf6 Qxf6 7. Nd5 Qd8 8. c3 O-O, expand smoothly with b4/a4 or break centrally once castled.\n• If Black declines to chase the bishop right away and castles 5...O-O, follow with 6. Nd5! piling directly onto the pinned f6-knight—Black must respect Bxf6 gxf6 wrecking their kingside.\n• Meeting 5. Bg5 h6 6. Bh4 keeps the pin alive; be ready to answer ...g5 7. Bg3 with calm central development.\n• Remember to develop c3 and O-O before chasing tactical fireworks, so your center holds solid against ...Na5 and ...d5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5 O-O Nd5 Be6 Bxf6 gxf6",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5 h6 Bh4 a6 Nd5 g5 Bg3",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8 c3 a6 O-O"
+      ]
+    },
+    {
+      "id": "ita-18",
+      "name": "Italian Game",
+      "vari": "Two Knights: Modern 4.d4 exd4 5.e5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5",
+      "notes": "Approach:\nPushing 5. e5 right after 4. d4 exd4 immediately challenges the f6-knight and avoids gambiting the e-pawn to ...Nxe4. Meet 5...d5 with the crisp pin 6. Bb5!, regain d4 calmly, and use f3 to expel the advanced e4-knight once castled.\n\nWhat to keep in mind:\n• After 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5, kick the knight and solidify d4 with 10. f3 Ng5 11. Be3 or 11. f4.\n• If Black plays 7...Bc5 instead of ...Bd7, simplify cleanly with 8. Be3 (or 8. Nxc6 Bxf2+?! watch tactics!) and protect your castled king.\n• Against the sharper 5...Ng4 countering e5, castle swiftly with 6. O-O or play 6. Bf4 to hold your central wedge cleanly.\n• If Black retreats 6...Nd7 instead of jumping ...Ne4, take back d4 immediately with 7. Nxd4 for a pleasant space edge.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bc5 Be3 Bd7 Bxc6 bxc6 Nd2",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 Ng4 O-O Be7 Re1 d6 exd6 Qxd6",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5 d5 Bb5 Nd7 Nxd4 Nxd4 Qxd4 c6 Bd3"
+      ]
+    },
+    {
+      "id": "ita-19",
+      "name": "Italian Game",
+      "vari": "Two Knights: Max Lange Attack (5.O-O Bc5 6.e5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5",
+      "notes": "Approach:\nThe Max Lange Attack is one of the fiercest gambits in chess history: offer pawns rapidly on e5 and d4 to open the e-file directly against Black's uncastled king. Keep calculating tempo-gaining moves—Re1+, Ng5, and Nc3—to force Black onto a tightrope.\n\nWhat to keep in mind:\n• After 5. O-O Bc5 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6 9. Ng5 Qd5 10. Nc3 Qf5, keep the attack blazing with 11. Nce4 (threatening g4 and Nxe6/Nxc5).\n• Avoid 10...dxc3?? because 11. Qxd5 wins Black's pinned queen immediately along the e-file!\n• If Black tries 9...Qd6 (stepping off the d5 fork square), jump 10. Ne4 Qd5 11. fxg7 Rg8 12. Nf6+ winning huge material.\n• Against 6...Ng4 (avoiding ...d5), regain d4 smoothly with 7. Bf4 or 7. h3 Ngxe5 8. Nxe5 Nxe5 9. Re1 keeping strong e-file pressure.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd6 Ne4",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 dxc3 Qxd5",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 Ng4 Bf4 O-O h3 Nh6 Bxh6 gxh6"
+      ]
+    },
+    {
+      "id": "ita-20",
+      "name": "Italian Game",
+      "vari": "Classical Giuoco Pianissimo (c3+d3+Nbd2-f1-g3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 Nbd2 a6 O-O Ba7 h3 O-O Re1 h6 Nf1",
+      "notes": "Approach:\nThis is the modern elite blueprint of the Italian Game: build slowly and harmoniously with c3, d3, Nbd2, O-O, Re1, and Nf1-g3. Safeguard your bishop along the a2-g8 diagonal with a4 when Black expands ...a6, and time your d4 break or kingside jump Nf5/Nh4 for maximum punch.\n\nWhat to keep in mind:\n• After 4. c3 Nf6 5. d3 d6 6. Nbd2 a6 7. O-O Ba7 8. h3 O-O 9. Re1 h6 10. Nf1, transfer the knight to g3 to control f5 and h5.\n• When Black plays 6...a6 preparing ...Ba7 and ...b5, advance 7. a4 or 8. a4 to clamp down on queenside expansion.\n• Against the symmetrical 4...Nf6 5. d3 d6 6. O-O O-O 7. Nbd2 a6 8. Bb3, preserve your light-squared bishop cleanly from ...Na5 trades.\n• Playing 4. c3 Nf6 5. d4 exd4 6. e5 is always in your pocket as a sharper Giuoco Piano option if you want open tactical play instead.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Nbd2 a6 a4 Ba7 h3 Re8 Re1",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 Bb3 Ba7 Nbd2 O-O h3",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4 Bb6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "dut-1",
+      "name": "Dutch Defense",
+      "vari": "Leningrad Variation (7...g6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6 Rb1 Bd7",
+      "notes": "Approach:\nThe Leningrad Dutch plays like a sharp King's Indian with ...f5 already clamping down on e4. Complete your kingside fianchetto (...g6, ...Bg7, ...O-O), solidify with ...d6, and maneuver ...Qe8 to unleash the thematic ...e5 central break—opening the game for your bishops and kingside initiative.\n\nWhat to keep in mind:\n• After 7.Nc3 Qe8, when White locks the center with 8.d5, swing the knight flexibly via 8...Na6 toward c7 (or c5) and coordinate 9...Bd7 to prepare ...b5 or ...e5 counterplay.\n• Supporting with 7...c6 before ...Qe8 keeps your center extra resilient and lets you deploy ...Na6 and ...Qe8 (against 8.b3 Na6 9.Bb2) while defending smoothly against d5.\n• For a direct central approach, 7...Nc6 fights for ...e5 right away. If White shoves 8.d5, leap straight into 8...Ne5 9.Nxe5 dxe5, accepting doubled e-pawns in exchange for dark-square grip and active piece lines.\n• Keep an eye on the weakened a2–g8 diagonal and e6-square whenever ...f5 leaves your king slightly airy—finish castling promptly before launching central breaks.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b3 Na6 Bb2 Qe8",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 b3 e5 dxe5 dxe5"
+      ]
+    },
+    {
+      "id": "dut-2",
+      "name": "Dutch Defense",
+      "vari": "Stonewall Variation (...e6, ...d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 a4 O-O Ba3 Bxa3 Nxa3 b6 Ne5 Bb7",
+      "notes": "Approach:\nThe Stonewall builds an iron pawn clamp on d5–e6–f5 that freezes White's control over e4 permanently. Your biggest positional challenge is your slightly passive light-squared bishop—so pair ...Bd6, ...c6, and ...Qe7 with the smart ...b6 and ...Bb7 fianchetto (or trade off light-squared bishops when invited) while routing a knight to e4.\n\nWhat to keep in mind:\n• Against 7.b3 Qe7 8.a4 O-O 9.Ba3, welcome the trade 9...Bxa3 10.Nxa3 and smooth out your structure with 10...b6 and 11...Bb7. You solve the bad bishop problem cleanly and contest e4 effortlessly.\n• If White challenges e5 early with 7.Bf4, swap 7...Bxf4 8.gxf4 O-O. Your center remains rock solid while ...b6, ...Ne4, and potential ...Rf6 lifts keep active play humming.\n• Skipping ...Qe7 to castle first (7.b3 O-O 8.Ba3 Bxa3 9.Nxa3) works just as well—follow immediately with 9...b6 and 10...Bb7 while heading toward ...Ne4.\n• Guard the hole on e5 jealously—never let White park pieces there permanently without challenging them with ...Nbd7, ...Ne4, or timely pawn trades.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Bf4 Bxf4 gxf4 O-O Nbd2 b6",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O Ba3 Bxa3 Nxa3 b6 Nc2 Bb7",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 Bb2 O-O Qc1 b6 Ba3"
+      ]
+    },
+    {
+      "id": "dut-3",
+      "name": "Dutch Defense",
+      "vari": "Classical Variation (...e6, ...Be7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 b3 a5 Bb2 Na6",
+      "notes": "Approach:\nThe Classical Dutch (...e6 and ...Be7) is the most flexible Dutch cousin. It avoids committing to Stonewall holes or sharp Leningrad structures early, keeping options open for ...d6, ...Qe8, and a sleek kingside attack via ...Qh5 while retaining easy central control.\n\nWhat to keep in mind:\n• After 6.O-O d6 7.Nc3 Qe8 8.b3, halt White's queenside push with 8...a5. Follow with 9...Na6 (eyeing b4 and c5) while preparing to swing your queen into the kingside attack or break with ...e5.\n• If you want to relieve tension right away on move 7, jump boldly into 7...Ne4. After 8.Nxe4 fxe4 9.Nd2, strike back solidly with 9...d5, establishing a sturdy central outpost and clearing lines.\n• Against 7.Nc3 Qe8 8.Qc2, test White with 8...Qh5! If White pushes 9.e4 blindly, snap 9...Nxe4 to stay active while keeping pressure aimed directly at the White king.\n• Stay alert to e4 breaks—...Ne4, ...Qh5, or ...e5 are the exact counterpunches that keep the Classical Dutch dynamic.",
+      "marks": {},
+      "branches": [
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Ne4 Nxe4 fxe4 Nd2 d5",
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 Qc2 Qh5 e4 Nxe4",
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 Re1 Qh5 e4 fxe4 Nxe4"
+      ]
+    },
+    {
+      "id": "dut-4",
+      "name": "Dutch Defense",
+      "vari": "Staunton Gambit (2.e4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 Bxf6 exf6 Nxe4 f5 Nc3 g6",
+      "notes": "Approach:\nAgainst the sharp Staunton Gambit (2.e4), stick firmly to the golden rule: accept the first pawn, develop solidly, and never get greedy chasing a second one. Your goal is to neutralize White's early initiative, trade off attackers, and seize the advantage once White's king stays exposed or pieces misstep.\n\nWhat to keep in mind:\n• After 2...fxe4 3.Nc3 Nf6 4.Bg5, answer energetically with 4...Nc6. Against 5.d5 Ne5 6.Qd4, tuck back 6...Nf7! After 7.Bxf6 exf6 8.Nxe4, kick the knight with 8...f5 9.Nc3 and prepare 9...g6 and ...Bg7 to whip out rapid development and snatch the initiative.\n• If White offers a second gambit pawn with 4.f3, DO NOT take it! Strike straight back in the center with 4...d5, giving back the pawn on your own terms (5.fxe4 dxe4 6.Bg5 Bf5) for easy piece flow and safe castling.\n• For an ultra-solid alternative to 4...Nc6 against 4.Bg5, play 4...c6. Against 5.f3, lash out with 5...Qa5! After 6.Bxf6 exf6 7.fxe4, pin actively with 7...Bb4.\n• Remember that king safety beats an extra pawn every day in the Staunton—focus on ...g6/...Bg7/...O-O or ...Bb4/...O-O before hunting material.",
+      "marks": {},
+      "branches": [
+        "d4 f5 e4 fxe4 Nc3 Nf6 f3 d5 fxe4 dxe4 Bg5 Bf5 Bc4 Nc6",
+        "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 c6 f3 Qa5 Bxf6 exf6 fxe4 Bb4",
+        "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 h4 c6"
+      ]
+    },
+    {
+      "id": "dut-5",
+      "name": "Dutch Defense",
+      "vari": "Lisitsin Gambit (1.Nf3 f5 2.e4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "Nf3 f5 e4 fxe4 Ng5 d5 d3 Qd6 dxe4 h6 Nf3 dxe4 Qxd6 exd6",
+      "notes": "Approach:\nAgainst 1.Nf3 f5, White's sneaky Lisitsin Gambit (2.e4) tries to punish your weakened kingside immediately. Stay calm, accept the pawn with 2...fxe4 3.Ng5, and immediately plant sturdy central pawns so White's early knight jump evaporates into an equal or comfortable endgame.\n\nWhat to keep in mind:\n• Planting 3...d5 immediately stakes a strong central claim and backs up e4. After 4.d3, offering a queen trade with 4...Qd6! leads cleanly (after 5.dxe4 h6 6.Nf3 dxe4 7.Qxd6 exd6) into a comfortable endgame where White's attacking dreams vanish.\n• If you prefer piece play with 3...Nf6, counter 4.d3 aggressively with 4...e5. After 5.dxe4 Bc5 6.Bc4 Rf8 7.Nc3 Qe7, you keep king safety intact and push back down the f-file.\n• Counter-gambiting with 3...e5 fights for full space right away; after 4.d3 e3 5.Bxe3 d5, you emerge with an impressive pawn center and smooth development.\n• Watch out for Bc4 eyeing f7 and Qh5+ tricks whenever ...f5 leaves the e8–h5 diagonal open—never play passively against Ng5.",
+      "marks": {},
+      "branches": [
+        "Nf3 f5 e4 fxe4 Ng5 Nf6 d3 e5 dxe4 Bc5 Bc4 Rf8 Nc3 Qe7",
+        "Nf3 f5 e4 fxe4 Ng5 e5 d3 e3 Bxe3 d5 d4 e4 c4 Nf6",
+        "Nf3 f5 e4 fxe4 Ng5 d5 d3 Qd6 dxe4 h6 Nh3 Bxh3 Qh5+ g6 Qxh3"
+      ]
+    },
+    {
+      "id": "dut-6",
+      "name": "Dutch Defense",
+      "vari": "Hopton Attack (2.Bg5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 Bg5 h6 Bh4 g5 e3 Nf6 Bg3 d6 h4 g4 Ne2 e6 Nf4 Rg8",
+      "notes": "Approach:\nWhite's early Hopton Attack (2.Bg5) tries to provoke tactical weaknesses along the e8–h5 diagonal right out of the gate. Avoid reckless moves like 2...d5?? that stumble into Qh5+ traps; instead, neutralize the diagonal smartly and claim space on your own terms.\n\nWhat to keep in mind:\n• If you chase the bishop straight away with 2...h6 3.Bh4 g5 4.e3, develop 4...Nf6 and 5...d6 (against 5.Bg3). Stay hyper-alert to Qh5+ tactics as you push 6...g4 and maneuver 7...e6 and 8...Rg8 to contain White's threats.\n• For a safer kingside without moving the g-pawn twice, simply play 2...g6. It shuts down Qh5+ threats completely and steers into a comfortable Leningrad setup (meeting 4.e4 fxe4 5.Nxe4 with 5...d5).\n• Another super practical anti-gambit option is 2...c6, preparing ...Qb6 to harass b2 while eliminating e8–h5 checks right away. From there, ...d5, ...g6, and ...Bg7 follow smoothly.\n• Check the h5-square mentally before advancing any f-, g-, or d-pawn—respecting that diagonal makes the Hopton Attack completely harmless.",
+      "marks": {},
+      "branches": [
+        "d4 f5 Bg5 g6 Nc3 Bg7 e4 fxe4 Nxe4 d5 Nc3 Nc6 Nf3 Bg4",
+        "d4 f5 Bg5 c6 Nc3 d5 e3 g6 Nf3 Bg7 Bd3 Nf6 O-O O-O",
+        "d4 f5 Bg5 h6 Bh4 c5 e3 Qb6 Nc3 g5 Bg3 Bg7"
+      ]
+    },
+    {
+      "id": "dut-7",
+      "name": "Dutch Defense",
+      "vari": "Anti-Dutch: Raphael Variation (2.Nc3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 Nc3 Nf6 Bg5 d5 e3 e6 Nf3 c6 Bd3 Bd6 Ne5 O-O",
+      "notes": "Approach:\nWith 2.Nc3, White gears up for an early e4 strike or Bg5 pin. Deny White's central ambitions right away by clamping down on e4 with ...d5 and building a tough, low-risk Stonewall or Leningrad hybrid with easy piece flow.\n\nWhat to keep in mind:\n• Against 2...Nf6 3.Bg5, answer solidly with 3...d5. Follow 4.e3 e6 5.Nf3 c6 6.Bd3 Bd6 and castle smoothly—you have built a sturdy Stonewall fortress holding e4 completely hostage.\n• Playing 2...d5 straight away stops 3.e4 cold on move 2! After 3.Bg5, reply calmly with 3...c6, ...g6, ...Bg7, and ...Nf6 for a rock-solid, flexible shell.\n• If White tries the wild 3.g4 gambit after 2...Nf6, don't get greedy chasing extra pawns: strike back cleanly in the center with 3...d5! After 4.gxf5 Bxf5, prioritize king safety and rapid development with ...e6, ...Be7, and ...O-O.\n• Whenever White pushes Nc3 and threatens e4, remember ...d5 is your universal anchor.",
+      "marks": {},
+      "branches": [
+        "d4 f5 Nc3 d5 Bg5 c6 e3 g6 Nf3 Bg7 Bd3 Nf6 O-O O-O",
+        "d4 f5 Nc3 Nf6 g4 d5 gxf5 Bxf5 Nf3 e6 Bg5 Be7 e3 O-O",
+        "d4 f5 Nc3 Nf6 Bg5 d5 Bxf6 exf6 e3 c6 Bd3 Bd6"
+      ]
+    },
+    {
+      "id": "dut-8",
+      "name": "Dutch Defense",
+      "vari": "Fianchetto Variation (2.g3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 c4 Bg7 Nc3 O-O Nf3 d6 O-O c6 d5 Na6",
+      "notes": "Approach:\nWhite's principled Fianchetto (2.g3) aims for solid positional pressure down the long light-squared diagonal. Enter your favorite Dutch shell with confidence—whether dynamic Leningrad or iron Stonewall—and focus on coordinating your center cleanly before launching flank counterplay.\n\nWhat to keep in mind:\n• In the Leningrad setup after 2...Nf6 3.Bg2 g6 4.c4 Bg7 5.Nc3 O-O 6.Nf3 d6 7.O-O, mixing in 7...c6 bolsters the center and stops d5 from displacing your pieces. After 8.d5 Na6, plan ...Nc7 and ...e5 counterplay.\n• If you prefer a Stonewall approach, play 2...e6 early followed by 3...Nf6 and 4...d5, setting up ...Bd6, ...c6, and ...b6/...Bb7 smoothly against White's early g3.\n• Notice the clever knight order 4.Nh3 instead of Nf3 (keeping the g2-diagonal clear and aiming for f4!). Stay calm: castle, play ...d6, and hit the center straight away with 7...e5 (8.dxe5 dxe5) for active piece flow.\n• In all fianchetto lines, be ready to contest e5 and keep an eye on the long diagonal before overextending on either wing.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O Bb2 Nbd7",
+        "d4 f5 g3 Nf6 Bg2 g6 Nh3 Bg7 O-O O-O c4 d6 Nc3 e5 dxe5 dxe5",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7 O-O O-O c4 d6 Nc3 Qe8"
+      ]
+    },
+    {
+      "id": "dut-9",
+      "name": "Dutch Defense",
+      "vari": "Leningrad Variation: 2.Nf3 Order (7...Qe8)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6",
+      "notes": "Approach:\nWhen White opens flexibly with 2.Nf3, reply calmly with 2...Nf6 and slide smoothly into your familiar Leningrad blueprint (...g6, ...Bg7, ...O-O, and ...d6). Whatever White plays—mainline fianchetto, London, or Torre—you aim for harmonious development and a crisp ...e5 central break.\n\nWhat to keep in mind:\n• In the classic fianchetto order after 3.g3 g6 4.Bg2 Bg7 5.O-O O-O 6.c4 d6 7.Nc3, deploy 7...Qe8 right on cue to line up your thematic ...e5 push.\n• If White adopts a London-style 3.Bf4, stick right to the same energetic plan: ...g6, ...Bg7, ...d6, ...O-O, and 7...Qe8, contesting the center actively and aiming for ...e5.\n• Against a Torre-style 3.Bg5, switch comfortably into a solid setup with 3...e6, 4...Be7, 5...O-O, and 6...b6/...Bb7 (or stay in Leningrad colors), neutralizing the pin easily.\n• Keep your development snappy—getting castled and putting the queen on e8 makes ...e5 almost unstoppable against passive White play.",
+      "marks": {},
+      "branches": [
+        "d4 f5 Nf3 Nf6 Bf4 g6 e3 Bg7 Be2 O-O O-O d6 h3 Qe8",
+        "d4 f5 Nf3 Nf6 Bg5 e6 Nbd2 Be7 e3 O-O Bd3 b6 O-O Bb7",
+        "d4 f5 Nf3 Nf6 g3 g6 Bg2 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 e5"
+      ]
+    },
+    {
+      "id": "dut-10",
+      "name": "Dutch Defense",
+      "vari": "Leningrad: 7...Qe8 Main Line",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 e5 e4 fxe4 Nxe4 Nxe4 Rxe4 Bf5 Re1",
+      "notes": "Approach:\n7...Qe8 is the fierce heart of the Leningrad Dutch! Your queen steps cleanly off the back rank to launch ...e5 with maximum force. Even when White prepares Re1 and e4 to explode the center, meet it boldly with ...exd4 or ...fxe4 and unleash your bishop pair and active knights.\n\nWhat to keep in mind:\n• Against 8.Re1 (stopping ...e5 tactically? No!), keep pushing 8...e5!—after 9.e4 fxe4 10.Nxe4 Nxe4 11.Rxe4 Bf5! you seize key tempos against White's rook and dominate the center.\n• If White slows down with 8.b3 e5 9.dxe5 dxe5 10.e4, watch the tactical tension around f5 and e4—playing ...f4 or ...Nxe4 keeps your initiative alive.\n• Against 8.Qc2 or 8.Rb1, keep marching with ...Na6 or ...e5! depending on whether White commits d5 or prepares e4.\n• Never let White stop ...e5 forever—once your queen hits e8, time every move toward breaking open the e-file and activating Bg7!",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 b3 e5 dxe5 dxe5 Ba3",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6 Nd4 Bd7",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Re1 Qf7 b3 Ne4",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 Qc2 Na6 e4 fxe4"
+      ]
+    },
+    {
+      "id": "dut-11",
+      "name": "Dutch Defense",
+      "vari": "Leningrad: 7...c6 Solid System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 b3 Qc7 Bb2 e5 dxe5 dxe5",
+      "notes": "Approach:\nThe 7...c6 Leningrad (famously preferred by Malaniuk and Nakamura!) is the smartest blend of safety and venom. By holding d5 and shielding the a8–h1 diagonal against d5/cxd5 tricks, you keep every ...e5 break alive while maneuvering ...Qc7, ...Na6, or ...e5 smoothly on your own timetable.\n\nWhat to keep in mind:\n• Against 8.b3 or 8.d5, staying rock solid with ...c6 lets you meet 8.d5 effortlessly via 8...e5! (or 8...Na6 followed by ...Nc7 and ...Bd7).\n• Playing 8.b3 Qc7 9.Bb2 e5! claims a handsome central pawn duo while keeping your queenside rock-solid.\n• If White pushes 8.Rb1 trying to rush b4–b5, pause it cleanly with 8...a5! or launch 8...e5 straight in the center.\n• Remember the biggest strength of ...c6: it stops Nd5 and d5-forking ideas cold, letting your Leningrad attack fire cleanly.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 d5 e5 dxe6 Bxe6",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 Rb1 Na6 b4 Nc7",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 c6 Qc2 Qc7 e4 fxe4"
+      ]
+    },
+    {
+      "id": "dut-12",
+      "name": "Dutch Defense",
+      "vari": "Leningrad: 7...Nc6 Direct System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 e4 f4",
+      "notes": "Approach:\nWant maximum fireworks? Develop 7...Nc6! aiming directly at ...e5 on the very next move! You practically dare White to advance 8.d5—if they oblige, leap into 8...Ne5! or 8...Na5 and transform the game into an unbalanced King's Indian / Leningrad firefight.\n\nWhat to keep in mind:\n• Against 8.d5 Ne5 9.Nxe5 dxe5, embrace the doubled e-pawns! They control d4 and f4 like a vice, and after 10.e4 f4! you unleash a screaming kingside attack with ...g5, ...Qe8–h5, and ...Bg4.\n• Watch out for 8.d5 Na5?! if White answers 9.Nd2 c5 10.b3—generally ...Ne5 is much more active and central!\n• If White dodges 8.d5 and plays 8.b3 or 8.Re1 instead, strike immediately with 8...e5! (or 8...Ne4) seizing space right down the center.\n• Keep an eye on White's ...e5/c5 counterplay: activate ...g5 and ...Qe8–h5 fast whenever you lock the center with ...f4.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Ne5 Nxe5 dxe5 b3 e4",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 b3 e5 dxe5 dxe5 Ba3",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Nc6 d5 Na5 Qd3 c5"
+      ]
+    },
+    {
+      "id": "dut-13",
+      "name": "Dutch Defense",
+      "vari": "Leningrad: vs 8.d5 Space Grab",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6 Rb1 Bd7 b4 c6",
+      "notes": "Approach:\nWhite's most principled try against 7...Qe8 is grabbing space with 8.d5! Don't panic about the center—swing your knight harmoniously via ...Na6 toward c7 (or c5), put the bishop on d7, and undermine White's overextended d5-pawn with ...c6! or a well-timed ...b5.\n\nWhat to keep in mind:\n• Against 8.d5, 8...Na6 is the textbook modern move: the knight heads to c5 (eyeing e4!) or c7 (backing up ...b5 and ...c6).\n• If White immediately targets your knight with 9.Nd4 Bd7, stay active with 10...Nc7 or 10...c5!—keep fighting over the d4 and e4 squares.\n• When White expands quickly on the queenside with 9.Rb1 Bd7 10.b4, strike back right away with 10...c6! or 10...c5—before White swallows the queenside.\n• Don't rush ...e5 blindly into a heavily fortified White d5-pawn; break open the queenside first with ...c6/c5 so your Bg7 wakes up with vengeance.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6 Nd4 Nc5 b4 Nce4",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 Na6 Be3 Ng4 Bd4 Ne5",
+        "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 d5 a5 Rb1 Na6 Nd4"
+      ]
+    },
+    {
+      "id": "dut-14",
+      "name": "Dutch Defense",
+      "vari": "Stonewall: Classical (...Bd6 + ...c6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O Ba3 Bxa3 Nxa3 Qe7 Nc2 b6",
+      "notes": "Approach:\nThe Classical Stonewall (...d5, ...e6, ...f5, ...c6, ...Bd6) is an iron fortress loved by Botvinnik and Carlsen! Anchor your pieces behind the unbreakable pawn pyramid, neutralize White's e5-outpost with ...Nbd7 and ...Ne4, and solve your light-squared bishop cleanly by welcoming a trade on a3 or fianchettoing ...b6–...Bb7.\n\nWhat to keep in mind:\n• Against 8.b3 O-O 9.Ba3 (White's sharpest positional try to trade off your good bishop!), accept happily with 9...Bxa3 10.Nxa3 Qe7—after ...b6 and ...Bb7, you have rock-solid play!\n• If White dodges the bishop trade with 8.Qc2 or 8.Nbd2, complete ...O-O, ...Qe7, and ...Nbd7—then jump into ...Ne4 and swing your rook via ...Rf6–h6 for attacking glory!\n• Never push ...e5 carelessly while White controls e5—build patiently with ...b6, ...Bb7, ...c5 or ...Nbd7 first.\n• Remember the Stonewall attacking dream: knight planted on e4 + rook lift ...Rf6–h6 + queen swinging to h4/h5!",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Qc2 Qe7 Bg5 Nbd7",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nbd2 O-O Ne5 Nbd7 Nd3 Ne4",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O Ba3 Bxa3 Nxa3 Nbd7 Qc1 Ne4",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Bf4 Bxf4 gxf4 O-O e3 Nbd7"
+      ]
+    },
+    {
+      "id": "dut-15",
+      "name": "Dutch Defense",
+      "vari": "Stonewall: Modern (...b6 + ...Ba6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 b6 Ba3 Bxa3 Nxa3 Bb7",
+      "notes": "Approach:\nThe Modern Stonewall solves Black's light-squared bishop problem proactively! Rather than letting White trade off your prized dark-squared bishop on d6 without compensation, develop ...b6 immediately—either meeting 8.Ba3 with ...Bxa3 and ...Bb7, or swinging the bishop aggressively to ...a6 (or ...b7) to contest light squares and hit c4!\n\nWhat to keep in mind:\n• After 7...b6, if White plays 8.Ba3 to trade bishops, take calmly 8...Bxa3 9.Nxa3 followed by ...Bb7, ...O-O, and ...Nbd7/Ne4—your position stays ultra-solid.\n• Watch for lines where you can sneak ...Qe7 and ...Ba6! pinning the c4-pawn and pressuring White's queenside while your rook prepares ...Rf6.\n• If White plays 8.cxd5, recapture 8...cxd5! (opening the c-file!) or 8...exd5 depending on whether you want a knight outpost on e4 or an active c8-bishop.\n• Don't let White lock down c4 and park knights on e5 unchallenged—keep ...Ne4 and ...c5 breaks on your radar.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 Bb2 b6 Ne5 Bb7",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Qc2 O-O b3 Qe7 a4 b6 Ba3",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 b6 Bb2 O-O Nbd2 Bb7"
+      ]
+    },
+    {
+      "id": "dut-16",
+      "name": "Dutch Defense",
+      "vari": "Stonewall: vs Bf4 / Nh3",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 g3 Nf6 Bg2 e6 Nh3 d5 O-O Bd6 c4 c6 Bf4 O-O Nd2 b6 Qc2 Bb7",
+      "notes": "Approach:\nModern theory tests the Stonewall with two clever ideas: 1) Nh3–f4–d3 clamping down hard on e5, and 2) Bf4! trading off your prized dark-squared bishop. Don't flinch! Meet Bf4 solidly with ...O-O or ...Bxf4, and fight right back over the e5-outpost with ...b6, ...Bb7, ...Nbd7, and ...Ne4.\n\nWhat to keep in mind:\n• Against White's Nh3–f4 idea, remember the knight can't easily stop ...c6 and ...Bd6; keep building solidly and contest e5 with ...Nbd7 and ...Ne4.\n• When White offers 8.Bf4, you don't always have to capture ...Bxf4 immediately—playing 8...O-O keeps flexibility, meeting 9.Bxd6 Qxd6 with smooth ...b6, ...Ba6/Bb7 development!\n• If you DO take ...Bxf4, 9.gxf4 or 9.Nxf4 leaves White's kingside pawns slightly loosened or knights juggling squares—use ...Rf6 or ...Qe8–h5 counterplay.\n• Always keep tabs on the e5-square: fighting fiercely for e5 is the single biggest rule against Nh3/Bf4 systems.",
+      "marks": {},
+      "branches": [
+        "d4 f5 g3 Nf6 Bg2 e6 Nh3 d5 O-O Bd6 c4 c6 Bf4 Bxf4 Nxf4 O-O Nd2",
+        "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Bf4 O-O Bxd6 Qxd6 Nbd2 b6",
+        "d4 f5 g3 Nf6 Bg2 e6 Nh3 Be7 O-O O-O c4 d5 b3 c6 Ba3 Bxa3 Nxa3"
+      ]
+    },
+    {
+      "id": "dut-17",
+      "name": "Dutch Defense",
+      "vari": "Classical: Ilyin–Genevsky Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 Re1 Qh5 e4 fxe4 Nxe4",
+      "notes": "Approach:\nThe Ilyin–Genevsky (...e6, ...Be7, ...d6, ...Qe8!) is the classic attacking masterpiece of the Dutch Defense! Your queen slides smoothly via e8 to h5 to stare down White's castled king while your knights jump into e4 or g4—threatening sudden kingside fireworks while preparing ...e5!\n\nWhat to keep in mind:\n• Against 8.Re1 (gearing up for e4!), play 8...Qh5! or 8...Nc6—after 9.e4 fxe4 10.Nxe4, you can swap knights via ...Nxe4 and follow up with ...e5! unleashing both bishops and the f-file rook.\n• If White slows down with 8.Qc2 or 8.b3, launch ...Qh5 and ...Nc6 (aiming at ...e5!) or jump aggressively into ...Ne4 to disrupt White's setup.\n• Against 8.b3 a5 9.Bb2, keep ...Na6–b4 ideas in mind to distract White's queenside while your kingside attack brews.\n• Stay vigilant against central explosions—make sure your king stays tucked away and every piece joins the ...e5 / ...Qh5 storm.",
+      "marks": {},
+      "branches": [
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 b3 Qh5 Ba3",
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 Qc2 Nc6 e4 fxe4",
+        "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 Re1 Ne4 Nxe4 fxe4"
+      ]
+    },
+    {
+      "id": "dut-18",
+      "name": "Dutch Defense",
+      "vari": "Staunton Gambit Accepted (2...fxe4 3.Nc3 Nf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 Bxf6 exf6 Nxe4 f5 Nc3 g6 O-O-O Bh6+ Kb1 O-O",
+      "notes": "Approach:\nAccepting the Staunton Gambit (2...fxe4) is universally considered Black's strongest rebuttal—as long as you stay disciplined! After 3.Nc3 Nf6, meet 4.Bg5 aggressively with 4...Nc6 (or super-solid 4...c6), return the extra pawn on your own terms if needed, and snag the bishop pair and roaring development.\n\nWhat to keep in mind:\n• Against 4.Bg5 Nc6 5.d5 Ne5 6.Qd4, tuck cleanly back to 6...Nf7!—after 7.Bxf6 exf6 8.Nxe4, hit the knight with 8...f5 9.Nc3 g6! followed by ...Bg7/...Bh6+ and castling! Your bishop pair and safe king give you a clear edge.\n• If White attacks f7 directly with 7.h4 instead of taking on f6, stay calm with 7...c6 or 7...Nxg5 8.hxg5 e5! seizing counterplay.\n• Against 4.g4 (the wild gambit line!), strike back cleanly in the center with 4...d5! 5.g5 Ng8 or 5...Nfd7—never grab pawns recklessly while your king is stuck in the center.\n• Check ...Bh6+ motifs whenever White castles queenside: snapping a check on the h6–c1 diagonal wins huge development tempos!",
+      "marks": {},
+      "branches": [
+        "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 h4 c6 O-O-O Qb6",
+        "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 c6 Bxf6 exf6 Nxe4 d5 Ng3 Bd6 Bd3 O-O",
+        "d4 f5 e4 fxe4 Nc3 Nf6 g4 d5 g5 Nfd7 Nxd5 Nb6 Nxb6 axb6",
+        "d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qe2 Nf7 Bxf6 exf6 Nxe4 Bb4+"
+      ]
+    },
+    {
+      "id": "dut-19",
+      "name": "Dutch Defense",
+      "vari": "Staunton Gambit Declined / ...d5 Counter",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 e4 fxe4 Nc3 Nf6 f3 d5 fxe4 dxe4 Bg5 Bf5 Bc4 e6 Nge2 Bd6 O-O",
+      "notes": "Approach:\nThe golden anti-gambit rule against 2.e4 ...fxe4 3.Nc3 Nf6 4.f3 is simple: DO NOT take the second pawn (4...exf3?? hands White a crushing attack)! Instead, strike straight back in the center with 4...d5!—or decline straight on move 2 with 2...d5 if you want maximum positional safety!\n\nWhat to keep in mind:\n• Against 4.f3 d5 5.fxe4 dxe4 6.Bg5, smoothly develop 6...Bf5, ...e6, and ...Bd6/...Nc6—your extra central presence keeps White's gambit play completely neutralized.\n• Declining immediately with 2.e4 d5! turns the game into a pleasant French/Caro-Kann style struggle where White loses their sharp gambit venom immediately (if 3.exf5 Bxf5, you develop fast!).\n• If White pushes 2.e4 d5 3.e5?!, happily play ...c5 and ...Nc6—it's a dream French Defense with your light-squared bishop free!\n• Against 2.e4 d5 3.Nc3, simply play 3...dxe4 4.f3 e5! striking right at White's core before castling.",
+      "marks": {},
+      "branches": [
+        "d4 f5 e4 d5 exf5 Bxf5 Bd3 Bxd3 Qxd3 Nf6 Nf3 e6 O-O Bd6",
+        "d4 f5 e4 fxe4 Nc3 Nf6 f3 d5 fxe4 dxe4 Bg5 Nc6 d5 Ne5 Qd4 Nf7",
+        "d4 f5 e4 d5 e5 c5 c3 Nc6 Nf3 e6 Bd3 Bd7 O-O"
+      ]
+    },
+    {
+      "id": "dut-20",
+      "name": "Dutch Defense",
+      "vari": "Anti-Dutch: 2.h3 / 2.g4 (Korchnoi Attack)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 f5 h3 Nf6 g4 d5 Qd3 g6 gxf5 Bxf5 Qb3 Nc6 Nf3 Rb8",
+      "notes": "Approach:\nViktor Korchnoi's sly 2.h3 prepares an early 3.g4! (the Janzen–Korchnoi Gambit) to shatter your f5-pawn and open the kingside—while 2.g4 directly is the wild Krejcik Gambit! Stay ice-cold: don't get greedy on g4 without calculating! Counter-strike solidly in the center with ...d5! to leave White's kingside full of permanent holes.\n\nWhat to keep in mind:\n• Against 2.h3 Nf6 3.g4, refusing the pawn with 3...d5! anchors your center rock-solidly—after 4.Qd3 g6 5.gxf5 Bxf5, your bishop dominates the board while White's king has nowhere safe to hide!\n• If you do accept 3...fxg4 4.hxg4 Nxg4?!, watch out for 5.Qd3! and 6.Rxh7—so prefer 3...d5! or 3...fxg4 4.hxg4 d5! returning the pawn safely.\n• Against the immediate Krejcik Gambit 2.g4!?, answer firmly with 2...fxg4 3.e4 d5!—striking back immediately kills White's momentum.\n• Playing 2.h3 d5 straight away denies 3.g4 most of its bite, letting you transpose comfortably into a rock-solid Stonewall setup!",
+      "marks": {},
+      "branches": [
+        "d4 f5 h3 d5 g4 fxg4 hxg4 Bxg4 Qd3 Qd6 Rxh7 Rxh7 Qxh7",
+        "d4 f5 h3 Nf6 g4 fxg4 hxg4 d5 g5 Ne4 Bg2 Nc6 c4",
+        "d4 f5 g4 fxg4 e4 d5 e5 c5 c3 Nc6 Ne2 Bf5",
+        "d4 f5 h3 Nf6 g4 d5 gxf5 Bxf5 Bg2 e6 c4 c6 Nf3"
+      ]
+    }
+  ]
+}

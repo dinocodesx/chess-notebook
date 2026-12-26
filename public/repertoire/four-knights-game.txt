@@ -1,0 +1,133 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "fkn-1",
+      "name": "Four Knights Game",
+      "vari": "Spanish Four Knights: Symmetrical (4.Bb5 Bb4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7 Re1 Nd8 d4 Ne6 Bc1 c5",
+      "notes": "Approach:\nSymmetry looks peaceful in the Double Ruy Lopez, yet 7. Bg5 builds real tactical venom by threatening Nd5! against the pinned f6-knight. Once Black breaks symmetry with ...Bxc3 bxc3, lean on your bishop pair, open b-file, and well-timed d4 break for a lasting edge.\n\nWhat to keep in mind:\n• After 4...Bb4 5. O-O O-O 6. d3 d6 7. Bg5 Bxc3 8. bxc3 Qe7 9. Re1 Nd8 10. d4 Ne6 11. Bc1 c5, activate your bishop pair and open b-file while fighting actively in the center.\n• Against the solid Metger setup with 8...Ne7 (preparing ...Ng6 and ...c6), stay flexible with Re1, d4, and Bf1 while watching Black's dark squares.\n• Trading early with 7. Bxc6 bxc6 avoids ...Bxc3 counterplay and shifts into a quiet maneuvering game featuring Ne2-g3.\n• Playing 6. Nd5! applies immediate tactical pressure against Black's kingside; be ready for sharp open tactics after 6...Nxd5 7. exd5 e4 8. dxc6 exf3.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Ne7 Re1",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bxc6 bxc6 Ne2",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Nd5 Nxd5 exd5 e4 dxc6 exf3"
+      ]
+    },
+    {
+      "id": "fkn-2",
+      "name": "Four Knights Game",
+      "vari": "Spanish Four Knights: Rubinstein Variation (4...Nd4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Be2 Bc5 O-O",
+      "notes": "Approach:\nBlack breaks symmetry dynamically by jumping into d4. Your sharpest plan is 5. Nxd4 exd4 6. e5!, driving the f6-knight away and opening active lines for your bishop pair against Black's queen—though Ba4 and Bc4 offer lively alternatives that avoid early trades.\n\nWhat to keep in mind:\n• After 5. Nxd4 exd4 6. e5 dxc3 7. exf6 Qxf6 8. dxc3 Qe5+ 9. Be2 Bc5 10. O-O, castle swiftly and put your bishop pair to work against Black's slightly exposed queen.\n• If Black develops 8...Bc5 instead of checking on e5, castle rapidly and fight immediately for the open files with Re1 and active minor pieces.\n• Choosing 5. Ba4 avoids piece trades completely and keeps tension on e5; if Black leaves e5 hanging (5...Bc5 6. Nxe5 O-O), snatch it cleanly and tuck the knight back on d3.\n• Testing 5. Bc4 hits f7 right away while developing smoothly; stay alert for tactical counterplay down the open e-file once Black plays ...Qe7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 Nxe5 O-O Nd3 Bb6 e5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Bc4 Bc5 Nxe5 Qe7 Bxf7+ Kd8",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Bc5"
+      ]
+    },
+    {
+      "id": "fkn-3",
+      "name": "Four Knights Game",
+      "vari": "Scotch Four Knights: Main Line (4.d4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5 c6 Qf3 Be7",
+      "notes": "Approach:\nOpening the center on move four avoids sleepy symmetrical play completely. After Nxc6 bxc6 Bd3, finish castling swiftly and generate active pressure down the open e-file and against Black's central hanging pawns with Bg5 and Qf3.\n\nWhat to keep in mind:\n• After 4...exd4 5. Nxd4 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 cxd5 9. O-O O-O 10. Bg5 c6 11. Qf3 Be7, stay active along the e-file and keep pressure on Black's c6 and d5 pawns.\n• If Black castles first with 7...O-O before ...d5, seize space with O-O and meet ...d5 with exd5 to create clear targets on c6 and d5.\n• Against the classical 5...Bc5 reply, play stays lively and open with Nxc6 bxc6 Bd3 where early castling and Be3 dictate the tempo.\n• Playing 7. e5 instead of 7. Bd3 kicks Black's knight away immediately and opens diagonals toward the kingside (watch for ...Qe7 Qe2 Nd5).",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 O-O O-O d5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 e5 Qe7 Qe2 Nd5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 O-O O-O d5 exd5"
+      ]
+    },
+    {
+      "id": "fkn-4",
+      "name": "Four Knights Game",
+      "vari": "Scotch Four Knights: Belgrade Gambit (5.Nd5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Nxe4 Qe2 f5 Ng5 d3 cxd3 Nd4 Qh5+ g6",
+      "notes": "Approach:\nThis daring tactical gambit ignores the hanging e4-pawn with 5. Nd5! to spark instant complications. If Black accepts, use the open e-file and pin threats to launch a fierce attack; if Black declines, enjoy comfortable piece activity against e7, f5, and c6.\n\nWhat to keep in mind:\n• If Black grabs 5...Nxe4, unleash 6. Qe2! pinning the knight against the king; after 6...f5 7. Ng5 d3 8. cxd3 Nd4 9. Qh5+ g6, press the mating threats relentlessly.\n• Against the solid 5...Be7 refusal, recapture 6. Nxd4 O-O and target e7/f5 actively with Nf5!.\n• If Black trades knights with 5...Nxd5 6. exd5 Qe7+ 7. Be2 Ne5 8. O-O, exploit the wide-open e-file and your development lead against the exposed queen and king.\n• Against passive 5...d6, recapture 6. Nxd4 Be7 and pin c6 with 7. Bb5 Bd7 for comfortable, effortless pressure.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Be7 Nxd4 O-O Nf5 Nxd5 exd5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Nxd5 exd5 Qe7+ Be2 Ne5 O-O",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 d6 Nxd4 Be7 Bb5 Bd7"
+      ]
+    },
+    {
+      "id": "fkn-5",
+      "name": "Four Knights Game",
+      "vari": "Italian Four Knights (4.Bc4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 d4 exd4 Nxd4",
+      "notes": "Approach:\nDeveloping Bc4 invites Black's famous Center Fork Trick (4...Nxe4!). Stay composed and accurate: meet ...d5 cleanly, counter immediately with d4!, and keep your pieces actively coordinated for a balanced, harmonious middlegame.\n\nWhat to keep in mind:\n• After 4...Nxe4 5. Nxe4 d5 6. Bd3 dxe4 7. Bxe4 Bd6 8. d4 exd4 9. Nxd4, keep your active pieces harmonized and castle smoothly.\n• If Black repositions 7...Ne7 instead of ...Bd6 (freeing the c-pawn for ...c6), castle quickly and contest the open e-file with Re1.\n• Think twice before playing 5. Bxf7+ Kxf7 6. Nxe4 d5—it gives Black the bishop pair and strong center unless you specifically prepare the 7. Neg5+ complications.\n• If Black misses 4...Nxe4! and plays 4...Bc5, transpose into a pleasant Italian setup featuring d3, Bg5 pinning f6, and Nd5! threats.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Nxe4 d5 Neg5+ Kg8 d4 h6",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Bc5 d3 d6 Bg5 h6 Bxf6 Qxf6 Nd5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Ne7 O-O"
+      ]
+    },
+    {
+      "id": "fkn-6",
+      "name": "Four Knights Game",
+      "vari": "Halloween Gambit (4.Nxe5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 Ng8 Bc4 d5 Bxd5 c6 Bb3",
+      "notes": "Approach:\nPure shock-value attacking chess: sacrifice a full knight on move four so your rolling center pawns kick both Black knights straight back to the first rank. Follow quickly with Bc4, Qf3, and O-O to generate relentless practical pressure before Black untangles.\n\nWhat to keep in mind:\n• After 4...Nxe5 5. d4 Ng6 6. e5 Ng8 7. Bc4 d5 8. Bxd5 c6 9. Bb3, leverage your sweeping pawn center and open diagonals aimed at f7.\n• If Black pins c3 with 8...Bb4 instead of defending with ...c6, keep your b3-bishop sharp, castle rapidly, and rush pieces toward Black's king.\n• Switching to 7. Qf3 before 7. Bc4 threatens Qxf7#! immediately, keeping maximum pressure while Black lags badly in development.\n• If Black steps inward with 5...Nc6 instead of retreating to g6, march forward with 6. d5 Ne5 7. f4 Ng6 8. e5 Ng8, seizing huge space with tempo.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Nc6 d5 Ne5 f4 Ng6 e5 Ng8",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 Ng8 Bc4 d5 Bxd5 Bb4",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 Ng8 Qf3 f6 Bc4"
+      ]
+    },
+    {
+      "id": "fkn-7",
+      "name": "Four Knights Game",
+      "vari": "Spanish Four Knights: Classical (4...Bc5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 O-O O-O",
+      "notes": "Approach:\nAgainst 4...Bc5, unleash the Center Fork Trick right back on Black! Capture on e5 and strike with d4 to regain the piece cleanly while claiming the center—or castle first to tuck your king safely away before springing the exact same tactic.\n\nWhat to keep in mind:\n• After 4...Bc5 5. Nxe5 Nxe5 6. d4 Bd6 7. dxe5 Bxe5 8. O-O O-O, finish castling swiftly and prepare f4! to kick the active bishop and claim space.\n• Playing 5. O-O O-O 6. Nxe5 Nxe5 7. d4 Bd6 8. f4 is even more precise, securing your king first before unleashing the central fork.\n• Against the desperado 5...Bxf2+, recapture calmly with 6. Kxf2 Nxe5 7. d4 Ng6 8. e5—Black's weak king and lagging queenside leave you dominating the center.\n• If Black prevents Nxe5 tricks with 5...d6 after 5. O-O, expand immediately with 6. d4 exd4 7. Nxd4 Bd7 for harmonious piece coordination.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 Nxe5 Bxf2+ Kxf2 Nxe5 d4 Ng6 e5",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O d6 d4 exd4 Nxd4 Bd7"
+      ]
+    },
+    {
+      "id": "fkn-8",
+      "name": "Four Knights Game",
+      "vari": "Spanish Four Knights: Metger–Tarrasch (7.Ne2)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Ne2 Ne7 c3 Ba5 Ng3 c6 Ba4",
+      "notes": "Approach:\nA classic Ruy-Lopez-style regrouping inside the Four Knights: drop the knight to e2 to unblock the c-pawn, push c3 to chase Black's b4-bishop back, and swing Ne2-g3 eyeing f5. Save your d4 break for when your pieces harmonize behind the center.\n\nWhat to keep in mind:\n• After 7. Ne2 Ne7 8. c3 Ba5 9. Ng3 c6 10. Ba4, maneuver patiently toward f5 while watching for the best moment to break in the center with d4.\n• If Black pins f3 immediately after 7. Ne2 with 7...Bg4, kick the bishop away cleanly with 8. c3 Bc5 and swing Ng3 to solidify your king and prepare d4.\n• Simplifying first with 7. Bxc6 bxc6 prevents Black from contesting c3 comfortably with ...Ne7 and ...c6 before Re8 and c3.\n• Pinning first with 7. Bg5 before rerouting puts immediate kingside pressure on Black; stay ready to take Bxf6 gxf6 after ...Ne7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bxc6 bxc6 Ne2 Re8 c3",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Ne7 Bxf6 gxf6",
+        "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Ne2 Bg4 c3 Bc5"
+      ]
+    }
+  ]
+}

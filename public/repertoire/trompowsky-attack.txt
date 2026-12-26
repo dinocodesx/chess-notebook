@@ -1,0 +1,297 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "tro-1",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...c5 Main Line",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 c5 d5 Qb6 Nd2 Nxg5 hxg5 Qxb2 e4 g6 Rb1 Qc3 Nf3 Bg7",
+      "notes": "Approach:\nWelcome to the ferocious Raptor Variation (1.d4 Nf6 2.Bg5 Ne4 3.h4!)—Julian Hodgson's trademark weapon! Against Black's sharpest central strike 3...c5, answer boldly with 4.d5! (or dxc5) to fight for space and leave your bishop bait on g5; if Black grabs pawns with ...Qb6 and ...Qxb2, unleash a storm of development and open-file threats.\n\nWhat to keep in mind:\n• After 4.d5 Qb6, 5.Nd2! hangs the b2-pawn intentionally: if 5...Nxg5 6.hxg5 Qxb2, develop fast with 7.e4, Rb1, and Ngf3—your huge lead in development and open h- and b-files give fierce compensation.\n• Playing 4.dxc5 instead is a super practical alternative: against 4...Qa5+ 5.Nd2 Nxg5 6.hxg5 g6 7.c3 Qxc5, you get easy piece flow and dark-square play while Black's queen gets chased.\n• If Black plays 4.d5 Qa5+ 5.c3 instead of ...Qb6, your d5-wedge stays intact and you smoothly regroup with Nd2 or Bf4/e3 with extra central space.\n• Never let Black consolidate peacefully after grabbing b2—prioritize rapid mobilization (Rb1, e4, Ngf3, Bc4/Bd3) over slowly chasing the pawn back.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 Qa5+ Nd2 Nxg5 hxg5 g6 c3 Qxc5 Ngf3 Bg7",
+        "d4 Nf6 Bg5 Ne4 h4 c5 d5 Qb6 Nd2 Nxd2 Bxd2 Qxb2 e4 d6 Rb1",
+        "d4 Nf6 Bg5 Ne4 h4 c5 d5 Qa5+ c3 Nxg5 hxg5 g6 e4 d6",
+        "d4 Nf6 Bg5 Ne4 h4 c5 d5 Nxg5 hxg5 g6 Nc3 d6 e4 Bg7"
+      ]
+    },
+    {
+      "id": "tro-2",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 (Open h-File Attack)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 e3 e6 Bd3 Qxg5 Nh3 Qd8 Qf3 Bd6 Nc3",
+      "notes": "Approach:\nThe whole point of the Raptor Variation comes alive when Black accepts the challenge with 3...Nxg5! Recapturing 4.hxg5 opens the h-file straight toward Black's kingside without wasting a single tempo, while the cramping g5-pawn takes away f6 and sets up ferocious rook lifts and mating ideas.\n\nWhat to keep in mind:\n• Against 4...d5, immediately notice that g5 looks loose after 5.e3 e6—if Black grabs 6...Qxg5??, you can sacrifice g5 (like 7.Nh3 or Nf3–g5 threats) or defend it solidly with 5.Qd3/5.f4 while preparing rapid attack down the h-file.\n• Meeting 4...g6 keeps the pawn safe right away: develop Nc3, e4 (or e3), Nf3, and Qd2/O-O-O to aim pieces down the h-file and target Black's softened dark squares.\n• When Black strikes 4...c5 to distract you in the center, answer sharply with 5.d5! (or e3/Nc3), keeping the g5-wedge intact while preparing rapid development with e4 and Bd3.\n• Always calculate Rh4–g4/Rh3 rook lifts and g6! breakthroughs whenever Black castles kingside into the open h-file.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 g6 e3 Bg7 Bd3 c5 c3 Nc6 f4",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 g6 fxg6 e4 c6 Bd3 Qd6",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 c5 d5 g6 Nc3 d6 e4 Bg7 Qd2",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 e6 g6 fxg6 e3 Qg5 Rh3 Bd6"
+      ]
+    },
+    {
+      "id": "tro-3",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...d5 Counter-Center",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 Nxg5 hxg5 e5 dxe5 Nc6 Ngf3 Bc5 e3 Bg4",
+      "notes": "Approach:\nBlack's most solid answer to the Raptor is staking a classical claim in the center with 3...d5. Don't retreat! Contest the e4-knight actively with 4.Nd2! (or e3/f3) so that if Black trades on g5 you still rip open the h-file, and if they retreat or trade on d2 you maintain effortless development.\n\nWhat to keep in mind:\n• Against 4.Nd2 Nxg5 5.hxg5, Black often punches back with 5...e5—recapture 6.dxe5 Nc6 7.Ngf3 Bc5 to fight actively over the center while your open h-file keeps Black's king nervous.\n• If Black plays 4.Nd2 Nxd2 5.Qxd2, your bishop stays annoying on g5, eyeing e7 and freeing up e3, Nf3, and O-O-O for a harmonious attack.\n• Trying 4.f3?! against 3...d5 asks an immediate question too, though watch 4...Nxg5 5.hxg5 e5! where Black seeks counterplay against your weakened e3/g3 squares.\n• Keep an eye on ...Bf5 and ...c5 plans—develop cleanly and fight for e4 and c4 so Black's solid center never freezes you out.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 Nxd2 Qxd2 c5 e3 Nc6 Nf3 f6 Bf4",
+        "d4 Nf6 Bg5 Ne4 h4 d5 e3 Nxg5 hxg5 e5 dxe5 Nc6 Nf3 Bg4",
+        "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 c5 Nxe4 dxe4 dxc5 Qa5+ Qd2 Qxc5"
+      ]
+    },
+    {
+      "id": "tro-4",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...e6 & 3...h6 Sidelines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 h6 Bf4 d5 e3 c5 Nd2 Nxd2 Qxd2 Nc6 c3 e6 Nf3",
+      "notes": "Approach:\nSometimes Black tries to dodge sharp Raptor tactics with cautious pawn moves like 3...h6 or 3...e6. Stay flexible: against 3...h6, drop smoothly back to 4.Bf4 (with a useful h6-hook on Black's kingside!); against 3...e6, press with 4.Nd2 or 4.e3 keeping the g5-bishop active and threatening Nxe4/h5 ideas.\n\nWhat to keep in mind:\n• Against 3...h6 4.Bf4, Black has already loosened g6 and f5; combine e3, Nd2, c3, and Nf3/Bd3 to aim straight at the weakened kingside.\n• If Black plays 3...e6 and you answer 4.Nd2, capturing 4...Nxg5 5.hxg5 Qxg5?? fails to keep pace with your lead in development and open h-file after 6.Ngf3 Qd8 7.e4.\n• When Black plays 3...h6 4.Bf4 c5 5.d5 Qb6, protect b2 cleanly with 6.Nd2 (or 6.Bc1/6.Be5) and calculate captures carefully.\n• Never force sacrifices blindly against solid sidelines—enjoy the extra kingside hook and smooth development until tactical openings appear.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 e6 Nd2 Nxg5 hxg5 Qxg5 Ngf3 Qd8 e4 d5",
+        "d4 Nf6 Bg5 Ne4 h4 e6 Nd2 d5 Nxe4 dxe4 e3 c5 c3 cxd4",
+        "d4 Nf6 Bg5 Ne4 h4 h6 Bf4 c5 d5 Qb6 Nd2 Nxd2 Bxd2 e5"
+      ]
+    },
+    {
+      "id": "tro-5",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...g6 & 3...c6 Setups",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 g6 Nd2 Nxg5 hxg5 Bg7 e3 d6 Ngf3 c5 c3 Nc6",
+      "notes": "Approach:\nAgainst flexible setups like 3...g6 or 3...c6, the Raptor Variation shines positionally as well as tactically. Challenge the e4-knight with 4.Nd2! (or build smoothly with e3/c3)—if Black takes on g5 you get a juicy open h-file aimed straight at Black's fianchettoed king!\n\nWhat to keep in mind:\n• Against 3...g6, the h4-pawn is already marching forward like a dream—follow 4.Nd2 Nxg5 5.hxg5 with e3, Ngf3, c3, and Bd3/Qc2, ready to attack the g6-hook and h-file.\n• Against 3...c6 preparing ...d5 or ...Qa5+, calmly answer 4.Nd2 (or 4.e3) to maintain control of e4; after 4...Nxg5 5.hxg5 d5 6.e3 e5 7.dxe5 Qxg5 8.Ngf3, you gain strong central tempos.\n• Notice how 3...g6 4.Nd2 Nxd2 5.Qxd2 leaves Black's kingside looking airy once you prepare Bh6! to trade off the dark-squared defender.\n• Don't rush f3/e4 before your knight and pawns stabilize the center—let the open h-file and easy coordination do the heavy lifting.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 g6 Nd2 Nxd2 Qxd2 Bg7 Bh6 Bxh6 Qxh6 c5 e3",
+        "d4 Nf6 Bg5 Ne4 h4 c6 Nd2 Nxg5 hxg5 d5 e3 e5 dxe5 Qxg5",
+        "d4 Nf6 Bg5 Ne4 h4 c6 Nd2 Nxd2 Qxd2 d5 e3 Bf5 Bd3 Bxd3 Qxd3"
+      ]
+    },
+    {
+      "id": "tro-6",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1 e6 e4 exd5 exd5",
+      "notes": "Approach:\nThis is the classic theoretical highway of the Trompowsky Attack! After 2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5, you grab a commanding space wedge on d5 while preparing e4, c4, and harmonious piece development. Even when Black pokes b2 with ...Qb6, you stay calm and dominate the center.\n\nWhat to keep in mind:\n• Against 6...Qb6 attacking b2, modern GM theory backs 7.Bc1! (preserving the bishop and guarding b2 cleanly before pushing e4) or the sharper 7.Qd2/7.e4 depending on taste.\n• If Black immediately undermines d5 with 6...d6 7.e4, you get a gorgeous Benoni-style center with extra control over f4/e5 and Black's knight stuck maneuvering.\n• When Black releases with 6...e6 7.e4 exd5 8.exd5, watch out for ...Bd6 and ...O-O counterplay—develop quickly with Na3–c4 or Bc4/Ne2 to hold the d5-wedge.\n• Notice how 5.c3 blunts the ...Qa5+ check completely, turning Black's queen into an early target for b4 or Nd2–c4 later.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 d6 e4 g6 Na3 Bg7",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 e6 e4 exd5 exd5 d6",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 e4 Qxb2 Nd2 Qxc3",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 b3 e6 e4 exd5"
+      ]
+    },
+    {
+      "id": "tro-7",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 d5 4.e3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3",
+      "notes": "Approach:\nWhen Black meets 3.Bf4 with the solid 3...d5, calmly play 4.e3! This positions you for a flexible London-style setup with a bonus: Black's knight jumped early to e4 and often spends a second tempo retreating, letting you snatch tempos with f3, Bd3, or energetic c4 breaks.\n\nWhat to keep in mind:\n• Against 4...c5 5.Bd3, Black must solve the pressure on e4: if they retreat 5...Nf6, develop seamlessly with c3, Nd2, Ngf3, and Bg3 into an upgraded London.\n• If Black supports the knight actively with 5...Bf5 instead, strike right away with 6.f3! or 6.dxc5—kicking the e4-knight disrupts Black's entire coordination.\n• Against 4...e6 5.Nd2 Bd6 6.Bg3, watch whether trading knights on e4 opens the f-file favorably for an attack.\n• Remember you aren't locked into c3—in lines where Black plays ...Bf5 early, c4! hitting b7 and d5 is often stronger than the passive pyramid.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nc6 Bxe4 dxe4 d5 e5 Bg3",
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Qb6 Qb3 c4 Qxb6 axb6",
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 e6 Bd3 Bd6 Ne2 O-O O-O b6 Nd2"
+      ]
+    },
+    {
+      "id": "tro-8",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bh4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bh4 c5 f3 g5 fxe4 gxh4 e3 Bh6 Kf2 d5 Nf3",
+      "notes": "Approach:\nRetreating 3.Bh4 is a devious psychological alternative to 3.Bf4. You keep the pin-pressure alive along the h4–d8 diagonal and dare Black into the wild 3...g5!—if they oblige, 4.f3! creates outrageous tactical chaos where Black's kingside gets torn apart for the sake of winning your bishop.\n\nWhat to keep in mind:\n• After 3...g5 4.f3, Black has two main choices: 4...gxh4 5.fxe4 leaves you with a gorgeous pawn center and huge targets on h4 and Black's airy king (even Kf2! or Nc3/Nf3 works!).\n• Against 4...Qa5+ 5.c3 gxh4 6.fxe4, recapture cleanly and develop quickly with Nf3/Bc4 while targeting h4 and f7.\n• If Black refuses to chase wildly and plays 3...c5 4.f3 Qa5+ 5.c3 Nf6 6.d5, you reach familiar space-advantage territory with your bishop tucked safely on h4/f2.\n• Never play Bh4 expecting a quiet draw—be ready to calculate concrete tactical complications if Black pushes ...g5!",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bh4 g5 f3 gxh4 fxe4 Bh6 Kf2 d6 Nc3",
+        "d4 Nf6 Bg5 Ne4 Bh4 c5 d5 Qb6 Nd2 Nxd2 Qxd2 Qxb2 Rd1",
+        "d4 Nf6 Bg5 Ne4 Bh4 d5 f3 Nd6 Nc3 c6 e4 dxe4 fxe4"
+      ]
+    },
+    {
+      "id": "tro-9",
+      "name": "Trompowsky Attack",
+      "vari": "2...d5 3.Bxf6 exf6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3 f5 Nf3 Nd7 O-O",
+      "notes": "Approach:\nAgainst 2...d5, immediately snap off the knight with 3.Bxf6! This is the positional soul of the Trompowsky: you hand Black the bishop pair in return for permanently doubled f-pawns, easier development, and clear long-term targets on c5/d5 and the queenside.\n\nWhat to keep in mind:\n• After 3...exf6, play solidly with e3, c4, Nc3, and Nf3—after 4...Bd6 5.c4 dxc4 6.Bxc4, your pieces glide onto active squares while Black's doubled f-pawns blunt their kingside majority.\n• If Black tries to avoid doubled-pawn awkwardness with 4...c6, develop Nf3, Bd3, Qc2, and O-O-O or O-O while preparing a timely c4/e4 break.\n• Watch out for Black's thematic plan ...f5–f4 trying to crack open your e3-pawn and unleash the bishop pair; answer calmly with Nf3, Bd3, and Qc2/g3 when needed.\n• Aim for a favorable middlegame/endgame where your healthier pawn structure (a queenside 4-on-3 or central majority!) outlasts Black's dark-squared bishop.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 c6 Bd3 Bd6 Nd2 O-O Ne2 f5",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Be6 Nd2 c6 Bd3 Bd6 Ne2 Nd7",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 c4 dxc4 e3 Be6 Nd2 Bb4 Nf3"
+      ]
+    },
+    {
+      "id": "tro-10",
+      "name": "Trompowsky Attack",
+      "vari": "2...d5 3.Bxf6 gxf6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 c5 c4 cxd4 exd4 Nc6 Nc3 dxc4 d5 Ne5 Bxc4",
+      "notes": "Approach:\nRecapturing 3...gxf6 keeps the e-file closed for Black and prepares a wild ...e5 break and ...Rg8 down the g-file. Don't get spooked by the open g-file! Strike rapidly in the center with e3, c4, and Nc3 so your active pieces dominate before Black's bishops wake up.\n\nWhat to keep in mind:\n• After 3...gxf6 4.e3 c5, challenge the center immediately with 5.c4!—if Black plays 5...cxd4 6.exd4 Nc6 7.Nc3 dxc4 8.d5! Ne5 9.Bxc4 Nxc4? runs right into 10.Qa4+ winning the knight!\n• If Black plays solidly with 4...e6, develop Nf3, c4, Nc3, and Be2/Bd3 while keeping your king safe (castling kingside only once the g-file is safely neutralized).\n• Notice how Black's kingside pawns are permanently shattered: trade queens or pieces into an endgame whenever it favors your healthier pawn islands.\n• Be alert for Black's ...e5 central expansion paired with ...Rg8—clamp down with c5 or d5 before Black takes over the initiative.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 c5 c4 e6 Nc3 Nc6 Nf3 cxd4 exd4",
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 c4 c6 e3 Bf5 Nc3 e6 Nf3 Nd7",
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 Bf5 c4 c6 Nc3 e6 Qb3 Qb6"
+      ]
+    },
+    {
+      "id": "tro-11",
+      "name": "Trompowsky Attack",
+      "vari": "2...e6 3.e4 Gambit",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 g5 O-O-O Bg7",
+      "notes": "Approach:\nAgainst 2...e6, unleash the ambitious 3.e4! grabbing the whole center immediately. If Black gets greedy or forces the question with 3...h6 4.Bxf6 Qxf6, you enjoy a massive central pawn duo (d4 + e4) and smooth attacking development with Nc3, Qd2, and O-O-O.\n\nWhat to keep in mind:\n• Against 3...h6 4.Bxf6 Qxf6, note that you surrender the bishop pair willingly—in exchange, your unopposed central space and lead in development (Nc3, Qd2, Nf3/f4) give dynamic attacking chances.\n• If Black plays the solid 3...c5 trying to undermine the center, advance 4.d5! (or e5) to push your space advantage even further.\n• Against 3...Be7? 4.e5 Nd5 5.Bxe7 Qxe7 6.c4, you chase Black's knight offside while seizing a dominant space grip.\n• Remember the tactical threat on move 3: 3...d5?? walks straight into 4.e5! pinning the knight against the queen on d8 and winning a piece on the spot!",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 d6 Bd3 e5 Ne2",
+        "d4 Nf6 Bg5 e6 e4 c5 e5 h6 Bd2 Ne4 Qg4 Nxd2 Nxd2",
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nf3 d6 Nc3 Nd7 Qd2",
+        "d4 Nf6 Bg5 e6 e4 Be7 e5 Nd5 Bxe7 Nxe7 c4 d6 Nf3"
+      ]
+    },
+    {
+      "id": "tro-12",
+      "name": "Trompowsky Attack",
+      "vari": "2...e6 3.Nf3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 e6 Nf3 c5 e3 Qb6 Qc1 Nc6 c3 d5 Nbd2 Bd7 Bd3",
+      "notes": "Approach:\nFor a lower-risk positional reply to 2...e6, develop 3.Nf3! This transitions into a pleasant Torre-like hybrid while sidestepping the sharp theoretical traps of 3.e4 h6. You aim for flexible central control with e3, c3, Nbd2, and Bd3—always ready to punish ...d5 or ...c5.\n\nWhat to keep in mind:\n• Against 3...c5 4.e3, if Black immediately targets b2 with 4...Qb6, drop the queen neatly to 5.Qc1! (or Nbd2/Nbd2-c4 setups) to defend b2 cleanly with zero weaknesses.\n• If Black plays 3...h6 4.Bh4 c5 5.e3 d5, build the classic Torre/London setup with Nbd2, c3, Bd3, and O-O—eyeing e4 or Ne5 outposts.\n• When Black challenges the pin via 3...b6, 4.e4! suddenly becomes super strong again since ...h6 isn't forced yet—if 4...h6 5.Bxf6 Qxf6 6.Bd3, your center dominates.\n• Keep an eye on transpositions into the Torre Attack or Queen's Gambit setups if Black plays ...d5 calmly.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 e6 Nf3 h6 Bh4 c5 e3 d5 c3 Nc6 Nbd2 Bd6",
+        "d4 Nf6 Bg5 e6 Nf3 b6 e4 h6 Bxf6 Qxf6 Bd3 Bb7 O-O",
+        "d4 Nf6 Bg5 e6 Nf3 c5 e3 d5 Nbd2 Be7 c3 O-O Bd3"
+      ]
+    },
+    {
+      "id": "tro-13",
+      "name": "Trompowsky Attack",
+      "vari": "2...c5 3.d5 Qb6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 d6 f4 g6 Nf3 Bg7",
+      "notes": "Approach:\nAgainst 2...c5, push 3.d5! to claim space right away. Black's boldest test is 3...Qb6, eyeing b2 and trying to embarrass your early Bg5! Don't defend passively with Qc1—unleash the venomous Vaganian Gambit with 4.Nc3 Qxb2 5.Bd2!, offering the b2-pawn for explosive lead in development and queen-harassing threats!\n\nWhat to keep in mind:\n• After 4.Nc3 Qxb2 5.Bd2, Black's queen sits dangerously trapped on b2; follow swiftly with 6.e4, 7.f4, or 7.Rb1—if Black wastes a move, Rb1 + Nb5 or Na4 can win the queen or mate!\n• If you want a safer, non-gambit option against 3...Qb6, play 4.Bxf6! Qxf6 5.Nc3 d6 6.e4, retaining a crisp spatial edge without risking material.\n• Against 3...Qb6 4.Nc3, Black often plays cautiously with 4...d6 instead of taking b2—then simply guard b2 with 5.e4 or 5.Rb1 while enjoying massive central control.\n• Memorize the key tactical motif: Rb1 chasing the queen from b2 toward a3/b6 while e4–e5 opens lines against Black's uncastled king!",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 d6 Rb1 Qd8 f4",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Bxf6 Qxf6 Nc3 d6 e4 g6 Nf3 Bg7",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 d6 e4 Qxb2 Bd2 Qb6 f4"
+      ]
+    },
+    {
+      "id": "tro-14",
+      "name": "Trompowsky Attack",
+      "vari": "2...c5 3.d5 Ne4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qb6 Nd2 Nxd2 Bxd2 Qxb2 e4 d6 Nf3 g6",
+      "notes": "Approach:\nBlack often combines 2...c5 and 3.d5 with the tactical 3...Ne4!—attacking g5 and threatening ...Qb6 against b2. Keep your attacking mindset: drop back to 4.Bf4! (or sharp 4.Bc1/4.h4!) and continue sacrificing b2 for massive lead in development, open lines, and raging central initiative.\n\nWhat to keep in mind:\n• After 4.Bf4 Qb6, playing 5.Nd2! is the critical gambit—if 5...Nxd2 6.Bxd2 Qxb2 7.e4, your rooks fly to b1 and the center dominates Black's awkwardly developed pieces.\n• Watch the sneaky trap 4.Bf4 Qa5+! 5.c3 d6 6.Nd2 Nxd2 7.Qxd2—here your position stays rock solid with e4 coming next.\n• Even cooler is the Raptor-style 4.h4!? against 3...Ne4, keeping the bishop active on g5 and daring Black into open-file madness!\n• Stay active and count tempos: if Black grabs pawns with the queen while neglecting ...d6 and ...Bg7, Rb1 + e4 will tear them apart.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qb6 Nd2 Qxb2 Nxe4 Qb4+ Bd2 Qxe4 e3",
+        "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qa5+ c3 Nf6 Nf3 d6 Nbd2",
+        "d4 Nf6 Bg5 c5 d5 Ne4 h4 Nxg5 hxg5 d6 e4 g6 Nc3"
+      ]
+    },
+    {
+      "id": "tro-15",
+      "name": "Trompowsky Attack",
+      "vari": "2...c5 3.d5 d6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 c5 d5 d6 Nc3 g6 e4 Bg7 Qd2 O-O Nf3 e6 dxe6 Bxe6",
+      "notes": "Approach:\nWhen Black backs up 2...c5 3.d5 calmly with 3...d6 (skipping ...Qb6 and ...Ne4), you get an absolute dream Benoni/Old Indian position with your dark-squared bishop already outside the pawn chain! Expand boldly with Nc3, e4, and either Bxf6 or Qd2/Bh6.\n\nWhat to keep in mind:\n• Against 3...d6 4.Nc3, Black often heads into fianchetto play (...g6, ...Bg7); pair e4 with Qd2, Nf3, and Bh6 or O-O-O to build tremendous central and kingside pressure.\n• If Black tries to kick the bishop early with ...h6, decide cleanly between 5.Bxf6 exf6 (shattering their structure!) and dropping back to Bh4/Bd2.\n• When Black releases central tension via ...e6, stay flexible—dxe6 Bxe6 leaves d6 backward as a permanent target along the d-file (Rd1!).\n• Clamp down on Black's thematic ...b5 counterplay with a4 whenever they fianchetto and castle kingside.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 c5 d5 d6 Bxf6 exf6 Nc3 g6 e4 Bg7 Bd3 O-O",
+        "d4 Nf6 Bg5 c5 d5 d6 Nc3 h6 Bxf6 gxf6 e4 Bg7 f4 O-O",
+        "d4 Nf6 Bg5 c5 d5 d6 Nc3 g6 e4 Bg7 Nf3 O-O a4 e6"
+      ]
+    },
+    {
+      "id": "tro-16",
+      "name": "Trompowsky Attack",
+      "vari": "2...g6 3.Bxf6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 Bg7 c4 O-O Nc3 f5 g3 d6 Bg2 c6 Nge2",
+      "notes": "Approach:\nIf Black tries to play a routine King's Indian with 2...g6, snap off the knight immediately with 3.Bxf6 exf6! You wreck Black's kingside pawn structure permanently and transform the game into a pleasant positional squeeze against Black's awkward f-pawns.\n\nWhat to keep in mind:\n• Unlike the 2...d5 Bxf6 lines, after 2...g6 3.Bxf6 exf6 Black has no d5-pawn yet—seize the initiative with c4, Nc3, e3, and a sleek fianchetto (g3, Bg2, Nge2–f4!) eyeing the d5-outpost!\n• Black's main counterplay is pushing ...f5 and ...c5/d5—plant your knight firmly on d5 or f4 and blockade the doubled pawns smoothly.\n• If you want an even sharper fight, advance 4.e4 immediately instead of e3, stopping ...f5 temporarily and maximizing space.\n• Remember not to trade your dark-squared bishop away carelessly if your pawns are fixed on light squares—keep firm control over the d5- and e4-squares.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 c4 Bg7 Nc3 O-O e3 f5 Nge2 d6 g3 Nd7",
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 e4 Bg7 Nc3 O-O Qd2 d6 O-O-O",
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 d5 c4 c6 Nc3 Bg7 cxd5 cxd5"
+      ]
+    },
+    {
+      "id": "tro-17",
+      "name": "Trompowsky Attack",
+      "vari": "2...b6 & 2...c6 Setups",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 b6 Bxf6 exf6 e4 Bb7 Bd3 d5 Nd2 dxe4 Bxe4 Bxe4 Nxe4",
+      "notes": "Approach:\nWhen Black tries flexible sidelines like 2...b6 or 2...c6, stick tightly to Trompowsky principles: evaluate immediately whether 3.Bxf6 wrecks their structure, or grab the central space with 3.Nd2/3.e4 while exploiting whatever diagonal Black left behind.\n\nWhat to keep in mind:\n• Against 2...b6, snapping 3.Bxf6 exf6 followed by 4.e4! leaves Black fighting upstream against doubled pawns while your center dominates the board.\n• Against 2...c6, 3.Nd2 (supporting e4!) or 3.Bxf6 exf6/gxf6 keeps maximum flexibility; Black often hopes for ...Qb6 hitting b2, so Nc3/Nd2 + e4 keeps you solidly ahead.\n• If Black plays 2...b6 3.Bxf6 gxf6, grab space with e4 and Bd3/Qh5 ideas, making Black regret exposing the kingside so early.\n• Stay alert for transpositions: 2...c6 followed by ...d5 often merges cleanly into solid Trompowsky/Slav hybrids where e3/c4 or Nf3/Nd2 pressure Black gently.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 b6 Bxf6 gxf6 e4 Bb7 Bd3 e6 Nc3 c5 d5",
+        "d4 Nf6 Bg5 c6 Nd2 d5 e3 Bf5 Ngf3 Nbd7 c4 e6 Qb3",
+        "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5 c4 Bd6 cxd5 cxd5 Nc3"
+      ]
+    },
+    {
+      "id": "tro-18",
+      "name": "Trompowsky Attack",
+      "vari": "Pseudo-Trompowsky (1.d4 d5 2.Bg5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bg5 h6 Bh4 c6 e3 Qb6 Qc1 Bf5 Nf3 Nd7 c4 e6 Nc3 Ngf6",
+      "notes": "Approach:\nStrictly speaking, 1.d4 d5 2.Bg5 is the Pseudo-Trompowsky (or Levitsky Attack)! It shares the exact same cheeky spirit as the Trompowsky: dodge mainline Queen's Gambit theory, pin/prevent ...e6 comfort early, and lure Black into weakening ...h6/g5 pushes or sharp central battles.\n\nWhat to keep in mind:\n• If Black chases immediately with 2...h6 3.Bh4, watch ...g5? 4.Bg3—it weakens Black's kingside permanently before e3 and c4 rip open the center.\n• Against 2...c6 3.e3, if Black swings 3...Qb6 hitting b2, calmly defend with 4.Qc1 (or 4.b3) and follow up with Nf3, c4, and Nc3.\n• When Black plays the classic 2...Nf6, you transpose directly into the true Trompowsky (3.Bxf6!)—enjoying the same positional doubled-pawn advantage.\n• Meeting 2...f6? (trying to kick the bishop and prepare ...e5) with 3.Bf4! keeps your grip intact; follow up with e3, c4, and Nc3 while targeting Black's weakened light squares.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bg5 h6 Bh4 g5 Bg3 Bg7 e3 c5 c3 Nc6 Nd2",
+        "d4 d5 Bg5 Nf6 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3",
+        "d4 d5 Bg5 f6 Bf4 Nc6 Nf3 Bg4 e3 e5 dxe5 fxe5 Bg3"
+      ]
+    }
+  ]
+}

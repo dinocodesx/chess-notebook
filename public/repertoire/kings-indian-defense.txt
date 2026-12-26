@@ -1,0 +1,155 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "kid-1",
+      "name": "King's Indian Defense",
+      "vari": "Classical: Mar del Plata Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5",
+      "notes": "Approach:\nThe Mar del Plata is the heart and soul of the King's Indian: once White closes the center with 8.d5, you swing your knights back (...Ne7 and ...Nd7) to clear the f-file and launch the thematic 10...f5. You are signing up for an opposite-wing race where White storms the queenside with c5 while you attack White's king with ...f4, ...g5, ...Ng6, ...Rf7, ...Bf8, and ...g4.\n\nWhat to keep in mind:\n• After 10.Be3 f5 11.f3 f4 12.Bf2 g5, don't hesitate or defend passively on the queenside—speed on the kingside is everything. Route your pieces toward the White king while ignoring minor queenside nibbles unless they create immediate mate or huge material loss.\n• If White reroutes 9.Nd2 instead of 9.Ne1, stay right on schedule with 9...Nd7 and meet 10.b4 with 10...f5. Keep ...Nf6 and ...f4 ready so your attack hits before c5 gets overwhelming.\n• When White plays 10.Nd3 to push c5 quickly, respond 10...f5 and answer 11.Bd2 with 11...Nf6. That piles pressure on e4 and keeps both ...f4 and ...c6 open.\n• Always check whether ...f4 is timed cleanly: closing the center prematurely gives White a free hand unless your ...g5–g4 storm is ready to roll.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Nd2 Nd7 b4 f5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6"
+      ]
+    },
+    {
+      "id": "kid-2",
+      "name": "King's Indian Defense",
+      "vari": "Classical: Petrosian System (7.d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 a5 Bg5 h6 Bh4 Na6 Nd2 Qe8",
+      "notes": "Approach:\nIn the Petrosian System, White locks the center early with 7.d5 to slow down ...f5 and prepare Bg5 pinning your f6-knight. Your plan is to restrain White's queenside expansion with ...a5, maneuver around the pin dynamically, and still land your signature ...f5 pawn break.\n\nWhat to keep in mind:\n• After 7...a5 8.Bg5 h6 9.Bh4, bring the knight to a6 (heading for c5 or c7) and unpin cleanly with 10...Qe8. From there, ...Nh7 (or ...Bd7) prepares ...f5 on good terms.\n• If you prefer a sharper route over 7...a5, play 7...Nbd7. After 8.Bg5 h6 9.Bh4, kick the bishop further with 9...g5 10.Bg3 Nh5—this loosens your kingside slightly, but hunts down White's strong dark-squared bishop and grabs the f4-outpost.\n• If White castles first with 8.O-O after 7...a5, develop 8...Na6 and meet 9.Bg5 with 9...Qe8. After 10.Nd2, ask the bishop a question with 10...h6 11.Bh4 Nh7 and get ready for ...f5.\n• Keep an eye on White's knight heading to d2 and c4—posting your own knight on c5 or c7 keeps the queenside anchored while your kingside break develops.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 Nbd7 Bg5 h6 Bh4 g5 Bg3 Nh5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 a5 O-O Na6 Bg5 Qe8 Nd2 h6 Bh4 Nh7"
+      ]
+    },
+    {
+      "id": "kid-3",
+      "name": "King's Indian Defense",
+      "vari": "Classical: Gligorić System (7.Be3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Ng4 Bg5 f6 Bh4 Nc6 d5 Ne7",
+      "notes": "Approach:\nWhite's flexible 7.Be3 keeps central tension alive and avoids committing to O-O or d5 immediately. Stay energetic and punish any hesitation by harassing the e3-bishop, challenging the center, and lining up ...f5 or ...d5 counterplay.\n\nWhat to keep in mind:\n• Jumping in with 7...Ng4 forces 8.Bg5, where 8...f6 asks the bishop a question before you regroup with 9...Nc6 and 10...Ne7 (after 10.d5). From there, ...Nh6–f7 sets up a classic ...f5 break.\n• For a cleaner central strike, release the tension with 7...exd4 8.Nxd4 Re8. After 9.f3 c6 10.O-O, blast open the position with 10...d5 to unleash your g7-bishop down the long diagonal.\n• With the modern 7...Na6, you reinforce c5 and prepare to hop there while holding ...Ng4 in reserve. Against 8.O-O Ng4 9.Bg5, slide 9...Qe8 to unpin smoothly and keep ...h6 or ...f5 ready.\n• Watch out for queenside tactics on d6 whenever White keeps the center fluid—don't push ...f5 blindly until the d6-pawn and e8–h5 diagonal are secure.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 exd4 Nxd4 Re8 f3 c6 O-O d5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Na6 O-O Ng4 Bg5 Qe8"
+      ]
+    },
+    {
+      "id": "kid-4",
+      "name": "King's Indian Defense",
+      "vari": "Classical: Bayonet Attack (9.b4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1 f5 Ng5 Nf6",
+      "notes": "Approach:\nThe Bayonet Attack (9.b4) skips retreating the f3-knight and races straight for c5. Meet that aggression with purposeful counterplay: either clear the f-file immediately for ...f5 or undercut White's pawn chain on the queenside before c5 becomes crushing.\n\nWhat to keep in mind:\n• Playing 9...Nh5 threatens ...Nf4 and immediately opens the path for 10...f5. When White hits e6 with 11.Ng5 after 10.Re1 f5, calmly retreat 11...Nf6 to protect the center and prepare ...h6 to drive the knight away.\n• If you want to fight positionally against White's pawn storm, strike the base with 9...a5. After 10.bxa5 Rxa5, your rook activates early down the a-file and White's c5 push loses much of its punch.\n• The classic 9...Ne8 clears the f-pawn immediately while sidestepping any future Ng5 attacks on e6. Meet 10.c5 with 10...f5, staying ready for ...Nf6 and ...f4 in full attacking flow.\n• In the Bayonet, tempo matters hugely—avoid slow prophylactic moves once White commits b4 and c5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 a5 bxa5 Rxa5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Ne8 c5 f5"
+      ]
+    },
+    {
+      "id": "kid-5",
+      "name": "King's Indian Defense",
+      "vari": "Sämisch Variation (5.f3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 a6",
+      "notes": "Approach:\nThe Sämisch (5.f3) builds a concrete bunker on e4 and threatens a dangerous kingside attack with Qd2, O-O-O, Bh6, and h4–h5. Counter actively by hitting the center early, opening lines on the queenside, and making White think twice about castling long.\n\nWhat to keep in mind:\n• After 6...e5 7.d5, challenge the chain at once with 7...c6. Following 8.Qd2 cxd5 9.cxd5, expand with 9...a6 (aiming for ...b5) to generate rapid play down the c-file against White's queenside king.\n• Against the Panno setup, skip ...e5 and play 6...Nc6 7.Nge2 a6 8.Qd2 Rb8. You are preparing a razor-sharp ...b5 break—often as a pawn sacrifice—to blast open files toward White's king.\n• For an aggressive surprise, the Sämisch Gambit 6...c5 fights immediately for dark squares. If White grabs with 7.dxc5 dxc5 8.Qxd8 Rxd8 9.Bxc5, jump in with 9...Nc6 for tremendous piece activity and open files.\n• Be careful about letting White plant a bishop on h6 for free without queenside counterplay—open the c- or b-file before White's h4–h5 attack gathers steam.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 dxc5 dxc5 Qxd8 Rxd8 Bxc5 Nc6"
+      ]
+    },
+    {
+      "id": "kid-6",
+      "name": "King's Indian Defense",
+      "vari": "Four Pawns Attack (5.f4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Re8",
+      "notes": "Approach:\nThe Four Pawns Attack (5.f4) erects a giant pawn wall and threatens to steamroll you with e5. Don't sit back passively: rip open the center early while White's king is still exposed and turn those overextended pawns into targets.\n\nWhat to keep in mind:\n• Strike right away with 6...c5. After 7.d5 e6 8.Be2 exd5 9.cxd5, drop the rook on e8 (9...Re8) to clamp down on e4 and stop White from pushing e5 comfortably.\n• If White recaptures 9.exd5 instead of cxd5, activate with 9...Bf5 to freeze the e4-square. Your pieces will flow quickly while White's kingside remains slightly airy from f4.\n• As a flexible alternative to 6...c5, 6...Na6 prepares ...e5 directly. After 7.Bd3 e5 8.fxe5 dxe5 9.d5, reroute your knight toward d6 or c5 to blockade the passed d-pawn and eye e4.\n• Watch out for premature e5 pushes before you castle—always double-check the d6-pawn and the e-file pin once your pawn leaves e7.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 Na6 Bd3 e5 fxe5 dxe5 d5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 exd5 Bf5"
+      ]
+    },
+    {
+      "id": "kid-7",
+      "name": "King's Indian Defense",
+      "vari": "Fianchetto Variation (g3, Bg2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6",
+      "notes": "Approach:\nWhite's Fianchetto setup reinforces the dark squares and takes the sting out of a straightforward kingside mate attack. Adjust by playing flexibly in the center and on the queenside—you still have rich dynamic chances against d4, b2, and the light squares.\n\nWhat to keep in mind:\n• After 6...Nbd7 7.Nc3 e5 8.e4, adopt the energetic 8...c6 and 9...Qb6 (meeting 9.h3). You immediately put pressure on d4 and b2 while holding ...Re8 and ...exd4 in reserve.\n• In the Panno setup (6...Nc6 7.Nc3 a6), invite 8.d5 Na5 attacking c4 and driving White's knight back to d2. Then strike with 9...c5 to earn a lively Benoni-like game built around ...Rb8 and ...b5.\n• With the Yugoslav approach (6...c6 7.Nc3 Qa5), meet 8.e4 with 8...Qh5 to poke at White's kingside light squares. Mixing ...e5 or ...Bh3 creates real counterplay against the fianchetto fortress.\n• Because White's bishop sits on g2, mindless ...f5 attacks rarely work here—lean on central tension and piece activity instead.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nc6 Nc3 a6 d5 Na5 Nd2 c5",
+        "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O c6 Nc3 Qa5 e4 Qh5"
+      ]
+    },
+    {
+      "id": "kid-8",
+      "name": "King's Indian Defense",
+      "vari": "Averbakh Variation (5.Be2 & 6.Bg5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 e6 Qd2 exd5 exd5 Re8",
+      "notes": "Approach:\nWhite's 6.Bg5 rules out your routine 6...e5 because of dxe5 and Qxd8, so pivot smoothly rather than forcing it. You want to challenge the center with ...c5 (or nudge the bishop first with ...h6) and generate dynamic pressure before White consolidates with Qd2 and O-O-O or f4.\n\nWhat to keep in mind:\n• Strike with 6...c5 straight away. After 7.d5 e6 8.Qd2 exd5 9.exd5, plant your rook on e8 (9...Re8) to seize the open e-file and bother White's uncastled king.\n• If you prefer to play your usual ...e5 anyway, drive the bishop back first with 6...h6. Once White retreats 7.Be3, 7...e5 works cleanly and leads into comfortable play with ...c6 or ...Na6.\n• Another flexible option is 6...Na6, preparing ...e5 and eyeing the juicy c5-square. After 7.Qd2 e5 8.d5, hop into 8...Nc5 to hit e4 and discourage b4 expansion.\n• Never lose track of the pin on f6—make sure ...e5 is only played once dxe5 Qxd8 no longer wins material or spoils your structure.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 h6 Be3 e5 d5 c6",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 Na6 Qd2 e5 d5 Nc5"
+      ]
+    },
+    {
+      "id": "kid-9",
+      "name": "King's Indian Defense",
+      "vari": "Makogonov Variation (5.h3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Be3 e5 d5 Na6 g4 Nc5 f3 a5",
+      "notes": "Approach:\nThe ambitious 5.h3 stops ...Ng4 and telegraphs a g4 expansion designed to shut down ...f5 completely. Turn White's aggressive kingside pawn pushes against them by anchoring your knight on c5, fixing the queenside, and striking while White's king has no safe home.\n\nWhat to keep in mind:\n• After 6.Be3 e5 7.d5, jump immediately to 7...Na6 heading for c5. Meet 8.g4 Nc5 9.f3 with 9...a5 to cement that gorgeous outpost while White's kingside pawns look increasingly loose.\n• If White plays 6.Nf3 before Be3, keep the exact same plan: 6...e5 7.d5 Na6. When White pins and expands with 8.Bg5 Qe8 9.g4, land on 9...Nc5 with strong pressure against e4 and the center.\n• For a sharper twist against 6.Be3, bypass ...e5 with 6...c5 to enter Benoni waters. After 7.Nf3 cxd4 8.Nxd4 Nc6, you get active pieces and open diagonals immediately.\n• Avoid blindly aiming for ...f5 once White gets g4 in—pivot to ...c5, ...Nc5, and exploiting the holes left behind White's kingside pawns.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Nf3 e5 d5 Na6 Bg5 Qe8 g4 Nc5",
+        "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Be3 c5 Nf3 cxd4 Nxd4 Nc6"
+      ]
+    },
+    {
+      "id": "kid-10",
+      "name": "King's Indian Defense",
+      "vari": "London / Early Bf4 System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O Be2 d6 h3 Nbd7 O-O Qe8 Bh2 e5",
+      "notes": "Approach:\nAgainst a quiet London-style setup with early Bf4, stay loyal to your comfortable King's Indian shell: ...g6, ...Bg7, ...O-O, and ...d6. Without c4 contesting the center hard, you have plenty of time to prepare a clean ...e5 or ...c5 break and claim your full share of central space.\n\nWhat to keep in mind:\n• When White plays smoothly with 4.e3, 5.Be2, and 7.O-O, coordinate 6...Nbd7 and 7...Qe8 to push 8...e5 cleanly (after 8.Bh2), threatening ...e4 and taking over central initiative.\n• If White stays super solid with 5.h3 and 6.c3, strike back with 6...c5 instead. After 7.Nbd2 cxd4 8.exd4 Nc6, target d4 and prepare ...e5 or ...Re8 with an easy, active game.\n• Against a quick central build with 4.Nbd2 and 5.e4, calmly castle and set up ...d6, ...Nc6, and 7...Re8. That pressures e4 down the e-file and threatens ...e5 or ...exd4.\n• Watch for White tucking the bishop away on h2—don't hesitate to gain space with ...e5–e4 or fight for the center before White brings the rooks over.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 O-O h3 d6 c3 c5 Nbd2 cxd4 exd4 Nc6",
+        "d4 Nf6 Nf3 g6 Bf4 Bg7 Nbd2 O-O e4 d6 c3 Nc6 Be2 Re8"
+      ]
+    }
+  ]
+}

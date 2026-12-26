@@ -1,0 +1,126 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "pir-1",
+      "name": "Pirc Defense",
+      "vari": "Austrian Attack (4.f4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5 Bg4 Qe1 Nc7 Qh4 Bxf3 Rxf3 e6",
+      "notes": "Approach:\nAgainst White's aggressive three-pawn Austrian Attack (4.f4), your goal is to undermine the overextended center before any kingside attack takes shape. With the flexible ...Na6–...c5 setup, you keep your e-pawn uncommitted, invite White to push d5, and then chip away at the center with ...Bg4, ...Nc7, ...Bxf3, and ...e6.\n\nWhat to keep in mind:\n• After 6.Bd3, follow through with 6...Na6! to prepare ...c5 right away without wasting a move; once d5 lands, ...Bg4, ...Nc7, and ...Bxf3 clear the way for the thematic ...e6 central strike.\n• You can also strike immediately with 5...c5 before castling to force central concessions. Against 6.dxc5, answer with 6...Qa5 threatening ...Nxe4 and regaining the pawn with active queen pressure on the c-file—just be ready to calculate 6.Bb5+ Bd7 7.e5 Ng4 so you don't get caught by the pin.\n• If White plays the calmer 6.Be2 to keep the queen defended and prepare castling, hit d4 right away with 6...c5; after 7.dxc5 Qa5 8.O-O Qxc5+ 9.Kh1 Nc6, your pieces coordinate effortlessly around a safe king.\n• When White tries the direct 6.e5 lunge, don't retreat passively—meet it with 6...dxe5 7.fxe5 Nd5. Keep active control of the center, trade on c3 when convenient, and strike d4 with ...c5; once the attack stalls, White's e5- and c-pawns become prime endgame targets.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 c5 dxc5 Qa5 Bd3 Qxc5 Qe2 O-O Be3 Qa5 O-O Bg4",
+        "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Be2 c5 dxc5 Qa5 O-O Qxc5+ Kh1 Nc6",
+        "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O e5 dxe5 fxe5 Nd5 Bc4 Nxc3 bxc3 c5 O-O Nc6"
+      ]
+    },
+    {
+      "id": "pir-2",
+      "name": "Pirc Defense",
+      "vari": "150 Attack (Be3 & Qd2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 Bd3 Nbd7 Nf3 Bg7 O-O O-O Bh6 e5 Bxg7 Kxg7",
+      "notes": "Approach:\nAgainst the Be3 and Qd2 setup, resist castling on autopilot before your queenside counterplay is moving. Expanding early with 4...c6 and 5...b5 threatens ...b4 to kick the c3-knight away from defending e4 while keeping your king's final home flexible. Aim for fast queenside space and timely central strikes with ...e5 so White never gets a free attack down the h-file.\n\nWhat to keep in mind:\n• If White plays 6.Bd3, complete development with ...Nbd7 and ...Bg7; once White commits to O-O and Bh6, trading bishops and pushing ...e5 gives you a solid, roomy position.\n• Against the sharper 5...Nbd7 6.f3 intending O-O-O and a pawn storm, race down the queenside with ...b5 and ...Nb6. If White trades bishops with Bh6 Bxh6 Qxh6, hit back with ...b4 and ...Qa5 or ...e5 before h4–h5 arrives.\n• When White plays 6.f3 after 5...b5 to reinforce e4 and prepare Nge2–g3, keep your tempo with ...Nbd7 and ...Nb6, and use ...h5 to stop White from throwing h4–h5 forward for free.\n• In opposite-side castling races, speed matters more than perfection—if you hesitate on ...b5, White takes over the h-file first.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 Nbd7 f3 b5 O-O-O Nb6 Bh6 Bxh6 Qxh6 b4 Nce2",
+        "e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 f3 Nbd7 Nge2 Nb6 Ng3 h5 Bd3 h4 Nge2"
+      ]
+    },
+    {
+      "id": "pir-3",
+      "name": "Pirc Defense",
+      "vari": "Classical System (4.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 a5 h3 Na6 Be3 Nb4 Qd2 Qc7",
+      "notes": "Approach:\nAgainst the calm Classical 4.Nf3 setup, you have plenty of time to build a compact, flexible structure with zero weaknesses. The core idea is ...c6 and ...a5 to stop queenside cramp, routing the b8-knight via ...Na6 to the ideal b4 outpost, and then challenging the center with ...e5.\n\nWhat to keep in mind:\n• After 5.Be2 O-O 6.O-O, playing ...c6 and ...a5 clamps down on White's a5 push and prepares the classic ...Na6–b4 maneuver followed by ...Qc7 and ...e5.\n• If you prefer more active piece pressure after 6.O-O, try 6...Bg4 hitting the d4-defender directly; after 7.Be3 Nc6 8.Qd2 e5, trading pawns opens files and gives you easy coordination against White's central knights.\n• When White prevents ...Bg4 early with 5.h3, transition smoothly into ...O-O, ...c6, ...Nbd7, and ...e5, fighting directly for the center and keeping queenside options like ...Qc7 or ...b6 ready.\n• Stay patient—White's Be2 setup is rarely dangerous tactically, so focus on piece harmony and avoid loosening your kingside pawns unnecessarily.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O Bg4 Be3 Nc6 Qd2 e5 dxe5 dxe5",
+        "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 h3 O-O Be3 c6 a4 Nbd7 Be2 e5 dxe5 dxe5"
+      ]
+    },
+    {
+      "id": "pir-4",
+      "name": "Pirc Defense",
+      "vari": "Byrne Variation (4.Bg5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 Qd2 h6 Bh4 c6 O-O-O b5 Bd3 b4 Nce2 Qa5",
+      "notes": "Approach:\nByrne's 4.Bg5 tries to disrupt your castling by pairing Qd2 with Bh6 or castling long for a quick kingside attack. Your game plan is to stay uncastled until it's safe, keep the h6/g7 complex flexible, and launch fast queenside counterplay with ...c6, ...b5–...b4, and ...Qa5—or strike the center with ...c5 if White overreaches.\n\nWhat to keep in mind:\n• Against 5.Qd2, kick the bishop immediately with 5...h6 before castling. After 6.Bh4 c6 7.O-O-O, launch 7...b5 and 8...b4 followed by ...Qa5 to hit a2 and put immediate pressure on White's king.\n• You can also delay ...Bg7 with 4...c6 to deny White early Bh6 ideas altogether; expand with ...b5 and ...Nbd7, fianchetto smoothly, and meet O-O with ...e5 for balanced central play.\n• If White adds Austrian aggression with 5.f4, castle first and hit d4 right away with 6...c5. After 7.dxc5 Qa5, you pressure c5, e4, and b4 at once, stopping White from consolidating the extra space.\n• Never rush ...O-O while White's queen and dark-squared bishop are aimed straight at your h6-square.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Bg5 c6 Qd2 b5 Bd3 Nbd7 Nf3 Bg7 O-O O-O Rfe1 e5",
+        "e4 d6 d4 Nf6 Nc3 g6 Bg5 Bg7 f4 O-O Nf3 c5 dxc5 Qa5 Bd3 Qxc5 Qe2"
+      ]
+    },
+    {
+      "id": "pir-5",
+      "name": "Pirc Defense",
+      "vari": "Chinese Variation (4.Be2 Bg7 5.g4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 g4 d5 e5 Ne4 Nxe4 dxe4 Be3 c5 c3 Nc6",
+      "notes": "Approach:\nThe Chinese Variation's 5.g4! is an all-out flank lunge aiming to open the h-file before you finish castling. The classic principle applies here: answer a premature wing attack with a decisive counterstrike in the center. Break with ...d5 or ...c5 right away so White's pushed g-pawn becomes a lasting weakness instead of a mating weapon.\n\nWhat to keep in mind:\n• The sharpest antidote is 5...d5! immediately. After 6.e5 Ne4 7.Nxe4 dxe4, lines fly open in the middle and you pound d4 with ...c5 and ...Nc6 while White's king struggles to find a safe shelter.\n• For a more positional approach, 5...h6 slows down g5 and prepares ...c5 or ...e5. Even after 6.h3 c5 7.d5 O-O, White's kingside squares are permanently loosened and you can undermine d5 easily with ...e6.\n• Alternatively, 5...c5 ignores the flank push to crack d4 directly. After 6.g5 Nfd7 7.d5 a6 8.a4 O-O, you reach a favorable Benoni-style structure where White's advanced g-pawn turns into a positional liability.\n• Avoid retreating passively into a cramped shell—early central breaks are what punish the aggressive 5.g4 thrust.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 g4 h6 h3 c5 d5 O-O Be3 e6 Qd2 exd5 exd5 Re8",
+        "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 g4 c5 g5 Nfd7 d5 a6 a4 O-O h4 b5 axb5"
+      ]
+    },
+    {
+      "id": "pir-6",
+      "name": "Pirc Defense",
+      "vari": "Classical: 4.Be2 Quiet System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 h4 h5 Nf3 O-O Bg5 c6 Qd2 b5 Bd3 Bg4",
+      "notes": "Approach:\nWhen White plays 4.Be2 without committing the knight to f3 right away, stay flexible and watch both flanks. This move order keeps sharp bayonet pushes (5.h4 or 5.g4) on the table alongside calm positional play. Your plan is to neutralize any early h-pawn rush cleanly, keep your bishop pair active, and generate counterplay with ...c6, ...b5, or a timely ...e5 break.\n\nWhat to keep in mind:\n• If White lunges with 5.h4, shut the door immediately with 5...h5! to stop h5 sacrifices and fix the kingside. Follow with ...O-O, ...c6, ...b5, and ...Bg4, enjoying smooth play while White's h4-pawn is stranded.\n• When White transposes quietly with 5.Nf3, castle and challenge the center with ...c6, ...Nbd7, and ...e5 (or ...c5), keeping a comfortable, balanced Classical position.\n• Against 5.Be3 heading for a Qd2 setup with the bishop already on e2, delay castling and expand ...c6, ...b5, and ...Nbd7—this keeps ...Nb6 and queenside play ready if White castles long.\n• Every time White delays Nf3 after 4.Be2, check 5.h4 and 5.g4 before committing to ...O-O on autopilot.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 Nf3 O-O O-O c6 a4 Nbd7 Be3 e5 dxe5 dxe5",
+        "e4 d6 d4 Nf6 Nc3 g6 Be2 Bg7 Be3 c6 Qd2 b5 a3 Nbd7 Nf3 Nb6 h3 O-O"
+      ]
+    },
+    {
+      "id": "pir-7",
+      "name": "Pirc Defense",
+      "vari": "Kholmov / 4.Bc4 System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 Bc4 Bg7 Qe2 Nc6 Nf3 Bg4 Be3 e5 dxe5 Nxe5 Bb3 O-O",
+      "notes": "Approach:\nDeveloping the bishop actively to c4 puts early eyes on f7, yet it leaves the bishop exposed to tactical counterstrikes in the center. Your goal is to punish that loose bishop—either by pressuring d4 and seizing the e5 outpost with pieces, or by springing the classic center fork trick (...Nxe4 and ...d5) to liquidate White's center and grab the initiative.\n\nWhat to keep in mind:\n• Against 5.Qe2 (eyeing an e5 push), answer immediately with 5...Nc6 so White has to guard d4 carefully against ...Bg4 and ...Nxd4; after 6.Nf3 Bg4 7.Be3 e5, you claim the e5 outpost with a great position.\n• If White develops naturally with 5.Nf3, castle and stay alert for the center fork trick: after 5...O-O 6.O-O, strike with 6...Nxe4! 7.Nxe4 d5, regaining the piece cleanly and winning central space.\n• Even when White plays 5.h3 to stop ...Bg4, the exact same motif works after 5...O-O 6.Nf3 Nxe4! 7.Nxe4 d5, tearing down the center and leaving Black with lively bishop play.\n• Always keep an eye on the c4-bishop's protection—whenever e4 is underdefended and d5 forks bishop and knight, ...Nxe4! is your signature tactical weapon.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 Bc4 Bg7 Nf3 O-O O-O Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Nd7",
+        "e4 d6 d4 Nf6 Nc3 g6 Bc4 Bg7 h3 O-O Nf3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 c5"
+      ]
+    },
+    {
+      "id": "pir-8",
+      "name": "Pirc Defense",
+      "vari": "Fianchetto Variation (4.g3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 d6 d4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O Nge2 c6 a4 a5 O-O Na6 h3 e5",
+      "notes": "Approach:\nThe Fianchetto (4.g3) is White's calmest, most positional choice—giving up sharp attacks in favor of long-term central control. Your plan is to match White's safety with ...O-O and secure a flexible shell with ...c6, ...a5, and the ...Na6–b4 knight route, fighting for an equal share of the center with ...e5 without risking kingside weaknesses.\n\nWhat to keep in mind:\n• Against 6.Nge2, play ...c6 and ...a5 to prevent queenside cramp, then swing ...Na6–b4 and push ...e5 for comfortable piece activity and a rock-solid king.\n• You can also strike directly with 5...e5 before castling. After 6.Nge2 O-O 7.h3 exd4 8.Nxd4 Re8, you open the e-file and put immediate pressure on White's e4-pawn.\n• If White develops the knight to f3 instead of e2, mirror the setup solidly with ...O-O, ...c6, ...Nbd7, and ...e5 (adding ...Re8), or mix in ...b5 expansion to create queenside imbalances.\n• In quiet fianchetto positions, avoid forcing early tactics—steady maneuvering and timely pressure on e4 keep the game fully comfortable for Black.",
+      "marks": {},
+      "branches": [
+        "e4 d6 d4 Nf6 Nc3 g6 g3 Bg7 Bg2 e5 Nge2 O-O h3 exd4 Nxd4 Re8 O-O Nbd7",
+        "e4 d6 d4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O Nf3 c6 a4 Nbd7 O-O e5 h3 Re8"
+      ]
+    }
+  ]
+}

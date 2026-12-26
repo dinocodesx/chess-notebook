@@ -1,0 +1,367 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "ruy-1",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Chigorin Main Line",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 cxd4",
+      "notes": "Approach:\nThe Chigorin setup keeps maximum central tension while you build a flexible Spanish center with c3 and d4. Complete the classic knight tour Nbd2-f1-g3 targeting f5 and h5, and keep your light-squared bishop patrolling the c2-h7 diagonal for kingside attacking chances once the center opens.\n\nWhat to keep in mind:\n• After 12...cxd4, recapture 13. cxd4 to open the c-file for your rook and continue swinging the knight toward g3 while your c2-bishop eyes h7.\n• If Black reinforces e5 solidly with 11...Nd7 (planning ...Nc6 or ...c4), maneuver calmly with 12. Nf1 to preserve a lasting space edge and flexible pawn breaks on both flanks.\n• Against 12...Nc6 attacking d4, close or maintain tension with 13. d5 (driving the knight back to b8 or d8) and expand patiently on the kingside.\n• If you skip 9. h3 and strike immediately with 9. d4, meet 9...Bg4 with 10. d5 to drive the knight to the rim and clamp the queenside with Bc2.\n• Against the Steinitz Deferred (4...d6), seize the center with c3, d4, Be3, and Nbd2 while avoiding premature grabs on e5 that allow ...Qd4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Nd7",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2 Nc6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O d4 Bg4 d5 Na5 Bc2 c6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O Bg7 Be3 Nf6 Nbd2 O-O h3 Re8"
+      ]
+    },
+    {
+      "id": "ruy-2",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Marshall Attack (8...d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6",
+      "notes": "Approach:\nWith 8...d5!, Black gambits a central pawn to attack your king while your queenside pieces are still undeveloped. Your plan is either to accept calmly, consolidate behind g3, Be3, and Nd2, and convert the extra pawn in the endgame, or sidestep the gambit early with Anti-Marshall moves (8. a4 or 8. h3) for a balanced positional middlegame.\n\nWhat to keep in mind:\n• After 8...d5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 c6 12. d4 Bd6, retreat cleanly with 13. Re1 Qh4 14. g3 Qh3 and defend accurately with Be3 and Nd2; once the kingside storm fades, your extra pawn becomes a major endgame advantage.\n• Meeting 12...Bd6 with 12. Re1 (instead of 12. d4) prepares to step aside immediately while keeping full pressure along the e-file and defending g2.\n• If Black avoids committing the bishop right away with 11...Nf6, stay composed with 12. d4 Bd6 13. Re1 and consolidate before activating your queenside knight.\n• Choosing 8. a4 dodges 8...d5! completely by immediately hitting Black's b5-pawn, steering into a rich middlegame (8...Bb7 9. d3 d6) where Black gets no free attacking energy.\n• Choosing 8. h3 is another reliable Anti-Marshall that takes away ...Bg4 and prepares d3 or a4 safely.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 Nf6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 Re1 Bd6"
+      ]
+    },
+    {
+      "id": "ruy-3",
+      "name": "Ruy Lopez",
+      "vari": "Berlin Defense: Main Line (3...Nf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7",
+      "notes": "Approach:\nYour goal in the Berlin Wall endgame is to capitalize on your healthy 4-vs-3 kingside pawn majority while neutralizing Black's bishop pair and doubled c-pawns. Keep Black's king awkward in the center, activate your rooks on the open d-file, and prepare kingside expansion with h3 and g4 to harass the f5-knight.\n\nWhat to keep in mind:\n• After 8. Qxd8+ Kxd8 9. Nc3 Ke8 10. h3 h5 11. Bf4 Be7, build toward g4 to push back the f5-knight, place your rooks actively on the d-file, and avoid giving Black's bishops open diagonals for free.\n• Inserting 9. Rd1+ before Nc3 restricts Black's king placement immediately and claims the open d-file first, transitioning into Nc3, h3, Bf4, and kingside expansion.\n• Against 9. Nc3 Bd7 (the Rio de Janeiro style development), press smoothly with h3, Bf4, and Rad1 to tie Black's pieces down to the d-file.\n• If you want to keep queens on the board instead of entering the endgame, 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5 8. Rxe5 O-O 9. d4 Bf6 steers into lively open-file play.\n• Against the sharper 4...Bc5 ignoring e4, capture 5. Nxe5 and meet 5...Nxe5 with 6. d4 Bd6 7. f4 Nc6 8. e5, regaining the piece with a powerful central clamp.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4 Bf6",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Rd1+ Ke8 Nc3 Be7",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Bd7 h3 h6",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Bc5 Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Be7 d5"
+      ]
+    },
+    {
+      "id": "ruy-4",
+      "name": "Ruy Lopez",
+      "vari": "Anti-Berlin Variation (4.d3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 c3 O-O O-O d6 Re1 a6 Ba4 Ba7 h3 h6 Nbd2 Re8 Nf1 Be6",
+      "notes": "Approach:\nBy playing 4. d3, you dodge the Berlin Wall endgame entirely and keep queens on the board for a rich, Italian-style middlegame. Aim for harmonious development—c3, O-O, Re1, h3, and the classic Spanish knight tour Nbd2-f1-g3 targeting f5—while preserving your prized light-squared bishop.\n\nWhat to keep in mind:\n• Against 4...Bc5 setups, tuck your bishop safely back to a4, b3, or a2 when Black expands with ...a6 and ...b5 so you avoid trading it off easily to ...Na5.\n• If Black chooses a solid fianchetto setup with 4...d6, ...g6, and ...Bg7, build patiently with O-O, c3, Re1, and Nbd2-f1 before breaking in the center with d4.\n• Against 4...Ne7, watch out for the Mortimer Trap: never grab 5. Nxe5?? because 5...c6! followed by 6...Qa5+ forks your king and knight; develop calmly with 5. Nc3 (or 5. O-O) and strike with d4.\n• Playing 5. Bxc6 dxc6 after 4...Bc5 creates easy dynamic play against Black's doubled c-pawns by following up with O-O, Nbd2, and Nc4 eyeing e5.\n• Against the prophylactic 5...d6 6. Bxc6+ bxc6, castle swiftly and fight for central control before Black's bishop pair becomes active.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 O-O g6 c3 Bg7 Re1 O-O Nbd2 Bd7 Nf1",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Ne7 Nc3 c6 Ba4 Ng6 O-O Be7 d4",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Bxc6 dxc6 O-O Qe7 Nbd2 O-O Nc4",
+        "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 Bxc6+ bxc6 O-O Be7 Nbd2 O-O"
+      ]
+    },
+    {
+      "id": "ruy-5",
+      "name": "Ruy Lopez",
+      "vari": "Exchange Variation (4.Bxc6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 Bg4 f3 Bd7 Nc3 O-O-O",
+      "notes": "Approach:\nYour guiding rule in the Exchange Variation is to steer toward endgames where your healthy 4-vs-3 kingside pawn majority beats Black's doubled c-pawns. Trade queens when it favors you, contest open central files actively, and keep Black's bishop pair restrained.\n\nWhat to keep in mind:\n• After 5. O-O f6 6. d4 exd4 7. Nxd4 c5 8. Nb3 Qxd1 9. Rxd1 Bg4 10. f3 Bd7 11. Nc3 O-O-O, bring your bishop to e3 to attack c5 and press your lead in development.\n• Opening the center immediately with 5. d4 exd4 6. Qxd4 Qxd4 7. Nxd4 forces the queen trade right away; because Black has the bishop pair, activate quickly with Nc3, Bf4, and O-O-O while restraining Black's c-pawns.\n• If Black pins your knight with 5...Bg4 preparing ...h5, stay solid with 6. h3! and avoid opening the h-file for Black's rook and queen with 7. hxg4??; calmly reinforce with d3 and Nbd2.\n• Against 5...Bd6 defending e5 solidly, trade centers with 6. d4 exd4 7. Qxd4 and pressure g7 while activating Bf4 and Nc3.\n• When Black keeps queens on with 5...Qd6 and ...Be6, play actively with Na3, Qe2, Rd1, and c3 to challenge d4 and keep Black's king unsettled.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd7 Nc3 O-O-O",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bg4 h3 h5 d3 Qf6 Nbd2 Ne7",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Qd6 Na3 Be6 Qe2 f6 Rd1 c5 c3",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O Bd6 d4 exd4 Qxd4 f6 Be3"
+      ]
+    },
+    {
+      "id": "ruy-6",
+      "name": "Ruy Lopez",
+      "vari": "Open Variation (5...Nxe4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 Bf5",
+      "notes": "Approach:\nBlack refuses passive defense, grabs e4 immediately, and anchors d5 with ...Be6. Your plan is to build c3 and Nbd2, drop your bishop back to c2 to challenge the advanced e4-knight directly, and undermine Black's central wedge with Nb3/Nfd4 and active rook play.\n\nWhat to keep in mind:\n• Against 9...Bc5 (after 6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. c3), follow through with Nbd2, O-O, and Bc2 to pressure e4 and challenge d5/c5 once Black develops ...Bf5.\n• If you skip 9. c3 and play 9. Nbd2 first, expect 9...Nc5 hitting the b3-bishop and preparing ...d4; lean into energetic piece play focused on controlling the c-file and the d4-square.\n• Against the classical retreat 9...Be7, build patiently with Nbd2, O-O, Bc2, Re1, and Nb3/Nfd4, targeting long-term control over the weakened c5-square.\n• Watch out for the sharp Riga Variation (6...exd4 7. Re1 d5 8. Nxd4 Bd6 9. Nxc6 Bxh2+!): avoid 10. Kxh2?? and sidestep with 10. Kh1! Qh4 11. Rxe4+ to win decisively.\n• Choosing 9. Qe2 offers a sharp modern alternative targeting e4 right away and preparing Rd1 down the d-file.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 d4",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Nbd2 O-O Bc2",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Qe2 Be7 Rd1",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 exd4 Re1 d5 Nxd4 Bd6 Nxc6 Bxh2+ Kh1 Qh4 Rxe4+"
+      ]
+    },
+    {
+      "id": "ruy-7",
+      "name": "Ruy Lopez",
+      "vari": "Schliemann / Jaenisch Gambit (3...f5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 d5 Nxe5 dxe4 Nxc6 Qd5 c4 Qd6 Nxa7+ Bd7 Bxd7+ Qxd7 Qh5+ g6",
+      "notes": "Approach:\nWith 3...f5, Black plays sharply to wreck your center at the price of a weakened a2-g8 diagonal and lagging king safety. The most principled answer is 4. Nc3! to blast open the position before Black castles—though 4. d3 offers a calm, low-risk alternative if you prefer steady positional play.\n\nWhat to keep in mind:\n• After 4. Nc3 fxe4 5. Nxe4 d5 6. Nxe5! dxe4 7. Nxc6 Qd5 8. c4 Qd6 9. Nxa7+ Bd7 10. Bxd7+ Qxd7 11. Qh5+ g6, finish with 12. Qe5+ forking the king and h8-rook.\n• If Black counters with 7...Qg5 to hit g2 and the pinned knight, respond actively with 8. Qe2 attacking e4, keeping your king safe and relying on superior coordination.\n• Against the safer retreat 5...Nf6, simplify with 6. Nxf6+ Qxf6 and pressure Black's exposed center with Qe2, Bxc6 dxc6, and Qxe5 for a clean structural advantage.\n• Choosing 4. d3 sidesteps wild tactical complications completely; castle smoothly and develop Nc3 and Bc4 pointed down the weakened a2-g8 diagonal.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 Nf6 Nxf6+ Qxf6 Qe2 Be7 Bxc6 dxc6 Qxe5",
+        "e4 e5 Nf3 Nc6 Bb5 f5 d3 fxe4 dxe4 Nf6 O-O d6 Nc3 Be7 Bc4",
+        "e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4 d5 Nxe5 dxe4 Nxc6 Qg5 Qe2 Nf6 f4 Qxf4"
+      ]
+    },
+    {
+      "id": "ruy-8",
+      "name": "Ruy Lopez",
+      "vari": "Arkhangelsk Variation (5...b5 6...Bb7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 d3 Bc5 Nc3 d6 a3 h6 Nd5 Nxd5 Bxd5 O-O",
+      "notes": "Approach:\nBlack expands early on the queenside with ...b5 and aims both bishops straight at your center and f2-square. Your plan is to keep e4 protected solidly (with d3 or Re1), contest the long diagonal with Nc3-d5, and stay ready to chip away at Black's extended queenside pawns with a4.\n\nWhat to keep in mind:\n• After 7. d3 Bc5 8. Nc3 d6 9. a3 h6, maneuvering Nd5 neutralizes Black's active f6-knight and blunts the ...Bb7/...Bc5 pressure while keeping a safe Spanish structure.\n• Playing 7. Re1 prepares the classic c3 and d4 central push; after 7...Bc5 8. c3 d6 9. d4 Bb6, stay vigilant against ...Bg4 and ...exd4 counterplay while enjoying strong central space.\n• If you leave e4 undefended with 7. c3, expect 7...Nxe4—strike back right away with 8. d4 d5 9. dxe5 to claim central space and keep your b3-bishop dangerous on the diagonal.\n• Against the Neo-Arkhangelsk (6...Bc5 delaying ...Bb7), push c3 and d4 promptly and follow with a4 to challenge Black's queenside pawn chain before ...Rb8 coordinates.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1 Bc5 c3 d6 d4 Bb6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 c3 Nxe4 d4 d5 dxe5",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bc5 c3 d6 d4 Bb6 a4 Rb8"
+      ]
+    },
+    {
+      "id": "ruy-9",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Breyer Variation (9...Nb8)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8",
+      "notes": "Approach:\nThe Breyer is one of the toughest elite defenses: Black retreats the knight to b8 to free the c-pawn and regroup ...Nbd7, ...Bb7, and ...Re8. Respond with patient, harmonious maneuvering—d4, Nbd2, Bc2, and Nf1-g3—while maintaining flexible pressure against both the center and queenside (with a4 or c4).\n\nWhat to keep in mind:\n• After 10. d4 Nbd7 11. Nbd2 Bb7 12. Bc2 Re8, complete the classic regrouping with 13. Nf1 Bf8 14. Ng3, keeping quiet pressure across both flanks while preparing a4.\n• To challenge Black's queenside pawn chain immediately, 11. c4 provokes 11...c6; keep tension with Nc3 and choose between d5 or exchanges that open lines for your bishops.\n• Playing 10. d3 instead of 10. d4 keeps the center closed and low-risk while you complete Nbd2-f1-g3—great when you want to outplay Black slowly.\n• Delaying Bc2 with 12. Nf1 (after 11. Nbd2 Bb7) keeps flexibility while completing your classic knight tour rapidly.\n• If Black strikes early with 11...c5 before developing ...Bb7, stabilize with d5 or capture dxc5 and target the slightly weakened light squares.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 c4 c6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d3 Nbd7 Nbd2",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 c5",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Nf1"
+      ]
+    },
+    {
+      "id": "ruy-10",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Zaitsev Variation (9...Bb7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6",
+      "notes": "Approach:\nThe Zaitsev is an aggressive grandmaster setup where Black piles onto e4 immediately with ...Bb7 and ...Re8. Your plan is to undermine Black's queenside pawns with a4 before finishing Bc2 and Nf1-g3, while staying alert against sharp ...exd4 and ...Nb4 counterplay.\n\nWhat to keep in mind:\n• After 10. d4 Re8 11. Nbd2 Bf8 12. a4 h6, chip away at the queenside before completing Bc2 and Nf1-g3, staying sharp against ...exd4 and ...Nb4 tactics.\n• Testing 11. Ng5 hits f7 right away; against 11...Rf8, retreat or continue with a4 knowing Black's rook lost an active tempo on the e-file (also stay ready for 11...Re7 or 11...d5).\n• Jumping 11. d5 drives Black's knight away and seals the center for a slower maneuvering battle after ...Nb8 and ...Nbd7.\n• If Black releases tension early with 10...exd4, recapture 11. cxd4 for a broad central pawn duo, following up with Nc3 and a4 while watching for ...Nb4.\n• Choosing 10. d3 avoids sharp Zaitsev theory altogether while letting you coordinate Nbd2, a4, and Nf1-g3 for steady positional pressure.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Ng5 Rf8",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 d5 Nb8",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 exd4 cxd4",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d3 Re8 Nbd2"
+      ]
+    },
+    {
+      "id": "ruy-11",
+      "name": "Ruy Lopez",
+      "vari": "Bird Variation: Main Line (4.Nxd4 exd4 5.O-O c6 6.Bc4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1 d6 c3 Ng4 h3 Ne5 Bf1 d3",
+      "notes": "Approach:\nThe Bird Variation (3...Nd4) creates an immediate imbalance: Black trades knights to plant a cramping wedge pawn on d4. Castle rapidly with 5. O-O!, retreat the bishop to its active c4-diagonal after 5...c6, and prepare Re1 and c3 to dismantle Black's advanced pawn while your king stays completely safe.\n\nWhat to keep in mind:\n• After 5...c6 6. Bc4 Nf6 7. Re1 d6 8. c3 Ng4 9. h3 Ne5 10. Bf1 d3, meet Black's ambitious pawn wedge sharply with 11. f4! to kick the e5-knight and rip open the center.\n• If Black plays the solid 6...d6 instead of ...Nf6, follow smoothly with Re1, d3, and Nd2-f3, keeping effortless pressure on d4 and the e-file.\n• Watch out for Black's premature 6...d5?!—punish it decisively with 7. exd5 cxd5 8. Bb5+ Bd7 9. Re1+ Be7 10. Qe2!, exploiting the uncastled king and pin.\n• When Black answers 7. Re1 with 7...Be7, push 8. e5! immediately to drive the f6-knight backward and claim dominant central space.\n• Avoid careless 5. c3? before castling, since 5...Qg5! double-attacks g2 and the b5-bishop with strong counterplay.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1 d6 c3 dxc3 Nxc3",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 d6 Re1 Nf6 d3 Be7",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Re1+",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1 Be7 e5 Nd5 Bxd5"
+      ]
+    },
+    {
+      "id": "ruy-12",
+      "name": "Ruy Lopez",
+      "vari": "Bird Variation: Classical 5.d3 System",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 d3 c6 Bc4 Nf6 O-O d5 exd5 Nxd5 Re1+ Be6 Nd2",
+      "notes": "Approach:\nChoosing 5. d3 after 4. Nxd4 exd4 trades wild early tactics for a rock-solid positional squeeze (the Anderssen setup). Castle comfortably, develop smoothly with Re1+ and Nd2, and patiently target Black's stretched d4-pawn and open e-file while denying Black cheap tactical tricks.\n\nWhat to keep in mind:\n• After 5...c6 6. Bc4 Nf6 7. O-O d5 8. exd5 Nxd5 9. Re1+ Be6 10. Nd2, target Black's center with Nf3 and Nb3 while keeping your bishop flexible along the c4-g8 diagonal.\n• If Black recaptures 8...cxd5 instead of ...Nxd5, check immediately with 9. Bb5+ Bd7 10. Bxd7+ Qxd7 11. Re1+ Be7 12. Qe2, clamping the e-file while Black lags in castling.\n• Against 5...Bc5 (delaying ...c6), simply castle, add Nd2, Nb3, or Re1, and prepare c3 once your pieces coordinate safely.\n• Against the Blackburne-style fianchetto 5...g6, respond calmly with O-O, c3, and Nd2-f3, maintaining a clean space edge and safe king.\n• Against 5...Ne7 6. O-O c6 7. Bc4, stay ready to greet ...d5 with exd5 and Re1 to catch Black's uncastled king.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 d3 c6 Bc4 Nf6 O-O d5 exd5 cxd5 Bb5+ Bd7",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 d3 Bc5 O-O Ne7 Nd2 O-O Nf3 d5",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 d3 g6 O-O Bg7 f4 Ne7 Nd2 O-O",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 d3 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Qxd7"
+      ]
+    },
+    {
+      "id": "ruy-13",
+      "name": "Ruy Lopez",
+      "vari": "Bird Variation: Sharp 5.Bc4 Attack",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 Bc4 Nf6 e5 d5 Bb5+ Bd7 Bxd7+ Nxd7 O-O Bc5",
+      "notes": "Approach:\nDropping the bishop directly to c4 on move 5 puts instant heat on f7 and prepares energetic central play with e5! before Black settles. Keep developing rapidly—castle early, drive the f6-knight with e5, and fight for dark-square dominance while Black scrambles to untangle the doubled d-pawns.\n\nWhat to keep in mind:\n• After 5. Bc4 Nf6 6. e5 d5 7. Bb5+ Bd7 8. Bxd7+ Nxd7 9. O-O Bc5, play 10. d3 and f4 (or Re1) to pressure the e-file while your king sits safely on g1.\n• When Black jumps 6...Qe7 trying to pin e5 immediately, castle calmly with 7. O-O! and watch Black's queen block the bishop and invite relentless Re1 pressure.\n• If Black meets 5. Bc4 with the incautious 5...Bc5, punish the unguarded bishop immediately with 6. Bxf7+! Kxf7 7. Qh5+ g6 8. Qd5+ Kg7 9. Qxc5, winning a clean pawn while exposing Black's king.\n• Solid 5...d6 can be met smoothly with 6. O-O Nf6 7. c3 dxc3 8. Nxc3, giving effortless piece activity and central lines.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 Bc4 Nf6 O-O d5 exd5 Nxd5 Re1+ Be6",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 Bc4 Bc5 Bxf7+ Kxf7 Qh5+ g6 Qd5+ Kg7 Qxc5",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 Bc4 d6 O-O Nf6 c3 dxc3 Nxc3 Be7"
+      ]
+    },
+    {
+      "id": "ruy-14",
+      "name": "Ruy Lopez",
+      "vari": "Bird Variation: Bishop Retreat (4.Bc4 & 4.Ba4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Bc4 Nxf3+ Qxf3 Nf6 d3 Bc5 Nc3 d6 h3 h6 O-O",
+      "notes": "Approach:\nSometimes declining the trade on d4 keeps the game simpler or steers straight into familiar Italian-like structures. Retreating 4. Bc4 aims at f7 immediately while daring Black to trade knights on f3, and 4. Ba4 keeps classic Spanish pressure—just avoid dropping tempos carelessly.\n\nWhat to keep in mind:\n• After 4. Bc4 Nxf3+ 5. Qxf3 Nf6 6. d3 Bc5 7. Nc3 d6 8. h3 h6 9. O-O, enjoy active central play, quick castling, and smooth piece coordination.\n• Watch out for 4. Bc4 Bc5??—you can grab e5 with 5. Nxd4 Bxd4 6. c3 Bb6 7. d4! taking over the center decisively (or even 5. Nxe5 Qg5!).\n• With 4. Ba4, keep the bishop pinned Spanish-style; after 4...Nf6 5. O-O Nxf3+ 6. Qxf3, you gain a rapid development lead and open f-file pressure.\n• If Black meets 4. Ba4 with 4...Bc5, avoid grabbing 5. Nxe5?? blindly until you check 5...Qg5!—instead castle or play 5. Nxd4 Bxd4 6. c3 Bb6 7. d4 for clean central dominance.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Bc4 Nxf3+ Qxf3 Qf6 Qg3 Bc5 Nc3 c6 d3 d6",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Ba4 Nf6 O-O Nxf3+ Qxf3 Be7 d3 O-O Nc3",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Ba4 Bc5 Nxd4 Bxd4 c3 Bb6 d4 exd4 cxd4 Ne7"
+      ]
+    },
+    {
+      "id": "ruy-15",
+      "name": "Ruy Lopez",
+      "vari": "Bird Variation: Anti-Bird (5.c3? Trap & 4...Nxf3+)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O Bc5 d3 c6 Bc4 d6 Qh5 Qe7 Bg5 Nf6",
+      "notes": "Approach:\nKnowing the Bird's sharpest tactical traps is half the battle when facing 3...Nd4. Never play the lazy 5. c3? right after 4. Nxd4 exd4, because 5...Qg5! forks g2 and the b5-bishop; instead castle first with 5. O-O! and greet Black's ...Bc5 setups energetically with d3, c3, and Qh5 pressure on f7.\n\nWhat to keep in mind:\n• After 5. O-O Bc5 6. d3 c6 7. Bc4 d6 8. Qh5 Qe7 9. Bg5 Nf6, you enjoy smooth attacking energy against f7 and fast central rook activation with Re1.\n• Remember the exact trap if you ever rush 5. c3?—after 5...Qg5!, White must drop awkwardly back with 6. Bf1 (since 6. O-O? dxc3 7. d4 cxb2 leaves Black thriving).\n• For a solid alternative against 3...Nd4, 4. Nxd4 exd4 5. O-O g6 6. c3 Bg7 7. cxd4 Bxd4 8. Nc3 Ne7 9. d3 O-O gives active development against the dark squares.\n• Against 4. Nxd4 exd4 5. O-O c6 6. Ba4 (keeping the bishop on the Spanish diagonal instead of c4), push d3, Nd2, and f4/Re1 to squeeze the d4-pawn steadily.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 c3 Qg5 Bf1 dxc3 dxc3 Qe5 Bd3 Nf6",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O g6 c3 Bg7 cxd4 Bxd4 Nc3 Ne7",
+        "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Ba4 Nf6 Re1 d6 d3 Be7"
+      ]
+    },
+    {
+      "id": "ruy-16",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Anti-Marshall (8.a4 & 8.h3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d3 d6 a5 Be6",
+      "notes": "Approach:\nAnti-Marshall lines let you fight for a full Spanish advantage without memorizing 25 moves of Marshall Gambit defense. Playing 8. a4 attacks b5 right away and gains permanent queenside space, while 8. h3 prophylactically denies ...Bg4 and prepares d3 or a4 for a rich maneuvering middlegame.\n\nWhat to keep in mind:\n• After 8. a4 b4 9. d3 d6 10. a5 Be6, trade or retreat on b3 depending on taste—trading 11. Bxe6 fxe6 weakens e6, while 11. Nbd2 keeps maximum tension.\n• If Black defends b5 with 8...Bb7 instead of ...b4, continue smoothly with 9. d3 d6 10. c3 (or 10. Nbd2), steering into a lively Closed Spanish where ...d5 no longer packs gambit punch.\n• Playing 8. a4 Rb8 defends b5 passively; capture 9. axb5 axb5 10. d3 d6 11. c3 to claim the open a-file and build a steady central grip.\n• Choosing 8. h3 Bb7 9. d3 d6 10. c3 Na5 11. Bc2 c5 keeps total structural flexibility with zero gambit risks.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7 d3 d6 c3",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Rb8 axb5 axb5 d3",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 c3 Na5 Bc2 c5"
+      ]
+    },
+    {
+      "id": "ruy-17",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Flohr–Zaitsev (9...Bb7 10.d4 Re8)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 h6 Bc2 exd4",
+      "notes": "Approach:\nIn the razor-sharp Flohr–Zaitsev main line, Black invites a central clash with ...exd4, ...Nb4, and ...c5 while your bishop retreats neatly to b1. Drive the center closed with d5 after 14. cxd4 Nb4 15. Bb1 c5, preserve your towering space advantage, and transfer your rooks and f1-knight toward a dangerous kingside attack.\n\nWhat to keep in mind:\n• After 13. Bc2 exd4 14. cxd4 Nb4 15. Bb1 c5 16. d5, keep the queenside firm with Ra3/Rae3 and swing Nf1-g3 toward f5 and h5.\n• If Black omits ...exd4 and holds the center with 12...h6 13. Bc2, maneuvering Nbd2-f1-g3 and opening the a-file via axb5 keeps long-term pressure on both flanks.\n• Against 10. d4 Re8 11. Nbd2 Bf8 12. Bc2, meeting 12...g6 with a4 and Nf1-g3 builds calm central and kingside pressure.\n• Remember the tactical draw option 11. Ng5 Rf8 12. Nf3 Re8 if you ever want a quiet theoretical check on Black's preparation before branching out with a4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 Bc2 g6",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 a4 exd4",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8 d5 Nb8"
+      ]
+    },
+    {
+      "id": "ruy-18",
+      "name": "Ruy Lopez",
+      "vari": "Closed: Smyslov Variation (9...h6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d4 Re8 Nbd2 Bf8 Nf1 Bb7 Ng3",
+      "notes": "Approach:\nVasily Smyslov's prophylactic 9...h6 keeps Bg5 off the board while leaving Black's knight on c6 flexible for ...Re8, ...Bf8, and ...Bb7. Respond cleanly with the golden Ruy Lopez plan—d4, Nbd2, Nf1, and Ng3—keeping your bishop pair unchallenged and building central and kingside pressure.\n\nWhat to keep in mind:\n• After 9...h6 10. d4 Re8 11. Nbd2 Bf8 12. Nf1 Bb7 13. Ng3, your pieces reach their dream Spanish squares; stay alert for Black's ...Na5 and ...Nc4 or ...exd4 breaks.\n• If Black meets 10. d4 with 10...Re8 11. Nbd2 Bf8, playing 12. a4 challenges the queenside early before Black completes ...Bb7.\n• Against 9...h6 10. d4 Re8 11. Nbd2 Bd7, develop calmly with Bc2, Nf1, and Ng3, retaining a subtle lasting space advantage.\n• Switching to 10. d3 removes tactical complications entirely while still setting up the smooth Nbd2-f1-g3 tour.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d4 Re8 Nbd2 Bf8 a4 Bb7",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d4 Re8 Nbd2 Bd7 Bc2",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 h6 d3 Re8 Nbd2"
+      ]
+    },
+    {
+      "id": "ruy-19",
+      "name": "Ruy Lopez",
+      "vari": "Modern Steinitz Defense (3...a6 4.Ba4 d6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 Nf6 O-O Be7 Re1 O-O Nbd2 Re8 Nf1",
+      "notes": "Approach:\nThe Modern Steinitz is compact and stubborn, trading space for solid pawn structure. Build the classic central duo with c3 and d4, keep your bishop safe on a4/c2, and complete Nbd2-f1-g3 while Black fights to untangle the cramped kingside pieces.\n\nWhat to keep in mind:\n• After 4...d6 5. c3 Bd7 6. d4 Nf6 7. O-O Be7 8. Re1 O-O 9. Nbd2 Re8 10. Nf1, stay alert against ...Bf8 and ...g6 while preserving a long-term space edge.\n• Against the aggressive Siesta Variation (5. c3 f5), strike in the center immediately with 6. exf5 Bxf5 7. d4! to open files against Black's weakened king.\n• Against the fianchetto setup (5. c3 Bd7 6. d4 g6), play smoothly with O-O, Bg5, Nbd2, and Re1, exploiting the dark squares around Black's king.\n• Always keep an eye out for the Noah's Ark Trap if Black expands ...b5 and ...c5—avoid Qxd4?? c5! Qd5 Be6! trapping your light-squared bishop.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 f5 exf5 Bxf5 d4 e4 Ng5 d5",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Bd7 d4 g6 O-O Bg7 Bg5 Nge7",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 c3 Nf6 d4 b5 Bc2 Be7 O-O"
+      ]
+    },
+    {
+      "id": "ruy-20",
+      "name": "Ruy Lopez",
+      "vari": "Deferred Steinitz: Exchange (5.Bxc6+)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 Bxc6+ bxc6 d4 exd4 Qxd4 Nf6 Nc3 Be7 O-O O-O",
+      "notes": "Approach:\nCapturing 5. Bxc6+ against the Modern Steinitz trades your Spanish bishop for permanent structural damage (doubled c-pawns) and a fast lead in central development. Seize space immediately with 6. d4, recapture Qxd4 or Nxd4, and press smoothly down the center with Nc3, Bg5/Bf4, and Rad1/Rfe1.\n\nWhat to keep in mind:\n• After 5. Bxc6+ bxc6 6. d4 exd4 7. Qxd4 Nf6 8. Nc3 Be7 9. O-O O-O, centralize your rooks on d1 and e1 and eye e5 while keeping Black's bishop pair restrained.\n• If Black recaptures 6...f6 to reinforce e5 (instead of ...exd4), open lines after 7. Be3 and Nc3 while targeting the light squares created by ...f6.\n• Alternatively, recapturing 7. Nxd4 puts immediate pressure on c6 while preparing c4 and Nc3 to clamp down on Black's c-pawns.\n• If Black meets 7. Nxd4 with 7...Bd7, play cleanly with Nc3, O-O, and Bf4/b3 to contest every central square.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 Bxc6+ bxc6 d4 exd4 Nxd4 Bd7 Nc3 Nf6 O-O",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 Bxc6+ bxc6 d4 f6 Be3 Nh6 Nc3 Nf7",
+        "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 Bxc6+ bxc6 d4 exd4 Qxd4 c5 Qd3 Nf6"
+      ]
+    },
+    {
+      "id": "ruy-21",
+      "name": "Ruy Lopez",
+      "vari": "Classical / Cordel Defense (3...Bc5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 d4 exd4 e5 Ne4 O-O d5 cxd4 Bb6 Nc3 O-O",
+      "notes": "Approach:\nThe Classical Defense develops the bishop aggressively to c5 right away, aiming at f2. Take over the center immediately with 4. c3! and 5. d4!, gaining tempos on the bishop and seizing space before Black castles.\n\nWhat to keep in mind:\n• After 4. c3 Nf6 5. d4 exd4 6. e5 Ne4 7. O-O d5 8. cxd4 Bb6 9. Nc3 O-O, enjoy strong central space and active pressure along the c-file and against c6.\n• If Black tries the tricky Cordel Gambit (4. c3 f5), push 5. d4! fxe4 6. Bxc6 dxc6 7. Nxe5 to exploit Black's airy kingside right away.\n• Against the quiet retreat 4. c3 Nf6 5. d4 exd4 6. e5 Ne4 7. cxd4 Bb4+ 8. Nbd2, keep development smooth and fight for central control.\n• Playing 4. O-O instead of 4. c3 dodges sharp gambits and still allows c3 and d4 next move with minimal risk.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 f5 d4 fxe4 Bxc6 dxc6 Nxe5 Bd6 Qh5+",
+        "e4 e5 Nf3 Nc6 Bb5 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nbd2 O-O O-O",
+        "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O Nf6 c3 O-O d4 exd4 cxd4 Bb6"
+      ]
+    },
+    {
+      "id": "ruy-22",
+      "name": "Ruy Lopez",
+      "vari": "Cozio Defense (3...Nge7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3 Bg7 d4 exd4 cxd4 d5 exd5 Nxd5 Re1+ Be6 Bg5",
+      "notes": "Approach:\nWith 3...Nge7, Black breaks standard rules to keep the f-pawn mobile and fianchetto ...g6/...Bg7 without allowing doubled c-pawns after Bxc6. Claim a commanding center promptly with c3 and d4 (or immediate Nc3/O-O), and punish Black's slow kingside castling with Re1+ and Bg5.\n\nWhat to keep in mind:\n• After 3...Nge7 4. O-O g6 5. c3 Bg7 6. d4 exd4 7. cxd4 d5 8. exd5 Nxd5 9. Re1+ Be6 10. Bg5, Black's king gets stuck in awkward traffic along the e-file.\n• Pushing 4. c3 directly prepares d4 on the very next move; against 4...d5, simplify with 5. exd5 Qxd5 6. Qe2 to keep active central pressure.\n• Against 4. c3 a6 5. Ba4 d6 6. d4 Bd7, transpose comfortably into a favorable Steinitz-style Spanish where Black's knight sits passively on e7.\n• Developing 4. Nc3 is another clean anti-Cozio choice, preparing d4 immediately while avoiding early ...g6 fianchetto tricks.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 Bb5 Nge7 c3 g6 d4 exd4 cxd4 d5 exd5 Nxd5 O-O Bg7 Re1+",
+        "e4 e5 Nf3 Nc6 Bb5 Nge7 c3 d5 exd5 Qxd5 Qe2 Bg4 Bc4 Bxf3 gxf3",
+        "e4 e5 Nf3 Nc6 Bb5 Nge7 Nc3 g6 d4 exd4 Nxd4 Bg7 Be3 O-O"
+      ]
+    }
+  ]
+}

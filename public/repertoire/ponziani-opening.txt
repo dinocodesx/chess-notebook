@@ -1,0 +1,149 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "pon-1",
+      "name": "Ponziani Opening",
+      "vari": "Jaenisch Counterattack: 4.d4 Nxe4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6 Qd4 Qf6 Qxe4 Qxe5 Qxe5+ Nxe5 Be2 Bc5 O-O d6",
+      "notes": "Approach:\nThe whole point of the Ponziani is hitting the center with d4 while c3 supports it—so when Black greedily grabs 4...Nxe4, slam 5.d5! immediately to chase the c6-knight away. Recover the e4-pawn with tempo, exploit Black's tangled pieces with Qd4 or Bb5+, and enjoy smooth development.\n\nWhat to keep in mind:\n• Against Black's solid retreat 5...Ne7 6.Nxe5 Ng6, fork both knights with 7.Qd4! After queens come off, you keep easy piece activity and comfortable development.\n• Watch for the famous underpromotion trap if Black tries 6...d6??: crush them with 7.Bb5+! c6 8.dxc6 Qb6 9.cxb7+ Kd8 10.Nxf7+ Kc7 11.bxa8=N+!! (never promote to a queen, which runs into ...Qxf2#).\n• If Black retreats passively with 5...Nb8, enjoy effortless freedom with 6.Bd3 Nf6 7.Nxe5, securing a clear lead in space and development.\n• If Black pulls the e4-knight back with 6...Nf6 after 5...Ne7 6.Nxe5, push 7.d6! to wreck Black's pawn structure and win a pawn right back with Qxd6.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 d6 Bb5+ c6 dxc6 Qb6 cxb7+ Kd8 Nxf7+ Kc7 bxa8=N+",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Nb8 Bd3 Nf6 Nxe5 Bc5 O-O O-O",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Nf6 d6 cxd6 Qxd6"
+      ]
+    },
+    {
+      "id": "pon-2",
+      "name": "Ponziani Opening",
+      "vari": "Jaenisch Counterattack: 4.d4 exd4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 cxd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 Nxc3 bxc3 d6 exd6 Qxd6",
+      "notes": "Approach:\nWhen Black avoids grabbing e4 and trades 4...exd4, drive the f6-knight forward with 5.e5! before deciding how to recapture on d4. Your goal is to claim a firm pawn center, neutralize Black's counterplay along the e-file or a5–e1 diagonal, and emerge with smooth minor-piece coordination.\n\nWhat to keep in mind:\n• After 5.e5 Nd5 6.cxd4, answer 6...Bb4+ calmly with 7.Bd2 Bxd2+ 8.Qxd2; after ...O-O and Nc3 Nxc3 bxc3, you keep a compact central pawn cluster and balanced play.\n• For sharper attacking play, try 6.Bc4 against 5...Nd5 before taking on d4; after 6...Nb6 7.Bb3 d5 8.exd6 (en passant) Bxd6, lines open quickly with mutual chances.\n• If Black pins the e5-pawn with 5...Qe7, avoid 6.Qe2? (d3!) and recapture 6.cxd4 cleanly; after 6...d6 7.Bb5, develop smoothly and castle.\n• Pressing the d5-knight directly with 6.Qb3 keeps central tension high; after 6...Nb6 7.cxd4 d5 8.Bd3, aim for active kingside attacking prospects.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 Bc4 Nb6 Bb3 d5 exd6 Bxd6",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Qe7 cxd4 d6 Bb5 dxe5 O-O",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 exd4 e5 Nd5 Qb3 Nb6 cxd4 d5 Bd3"
+      ]
+    },
+    {
+      "id": "pon-3",
+      "name": "Ponziani Opening",
+      "vari": "Main Line: 3...d5 4.Qa4 dxe4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 bxc6 Bc4 Qd7 O-O Nf6 d3 exd3 Bxd3 Be7 Rd1 O-O",
+      "notes": "Approach:\n3...d5 is Black's toughest challenge to the Ponziani. Pivot straight into pinning tactics with 4.Qa4!, tying down the c6-knight and threatening e5. After ...dxe4 Nxe5, aim to shatter Black's queenside pawn structure, castle quickly, and strike open lines with d3 and Bc4/Rd1.\n\nWhat to keep in mind:\n• Against Black's main reply 5...Qd5, trade 6.Nxc6 bxc6 and build fast pressure with Bc4, O-O, and d3—even after simplification, Black's weak queenside pawns remain lasting targets.\n• If Black recaptures with the queen (6...Qxc6??), immediately punish it with 7.Bb5!, pinning and winning the queen on the spot.\n• If Black slips up with 5...Bd7?, grab material straight away with 6.Nxd7 Qxd7 7.Qxe4+, winning a clean pawn and the bishop pair.\n• As a sharp alternative after 5...Qd5, pile up on the pin with 6.Bb5; after 6...Bd7 7.Nxd7 Kxd7, Black forfeits castling rights and faces a lasting initiative after O-O and d3.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Bd7 Nxd7 Qxd7 Qxe4+ Be7 d4 Nf6 Qf3 O-O",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Bb5 Bd7 Nxd7 Kxd7 O-O Nf6",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 dxe4 Nxe5 Qd5 Nxc6 Qxc6 Bb5 Bd7 Bxc6 Bxc6 Qb3"
+      ]
+    },
+    {
+      "id": "pon-4",
+      "name": "Ponziani Opening",
+      "vari": "Steinitz Variation (3...d5 4.Qa4 f6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Ne7 exd5 Qxd5 O-O Bd7 d4 exd4 cxd4 Ne5 Bxd7+ Qxd7 Qb3 Nxf3+ Qxf3 c6",
+      "notes": "Approach:\nSteinitz's 4...f6 defends e5 sturdily but takes the best square away from Black's knight and leaves slight dark-square weaknesses. Pile onto the pin with 5.Bb5, crack open the center with exd5 and d4, and develop rapidly while Black's pieces remain awkwardly tied down.\n\nWhat to keep in mind:\n• Against 5...Ne7 6.exd5 Qxd5, castle quickly and follow with d4, cxd4, and Qb3 to exploit your lead in development and open lines against Black's center.\n• Pushing 7.d4 immediately before castling challenges Black's uncastled king and puts direct pressure on c6 and e5 right away.\n• If Black unpins early with 5...Bd7, play 6.exd5 Nb8; enjoy a comfortable space advantage, castle quickly, and follow with d4.\n• Striking with 6.d4 right away (before taking on d5) keeps maximum tension in the center—stay sharp after ...dxe4 Nfd2 exd4 Nxe4 Qd5, where the e4-square becomes lively for both sides.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Ne7 exd5 Qxd5 d4 Bd7 Be3 exd4 cxd4",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Bd7 exd5 Nb8 O-O Bd6 d4",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Ne7 d4 dxe4 Nfd2 exd4 Nxe4 Qd5"
+      ]
+    },
+    {
+      "id": "pon-5",
+      "name": "Ponziani Opening",
+      "vari": "3...Bc5 Variation",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Qxd5 Be2 Nf6 O-O Bxc3 bxc3 O-O c4 Qd6",
+      "notes": "Approach:\nWhen Black plays 3...Bc5 out of Italian habit, cash in immediately on the move you prepared: 4.d4! After 4...exd4 5.cxd4, you claim an ideal central pawn duo. Develop actively with Nc3 (or Bd2), keep your bishop pair where possible, and expand dynamically with c4 and d5 to squeeze Black's pieces.\n\nWhat to keep in mind:\n• Against 5...Bb4+ 6.Nc3 d5, trade exd5 and play Be2, O-O; if Black takes ...Bxc3 bxc3, expand with c4 and enjoy dynamic central pawns alongside the bishop pair.\n• If Black chooses 6...Nf6 instead of 6...d5, seize space with 7.d5! Ne7 8.Bd3—and stay alert for the 8...d6?? 9.Qa4+! fork picking up the b4-bishop.\n• If Black retreats quietly with 5...Bb6, build massive central space with Nc3 and Bb5/O-O while keeping d5 threats in reserve.\n• Blocking the check with 6.Bd2 avoids doubled pawns altogether; after ...Bxd2+ Nbxd2 d5 exd5 Qxd5, play Bc4 to develop with strong tempo against Black's queen.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 Nf6 d5 Ne7 Bd3 d6 Qa4+",
+        "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb6 Nc3 d6 Bb5 Bd7 O-O Nge7",
+        "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Qxd5 Bc4"
+      ]
+    },
+    {
+      "id": "pon-6",
+      "name": "Ponziani Opening",
+      "vari": "3...d6 Variation",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 d6 d4 Nf6 Bd3 Be7 O-O O-O h3 Re8 Nbd2 Bf8 Re1 Bd7 a4 h6 Nc4 a6",
+      "notes": "Approach:\nPassive 3...d6 gives you a free hand to establish the dream d4+e4 pawn center. Build harmoniously like a smooth Ruy Lopez/Philidor hybrid: develop Bd3, castle kingside, tuck Re1, play h3 to deny ...Bg4, and maneuver your knight from d2 to c4 while gently keeping Black cramped.\n\nWhat to keep in mind:\n• Against Black's solid setup with ...Nf6, ...Be7, and ...O-O, follow the classic blueprint: Bd3, O-O, h3, Nbd2–c4, Re1, and a4 to clamp down any queenside expansion.\n• If Black pins early with 4...Bg4, respond energetically with 5.Bb5! threatening d5 against the pinned c6-knight for effortless central initiative.\n• If you want sharper tension after 4...Nf6, try 5.Bb5 instead of 5.Bd3; after 5...Bd7 6.O-O Be7 7.Re1, Black faces steady pressure against e5.\n• If Black surrenders the center early with 4...exd4, recapture 5.cxd4 for a big space advantage; follow with Nc3, h3, and Bd3 to deny ...Bg4 and control key central squares.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 d6 d4 Bg4 Bb5 Bd7 O-O Nf6 Re1 Be7 Nbd2 O-O",
+        "e4 e5 Nf3 Nc6 c3 d6 d4 Nf6 Bb5 Bd7 O-O Be7 Re1 O-O Bxc6 Bxc6 Nbd2",
+        "e4 e5 Nf3 Nc6 c3 d6 d4 exd4 cxd4 Nf6 Nc3 Be7 h3 O-O Bd3"
+      ]
+    },
+    {
+      "id": "pon-7",
+      "name": "Ponziani Opening",
+      "vari": "Leonhardt / Caro Variation (4.Qa4 Bd7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 Nf6 Bc4 Bd6 d3 O-O Bg5",
+      "notes": "Approach:\nWhen Black prepares a discovered attack on your queen with 4...Bd7, stay tactically sharp and grab the central pawn with 5.exd5!. Your objective is to avoid dropping the queen to the discovery, consolidate your extra pawn (or active central structure), and develop smoothly with Bc4, d3, and Bg5.\n\nWhat to keep in mind:\n• After 5.exd5 Nd4, you MUST retreat 6.Qd1!—never play 6.cxd4??, which drops the queen immediately to ...Bxa4. After 6...Nxf3+ 7.Qxf3, you emerge a clean pawn up with active pieces.\n• If Black tries to justify the gambited pawn after 6.Qd1 Nxf3+ 7.Qxf3 with 7...f5, strike back immediately with 8.d4 e4 9.Qg3 to keep active central control.\n• If Black retreats 5...Nce7 instead of jumping to d4, protect your extra pawn with 6.Qb3 and counter ...Ng6 with 7.d4 to maintain space and central pressure.\n• Against the Leonhardt Counterattack (4...Nf6 ignoring the pin), grab 5.Nxe5! attacking c6 twice; after 5...Bd6 6.Nxc6 bxc6, push e5 and d4 for strong central play.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7 exd5 Nce7 Qb3 Ng6 d4 e4 Ne5",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7 exd5 Nd4 Qd1 Nxf3+ Qxf3 f5 d4 e4 Qg3",
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 Nf6 Nxe5 Bd6 Nxc6 bxc6 e5 Bxe5 d4 Bd6"
+      ]
+    },
+    {
+      "id": "pon-8",
+      "name": "Ponziani Opening",
+      "vari": "Ponziani Countergambit (3...f5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Nxe5 Qf6 Nxc6 dxc6 Qh5+ g6 Qe5+ Qxe5 dxe5 Bg7",
+      "notes": "Approach:\nBlack's aggressive 3...f5 acts like a reversed King's Gambit, hoping to catch you off guard. Counter straight down the middle with 4.d4! to expose their weakened kingside and dark squares, then convert your active piece play via Nxe5, Qh5+, or Bg5 into a structural or developmental edge.\n\nWhat to keep in mind:\n• After 4.d4 fxe4 5.Nxe5 Qf6, trade 6.Nxc6 dxc6 and check immediately with 7.Qh5+ g6 8.Qe5+ Qxe5 9.dxe5, leaving Black with damaged pawns in a comfortable endgame for you.\n• If Black plays 5...Nf6 instead of 5...Qf6, pin with 6.Bg5 and threaten Bc4 or Nxc6, keeping a clear structural and developmental advantage.\n• If Black blunders with 5...d6?, punish it at once with 6.Qh5+! g6 7.Nxg6 Nf6 8.Qh4, winning material against Black's wide-open king.\n• If Black takes 4...exd4 instead of 4...fxe4, seize space with 5.e5! and follow with Bb5 to tie up Black's center while castling safely.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Nxe5 Nf6 Bg5 d6 Nxc6 bxc6 d5 Be7",
+        "e4 e5 Nf3 Nc6 c3 f5 d4 exd4 e5 d6 Bb5 Bd7 cxd4 Nxe5",
+        "e4 e5 Nf3 Nc6 c3 f5 d4 fxe4 Nxe5 d6 Qh5+ g6 Nxg6 Nf6 Qh4 Rg8"
+      ]
+    },
+    {
+      "id": "pon-9",
+      "name": "Ponziani Opening",
+      "vari": "Vuković Variation (5.d5 Bc5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Bxf2+ Ke2 bxc6 Qa4 d5 Qxc6+ Bd7 Qxd5",
+      "notes": "Approach:\nThe wild Vuković Gambit (5...Bc5!) leaves the c6-knight hanging to drag your king out with ...Bxf2+. Keep a cool head—accept the knight, step calmly to e2, and use queen forks like Qa4 and Qxc6+ (or Qd5) to target Black's loose bishop and knight while keeping your extra material.\n\nWhat to keep in mind:\n• After 6.dxc6 Bxf2+ 7.Ke2! bxc6, bring out 8.Qa4 targeting both the bishop and e4-knight; against 8...d5, snatch 9.Qxc6+ Bd7 10.Qxd5 to scoop up material cleanly.\n• If Black takes 6...Nxf2 instead of 6...Bxf2+ (forking queen and rook), stay calm and play 7.Qd5!, attacking c5 and f7 and keeping a winning position after 7...Nxh1 8.Qxc5.\n• If Black skips the sacrifice and retreats 5...Ne7 6.Nxe5 Ng6, develop 7.Bd3 to kick the e4-knight and castle quickly while keeping firm central control.\n• Against 5...Ne7 6.Nxe5 Nf5 (aiming at d4 and e3), keep the exact same active setup with 7.Bd3 Nf6 8.O-O to preserve the initiative.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6 Bd3 Nf6 O-O",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Nf5 Bd3 Nf6 O-O",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Bc5 dxc6 Nxf2 Qd5 Nxh1 Qxc5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "nim-1",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Rubinstein Variation (4.e3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O dxc4 Bxc4 Nbd7 Qe2 b6 Rd1 cxd4 exd4 Bxc3 bxc3 Bb7",
+      "notes": "Approach:\nAgainst White's flexible Rubinstein (4.e3), aim for classic Nimzo-Indian harmony: castle quickly, strike the center with ...d5 and ...c5, and keep your bishop ready to damage White's pawn structure if given the chance. You are aiming for comfortable middlegames where White's isolated or doubled pawns become long-term targets.\n\nWhat to keep in mind:\n• In the Karpov-style structure after 7...dxc4 8.Bxc4 Nbd7 9.Qe2 b6 10.Rd1 cxd4 11.exd4, swap 11...Bxc3 12.bxc3 and fianchetto 12...Bb7. You clamp down on the isolated d4-pawn and get easy pressure down the c-file with ...Rc8.\n• If White avoids doubled pawns with 5.Ne2, challenge the center straight away with 5...d5. After 6.a3 Be7 7.cxd5 exd5, White's f1-bishop is temporarily slowed while your pieces develop naturally (watch for 8.Nf4 eyeing d5).\n• When White plays 5.Nf3 before Bd3, hit the center with 5...d5 and 6...c5. After 7.O-O Nc6 8.a3 Bxc3 9.bxc3, grab on c4 and target the doubled c-pawns using ...Qc7 and eventual ...e5 play.\n• Remember to keep central tension fluid—capture on c4 only when it develops a piece, creates a weak White pawn, or prepares a clear blockade.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Ne2 d5 a3 Be7 cxd5 exd5 Nf4",
+        "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Nf3 d5 Bd3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7"
+      ]
+    },
+    {
+      "id": "nim-2",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Classical Variation (4.Qc2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6 Bg5 Bb7 e3 d6 f3 Nbd7 Bd3 c5 Ne2 Rc8",
+      "notes": "Approach:\nWhite's 4.Qc2 guards c3 so that ...Bxc3+ won't double the pawns, hoping to keep the bishop pair intact. Respond calmly by contesting the center, keeping your pieces coordinated, and targeting White's queen position or dark squares with ...b6/...Bb7, ...d5, or ...c5.\n\nWhat to keep in mind:\n• If you castle early and White forces the issue with 5.a3, trade 5...Bxc3+ 6.Qxc3 and fianchetto 6...b6. Follow with ...Bb7, ...d6, ...Nbd7, ...c5, and ...Rc8 to contest e4 relentlessly and threaten opening the c-file.\n• For direct central play, 4...d5 hits c4 at once. After 5.cxd5 exd5 6.Bg5, push 6...h6 7.Bh4 and counter dynamically with 7...c5; if White grabs 8.dxc5, lash out with 8...g5 9.Bg3 Ne4 for lively tactical pressure.\n• Another active choice is 4...c5 immediately. After 5.dxc5 O-O, if White kicks the bishop with 6.a3, drop it smoothly to c5 (6...Bxc5) and finish rapidly with ...Nc6 and ...Be7.\n• Because White spends an early tempo on Qc2, look for chances to strike the center while White's kingside is still undeveloped.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 exd5 Bg5 h6 Bh4 c5 dxc5 g5 Bg3 Ne4",
+        "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 dxc5 O-O a3 Bxc5 Nf3 Nc6 Bg5 Be7"
+      ]
+    },
+    {
+      "id": "nim-3",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Kasparov Variation (4.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 g3 Nc6 Bg2 Ne4 Bd2 Bxc3 Bxc3 Nxc3 bxc3 O-O",
+      "notes": "Approach:\nThe Kasparov Variation (4.Nf3) keeps White's options broad while avoiding immediate doubled pawns. You fight best by keeping things flexible—hitting c4 early with ...c5 to aim for dark-square control or mixing in ...b6 to create a solid Nimzo/Queen's Indian blend.\n\nWhat to keep in mind:\n• Against the fianchetto 5.g3 after 4...c5, play 5...Nc6 6.Bg2 and jump boldly into 6...Ne4. After 7.Bd2 Bxc3 8.Bxc3 Nxc3 9.bxc3 O-O, White is stuck with permanently doubled isolated c-pawns while your king is safe.\n• If White plays solidly with 5.e3 after 4...c5, castle right away and transition into classic Rubinstein ground with ...d5, ...dxc4, and ...Nbd7, clamping down on d4.\n• When you opt for the flexible 4...b6, meet 5.Bg5 Bb7 6.e3 h6 7.Bh4 by trading 7...Bxc3+ 8.bxc3 and closing with 8...d6. A closed center takes the bite out of White's bishop pair.\n• Always keep an eye on e4 in Nf3 lines—once White loses control of it, ...Ne4 often secures a huge strategic victory.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 e3 O-O Bd3 d5 O-O dxc4 Bxc4 Nbd7",
+        "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 b6 Bg5 Bb7 e3 h6 Bh4 Bxc3+ bxc3 d6"
+      ]
+    },
+    {
+      "id": "nim-4",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Sämisch Variation (4.a3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O Ba6",
+      "notes": "Approach:\nWith 4.a3, White forces your hand immediately and happily accepts doubled c-pawns in exchange for the bishop pair and central space. Execute the textbook Nimzowitsch blockade: fix the static c4-pawn early and pile everything up on it so White's bishops stay trapped behind their own structure.\n\nWhat to keep in mind:\n• After 4...Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6, tuck the knight safely with 9...Ne8 against 9.e4 and plant 10...Ba6. From there, ...Na5 adds crushing pressure on c4 and stops White from untangling easily.\n• If White gets greedy for e4 early with 6.f3, smash the center straight away with 6...d5. After 7.cxd5 Nxd5 8.dxc5 Qa5, White's pawn structure collapses and both c3 and c5 wobble under attack.\n• When White brings the knight to f3 instead of e2 (7...b6 8.Nf3 O-O 9.O-O Ba6), stay completely faithful to the exact same blueprint targeting c4.\n• Resist rushing pawns past c4 or opening lines for White's bishops—your strength is static pressure, blockade, and exploiting that crippled c4 target.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 f3 d5 cxd5 Nxd5 dxc5 Qa5",
+        "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 b6 Nf3 O-O O-O Ba6"
+      ]
+    },
+    {
+      "id": "nim-5",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Leningrad Variation (4.Bg5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5 Bd3 Nbd7",
+      "notes": "Approach:\nThe Leningrad (4.Bg5) pins your knight immediately, trying to seize central initiative while fighting for e4. Stay fearless: put the question to the bishop with ...h6, attack the center with ...c5, and choose between locking White's doubled pawns behind a dark-square fortress or creating open dynamic chaos.\n\nWhat to keep in mind:\n• In the closed positional approach after 4...h6 5.Bh4 c5 6.d5, play 6...d6. When White plays 7.e3, trade 7...Bxc3+ 8.bxc3 and slam the door with 8...e5, leaving White's doubled pawns frozen while developing ...Nbd7.\n• If you prefer more open central play after 6.d5, swap 6...exd5 7.cxd5 d6. Follow with ...Nbd7, ...O-O, and ...Re8 or ...Qe7 for flexible pressure down the e-file and strong control over e5.\n• For maximum fireworks after 6.d5, sacrifice a flank pawn Benko-style with 6...b5. After 7.dxe6 fxe6 8.cxb5 d5, you grab the full center and enjoy fierce dynamic compensation.\n• Check the pin on f6 before playing ...e5 or exposing d6—once you trade on c3 and lock the center, White's bishop pair loses its sting.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 exd5 cxd5 d6 e3 Nbd7",
+        "d4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 b5 dxe6 fxe6 cxb5 d5"
+      ]
+    },
+    {
+      "id": "nim-6",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Romanishin / Fianchetto Variation (4.g3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 g3 O-O Bg2 d5 Nf3 dxc4 O-O Nc6 a3 Be7",
+      "notes": "Approach:\nThe Fianchetto/Romanishin (4.g3) crosses Nimzo-Indian ideas with the Catalan, fighting quietly for the long light-squared diagonal. Your aim is to neutralize White's g2-bishop early, grab central space or clamp down on d5, and activate your queenside pieces swiftly.\n\nWhat to keep in mind:\n• In the solid main approach after 4...O-O 5.Bg2 d5 6.Nf3 dxc4, meet 7.O-O with 7...Nc6 (ready to answer 8.a3 with 8...Be7). From there, ...Rb8 and ...b5 or ...e5 build active counterplay while keeping c4 annoying.\n• For immediate central punch, strike with 4...c5 right away. After 5.Nf3 cxd4 6.Nxd4 O-O 7.Bg2 d5 8.O-O, push 8...e5 to kick the knight and seize the center immediately.\n• If you love strategic battles against doubled pawns, take 4...Bxc3+ 5.bxc3 straight away. Follow with 5...c5, ...O-O, ...d6, and ...Nc6 to blunt the g2-bishop and keep long-term pressure on c4.\n• Remember that ...dxc4 works best when you have concrete follow-up play like ...Nc6–a5 or ...Rb8—don't try to hang onto the pawn mindlessly.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 g3 c5 Nf3 cxd4 Nxd4 O-O Bg2 d5 O-O e5",
+        "d4 Nf6 c4 e6 Nc3 Bb4 g3 Bxc3+ bxc3 c5 Bg2 O-O Nf3 d6 O-O Nc6"
+      ]
+    },
+    {
+      "id": "nim-7",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Hübner Variation (4.e3 c5 5.Bd3 Nc6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 e4 e5 d5 Ne7",
+      "notes": "Approach:\nThe Hübner System is one of chess's sturdiest setups: you challenge d4 with ...c5 and ...Nc6, wait for White to commit Nf3, and then intentionally trade ...Bxc3+. Your goal is to lock the center on dark squares with ...d6 and ...e5, completely neutralizing White's bishop pair while enjoying smooth knight maneuvers.\n\nWhat to keep in mind:\n• When White plays 6.Nf3, trade 6...Bxc3+ 7.bxc3 and set up 7...d6. Against 8.e4, close the center immediately with 8...e5; after 9.d5, reroute calmly with 9...Ne7 toward g6/h5 or c5 (depending on pawn tension).\n• If White avoids doubled pawns with 6.Ne2, simplify the center via 6...cxd4 7.exd4 d5. After 8.cxd5 Nxd5, castle safely and pressure White's isolated or hanging central pawns.\n• If White castles (8.O-O) instead of pushing e4 right away after 7...d6, claim the dark squares immediately with 8...e5. Meet 9.Nd2 with 9...O-O and follow with ...Ng6 or ...b6.\n• Notice the exact timing: wait for White to put a knight on f3 (not e2) before swapping on c3 so you permanently damage White's structure.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Ne2 cxd4 exd4 d5 cxd5 Nxd5 O-O O-O",
+        "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 O-O e5 Nd2 O-O"
+      ]
+    },
+    {
+      "id": "nim-8",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Ragozin / Main Line (4.e3 O-O)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O cxd4 exd4 dxc4 Bxc4 b6",
+      "notes": "Approach:\nWhether White plays 4.e3 leading to classic IQP battles or 4.Nf3 letting you transpose into the dynamic Ragozin, stay active against d4 and blockade any central pawn breaks. Your aim is to trade off White's attacking pieces, secure the d5 outpost, and grind down White's weaknesses.\n\nWhat to keep in mind:\n• In the 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O IQP line, release the tension via 7...cxd4 8.exd4 dxc4 9.Bxc4. Fianchetto with 9...b6 and ...Bb7 to blockade d5, simplify pieces, and patiently target the isolated d4-pawn.\n• If White opens with 4.Nf3, 4...d5 steers into the lively Ragozin. Against 5.Bg5 h6 6.Bh4, snatch 6...dxc4 and counter 7.e4 with 7...g5 8.Bg3 Nxe4 for sharp tactical counterplay.\n• When White challenges your bishop early with 6.a3 after 4.e3 O-O 5.Bd3 d5, trade 6...Bxc3+ 7.bxc3 and capture 7...dxc4 8.Bxc4 c5. Follow with ...Qc7 to pressure the center right away.\n• In IQP positions, remember the golden rule: keep pieces off the board that could help White attack your king, and treat d5 as your home square.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 Nf3 d5 Bg5 h6 Bh4 dxc4 e4 g5 Bg3 Nxe4",
+        "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 a3 Bxc3+ bxc3 dxc4 Bxc4 c5 Ne2 Qc7"
+      ]
+    },
+    {
+      "id": "nim-9",
+      "name": "Nimzo-Indian Defense",
+      "vari": "Kmoch Variation (4.f3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5 dxc5 Qa5 e4 Ne7",
+      "notes": "Approach:\nWhite's ambitious 4.f3 races to play e4, but neglects development and slightly weakens the kingside. Hit back aggressively right away before White completes consolidation—your best weapon is fast central counterplay with ...d5 or ...c5 that turns White's extra pawns into targets.\n\nWhat to keep in mind:\n• After 4...d5 5.a3 Bxc3+ 6.bxc3 c5 7.cxd5, recapture boldly with 7...Nxd5. If White grabs 8.dxc5, jump in with 8...Qa5 hitting both c3 and c5; tuck the knight calmly to e7 after 9.e4 to keep attacking relentlessly.\n• For a calmer positional game after 7.cxd5, recapture 7...exd5 instead. White's early f3 weakens e3 and cramps the f1-bishop while you castle smoothly and fianchetto with ...b6.\n• Another venomous reply to 4.f3 is 4...c5 immediately. After 5.d5 O-O 6.e4 d6 7.Ne2, blast open the queenside with 7...b5 (recapturing 8...bxc4 after 8.Ng3) while White's king is still stuck on e1.\n• Don't give White free time to castle and play Bd3/Ne2/e4 undisturbed—every move should challenge the center or expose the weakened e1–h4 diagonal.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 e3 O-O Bd3 b6",
+        "d4 Nf6 c4 e6 Nc3 Bb4 f3 c5 d5 O-O e4 d6 Ne2 b5 Ng3 bxc4"
+      ]
+    }
+  ]
+}

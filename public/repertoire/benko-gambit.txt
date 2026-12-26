@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "bnk-1",
+      "name": "Benko Gambit",
+      "vari": "Accepted: Fianchetto Variation (7.g3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 g3 d6 Bg2 Bg7 Nf3 O-O O-O Nbd7 Rb1 Qa5",
+      "notes": "Approach:\nThe Fianchetto variation is White's sturdiest try to pocket the extra pawn without losing castling rights. Stay patient and remember the essence of the Benko: sacrifice one pawn for effortless development, the monster g7-bishop, and relentless long-term pressure down the open a- and b-files—even deep into an endgame.\n\nWhat to keep in mind:\n• After 5...g6 6.Nc3 Bxa6, delay grabbing until your fianchetto is underway. Follow 7.g3 d6 8.Bg2 Bg7 9.Nf3 O-O 10.O-O with ...Nbd7 and meet 11.Rb1 with 11...Qa5, doubling pressure toward a2 and the queenside.\n• If White tries the double-fianchetto 6.b3, play 6...Bg7 7.Bb2 and recapture 7...Nxa6! That opens up ...Nb4 attacking both d5 and a2 while leaning on the subtle pin along the long diagonal.\n• When White prepares central play with 11.Re1 instead of Rb1, slide actively into 11...Rb8 (or ...Nb6) to hammer b2 and a2 before White can untangle easily.\n• Never rush trades that kill your initiative—keep rooks on the a- and b-files and turn White's queenside into a permanent headache.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 b3 Bg7 Bb2 Nxa6 g3 O-O Bg2 Nb4",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 g3 d6 Bg2 Bg7 Nf3 O-O O-O Nbd7 Re1 Rb8"
+      ]
+    },
+    {
+      "id": "bnk-2",
+      "name": "Benko Gambit",
+      "vari": "Accepted: King Walk Variation (7.e4 Bxf1)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 Nf3 Bg7 g3 O-O Kg2 Nbd7",
+      "notes": "Approach:\nWith 7.e4, White grabs central space but hands you the classic Benko strategic victory: 7...Bxf1 8.Kxf1 strips White's castling rights permanently and forces awkward tempi with g3 and Kg2. You aim to capitalize on your effortless coordination and enduring queenside file pressure.\n\nWhat to keep in mind:\n• After 7...Bxf1 8.Kxf1 d6 9.Nf3 Bg7 10.g3 O-O 11.Kg2, bring out 11...Nbd7 and prepare ...Qa5 and ...Rfb8 to pile up relentlessly on a2 and b2.\n• If White plays 9.g3 before Nf3, stick strictly to the same rhythm: 9...Bg7 10.Kg2 O-O 11.Nf3 Nbd7, keeping ideas like ...Nb6, ...Qa5, or ...Ng4–e5 (eyeing d3) in reserve.\n• Against the cautious 9.h3 (preventing ...Ng4), calmly carry on with 9...Bg7 10.g3 O-O 11.Kg2 Nbd7, preparing to swing the knight to e5 or pressure a2 down the open files.\n• Don't panic about being down a pawn—your compensation lasts well into the endgame as long as your rooks own the open a- and b-files.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 g3 Bg7 Kg2 O-O Nf3 Nbd7",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 h3 Bg7 g3 O-O Kg2 Nbd7"
+      ]
+    },
+    {
+      "id": "bnk-3",
+      "name": "Benko Gambit",
+      "vari": "Accepted: Modern / Zaitsev (7.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 Nf3 Bg7 g3 d6 Bg2 O-O O-O Nbd7 Re1 Qb6",
+      "notes": "Approach:\nWhite's 7.Nf3 keeps the move order flexible between g3, e4, and Nd2 plans. Stay calm and build your rock-solid Benko shell—...Bg7, ...d6, ...O-O, and ...Nbd7—ready to pivot depending on which setup White finally picks.\n\nWhat to keep in mind:\n• When White fianchettoes with 8.g3 and plays 11.Re1, swing your queen actively to b6 (11...Qb6). It puts irritating pressure on b2 and f2 while tying White's pieces down from pushing e4 cleanly.\n• If White aims to blockade the flank with 8.Nd2, stay right on schedule with 8...d6 and meet 9.e4 with 9...Bxf1 10.Nxf1 O-O. You still enjoy strong file pressure and fight hard against any knight landing on c4.\n• Against an early 8.e4, cash in straight away with 8...Bxf1 9.Kxf1 to strip White's castling rights, then develop cleanly with ...d6, ...O-O, and ...Nbd7.\n• Remember to complete ...O-O and ...Nbd7 before going pawn-hunting—harmonious piece coordination is what turns the Benko into a positional crusher.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 Nf3 Bg7 Nd2 d6 e4 Bxf1 Nxf1 O-O",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 Nf3 Bg7 e4 Bxf1 Kxf1 d6 g3 O-O Kg2 Nbd7"
+      ]
+    },
+    {
+      "id": "bnk-4",
+      "name": "Benko Gambit",
+      "vari": "Half-Accepted: 5.b6 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 b6 d6 Nc3 Nbd7 e4 g6 Nf3 Bg7 Be2 O-O O-O Nxb6 h3 e6",
+      "notes": "Approach:\nBy pushing 5.b6, White declines to open both queenside files and hands the pawn right back. Happily scoop it up without any material deficit, then strike directly at White's center so your bishops and rooks stay lively instead of letting White build an overwhelming central steamroller.\n\nWhat to keep in mind:\n• After 5...d6 6.Nc3 Nbd7 7.e4 g6 8.Nf3 Bg7 9.Be2 O-O, recapture 10...Nxb6 and answer 11.h3 immediately with 11...e6! Opening the e-file keeps your pieces flowing actively against White's center.\n• If you prefer picking up the pawn immediately, 5...Qxb6 works just as smoothly—it speeds up development and eyes b2 before White plays Nc3.\n• When White grabs space directly with 6.e4 after 5...d6, calmly continue developing with 6...Nbd7, 7...g6, and 8...Bg7, grabbing 9...Nxb6 on good terms with zero Benko pawn sacrifice.\n• Stay alert to e5 pushes after collecting on b6—timely ...e6 keeps White's center manageable and unleashes your pieces.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 b6 Qxb6 Nc3 d6 e4 g6 Nf3 Bg7 Be2 O-O",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 b6 d6 e4 Nbd7 Nc3 g6 Nf3 Bg7 Be2 Nxb6"
+      ]
+    },
+    {
+      "id": "bnk-5",
+      "name": "Benko Gambit",
+      "vari": "Half-Accepted: 5.e3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 e3 axb5 Bxb5 Qa5+ Nc3 Bb7 Bd2 Qb6",
+      "notes": "Approach:\nWith 5.e3, White hopes to recapture on b5 with the bishop and sidestep giving you a free open a-file. Counter sharply using tactics along the queenside—either bothering White's b5-bishop and d5-pawn immediately or staying flexible in pure Benko fashion.\n\nWhat to keep in mind:\n• The sharpest reply is 5...axb5 6.Bxb5 Qa5+! It forces White to deal with the check and hanging bishop, after which 7.Nc3 Bb7 and 8...Qb6 pile awkward double pressure on both b5 and d5.\n• If you prefer keeping pure Benko tension alive, play 5...g6 first. After 6.Nc3 Bg7 7.Nf3 O-O 8.a4 axb5 9.Bxb5 Na6, you hold easy play against the queenside while keeping ...d6 and ...e6 flexible.\n• Another clean option after 5...axb5 6.Bxb5 is 6...Ba6, immediately offering to trade off White's active light-squared bishop (7.Bxa6 Nxa6) and simplifying into a lively queenside middlegame.\n• Watch out for leaving d5 underdefended—...Qa5+ and ...Bb7 force White into passive awkward positions early.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 e3 g6 Nc3 Bg7 Nf3 O-O a4 axb5 Bxb5 Na6",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 e3 axb5 Bxb5 Ba6 Bxa6 Nxa6 Nc3 g6 Nf3 Bg7"
+      ]
+    },
+    {
+      "id": "bnk-6",
+      "name": "Benko Gambit",
+      "vari": "Half-Accepted: 5.f3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 f3 e6 e4 exd5 exd5 d6 Nc3 Be7",
+      "notes": "Approach:\nWhite's 5.f3 tries to cement b5 and prepare a big e4 wall, but falls behind badly in kingside development. Punish that slow pawn move aggressively by blowing open the center immediately while White's king is stranded on e1.\n\nWhat to keep in mind:\n• Blast open the position straight away with 5...e6! After 6.e4 exd5 7.exd5, develop rapidly with 7...d6, 8...Be7, and ...O-O so your rooks roar down the e-file toward White's uncastled king.\n• If you prefer challenging White's flank first, 5...axb5 stops White's pawn structure from settling; meet 6.e4 with 6...b4 and follow smoothly with ...d6 and ...g6.\n• When White develops 6.Nc3 instead of e4 after 5...e6, trade 6...exd5 7.Nxd5 and hit back with 7...Bb7. After 8.e4 Nxd5 9.exd5 Bd6, you hold tremendous central activity while White struggles to castle cleanly.\n• Never let White build f3 + e4 + Nc3 undisturbed—immediate central tension exposes the weakness of that early f3 move.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 f3 axb5 e4 b4 Be3 d6 Nd2 g6",
+        "d4 Nf6 c4 c5 d5 b5 cxb5 a6 f3 e6 Nc3 exd5 Nxd5 Bb7 e4 Nxd5 exd5 Bd6"
+      ]
+    },
+    {
+      "id": "bnk-7",
+      "name": "Benko Gambit",
+      "vari": "Declined: 4.Nf3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 Nf3 Bb7 Bg5 Ne4 Bh4 Qa5+ Nbd2 bxc4",
+      "notes": "Approach:\nWhen White declines the gambit with 4.Nf3, seize the initiative immediately. White has left tension hanging on b5, so pick your favorite style: attack d5 actively with ...Bb7, gain cramping space with ...b4, or smoothly fianchetto with ...g6 to invite transposition back into main lines.\n\nWhat to keep in mind:\n• The punchiest approach is 4...Bb7 putting immediate heat on d5. Against 5.Bg5, leap boldly into 5...Ne4 followed by 6...Qa5+ and 7...bxc4, stealing the initiative and unsettling White's center.\n• For classic Benko territory, play 4...g6. If White decides to accept after all (5.cxb5 a6), you transpose smoothly with 6...Bg7, ...O-O, and ...Bxa6 (after 8.bxa6).\n• Pushing 4...b4 clamps down hard on the queenside by robbing White's knight of its natural c3 square, steering into a comfortable Benoni hybrid with ...d6, ...g6, ...Bg7, and ...O-O.\n• Read whether White accepts later or holds the tension—don't leave the b5-pawn hanging accidentally without calculating cxb5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 e3 Bg7 Nc3 O-O bxa6 Bxa6",
+        "d4 Nf6 c4 c5 d5 b5 Nf3 b4 Nbd2 d6 e4 g6 Bd3 Bg7 O-O O-O"
+      ]
+    },
+    {
+      "id": "bnk-8",
+      "name": "Benko Gambit",
+      "vari": "Declined: Sosonko Variation (4.a4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 c5 d5 b5 a4 bxc4 Nc3 g6 e4 d6 Bxc4 Bg7 Nf3 O-O",
+      "notes": "Approach:\nThe Sosonko Variation (4.a4) tries to stop your Benko pawn storm before it even starts. Stay flexible and turn White's early flank push into targets: either resolve the tension cleanly with ...bxc4 for easy Benoni development or push past with ...b4 to cramp White's queenside permanently.\n\nWhat to keep in mind:\n• Taking 4...bxc4 cleans up the tension immediately. After 5.Nc3 g6 6.e4 d6 7.Bxc4 Bg7 8.Nf3 O-O, you reach a pleasant Benoni-like structure with natural pressure down the b-file and ideas around ...Ba6 or ...Na6–b4.\n• If you prefer freezing the queenside, push 4...b4. It boots the knight off c3 and leaves White's a- and b-pawns as long-term targets once you finish with ...d6, ...g6, ...Bg7, and ...e6.\n• After 4...bxc4 5.Nc3 d6 6.e4, remember the active positional move 6...Ba6! Trading off your less active light-squared bishop early makes the resulting structure very harmonious.\n• Take advantage of White's loosened b4/a4 squares whenever possible—once you trade or clamp, those squares belong to your knights.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 c5 d5 b5 a4 b4 Nd2 d6 e4 g6 Ngf3 Bg7 Be2 O-O O-O e6",
+        "d4 Nf6 c4 c5 d5 b5 a4 bxc4 Nc3 d6 e4 Ba6 Nf3 g6 Be2 Bg7 O-O O-O"
+      ]
+    }
+  ]
+}

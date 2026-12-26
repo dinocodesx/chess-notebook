@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "bud-1",
+      "name": "Budapest Gambit",
+      "vari": "Main Line: Rubinstein Variation (4.Bf4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 Nxe5 Nxe5 e3 Bxd2+ Qxd2 d6",
+      "notes": "Approach:\nIn the Rubinstein main line (4.Bf4), White tries to cling to e5 safely. Pile up on the pawn methodically with ...Nc6, ...Bb4+, and ...Qe7 so you either regain the pawn cleanly with active play or punish White instantly with classic Budapest mating tactics.\n\nWhat to keep in mind:\n• Against 6.Nbd2 Qe7 7.a3, ignore the attack on your bishop and snatch 7...Ngxe5! If White gets greedy with 8.axb4??, checkmate follows instantly with 8...Nd3#. After the sound 8.Nxe5 Nxe5 9.e3, swap 9...Bxd2+ 10.Qxd2 and play 10...d6 for smooth equality.\n• If White blocks the check with 6.Nc3, double White's c-pawns via 6...Bxc3+ 7.bxc3 and pressure e5 with 7...Qe7. Meet 8.Qd5 aggressively with 8...f6 9.exf6 Nxf6 to get healthy pawns and fast development against White's loose queenside.\n• When White returns the pawn calmly with 7.e3, recover it smoothly via 7...Ngxe5 8.Nxe5 Nxe5 9.Be2 d6 and castle safely.\n• Remember the Kieninger trap isn't just a one-move trick—even after 8.Nxe5 Nxe5, checkmate on d3 still hangs over White if White grabs b4 before playing e3.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nc3 Bxc3+ bxc3 Qe7 Qd5 f6 exf6 Nxf6",
+        "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 d6"
+      ]
+    },
+    {
+      "id": "bud-2",
+      "name": "Budapest Gambit",
+      "vari": "Adler Variation (4.Nf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 e3 Nc6 Nc3 Ngxe5 Nxe5 Nxe5 Be2 O-O O-O Re8",
+      "notes": "Approach:\nAgainst the Adler Variation (4.Nf3), White develops naturally instead of reinforcing e5 with Bf4. Strike fast by pointing your bishop straight at f2 with 4...Bc5, compelling 5.e3 so you can regain e5 effortlessly while racing ahead in piece activity.\n\nWhat to keep in mind:\n• After 4...Bc5 5.e3 Nc6 6.Nc3, calmly recapture 6...Ngxe5 7.Nxe5 Nxe5 and finish cleanly with 8...O-O and 9...Re8, securing dynamic piece play and a safe king.\n• If White develops 6.Be2 before Nc3, keep the exact same rhythm—castle (6...O-O), put the rook on e8 (7...Re8), and scoop up e5 (8...Ngxe5) with strong central pressure.\n• If you prefer hitting e5 via move-order flexibility, play 4...Nc6 first. After 5.Bf4 Bb4+ 6.Nc3 Qe7, meet 7.Qd5 with 7...Bxc3+ 8.bxc3 f6 to undermine the center just like the Rubinstein.\n• Placing the bishop on c5 works like a charm here—it cramps White's kingside and forces e3, locking in White's dark-squared bishop.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 e3 Nc6 Be2 O-O O-O Re8 Nc3 Ngxe5",
+        "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Nc6 Bf4 Bb4+ Nc3 Qe7 Qd5 Bxc3+ bxc3 f6"
+      ]
+    },
+    {
+      "id": "bud-3",
+      "name": "Budapest Gambit",
+      "vari": "Alekhine Variation (4.e4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Nec6 Be3 Bb4+ Nc3 Qh4+ g3 Bxc3+ bxc3 Qe7",
+      "notes": "Approach:\nThe Alekhine Variation (4.e4) gives back the gambit pawn immediately to build a big central pawn front. Stay sharp and disrupt that pawn center before White finishes consolidating—checks on b4 and h4 force structural concessions that leave e4 vulnerable.\n\nWhat to keep in mind:\n• After 4...Nxe5 5.f4, retreat 5...Nec6 (rather than moving blindly) so you can fire off 6...Bb4+ after 6.Be3. Following 7.Nc3, drop in 7...Qh4+ forcing 8.g3, then trade 8...Bxc3+ 9.bxc3 and play 9...Qe7 to hammer the exposed e4-pawn.\n• If White develops solidly with 5.Be3 before pushing f4, activate swiftly with 5...Bb4+ 6.Nd2 d6. Aim to castle promptly and keep steady pressure on e4.\n• For a quieter retreat after 5.f4, tuck the knight to g6 (5...Ng6). Meet 6.Be3 with 6...Bb4+ and follow with ...O-O and ...Re8 to eye e4 and kingside light squares.\n• Don't let White castle untouched with e4 and f4 ruling the board—use tempo-gaining checks to fracture White's structure early.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 Be3 Bb4+ Nd2 d6 Nf3 O-O Be2 Nbc6",
+        "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Ng6 Be3 Bb4+ Nc3 O-O Nf3 Re8"
+      ]
+    },
+    {
+      "id": "bud-4",
+      "name": "Budapest Gambit",
+      "vari": "Fajarowicz Variation: Main Line (3...Ne4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ne4 Nf3 Bb4+ Nbd2 Nc6 a3 Bxd2+ Bxd2 Nxd2 Qxd2 Qe7 Qc3 O-O e3 Re8",
+      "notes": "Approach:\nThe tricky Fajarowicz Variation (3...Ne4) prioritizes rapid piece activity over winning the pawn back right away—leaving White's doubled e5-pawn sitting there to clog up White's own development. Your goal is to press relentlessly with ...Bb4+, ...Nc6, ...Qe7, and ...Re8 to recover material on super favorable terms.\n\nWhat to keep in mind:\n• Against 4.Nf3 Bb4+ 5.Nbd2 Nc6 6.a3, exchange 6...Bxd2+ 7.Bxd2 Nxd2 8.Qxd2 and follow with 8...Qe7, ...O-O, and ...Re8. Tripling on e5 wins it back cleanly while your pieces hum harmoniously.\n• If White blocks with 5.Bd2 instead of Nbd2, swap 5...Nxd2 6.Nbxd2 Nc6 7.a3 Bxd2+ 8.Qxd2 and hit e5 immediately with 8...Qe7, maintaining smooth equality and activity.\n• When White tries fianchettoing with 6.g3 after 5...Nc6, strike with 6...Qe7 immediately. After 7.Bg2 Nxd2 8.Bxd2 Bxd2+ 9.Qxd2, collect cleanly with 9...Nxe5.\n• Value tempo above pawn count in the Fajarowicz—active minor pieces and quick castling are what keep White off balance.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ne4 Nf3 Bb4+ Bd2 Nxd2 Nbxd2 Nc6 a3 Bxd2+ Qxd2 Qe7",
+        "d4 Nf6 c4 e5 dxe5 Ne4 Nf3 Bb4+ Nbd2 Nc6 g3 Qe7 Bg2 Nxd2 Bxd2 Bxd2+ Qxd2 Nxe5"
+      ]
+    },
+    {
+      "id": "bud-5",
+      "name": "Budapest Gambit",
+      "vari": "Fajarowicz Variation: 4.a3 System",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ne4 a3 d6 exd6 Bxd6 Nf3 O-O e3 Qf6",
+      "notes": "Approach:\nWhite often reaches for 4.a3 in the Fajarowicz purely to stop ...Bb4+. Punish that slow pawn move immediately by opening central lines while White's king is stranded on e1 and development lags behind.\n\nWhat to keep in mind:\n• Blast open the center straight away with 4...d6! After 5.exd6 Bxd6 6.Nf3 O-O 7.e3, swing the queen out to f6 (7...Qf6) to pressure b2 and keep lively kingside attacking chances.\n• Keep the sneaky trap 4...b6 in your pocket: if White rushes 5.Qd5?!, play 5...Nc5! If White takes the bait with 6.Qxa8??, trap the queen permanently after 6...Bb7 7.Qxa7 Nc6!\n• If White plays 5.Nf3 after 4...d6 instead of taking, develop 5...Nc6 and answer 6.Qc2 with 6...Bf5. After 7.Nc3 Ng3 8.e4 Nxh1 9.exf5, wild complications favor the active, well-calculated player.\n• Watch out for Qd5 or Qc2 attacking e4—calculate queen traps and ...d6 breaks precisely before leaving the knight out in front.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ne4 a3 b6 Qd5 Nc5 Qxa8 Bb7 Qxa7 Nc6",
+        "d4 Nf6 c4 e5 dxe5 Ne4 a3 d6 Nf3 Nc6 Qc2 Bf5 Nc3 Ng3 e4 Nxh1 exf5"
+      ]
+    },
+    {
+      "id": "bud-6",
+      "name": "Budapest Gambit",
+      "vari": "Declined: 3.e3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 e3 exd4 exd4 Bb4+ Nc3 O-O Bd3 d5 Ne2 dxc4 Bxc4 Nc6",
+      "notes": "Approach:\nWhen White refuses the gambit with 3.e3, stay grounded and take the free gift of an equal, open game. Your plan is to clarify the center cleanly with ...exd4, stick White with an isolated d4-pawn, and finish development faster with harmonious pieces.\n\nWhat to keep in mind:\n• Capture 3...exd4 4.exd4 and deliver 4...Bb4+. After 5.Nc3 O-O 6.Bd3 d5 7.Ne2 dxc4 8.Bxc4 Nc6, you have forced an IQP battle where your pieces sit actively and White holds zero opening edge.\n• For an even simpler route after 3...exd4 4.exd4, plant 4...d5 immediately. Follow 5.Nc3 Be7 6.Nf3 O-O 7.cxd5 Nxd5 8.Bd3 Nc6 for a rock-solid symmetrical position.\n• If White blocks the check with 5.Bd2, happily trade 5...Bxd2+ 6.Qxd2 O-O and strike with 7...d5 and 8...Re8 for effortless equality.\n• Don't try to invent wild gambits once White declines—classic piece play against d4 gives you a dream Black game.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 e3 exd4 exd4 d5 Nc3 Be7 Nf3 O-O cxd5 Nxd5 Bd3 Nc6",
+        "d4 Nf6 c4 e5 e3 exd4 exd4 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nf3 d5 Be2 Re8"
+      ]
+    },
+    {
+      "id": "bud-7",
+      "name": "Budapest Gambit",
+      "vari": "Declined: 3.d5 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 d5 Bc5 Nc3 d6 e3 O-O Bd3 a5 Nge2 Na6 O-O c6",
+      "notes": "Approach:\nBy pushing 3.d5, White turns the Budapest into a reversed Benoni/Old Indian structure—with one massive bonus for you: your dark-squared bishop escapes actively to c5 outside the pawn chain! Castle swiftly, clamp down on b4 with ...a5, and plan steady counterplay with ...c6 or ...Ne8–f5.\n\nWhat to keep in mind:\n• Against 4.Nc3 d6 5.e3 O-O 6.Bd3, stop White's flank expansion with 6...a5. Follow with 7...Na6 (aiming for b4 or c7) and strike the center with 8...c6 to challenge d5.\n• If White plays 4.e3 before Nc3, follow the exact same blueprint: ...d6, ...O-O, ...a5, and ...Na6, tucking the queen safely to e7 when needed while keeping c5 occupied actively.\n• Against 4.Nf3, carry on with 4...d6, 5...O-O, and 6...a5. Bring out 7...Bf5 and 8...Nbd7 to control e4 and keep complete piece harmony.\n• Always treasure that active c5-bishop—do not carelessly let White trap it or push b4 with tempo before you anchor it with ...a5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 d5 Bc5 e3 d6 Nc3 O-O Bd3 a5 Nf3 Na6 O-O Qe7",
+        "d4 Nf6 c4 e5 d5 Bc5 Nf3 d6 Nc3 O-O e3 a5 Be2 Bf5 O-O Nbd7"
+      ]
+    },
+    {
+      "id": "bud-8",
+      "name": "Budapest Gambit",
+      "vari": "Kieninger Trap Line (4.Bf4 Nc6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3#",
+      "notes": "Approach:\nThe famous Kieninger Trap is built right into the Budapest's core DNA after 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7. Your goal is to stay totally calm when White attacks your bishop with 7.a3, keep maximum pressure against e5, and stay equally ready to deliver instant checkmate or transition smoothly if White spots the threat.\n\nWhat to keep in mind:\n• After 7.a3, ignore your bishop on b4 and capture 7...Ngxe5! If White grabs greedily with 8.axb4??, Black delivers an instant smothered mate with 8...Nd3# because White's e2-pawn is pinned to the king by your queen on e7.\n• Even when White spots the trap and plays 8.Nxe5 Nxe5, checkmate with 9...Nd3# still hangs over the board if White plays 9.axb4??! After the safe 9.e3, calmly trade 9...Bxd2+ 10.Qxd2 d6 for an easy, equal position.\n• If White sidesteps 7.a3 altogether with 7.e3, stay solid: recapture 7...Ngxe5 8.Nxe5 Nxe5 and finish cleanly with ...O-O and ...d6.\n• Treat the trap as a bonus, never a hope-chess gamble—even against grandmasters who sidestep it cleanly, your resulting position is completely healthy.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 Nxe5 Nxe5 e3 Bxd2+ Qxd2 d6",
+        "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 O-O O-O d6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "cls-01",
+      "name": "Classic Endgame Studies",
+      "vari": "Saavedra Position (1895) — Rook Underpromotion",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+      "moves": "c7 Rd6+ Kb5 Rd5+ Kb4 Rd4+ Kb3 Rd3+ Kc2 Rd4 c8=R Ra4 Kb3",
+      "notes": "Approach:\nOne of the most celebrated endgame studies in chess history. White zigzags the king down a staircase to escape perpetual checks, then sidesteps Black’s famous stalemate trick with a rook underpromotion.\n\nWhat to keep in mind:\n• Start with 1.c7 Rd6+ 2.Kb5 Rd5+ 3.Kb4 Rd4+ 4.Kb3 Rd3+ 5.Kc2! — attacking the rook while keeping the c-pawn defended.\n• After 5...Rd4 (threatening ...Rc4+ pinning the pawn), promoting to a queen (6.c8=Q??) walks into 6...Rc4+! 7.Qxc4 stalemate!\n• Underpromote with 6.c8=R! threatening 7.Ra8#. If Black plays 6...Ra4, 7.Kb3! forks the rook and the Ra8# mate threat.",
+      "marks": {},
+      "branches": [
+        "c7 Rd6+ Kb5 Rd5+ Kb4 Rd4+ Kb3 Rd3+ Kc2 Rd6 c8=Q"
+      ]
+    },
+    {
+      "id": "cls-02",
+      "name": "Classic Endgame Studies",
+      "vari": "Réti Study (1921) — Geometric King March",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "moves": "Kg7 h4 Kf6 h3 Ke6 h2 c7 Kb7 Kd7 h1=Q c8=Q+",
+      "notes": "Approach:\nRichard Réti’s immortal geometric study: White’s king looks miles outside the square of Black’s h-pawn, yet catches it or supports the c-pawn simultaneously by marching diagonally down the center.\n\nWhat to keep in mind:\n• Play 1.Kg7! heading toward both the h-pawn and your own c6-pawn at once.\n• If Black runs 1...h4 2.Kf6 h3, swing left with 3.Ke6! h2 4.c7 Kb7 5.Kd7! supporting promotion for a miraculous draw.\n• If Black tries 2...Kb6, keep sliding via 3.Ke5! h3 4.Kd6! and both pawns promote simultaneously.\n• If Black captures immediately with 1...Kb6 2.Kf6 Kxc6, White steps back right with 3.Kg5 h4 4.Kxh4 and holds the draw easily.",
+      "marks": {},
+      "branches": [
+        "Kg7 h4 Kf6 Kb6 Ke5 h3 Kd6 h2 c7 h1=Q c8=Q",
+        "Kg7 Kb6 Kf6 Kxc6 Kg5 h4 Kxh4"
+      ]
+    },
+    {
+      "id": "cls-03",
+      "name": "Classic Endgame Studies",
+      "vari": "Lucena Position — Building the Bridge",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "1K1k4/1P6/8/8/8/8/r7/4R3 w - - 0 1",
+      "moves": "Rd1+ Ke7 Rd4 Rb2 Kc7 Rc2+ Kb6 Rb2+ Kc6 Rc2+ Kb5 Rb2+ Rb4",
+      "notes": "Approach:\nThe essential winning technique in rook endgames when your pawn stands on the 7th rank, your king sits in front of it, and the defending king is cut off by a file. Build a rook “bridge” on the 4th rank to shield your king from vertical checks.\n\nWhat to keep in mind:\n• Open with 1.Rd1+ to drive the black king back, then lift the rook to the 4th rank with 2.Rd4!.\n• Step out along Kc7–b6–c6–b5. Ignore side checks by marching calmly toward your own rook.\n• When Black checks on the b-file while your king reaches b5, shut the door with Rb4! — cutting off checks forever so b8=Q wins.",
+      "marks": {},
+      "branches": [
+        "Rd1+ Ke8 Rd4 Ke7 Kc7 Rc2+ Kb6 Rb2+ Kc6 Rc2+ Kb5 Rb2+ Rb4"
+      ]
+    },
+    {
+      "id": "cls-04",
+      "name": "Classic Endgame Studies",
+      "vari": "Philidor Position — 3rd-Rank Drawing Technique",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "4k3/7R/8/4PK2/8/8/8/r7 b - - 0 1",
+      "moves": "Ra6 e6 Ra1 Kf6 Rf1+ Ke5 Re1+ Kd6 Rd1+",
+      "notes": "Approach:\nThe single most important drawing defense in rook endgames. Keep your rook actively on the 3rd/6th rank to deny the enemy king the square directly in front of the pawn; the moment the pawn advances, swing behind it and check relentlessly.\n\nWhat to keep in mind:\n• Keep the king parked directly in front of the pawn (e8/e7) while the rook patrols the 6th rank (a6).\n• Hold the 6th rank patiently — only drop to the back rank (Ra1!) after White pushes e6.\n• Once the pawn reaches the 6th rank, White’s king loses pawn shelter and endless rear checks (Rf1+, Re1+, Rd1+) secure the draw.",
+      "marks": {},
+      "branches": [
+        "Ra6 Rh8+ Ke7 Rh7+ Ke8"
+      ]
+    },
+    {
+      "id": "cls-05",
+      "name": "Classic Endgame Studies",
+      "vari": "Key Squares & Direct Opposition",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "4k3/8/8/8/4P3/4K3/8/8 w - - 0 1",
+      "moves": "Kd4 Ke7 Ke5 Kd7 Kf6 Ke8 Ke6 Kd8 Kf7 Kd7 e5",
+      "notes": "Approach:\nMaster the foundational rule of king-and-pawn endgames: lead with your king to seize the pawn’s key squares (two ranks ahead when the pawn sits on the 4th). Use direct opposition to force the defending king aside.\n\nWhat to keep in mind:\n• Advance the king rather than pushing the pawn early — pawns cannot retreat, kings can.\n• Reach any of the 6th-rank key squares (d6, e6, f6) ahead of the pawn and victory is guaranteed.\n• When kings face each other with one empty square between them, the side NOT to move holds opposition and wins the flanking race.",
+      "marks": {},
+      "branches": [
+        "Kd4 Kd7 Kd5 Ke7 Ke5 Kd7 Kf6 Ke8 Ke6 Kf8 Kd7"
+      ]
+    },
+    {
+      "id": "cls-06",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #6 (1415)",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "8/8/p3r2k/2Q4p/3P2q1/2P5/PP6/1K3R2 b - - 1 31",
+      "moves": "Qe4+ Kc1 Qe3+ Kc2 Qe2+ Kb3 Qxf1",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1415). White just blundered with Qc5. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Fork, Master Game.\n• After your opening move Qe4+, calculate White's sharpest resistance (Kc1) and verify the exact follow-up (Qe3+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/k3Bt26MM#61).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-07",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #7 (1736)",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "3r4/5pk1/6pp/3PPn2/8/5BqP/4Q1P1/4R1K1 b - - 4 37",
+      "moves": "Nd4 Qe3 Nxf3+ Qxf3 Qxe1+",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1736). White just blundered with Kg1. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Pin.\n• After your opening move Nd4, calculate White's sharpest resistance (Qe3) and verify the exact follow-up (Nxf3+).\n• Exploit an absolute or relative pin by piling pressure onto the immobilized piece or attacking behind it.\n• Source: real Lichess game (lichess.org/U2B5ycJi#73).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-08",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #8 (1199)",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "r2r1k2/5p1p/p4p2/1pP1p3/4b3/PN2P3/1P3PPP/2RR2K1 b - - 1 20",
+      "moves": "Rxd1+ Rxd1 Bc2 Rd6 Bxb3",
+      "notes": "Approach:\nBlack to move (Club · Rating 1199). White just blundered with Nb3. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Fork, Master Game.\n• After your opening move Rxd1+, calculate White's sharpest resistance (Rxd1) and verify the exact follow-up (Bc2).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/0jcejOU1#39).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-09",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #9 (1013)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "6k1/4rp2/2R2P2/p5p1/2P1b1Pb/8/P7/6K1 w - - 0 39",
+      "moves": "Rc8+ Re8 Rxe8+ Kh7 Rxe4",
+      "notes": "Approach:\nWhite to move (Club · Rating 1013). Black just blundered with Rxe7. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Fork, Master Game.\n• After your opening move Rc8+, calculate Black's sharpest resistance (Re8) and verify the exact follow-up (Rxe8+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/T6d3069n/black#76).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-10",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #10 (1223)",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "1q6/6p1/4ppk1/2Rp4/pP1P1PP1/P3PN2/3R2K1/7r b - - 8 37",
+      "moves": "Qh8 f5+ exf5 gxf5+ Kxf5",
+      "notes": "Approach:\nBlack to move (Club · Rating 1223). White just blundered with Kg2. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Quiet Move.\n• After your opening move Qh8, calculate White's sharpest resistance (f5+) and verify the exact follow-up (exf5).\n• Not every winning move is a check or capture — watch for slow threats of mate or unstoppable double attacks.\n• Source: real Lichess game (lichess.org/UJTrbjXa#73).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-11",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #11 (1152)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "8/pp6/5N2/4k3/5p2/1PPKbP2/8/8 w - - 11 47",
+      "moves": "Ng4+ Kf5 Nxe3+ fxe3 Kxe3",
+      "notes": "Approach:\nWhite to move (Club · Rating 1152). Black just blundered with Ke5. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Master Game.\n• After your opening move Ng4+, calculate Black's sharpest resistance (Kf5) and verify the exact follow-up (Nxe3+).\n• Source: real Lichess game (lichess.org/pbAMoPqh/black#92).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-12",
+      "name": "Classic Endgame Studies",
+      "vari": "Zugzwang Study #12 (1396)",
+      "kind": "Endgame",
+      "side": "b",
+      "fen": "8/8/4kpp1/3p3P/3P1K1P/5P2/8/8 b - - 0 47",
+      "moves": "gxh5 Ke3 Kf5 f4 Kg4",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1396). White just blundered with gxh5. Restrict every waiting move so the opponent’s turn to move forces a fatal concession.\n\nWhat to keep in mind:\n• Key motifs: Pawn Endgame, Zugzwang.\n• After your opening move gxh5, calculate White's sharpest resistance (Ke3) and verify the exact follow-up (Kf5).\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/Gs2IZysY#93).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-13",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #13 (1564)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "5rk1/pp2R1p1/7p/3p4/2p5/2P2bP1/PPQB1qPK/8 w - - 4 27",
+      "moves": "Rxg7+ Kxg7 Bxh6+ Kxh6 Qxf2",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1564). Black just blundered with Bf3. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Discovered Attack, Master Game, Sacrifice.\n• After your opening move Rxg7+, calculate Black's sharpest resistance (Kxg7) and verify the exact follow-up (Bxh6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/VCoBlAp0/black#52).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-14",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #14 (1380)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "6k1/7p/2Pp2p1/3Pp2n/2p1P3/1rq3P1/3Q1BK1/8 w - - 0 40",
+      "moves": "Qxc3 Rxc3 c7 Ra3 c8=Q+",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1380). Black just blundered with Qxc3. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Master Game, Promotion.\n• After your opening move Qxc3, calculate Black's sharpest resistance (Rxc3) and verify the exact follow-up (c7).\n• Clear the promotion square, block defender checks, and calculate pawn races carefully.\n• Source: real Lichess game (lichess.org/fJSKhFJz/black#78).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-15",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #15 (831)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "7R/8/8/1kr5/3K4/8/8/8 w - - 10 56",
+      "moves": "Rb8+ Kc6 Rc8+ Kd7 Rxc5",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 831). Black just blundered with Rc5. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Master Game, Rook Endgame, Skewer.\n• After your opening move Rb8+, calculate Black's sharpest resistance (Kc6) and verify the exact follow-up (Rc8+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/HMtE8v1k/black#110).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "cls-16",
+      "name": "Classic Endgame Studies",
+      "vari": "Master Endgame Study #16 (1351)",
+      "kind": "Endgame",
+      "side": "w",
+      "fen": "8/6p1/2R4p/p7/1p1q3P/1P3BP1/5PK1/4k3 w - - 15 46",
+      "moves": "Rc1+ Kd2 Rd1+ Kc3 Rxd4",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1351). Black just blundered with Ke1. Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Skewer.\n• After your opening move Rc1+, calculate Black's sharpest resistance (Kd2) and verify the exact follow-up (Rd1+).\n• Check or attack the more valuable piece along a line so moving it exposes the target behind.\n• Source: real Lichess game (lichess.org/QEnUWJkR/black#90).",
+      "marks": {},
+      "branches": []
+    }
+  ]
+}

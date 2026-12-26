@@ -1,0 +1,329 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "lon-1",
+      "name": "London System",
+      "vari": "Classical Main Line (d4, Bf4, e3, Nf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7 Qf3",
+      "notes": "Approach:\nBuild the textbook London pyramid: develop Bf4 before locking it in with e3, support d4 with c3, and position Bd3, Nf3, and Nbd2 harmoniously. Your trump card is the e5-outpost supported by d4 and f4, setting up a kingside attack with Qf3 or a rook lift while staying rock-solid in the center.\n\nWhat to keep in mind:\n• Against ...Bd6, slide the bishop calmly back to Bg3! Never fear 5...Bxg3—after 6.hxg3, your h1-rook gets a free open h-file without wasting a move, fueling dangerous threats with Bd3, Ne5, and Qf3/Qh5.\n• When Black prepares ...e5 with ...c5 and ...Qc7, clamp down quickly with Nbd2 and Ne5—keeping a knight anchored on e5 shuts down Black's central break and maintains your attacking grip.\n• Remember the golden rule of the London pyramid: bring Bf4 out BEFORE playing e3 so you don't accidentally trap your own dark-squared bishop inside the pawn chain.\n• Keep an eye on Black's ...cxd4 timing; if Black trades on d4, recapture exd4 to activate the e-file and support Ne5, keeping kingside attacking avenues alive.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3 hxg3 c5 c3 Nc6 Nbd2 Qd6 Bd3 O-O",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Qc7 Nbd2 Nbd7 Ne5",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Re8 Ne5 Qc7 f4",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 cxd4 exd4 Nc6 O-O"
+      ]
+    },
+    {
+      "id": "lon-2",
+      "name": "London System",
+      "vari": "Anti-c5 Setup (c3, Nd2)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 Re8 Ne5 Bxe5 dxe5 Nd7 f4",
+      "notes": "Approach:\nAgainst an immediate 2...c5, stay calm and anchor d4 solidly with e3 and c3 while continuing classic London development (Nd2, Ngf3, Bd3, Bg3). Your plan is to claim the e5-outpost and welcome exchanges there that turn your pawn structure into a kingside attacking wedge.\n\nWhat to keep in mind:\n• If Black challenges your outpost knight with ...Bxe5, recapture dxe5!—you lose the knight but gain a cramping e5-wedge that kicks the f6-knight away and opens kingside attacking chances after f4.\n• If Black shuts the queenside early with ...c4, drop the bishop safely back to Bc2 (or Be2) and immediately pivot toward the central pawn break e4! to punish the lack of tension.\n• When Black releases central tension early with 3...cxd4, recapture exd4! to open the diagonal for your dark-squared bishop and cement firm control over e5—your piece activity easily outweighs any structural drawbacks.\n• Don't autopilot Bd3 if Black already has ...cxd4 and ...Bf5 ideas—watch ...Qb6 hitting b2 and time Qb3 or Nd2 carefully.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 c4 Bc2 b5 e4",
+        "d4 d5 Bf4 c5 e3 cxd4 exd4 Nc6 c3 Nf6 Nd2 Bf5 Ngf3 e6 Qb3",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 Bf5 Ngf3 e6 Qb3 Qc8 Nh4",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Nf6 Nd2 e6 Ngf3 cxd4 exd4 Nh5 Bg3"
+      ]
+    },
+    {
+      "id": "lon-3",
+      "name": "London System",
+      "vari": "Symmetrical London (2...Bf5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7 b4 Nh5 Bc7 Rc8",
+      "notes": "Approach:\nAgainst the Symmetrical London (2...Bf5), drop the autopilot pyramid! Black's bishop has left the queenside, leaving the b7-pawn undefended—exploit it energetically with e3, c4!, Nc3, and Qb3 to put immediate pressure on both b7 and d5.\n\nWhat to keep in mind:\n• After c4 Nf6 Nc3 c6 Qb3 Qb6, advance 7.c5! If Black trades queens (Qxb3 axb3), you gain a roaring queenside clamp, extra space, and a free open a-file for the rook before pushing b4–b5.\n• If Black tries to counter with 5...Bb4 pinning the c3-knight, develop 6.Qb3 attacking b4, b7, and d5 at once; against ...Nc6, finish naturally with Nf3, O-O, and Rc1 to pile up pressure on the c-file.\n• When Black shores up d5 early with 4...c6, keep up the exact same tempo with Nc3, Qb3, and c5!—forcing Black into cramped queenside defense.\n• Remember to watch your own b2-pawn and any ...Nh5 tries chasing the f4-bishop—in the c5 line, dropping back to Bc7 keeps the rook awkward and maintains the clamp.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 Bb4 Qb3 Nc6 Nf3 O-O Rc1",
+        "d4 d5 Bf4 Bf5 e3 e6 c4 c6 Nc3 Nf6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7 b4",
+        "d4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 Bd6 Bxd6 Qxd6 Qb3 Qb6 c5"
+      ]
+    },
+    {
+      "id": "lon-4",
+      "name": "London System",
+      "vari": "Barry / 150 Attack vs King’s Indian (2...g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bf4 g6 Nc3 d5 e3 Bg7 h4 c5 Nb5 Na6 c3 O-O Nf3 Bg4 Be2 Ne4 Ne5",
+      "notes": "Approach:\nFacing King's Indian setups (...g6, ...Bg7), the standard e3/c3 London can feel passive, so you have two great plans: launch the aggressive Barry/150 Attack with Nc3 and h4! to crack open Black's fianchetto, or play a flexible positional setup with h3, Be2, and central breaks.\n\nWhat to keep in mind:\n• In the sharp Nc3 + h4! attack, against 5...c5 jump into 6.Nb5 Na6 7.c3 to threaten c7 forks while keeping h5 ready to rip open the h-file.\n• If you prefer a calmer positional game against ...g6, develop Nf3, e3, h3 (creating a retreat square on h2 against ...Nh5!), Be2, and c3, building solidly before contesting the center.\n• Against 3.e3 Bg7 4.Nf3 O-O 5.Be2 d6, adding h3 early keeps your f4-bishop safe and sets up patient central expansion with c4 or e4 once your king is castled.\n• In the h4 lines, don't neglect castling or central defense forever—if Black strikes ...c5 and ...Ne4 forcefully, make sure your king and center stay coordinated before launching h5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O h3 c5 c3 Nc6 Nbd2 b6 Bd3 Bb7 O-O",
+        "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 Nbd7 O-O c5 c3",
+        "d4 Nf6 Bf4 g6 Nc3 d5 e3 Bg7 h4 O-O h5 Nxh5 Rxh5 gxh5 Qxh5"
+      ]
+    },
+    {
+      "id": "lon-5",
+      "name": "London System",
+      "vari": "Rapport–Jobava London (2.Nc3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nc3 Nf6 Bf4 c6 e3 Bf5 f3 e6 g4 Bg6 h4 h5 g5 Nfd7 Bd3 Bxd3 Qxd3",
+      "notes": "Approach:\nThe Rapport–Jobava London (Nc3 + Bf4) combines London solidity with sharp attacking venom. Alongside kingside pressure, you always dangle the tactical threat of Nb5! aiming at c7, forcing Black to spend moves defending awkwardly while you storm the board.\n\nWhat to keep in mind:\n• When Black develops the light-squared bishop to f5, launch f3 and g4! right away to kick it back, followed by h4–g5 and Bd3 to strip away Black's kingside defenders and open lines toward the king.\n• If Black stops Nb5 prophylactically with 3...a6, pivot smoothly to a positional attack with 4.e3 c5 5.dxc5 Nc6 6.Nf3 e6 7.Na4!, clamping down on the weakened b6- and c5-squares.\n• Punish careless 3...e6 with 4.Nb5! threatening Nxc7+ forking king and rook—Black is forced into the awkward 4...Na6, handing you easy development and lasting queenside pressure.\n• Because you play Nc3 before c3, watch for Black's ...c5 counterpunch hitting d4; avoid pushing f3/g4 if your center is about to explode before your pieces are ready.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nc3 Nf6 Bf4 a6 e3 c5 dxc5 Nc6 Nf3 e6 Na4 Bxc5 Nxc5 Qa5+ c3 Qxc5",
+        "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 Be7 Nf3 O-O c3 c6 Na3",
+        "d4 d5 Nc3 Nf6 Bf4 Bf5 e3 e6 f3 Bd6 g4 Bg6 Nge2"
+      ]
+    },
+    {
+      "id": "lon-6",
+      "name": "London System",
+      "vari": "Queen’s Indian Setup (2...e6 3...b6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 Nbd2 Be7 Bd3 O-O h3 c5 c3 Nc6 O-O d5 Ne5",
+      "notes": "Approach:\nAgainst Black's flexible Queen's Indian shell (...e6, ...b6, ...Bb7), construct the full London pyramid smoothly while staying ready to preserve your dark-squared bishop from ...Nh5 harassment. Once h3, Bd3, Nbd2, and O-O are in place, claim the e5-outpost with lasting pressure.\n\nWhat to keep in mind:\n• If Black chases the f4-bishop with 7...Nh5 before you play h3, calmly tuck it back to Bg3; after ...Nxg3 hxg3, you gain a free open h-file for kingside pressure down the road.\n• Playing h3 earlier (before Nbd2) gives your f4-bishop a safe retreat square on h2 right from the start, maintaining smooth coordination with Bd3, c3, and Qe2.\n• Stay flexible with your knight and queen placement—against setups without ...d5, don't force Ne5 before the outpost is securely reinforced by d4 and your other pieces.\n• Because Black keeps pawns back on e6 and d6/d5, watch carefully for ...c5 and ...Ne4 counters that try to trade off your attacking minor pieces.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 Nbd2 Be7 Bd3 Nh5 Bg3 Nxg3 hxg3 c5 c3",
+        "d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 h3 Be7 Bd3 c5 c3 O-O Nbd2 Nc6 Qe2",
+        "d4 Nf6 Bf4 e6 e3 b6 Nf3 Bb7 Bd3 d5 Nbd2 Bd6 Ne5 O-O Qf3"
+      ]
+    },
+    {
+      "id": "lon-7",
+      "name": "London System",
+      "vari": "Steinitz Counterattack (3...c5 & ...Qb6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 Nf6 Nd2 e6 Ngf3 h6 Be2 Be7",
+      "notes": "Approach:\nBlack's ...c5 and ...Qb6 setup is the most annoying practical test against the London because it hits b2 and d4 at the same time. Stay calm, protect b2 cleanly with Qb3 (or Qc1), and don't let early queen pressure bait you into weakening your pawn structure.\n\nWhat to keep in mind:\n• Meeting 4...Qb6 with 5.Qb3 forces Black to declare intent; if they push 5...c4 to gain space, simply drop back via Qc2 and Qc1—your b2-pawn is guarded and you're poised to hit back with b3 or e4!\n• If Black trades queens on b3 (5...Qxb3), joyfully recapture 6.axb3!—you immediately open the a-file for the a1-rook and gain effortless queenside endgame pressure.\n• Retreating straight to 4.Qc1 avoids handing Black a tempo with ...c4 and leaves your queenside completely solid while you calmly develop Nf3, Nbd2, and Be2.\n• Resist the temptation to move your c1/f4 bishop back hastily if it drops b2—always count attacks on b2 and d4 before maneuvering elsewhere.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 Qxb3 axb3 cxd4 exd4 Nf6 Nd2 Bf5",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qc1 Bf5 Nf3 e6 Nbd2 Rc8 Be2",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2"
+      ]
+    },
+    {
+      "id": "lon-8",
+      "name": "London System",
+      "vari": "Dutch Defense Order (1...f5 2.Bf4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 f5 Bf4 Nf6 e3 e6 Nf3 b6 Bd3 Bb7 O-O Be7 c4 O-O Nc3 d6 h3 Ne4",
+      "notes": "Approach:\nAgainst the Dutch Defense (1...f5), the London bishop on f4 shines right away, slicing across Black's weakened light squares and blocking the freeing ...e5 break. Adding c4 and Nc3 upgrades the setup into a strong positional clamp over the entire center.\n\nWhat to keep in mind:\n• Facing the Leningrad Dutch (3.Nf3 g6), strike the g6-hook fast with e3, Bg7, and h4!—after 5...O-O 6.h5 Nxh5 7.Rxh5 gxh5 8.Ng5, you blast open the h-file with fierce mating threats.\n• Against the Classical Dutch (2...e6 3.e3 Nf6 4.Nf3 Be7), develop smoothly with Bd3, Nbd2, O-O, and c3 to keep every weakness covered before claiming Ne5 or undermining with c4.\n• Remember that ...f5 weakens the e5-square permanently, so prioritize fighting for e5 and stopping Black from achieving ...e5 comfortably.\n• Watch out for Black's ...Ne4 jumps and kingside counterplay—neutralize them with h3 (giving the bishop retreat room) and timely trades if needed.",
+      "marks": {},
+      "branches": [
+        "d4 f5 Bf4 Nf6 Nf3 g6 e3 Bg7 h4 O-O h5 Nxh5 Rxh5 gxh5 Ng5 Qe8",
+        "d4 f5 Bf4 Nf6 e3 e6 Nf3 Be7 Bd3 O-O Nbd2 b6 O-O Bb7 c3",
+        "d4 f5 Bf4 Nf6 e3 e6 Nf3 d5 Bd3 Bd6 Ne5 O-O Nd2"
+      ]
+    },
+    {
+      "id": "lon-9",
+      "name": "London System",
+      "vari": "Accelerated Knight Order (2.Nf3 d5 3.Bf4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Nf3 d5 Bf4 e6 e3 c5 Nbd2 Nc6 c3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4",
+      "notes": "Approach:\nOpening with 1.d4 Nf6 2.Nf3 d5 3.Bf4 reaches the same rock-solid London pyramid while sidestepping several sharp early ...c5 and ...Qb6 lines. Complete Nbd2, c3, Bg3, Bd3, and O-O, then anchor your knight on e5 supported by f4 for a trademark kingside attack.\n\nWhat to keep in mind:\n• If Black releases tension early with ...cxd4, recapture exd4! to open the diagonal and activate your pieces; if Black chases the bishop with ...Nh5, calmly tuck it to Bg3 and welcome ...Nxg3 hxg3 for the free open h-file.\n• When Black avoids trading bishops with ...Be7 instead of ...Bd6, continue smoothly with Bd3, O-O, and Ne5—your extra space gives you a seamless attacking setup with Qf3–h3 or Rf3–h3 rook lifts.\n• Developing Nf3 before Bf4 also keeps the door open to transpose into Colle or Queen's Gambit setups if Black ever responds unexpectedly.\n• Keep your eyes peeled for early ...Qb6 ideas even in this move order, though Nf3/c3 already dampens most tactical tricks.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Nf3 d5 Bf4 e6 e3 c5 c3 Nc6 Nbd2 cxd4 exd4 Nh5 Bg3 Nxg3 hxg3",
+        "d4 Nf6 Nf3 d5 Bf4 e6 e3 c5 c3 Nc6 Nbd2 Be7 Bd3 O-O O-O b6 Ne5",
+        "d4 Nf6 Nf3 d5 Bf4 c5 e3 Nc6 Nbd2 cxd4 exd4 Bf5 c3 e6 Qb3"
+      ]
+    },
+    {
+      "id": "lon-10",
+      "name": "London System",
+      "vari": "Classical Bg3 vs ...Bd6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Nbd2 c5 c3 Qc7 Bd3 Nbd7 Ne5 Nxe5 dxe5 Bxe5 Bxe5 Qxe5",
+      "notes": "Approach:\nWhen Black challenges your London bishop with ...Bd6, retreating to Bg3 sets a subtle positional and tactical trap. You invite ...Bxg3 hxg3 for an open h-file while preparing Ne5 and Bd3, carefully checking piece tactics around the e5-square before forcing exchanges.\n\nWhat to keep in mind:\n• Do NOT confuse the tactic if Black's ...Qc7 and ...Nbd7 gang up on e5—always verify whether dxc5 or f4 should precede Ne5 so you never drop a clean pawn on e5.\n• After 7...Qc7, retreating the bishop with Bxd6 Qxd6 or reinforcing with c3 and Nbd2 keeps control over the light squares and shuts down Black's ...e5 push.\n• If Black immediately trades 6...Bxg3 7.hxg3, keep your rook on h1 instead of castling kingside blindly—Ne5, Bd3, and Qh5/Qf3 create huge attacking pressure on the h-file.\n• When Black meets Bg3 with ...c5 and ...b6, smoothly pivot with Ne5 and f4 to lock down the center.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Nbd2 c5 c3 b6 Bd3 Bb7 Ne5",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 Bxg3 hxg3 Nbd7 Nbd2 O-O Bd3 e5 dxe5",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Qe7 Ne5"
+      ]
+    },
+    {
+      "id": "lon-11",
+      "name": "London System",
+      "vari": "Ne5 Outpost System (f4, Qf3 / Rf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7 Qf3 Nf5 Bf2 Be7 g4 Nd6",
+      "notes": "Approach:\nThe trademark London attacking formation anchors a knight on e5 backed by d4 and f4, turning the game into a classic Stonewall-style kingside onslaught—without the bad dark-squared bishop! Lift your queen to f3 or swing the rook via Rf3–h3 while launching a g4 pawn storm.\n\nWhat to keep in mind:\n• Once Ne5 and f4 are planted, Black often maneuvers ...Ne7–f5 chasing your Bg3; drop the bishop safely to Bf2 to preserve the pair and immediately threaten g4!\n• If Black refuses to wait and strikes back with ...Ne4 after f4, avoid rushing blindly—trade or coordinate with Bxe4 dxe4 or Qh3 depending on where your rook is heading.\n• Against Black's ...Be7 and ...Nd6 blockade targeting e4, shift pressure toward the g-file and h-file with Qh3, Bh4, or g4–g5.\n• Remember not to castle kingside prematurely if you plan a pawn storm with g4—often the king stays safely tucked in the center or heads to f1–g2 or even queenside.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7 Bh4 Nf5 Bxf5 exf5",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Bb7 f4 Ne7 Qf3 Nf5 Bf2 Ne4",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 b6 Ne5 Ne7 f4 Bb7 Qf3",
+        "d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3 Nc6 Nbd2 Qc7 Ne5 Ne7 f4 Nf5 Bf2"
+      ]
+    },
+    {
+      "id": "lon-12",
+      "name": "London System",
+      "vari": "c4 Pivot vs ...c5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 c5 e3 Nc6 c4 cxd4 exd4 Nf6 Nc3 dxc4 d5 Na5 Bxc4 Nxc4 Qa4+ Bd7 Qxc4",
+      "notes": "Approach:\nInstead of passively defending d4 with c3 against 2...c5, you can break out of autopilot with an aggressive c4! pivot. Turning the London into an active Queen's Gambit/Panov-style structure punishes early ...c5 play with central space, rapid development, and sharp tactics around c4 and d5.\n\nWhat to keep in mind:\n• After 4.c4 cxd4 5.exd4 Nf6 6.Nc3 dxc4, advancing 7.d5! drives the knight awkwardly to a5; then 8.Bxc4 Nxc4 9.Qa4+ wins back the piece immediately with a commanding position.\n• If Black plays soundly with 4...e6 instead of grabbing on d4, develop comfortably with Nc3 and Nf3—you get a pleasant IQP or hanging-pawns middlegame with your bishop already outside the pawn chain.\n• When Black answers 4.c4 with 4...Nf6, pushing 5.Nc3 cxd4 6.exd4 e6 7.Nf3 gives active piece play and strong pressure down the e- and c-files.\n• Keep tactics sharp around Qa4+ forks and d5 thrusts whenever Black neglects center safety to snatch pawns.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 c5 e3 Nc6 c4 e6 Nc3 Nf6 Nf3 cxd4 exd4 Be7 c5 O-O",
+        "d4 d5 Bf4 c5 e3 Nc6 c4 Nf6 Nc3 cxd4 exd4 e6 Nf3 Be7 c5",
+        "d4 d5 Bf4 c5 e3 Nc6 c4 cxd4 exd4 Bf5 Nc3 e6 c5"
+      ]
+    },
+    {
+      "id": "lon-13",
+      "name": "London System",
+      "vari": "Anti-...Qb6: Qb3 c4 Counter-Plan",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Nf6 Nd2 g6 e4 Nxe4 Nxe4 Bf5 f3",
+      "notes": "Approach:\nWhen Black tries to shut down your queenside with ...Qb6, Qb3, ...c4, dropping the queen back to c2 actually lines it up powerfully on the b1–h7 diagonal! Rather than passively shuffling pieces, immediately prepare the central strike e4! to blow open the center while Black's queen sits offside on b6.\n\nWhat to keep in mind:\n• Against Black's tricky 7...g6 setting up ...Bf5 to pin the queen, strike first with 8.e4! If Black captures 8...Nxe4 9.Nxe4 Bf5, defend calmly with 10.f3! keeping your extra piece and huge central presence.\n• If Black plays 7...e6 instead of ...g6, push 8.e4 anyway (or develop Ngf3 followed by e4) once Nbd2 supports the e4-square.\n• Meeting 6...c4 7.Qc2 with 7...Bf5 immediately can run into a clever tactic: watch 8.Qxf5 Qxb2—so prefer 8.Qc1 or preempt ...Bf5 with e4/Nd2 first!\n• After ...c4 clamps the queenside, your battleground shifts strictly to the center and kingside—fight hard for e4 and b3 counterbreaks.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Nf6 Nd2 g6 e4 dxe4 Nxc4 Qd8",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 e6 Nd2 Nf6 e4",
+        "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 Nf6 Nd2 e6 b3"
+      ]
+    },
+    {
+      "id": "lon-14",
+      "name": "London System",
+      "vari": "Bf4 vs King's Indian (h4 Attack)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O h3 d6 Be2 c5 c3 b6 O-O Bb7 Nbd2 Nbd7 a4",
+      "notes": "Approach:\nAgainst the King's Indian setup, you can mix calm positional restraint (h3, Be2, c3, a4) with fiery direct attacks (Nc3, Qd2, Bh6, and h4–h5!). Both plans preserve your active London bishop while targeting Black's fianchettoed king or locking down queenside expansion.\n\nWhat to keep in mind:\n• If you want an attacking game, pair Bf4 with Nc3, Qd2, and Bh6! Trading off Black's dark-squared defender while h4–h5 rips open the h-file delivers massive practical chances.\n• When Black jumps ...Nh5 chasing your bishop after e3 and h3, tuck it comfortably back to Bh2—its diagonal control over e5 and d6 remains intact.\n• Pushing early h4–h5 works best before Black can easily counteract with ...c5 and ...e5; against solid ...d6 setups, coordinate Qd2 and O-O-O for maximum attacking punch.\n• In the calmer positional branch with Be2 and a4, fight for space gently while clamping down on Black's ...b5 and ...e5 breaks.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bf4 g6 Nc3 Bg7 Qd2 O-O Bh6 d6 h4 c5 h5",
+        "d4 Nf6 Bf4 g6 Nc3 d5 e3 Bg7 h4 O-O h5 Nxh5 Rxh5 gxh5 Qxh5",
+        "d4 Nf6 Bf4 g6 Nc3 Bg7 e4 d6 Qd2 O-O O-O-O c6 Bh6",
+        "d4 Nf6 Bf4 g6 Nf3 Bg7 e3 O-O Be2 d6 h3 Nh5 Bh2 Nd7"
+      ]
+    },
+    {
+      "id": "lon-15",
+      "name": "London System",
+      "vari": "Rapport–Jobava Nb5 Attack",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 Be7 Nf3 O-O Be2 c6 Nc3 Nc7 O-O",
+      "notes": "Approach:\nThe immediate threat of Nb5! is the signature hook of the Rapport–Jobava London. Whenever Black leaves c7 unguarded with ...e6 or careless piece development, jump into b5 to force an awkward ...Na6 concession or win the bishop pair/exchange on c7.\n\nWhat to keep in mind:\n• Against 3...e6, leap straight into 4.Nb5!—after 4...Na6, you can either play calmly with e3, Nf3, and retreating Nc3 (having left Black's knight miserable on a6!) or push 4...Bb4+ 5.c3 Ba5 6.b4 Bb6 7.a4 kicking the bishop around.\n• If Black stops Nb5 with 3...a6, their queenside light squares soften—pivot to e3 and h4/f3 or exploit b6 and c5 after ...c5 dxc5.\n• Against 3...c6 protecting c7 passively, you have a free hand to launch central expansion or the sharp kingside plan with f3, g4, and h4 if Black brings out ...Bf5.\n• Don't leave the knight hanging on b5 forever once ...c6 arrives—drop back cleanly to c3 and enjoy your lead in development.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Bb4+ c3 Ba5 b4 Bb6 a4 a6 Na3",
+        "d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Bd6 Nxd6+ cxd6 e3 O-O Nf3 Nc6 Be2",
+        "d4 d5 Nc3 Nf6 Bf4 c6 e3 g6 Nf3 Bg7 h4 O-O Ne5 Nbd7 h5"
+      ]
+    },
+    {
+      "id": "lon-16",
+      "name": "London System",
+      "vari": "Rapport–Jobava vs ...c5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 Nc6 Nb5 e5 Bxe5 Nxe5 dxe5 Ne4 Qxd5",
+      "notes": "Approach:\nBlack's most ambitious reply to the Rapport–Jobava is striking the center early with ...c5. Meet it energetically! Rather than defending passively, unleash Nb5! tactics aiming at c7—many club players collapse on the spot to sharp central sacrifices on d4 and e5.\n\nWhat to keep in mind:\n• Against 3...c5 4.e3 cxd4 5.exd4, if Black puts the knight on c6 blindly, 6.Nb5! is a killer threat—after 6...e5 7.Bxe5 Nxe5 8.dxe5 Ne4 9.Qxd5! wins clearly if Black forgets the pinned center.\n• If Black prepares carefully with 4...a6 stopping Nb5, grab the pawn with 5.dxc5! Nc6 6.Nf3 e6 7.Na4!, aiming to plant the knight permanently on b6.\n• Against 3...c5 4.e3 Nc6 5.Nb5, Black's only decent try is 5...e5—calculate 6.dxe5 Ne4 7.Qxd5 Qxd5 8.Nc7+ Kd7 9.Nxd5 winning material cleanly!\n• Always check Nb5 + Qxd5 / Nc7+ forks whenever Black commits to ...c5 and ...cxd4 without covering c7.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nc3 Nf6 Bf4 c5 e3 a6 dxc5 Nc6 Nf3 e6 Na4 Bxc5 Nxc5 Qa5+ c3 Qxc5",
+        "d4 d5 Nc3 Nf6 Bf4 c5 e3 Nc6 Nb5 e5 dxe5 a6 Nc3 d4 exf6 dxc3",
+        "d4 d5 Nc3 Nf6 Bf4 c5 e3 e6 Nb5 Na6 c3 Be7 Nf3 O-O h3"
+      ]
+    },
+    {
+      "id": "lon-17",
+      "name": "London System",
+      "vari": "Rapport–Jobava vs ...g6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Nc3 d5 Bf4 g6 e3 Bg7 h4 c5 Nb5 Na6 c3 O-O h5 Nxh5 Rxh5 gxh5 Qxh5",
+      "notes": "Approach:\nAgainst King's Indian / Grünfeld fianchetto setups (...g6, ...Bg7), the Rapport–Jobava turns into a street fight! Advance h4–h5 to pry open the h-file and trade off Black's dark-squared bishop with Bh6 or sacrifice the exchange on h5 for a ferocious mating attack.\n\nWhat to keep in mind:\n• After 3.Bf4 g6 4.e3 Bg7 5.h4, the thematic exchange sacrifice 6.h5 Nxh5 7.Rxh5! gxh5 8.Qxh5 leaves Black's king ripped open and staring down Bd3, Nf3, and Ng5 threats.\n• If Black plays solidly with 5...h5 stopping h5 pushes, switch smoothly to queenside pressure with Nf3, Nb5 (or Ne2/c3), and a positional clamp over the weakened g5-square.\n• You can also aim for a classic 150-style setup with Qd2 and Bh6 before castling queenside—trading off Black's precious g7-bishop strips away key dark-square defenders.\n• Check ...c5 counterpunches carefully: Nb5! keeps Black tied down defending c7 while your kingside storm gathers speed.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Nc3 d5 Bf4 g6 e3 Bg7 h4 h5 Nf3 O-O Ne5 c5 Be2 Nc6",
+        "d4 Nf6 Nc3 d5 Bf4 g6 Qd2 Bg7 Bh6 Bxh6 Qxh6 c5 e3 Nc6 O-O-O",
+        "d4 Nf6 Nc3 d5 Bf4 g6 e3 Bg7 h4 O-O h5 c5 hxg6 hxg6 Bh6"
+      ]
+    },
+    {
+      "id": "lon-18",
+      "name": "London System",
+      "vari": "Symmetrical ...Bf5 with c4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Bf4 Bf5 c4 e6 Nc3 Nf6 Qb3 Nc6 e3 Nb4 Rc1 c6 Nf3 a5 a3 Nd3+ Bxd3 Bxd3 Qxb7",
+      "notes": "Approach:\nPunish the symmetrical 2...Bf5 immediately with 3.c4! before closing the position with e3. Since Black vacated the queenside, b7 hangs like ripe fruit—Nc3 and Qb3 generate fierce tactical pressure along the b-file and c-file right out of the opening.\n\nWhat to keep in mind:\n• When Black attacks c2 aggressively with ...Nc6 and ...Nb4, defend cleanly with Rc1! If they jump into ...Nd3+, recapture 10.Bxd3 Bxd3 and snap up 11.Qxb7!—you come out ahead with a devastating attack down the b-file and c6.\n• If Black stays solid with 3...c6 4.Qb3 Qb6 5.c5 Qxb3 6.axb3, you enjoy a risk-free endgame advantage built on queenside space and the open a-file.\n• Against 3...dxc4, push e3 or f3/e4 to reclaim the pawn energetically while developing rapidly toward Black's stranded bishop on f5.\n• Remember to avoid passive 3.e3 against 2...Bf5 if you want maximum winning chances—hitting immediately with 3.c4 forces Black to walk a tightrope.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Bf4 Bf5 c4 c6 Qb3 Qb6 c5 Qxb3 axb3 Nd7 Nc3 e5 Bxe5",
+        "d4 d5 Bf4 Bf5 c4 dxc4 Nc3 Nf6 f3 e6 e4 Bg6 Bxc4",
+        "d4 d5 Bf4 Bf5 c4 e6 Nc3 Nf6 Qb3 b6 Nf3 c6 e3 Be7"
+      ]
+    },
+    {
+      "id": "lon-19",
+      "name": "London System",
+      "vari": "London vs Benoni (...c5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bf4 c5 e3 g6 Nf3 Bg7 c3 O-O h3 d6 Nbd2 cxd4 exd4 Nc6 Be2 e5 dxe5 dxe5",
+      "notes": "Approach:\nWhen Black tries to Benoni your London with 1.d4 Nf6 2.Bf4 c5, stay flexible! You can push 3.d5! to claim space right away in a Benoni where your bishop escapes outside the pawn chain, or maintain the solid e3/c3 pyramid and welcome central openings after ...cxd4 exd4.\n\nWhat to keep in mind:\n• Pushing 3.d5! directly against 2...c5 seizes a big wedge of space; follow up with Nc3 or c4/Nf3 to stop ...b5 and squeeze Black's cramped queenside pieces.\n• If you keep the calm pyramid with 3.e3 and 4.c3, check 3...Qb6! immediately—defend b2 with Qc2 or Qb3 (meeting ...Qxb3 axb3 with open a-file pressure).\n• Against 3.d5 Qb6, drop the knight to Nc3!—if Black grabs 4...Qxb2??, 5.Bd2 followed by Rb1 or Nb5 traps/harasses the greedy queen relentlessly.\n• Always keep h3 in your back pocket when Black fianchettoes with ...g6 so your f4-bishop never gets trapped by ...Nh5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bf4 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 d6 f4",
+        "d4 Nf6 Bf4 c5 d5 d6 Nc3 g6 e4 Bg7 Nf3 O-O Be2 e6 O-O",
+        "d4 Nf6 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nb5 Na6 a3 cxd4 Rb1 Qa2 exd4"
+      ]
+    },
+    {
+      "id": "lon-20",
+      "name": "London System",
+      "vari": "London vs Modern (...d6 / ...e5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d6 Bf4 g6 e4 Bg7 Nc3 Nf6 Qd2 O-O O-O-O Nbd7 Nf3 c6 Bh6 b5 Bd3 e5",
+      "notes": "Approach:\nWhen Black allows you the whole center with Modern or Pirc setups (1...d6 or 1...g6 without ...d5), take it! Expand immediately with e4! and transform the London into an aggressive 150 Attack: Qd2, Bh6, O-O-O, and h4–h5 smash straight into Black's kingside fianchetto.\n\nWhat to keep in mind:\n• Grab e4 early whenever Black omits ...d5—pairing d4 + e4 with Bf4, Qd2, and Bh6 creates immediate dark-square weaknesses around Black's castled king.\n• Against Black's ...c6 and ...b5 queenside race, keep tempo high with Bd3, Bh6, and h4–h5; don't waste slow defensive moves unless a concrete threat forces it.\n• If Black strikes right away with ...e5 (without fianchettoing), recapture dxe5 dxe5 and drop Bg3 or trade queens into a comfortable, slightly better structure.\n• Trading off Black's precious g7-bishop via Bh6 is almost always a big positional victory that paves the road for Qh6 and Ng5.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Bf4 g6 e4 Bg7 Nc3 Nd7 Qd2 e5 dxe5 dxe5 Bg5 Ngf6 O-O-O",
+        "d4 d6 Bf4 Nf6 Nf3 g6 e3 Bg7 Be2 O-O h3 c5 c3 b6 O-O",
+        "d4 d6 Bf4 g6 e4 Bg7 Nc3 c6 Qd2 Nd7 Nf3 e5 O-O-O"
+      ]
+    }
+  ]
+}

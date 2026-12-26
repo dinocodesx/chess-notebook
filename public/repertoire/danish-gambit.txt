@@ -1,0 +1,312 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "dan-1",
+      "name": "Danish Gambit",
+      "vari": "Accepted: Schlechter Defense (5...d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 Re8 Ngf3 Nxe4 O-O Nxd2",
+      "notes": "Approach:\nAfter sacrificing two pawns, you aim to keep maximum pressure along the twin bishop diagonals while disrupting Black's development before they can consolidate. When Black answers sharply with 5...d5, the critical Schlechter Defense, stay alert to queen-recovery tactics and decide whether to simplify into a balanced endgame or keep queens on the board to continue attacking.\n\nWhat to keep in mind:\n• If you take 6.Bxd5 Nf6 and go for 7.Bxf7+ Kxf7 8.Qxd8, remember Black wins the queen back with 8...Bb4+! Meet it with 9.Qd2 Bxd2+ 10.Nxd2 to enter a roughly equal endgame (though Black's pawn structure is slightly healthier).\n• Do not block the discovered check with 9.Nd2, since 9...Rxd8 simply drops your queen back without trading the rook off the open d-file.\n• If you prefer keeping the dark-squared bishop on c4 and strong diagonal pressure, recapture with 6.exd5 instead of 6.Bxd5; plan to follow up with Nf3, O-O, and Nc3 (plus Re1/Qb3 ideas) before Black finishes castling.\n• If you take 6.Bxd5 Nf6 but want to keep attacking chances with queens on the board, play 7.Nc3 instead of 7.Bxf7+; after 7...Nxd5 8.Nxd5, target the soft c7-pawn and castle quickly.\n• Against 6.exd5 Bb4+ 7.Nc3, develop cleanly with Nf3 and O-O—Black still struggles to solve the pin down the e-file.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Nf6 Nf3 Bd6 O-O O-O Nc3",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Nd2 Rxd8",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Nc3 Nxd5 Nxd5 c6 Ne3",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 exd5 Bb4+ Nc3 Nf6 Nf3 O-O O-O"
+      ]
+    },
+    {
+      "id": "dan-2",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...Nf6 Variation",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nf3 Bb4+ Nbd2 O-O O-O d5 exd5 Nxd5 Ne4 Be6 Qb3 c6 Rad1 Nd7",
+      "notes": "Approach:\nWhen Black delays ...d5 with 5...Nf6, your goal is to exploit your massive lead in development and twin bishop diagonals before they untangle. Build central pressure against d5 and f7 with Nf3, O-O, Ne4, Qb3, and Rad1, aiming to tie Black down to defending a pinned or overloaded center.\n\nWhat to keep in mind:\n• Against Black's solid setup with ...Bb4+, ...O-O, and ...d5, respond steadily with Nbd2, O-O, exd5, and Ne4/Qb3/Rad1 to pressure the pinned knight on d5 and keep Black struggling to coordinate.\n• For a sharper alternative on move 6, push 6.e5 to attack the f6-knight immediately; if Black counters with 6...d5, blast open the center with 7.exf6 dxc4 8.Qxd8+ Kxd8 9.fxg7, winning the exchange or cramping Black's rook.\n• If Black gets greedy after 6.Nf3 and grabs 6...Nxe4, punish them with 7.Bxf7+! Kxf7 8.Qd5+, forking the exposed king and e4-knight to regain the piece with a crushing attack.\n• If you develop with 6.Nc3 instead of 6.Nf3 and allow the ...Bb4 pin, plan Nge2 and O-O to maintain fast central mobilization and prepare Nd5 or e5 once your king is safe.\n• Against 6.Nf3 d5 instead of ...Bb4+, take 7.exd5 Bb4+ 8.Nc3 to keep fast kingside castling and heavy central tension.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 e5 d5 exf6 dxc4 Qxd8+ Kxd8 fxg7",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nf3 Nxe4 Bxf7+ Kxf7 Qd5+ Ke8 Qxe4+",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nc3 Bb4 Ne2 O-O O-O d6",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nf3 d5 exd5 Bb4+ Nc3 O-O O-O"
+      ]
+    },
+    {
+      "id": "dan-3",
+      "name": "Danish Gambit",
+      "vari": "Declined: Sørensen Defense (3...d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Bb4+ Nc3 Bxf3 Bxf3 Qc4 Bxc6+ bxc6 Qe2+ Qxe2+ Kxe2 O-O-O",
+      "notes": "Approach:\n3...d5 is Black's safest way to decline the Danish, steering the game into an isolated queen's pawn (IQP) structure where material is equal. Aim for active minor-piece development, queen trades when favorable, and endgame targets like Black's weakened c6-pawn to balance out pressure on your d4-pawn.\n\nWhat to keep in mind:\n• Against Black's main pin with ...Bg4 and ...Bb4+, meet it with Be2 and Nc3; after ...Bxf3 Bxf3, Bxc6+ bxc6 damages Black's queenside, though watch out for active rook pressure down the d-file if Black castles queenside.\n• If Black skips ...Bb4+ and castles queenside immediately, play 8.Nc3 to gain a tempo on the queen, then castle kingside and mobilize your rooks against Black's king and center.\n• If Black develops with ...Nf6 before ...Bg4, enjoy an easy middlegame via Nc3, Be2, and O-O with natural piece coordination and balanced central play.\n• If Black recaptures 4...Nf6 instead of 4...Qxd5, reply 5.Qxd4 Qxd5 6.Nf3 to secure rapid development and active central play with Bc4 coming next.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 O-O-O Nc3 Qa5 O-O Nf6",
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Nf6 Nc3 Bb4 Be2 O-O O-O",
+        "e4 e5 d4 exd4 c3 d5 exd5 Nf6 Qxd4 Qxd5 Nf3 Nc6 Qxd5 Nxd5 Bc4"
+      ]
+    },
+    {
+      "id": "dan-4",
+      "name": "Danish Gambit",
+      "vari": "Half-Accepted: 4.Nxc3 Variation",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Nf3 Bb4 Bc4 d6 O-O Nf6 Qb3 O-O Nd5 Bc5 Bg5 Na5 Qc3 Nxc4 Qxc4 c6",
+      "notes": "Approach:\nRecapturing on c3 immediately keeps your b2-pawn intact and sidesteps the Schlechter 5...d5 neutralization. Treat this like a lively one-pawn Scotch/Goring gambit: develop rapidly with Nf3 and Bc4, castle early, and pile pressure onto f7 and Black's center with Qb3, Nd5, and Bg5.\n\nWhat to keep in mind:\n• Against solid ...Bb4, ...d6, and ...Nf6 play, target f7 with Bc4 and Qb3, then use Nd5 and Bg5 to disrupt Black's coordination while keeping an eye on your center.\n• If Black develops the knight early with 6...Nf6 instead of 6...d6, punish the delay with 7.e5! After 7...d5 8.exf6 dxc4 9.Qxd8+ Kxd8 10.fxg7 Rg8 11.Bg5+, you win material or strand Black's king in the center.\n• Against 5...d6, meet ...Nf6 with 7.Qb3 to hit f7 and b7 simultaneously; if Black defends awkwardly with 7...Qd7, the c8-bishop gets hemmed in and 8.Ng5 builds fierce pressure on f7.\n• If Black relieves the pin by trading 7...Bxc3 bxc3, they surrender the bishop pair; look to break open central files with e5 while Black's king is still uncastled.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Nf3 Bb4 Bc4 Nf6 e5 d5 exf6 dxc4 Qxd8+ Kxd8 fxg7 Rg8 Bg5+",
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 Qb3 Qd7 Ng5 Ne5",
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Nf3 Bb4 Bc4 d6 O-O Bxc3 bxc3 Nf6 e5 Nxe5 Nxe5 dxe5 Qxd8+ Kxd8"
+      ]
+    },
+    {
+      "id": "dan-5",
+      "name": "Danish Gambit",
+      "vari": "One-Pawn Accepted: 4.Bc4 Nf6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 Nf6 Nxc3 Bb4 e5 d5 exf6 dxc4 Qxd8+ Kxd8 fxg7 Rg8 Bg5+ Be7 O-O-O+ Nd7 Bxe7+ Kxe7",
+      "notes": "Approach:\nWhen Black refuses the second pawn with 4...Nf6, pivot into an energetic one-pawn gambit with rapid central play. Combine Nxc3 and Bc4 targeting f7, and look for the timely e5 thrust to crack open the center, ruin Black's castling rights, and bring your rooks quickly into the attack with O-O-O+.\n\nWhat to keep in mind:\n• Against 5.Nxc3 Bb4, smash open the center with 6.e5! After 6...d5 7.exf6 dxc4 8.Qxd8+ Kxd8 9.fxg7 Rg8 10.Bg5+, Black loses castling rights and faces fast rook activation after O-O-O+.\n• If you want to spring the classic Bxf7+ trap, try 5.Nf3 instead of 5.Nxc3; greedy 5...Nxe4 walks into 6.Bxf7+! Kxf7 7.Qd5+, winning the knight back while exposing Black's king.\n• If Black develops calmly with 5...Nc6 instead of 5...Bb4, avoid premature tactics—develop Nf3 and castle with O-O, keeping the e5 central break ready once fully mobilized.\n• If you choose 6.Ne2 against 5...Bb4 to prevent doubled c-pawns after ...Nxc3, be prepared to give up the e4-pawn temporarily in exchange for speedy castling and open lines.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 Nf6 Nf3 Nxe4 Bxf7+ Kxf7 Qd5+ Ke8 Qxe4+ Qe7",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 Nf6 Nxc3 Nc6 Nf3 Bb4 O-O O-O e5 d5",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 Nf6 Nxc3 Bb4 Ne2 Nxe4 O-O Nxc3 bxc3 Be7"
+      ]
+    },
+    {
+      "id": "dan-6",
+      "name": "Danish Gambit",
+      "vari": "Declined: 3...Nf6 Counterattack",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 Nf6 e5 Ne4 Qxd4 d5 exd6 Nxd6 Nf3 Nc6 Qf4 g6 Bd3 Bg7 O-O O-O Na3 Be6",
+      "notes": "Approach:\nBlack declines the gambit with a quick counterattack on e4, pushing you into a space-gaining 4.e5 structure. Aim to reclaim the d4-pawn actively, build harmonious minor-piece development with Nf3 and Bd3, and secure quick kingside castling—accepting that accurate play gives Black a solid position.\n\nWhat to keep in mind:\n• After 4.e5 Ne4 5.Qxd4 d5 6.exd6 (en passant) Nxd6, place your queen actively on f4 and develop smoothly with Nf3, Bd3, and O-O while Black prepares a kingside fianchetto.\n• If Black checks early with 8...Qe7+ to disrupt your castling, block calmly with 9.Be3 and continue developing harmoniously toward either kingside or queenside castling.\n• If Black retreats the knight with 4...Nd5 instead of 4...Ne4, recapture 5.cxd4 to build a clean pawn center and follow with Nf3, Bc4, and Bb3 while anticipating ...d6 and ...dxe5.\n• If you skip Qxd4 and recapture 5.cxd4 after 4...Ne4, Black can hit back with 5...d5, leading to a French-like pawn structure where you rely on bishop activity after Bd3 and Bd2.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 Nf6 e5 Ne4 Qxd4 d5 exd6 Nxd6 Nf3 Nc6 Qf4 Qe7+ Be3",
+        "e4 e5 d4 exd4 c3 Nf6 e5 Nd5 cxd4 d6 Nf3 Nc6 Bc4 Nb6 Bb3 dxe5",
+        "e4 e5 d4 exd4 c3 Nf6 e5 Ne4 cxd4 d5 Bd3 Bb4+ Bd2 Nxd2 Nxd2"
+      ]
+    },
+    {
+      "id": "dan-7",
+      "name": "Danish Gambit",
+      "vari": "Declined: Early Queen (3...Qe7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 Qe7 cxd4 Qxe4+ Be2 Nf6 Nf3 Bb4+ Nc3 O-O O-O Bxc3 bxc3 d5 Bd3 Qg4 h3 Qh5",
+      "notes": "Approach:\nAgainst Black's early queen sortie trying to pin e4, calmly accept being down a pawn in exchange for rapid, tempo-gaining development. Recapture on d4, bring out Be2 (or Be3), Nf3, Nc3, and castle quickly, then kick the exposed Black queen around with Bd3 and h3 to seize the initiative.\n\nWhat to keep in mind:\n• After 4.cxd4 Qxe4+ 5.Be2, watch for the poisoned g2-pawn: if Black grabs 5...Qxg2??, unleash 6.Bf3 Qg6 7.Ne2 and 8.Rg1, trapping the queen temporarily and opening a terrifying g-file attack.\n• If Black inserts 5...Bb4+ before considering g2, reply 6.Nc3; grabbing 6...Qxg2 still walks straight into 7.Bf3 Qg6 8.Nge2 with overwhelming development compensation.\n• If Black plays solidly with ...Nf6, ...Bb4+, and ...O-O, recapture bxc3 after ...Bxc3 and gain tempos chasing the queen back with Bd3 and h3 while enjoying strong central control.\n• Playing 5.Be3 instead of 5.Be2 is a fine alternative that keeps Nc3 ready to harass the queen after ...Bb4+, preserving smooth piece coordination and quick castling.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 Qe7 cxd4 Qxe4+ Be2 Qxg2 Bf3 Qg6 Ne2 Nf6 Rg1 Qf5 Ng3",
+        "e4 e5 d4 exd4 c3 Qe7 cxd4 Qxe4+ Be3 Bb4+ Nc3 Nf6 Nf3 O-O Bd3 Qe7 O-O",
+        "e4 e5 d4 exd4 c3 Qe7 cxd4 Qxe4+ Be2 Bb4+ Nc3 Qxg2 Bf3 Qg6 Ne2"
+      ]
+    },
+    {
+      "id": "dan-8",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...Bb4+ Variation",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Ne2 O-O O-O d6 Nd5 Nxd5 Bxd5 c6 Bb3",
+      "notes": "Approach:\nWith 5...Bb4+, Black tries to develop quickly while keeping the two extra pawns. Your plan is to unleash the full power of your twin bishops: anchor your knight on d5, tuck the light-squared bishop back safely on b3 when hit by ...c6, and build relentless kingside pressure with Ng3, Qd4, or f4.\n\nWhat to keep in mind:\n• Against solid ...Nf6, ...O-O, and ...d6 play, develop calmly with Nc3, Ne2, and O-O, then jump Nd5 and retreat Bb3 to preserve both attacking diagonals.\n• Always spot the immortal Danish double-check motif if Black grabs 7...Nxe4: after 8.O-O Nxc3 9.Nxc3 O-O 10.Nd5 Be7 11.Qg4 g6 12.Qd4, White threatens unstoppable mate on g7 and h8—...f6 drops to Nxe7+! double check.\n• If Black defends passively with 5...d6 instead of ...Bb4+ or ...d5, strike with 6.Qb3! double-attacking f7 and b7; forcing 6...Qd7 cramps Black's queenside and leaves you effortless pressure with Nf3, Bc3, and Nbd2.\n• As a hyper-aggressive side option against 5...Bb4+, 6.Kf1 sidesteps the c3-pin completely and eyes e5/Nf3/Qb3, though Black gets counterplay by striking back actively with ...d5.\n• Against 6.Nc3 Nf6 7.Ne2 O-O 8.O-O c6, plan Ng3 and Nh5 to swarm Black's kingside squares before their queenside wakes up.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Ne2 Nxe4 O-O Nxc3 Nxc3 O-O Nd5 Be7 Qg4 g6 Qd4",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Qb3 Qd7 Nf3 Nc6 Bc3 Nf6 Nbd2 d5 exd5 Ne7",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Kf1 Nf6 e5 d5 exf6 dxc4 Qxd8+ Kxd8",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Ne2 O-O O-O c6 Ng3 d5"
+      ]
+    },
+    {
+      "id": "dan-9",
+      "name": "Danish Gambit",
+      "vari": "Göring Gambit Transposition (4.Nf3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Nf3 cxb2 Bxb2 d5 exd5 Nf6 Bc4 Bb4+ Nc3 Qe7+ Be2 O-O O-O",
+      "notes": "Approach:\nDelaying Bc4 with 4.Nf3 bridges the Danish and Göring Gambits, keeping your move order flexible while preserving fast central play. Whether Black accepts the second pawn or declines it, prioritize swift minor-piece development with Bc4 and Nc3, early castling, and pressure down open central files.\n\nWhat to keep in mind:\n• If Black accepts both pawns and hits back immediately with 5...d5, keep developing smoothly with exd5, Bc4, Nc3, Be2, and O-O to maintain active central play.\n• If Black declines the b2-pawn with 4...Nc6, recapture 5.Nxc3 and transpose directly into a classic Göring/Scotch Gambit setup with rapid piece play aimed at f7.\n• If Black sidesteps capturing b2 by pushing 4...c2, take calmly with 5.Qxc2 and develop Bc4 and Nc3; you keep a big lead in development and open central lines.\n• If Black pins right away with 4...Bb4, recapture 5.bxc3 and follow up with 6.Bc4 after ...Bc5, gaining tempo and a strong central foothold just like in the Scotch Gambit.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Nf3 Nc6 Nxc3 Bb4 Bc4 d6 O-O Bxc3 bxc3 Nf6",
+        "e4 e5 d4 exd4 c3 dxc3 Nf3 c2 Qxc2 d6 Bc4 Nf6 Nc3 Be7 O-O",
+        "e4 e5 d4 exd4 c3 dxc3 Nf3 Bb4 bxc3 Bc5 Bc4 d6 O-O Nf6"
+      ]
+    },
+    {
+      "id": "dan-10",
+      "name": "Danish Gambit",
+      "vari": "Accepted: Schlechter 6.Bxd5 Nf6 7.Bxf7+ Kxf7",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 Re8 f3",
+      "notes": "Approach:\nOnce you enter the forcing Schlechter queen-trade sequence with 7.Bxf7+ Kxf7 8.Qxd8 Bb4+ 9.Qd2 Bxd2+ 10.Nxd2, accept that the wild attacking phase is over and shift straight into endgame accuracy. Solidify e4 quickly with f3 or f4, centralize your king and rooks, and keep your knights flexible against Black's rook pressure.\n\nWhat to keep in mind:\n• After 9.Qd2 Bxd2+ 10.Nxd2, reinforce the e4-pawn solidly with f3 (or meet 10...Re8 with 11.f3) before developing Ne2 and casting/centralizing.\n• Against 10...Nc6, play Ne2/Ngf3 calmly and watch for ...Nb4 attacking c2 and d3.\n• Against 10...c5 trying to build queenside space, keep your rooks active on the d- and c-files while maneuvering your knights toward d4 or c4.\n• Never play 9.Bc3?? after 8...Bb4+—9...Bxc3+ 10.Nxc3 Rxd8 leaves you a full queen down without compensation.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 Nc6 Ne2",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 c5 Ne2",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 Rd8 Ngf3"
+      ]
+    },
+    {
+      "id": "dan-11",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...Bb4+ 6.Nc3 Deep Lines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Ne2 O-O O-O c6 e5 d5 exf6 dxc4",
+      "notes": "Approach:\nWhen Black inserts 5...Bb4+ 6.Nc3 and plays energetically to hold both pawns, look for the dynamic e5 pawn thrust combined with Ne2/Nf3 and O-O. Opening the center rips away Black's pawn shield and turns every tempo toward your twin bishop diagonals and active rooks.\n\nWhat to keep in mind:\n• Against 6...Nf6 7.Ne2 O-O 8.O-O c6, smashing open with 9.e5 d5 10.exf6 dxc4 creates chaotic double-edged play where your bishop pair and f-file threats thrive.\n• Against 6...Nf6 7.Nf3 Nxe4 8.O-O Bxc3 9.Bxc3 Nxc3, unleash 10.Re1+! Kf8 to keep Black's king trapped awkwardly off balance while you target d6 and e7.\n• Against solid 6...d6, develop steadily with 7.Nf3 Nf6 8.O-O O-O and swing the queen actively to d4 or b3 to pressure Black's center.\n• Against the offbeat 6...Qe7, tuck 7.Ne2 and castle quickly—Black's early queen blocks the e-file and gives you free Ng3/Nf4 attacking tempos.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Nf3 Nxe4 O-O Bxc3 Bxc3 Nxc3 Re1+ Kf8",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 d6 Nf3 Nf6 O-O O-O Qd4",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Qe7 Ne2 Nf6 O-O O-O Ng3"
+      ]
+    },
+    {
+      "id": "dan-12",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...d6 6.Nf3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Nf3 Nf6 Nc3 Be7 O-O O-O Qb3 Nc6",
+      "notes": "Approach:\nBlack's quiet 5...d6 sidesteps Schlechter queen trades but surrenders massive central space and leaves the queenside cramped. Bring out Nf3, Nc3, O-O, and Qb3 to hit both f7 and b7, building steady positional and tactical pressure while Black searches for safe squares.\n\nWhat to keep in mind:\n• Against 6.Nf3 Nf6 7.Nc3 Be7, castle quickly and play Qb3 threatening Ng5 or Nd5 against Black's soft f7- and c7-squares.\n• If Black develops 6...Nc6 instead of 6...Nf6, line up Nc3, O-O, and Re1 to unleash an immediate central break with e5.\n• Against 6...Be6 trying to kill your monster c4-bishop, capture 7.Bxe6 fxe6 and strike straight at e6 and b7 with 8.Qb3!\n• Watch out for 6...Nf6 7.e5! dxe5—you can immediately jump into 8.Bxf7+ Kxf7 9.Qxd8, shattering Black's king shelter while recovering material.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Nf3 Nc6 Nc3 Nf6 O-O Be7 Re1 O-O",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Nf3 Be6 Bxe6 fxe6 Qb3 Qc8 Ng5",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Nf3 Nf6 e5 dxe5 Bxf7+ Kxf7 Qxd8"
+      ]
+    },
+    {
+      "id": "dan-13",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...Nf6 6.e5 & 6.Bxf7+",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 e5 d5 exf6 Bb4+ Kf1 dxc4 Qxd8+ Kxd8 fxg7 Rg8",
+      "notes": "Approach:\nFor maximum forcing sharpness against 5...Nf6, blast straight into Black's camp with 6.e5 or probe tactical weaknesses with 6.Bxf7+. Your twin bishops slice across the board, forcing Black to walk a tightrope where one inaccurate recapture drops material or traps the king permanently in the center.\n\nWhat to keep in mind:\n• After 6.e5 d5 7.exf6 Bb4+ 8.Kf1 dxc4 9.Qxd8+ Kxd8 10.fxg7 Rg8, Black's rook and king are completely tangled—finish swiftly with Nf3/Nc3 and Rd1.\n• Against 6.e5 d5, checking first with 7.Bb5+ forces ...Bd7 8.Bxd7+ Nfxd7 9.Qxd5, cleanly scooping up the central pawn with strong initiative.\n• Against the defensive queen sortie 6.e5 Qe7, develop cleanly with 7.Nf3 and answer 7...Qb4+ with 8.Nbd2—your attacking tempos explode on f6 and e7.\n• Starting brutally with 6.Bxf7+ Kxf7 7.e5 is a wild practical gambit; keep Black's king out in the open after ...Bb4+ 8.Nc3 Re8.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 e5 d5 Bb5+ Bd7 Bxd7+ Nfxd7 Qxd5",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 e5 Qe7 Nf3 Qb4+ Nbd2",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Bxf7+ Kxf7 e5 Bb4+ Nc3 Re8"
+      ]
+    },
+    {
+      "id": "dan-14",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 5...Qe7",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qe7 Nc3 Nf6 Nge2 Nc6 O-O d6 Nf4",
+      "notes": "Approach:\nBlack's 5...Qe7 targets e4 immediately and prepares to step off the center with ...Nc6 or ...c6. Defend e4 calmly with Nc3 or Nd2, complete fast kingside castling, and exploit the queen blocking Black's dark-squared bishop by flooding the center with Nge2–f4/g3 and Re1.\n\nWhat to keep in mind:\n• Against 6.Nc3 Nf6, develop 7.Nge2 and castle smoothly—once you plant a knight on f4 and swing Re1, Nd5 tactics immediately hit Black's queen and c7.\n• If Black inserts 6...c6 to stop Nd5, bring out 7.Nf3 and O-O; Black falls well behind in development with the king still stuck on e8.\n• Playing 6.Nd2 defends e4 without allowing ...Qb4+ forks, letting you build rapidly with Ne2, O-O, and Rc1.\n• Playing 6.Qe2 is another flexible guard for e4 that prepares Nf3 and O-O while keeping Nc3 ready to gain tempo against ...Qb4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qe7 Nc3 c6 Nf3 d6 O-O Bg4",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qe7 Nd2 Nf6 Ne2 Nxe4 O-O",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Qe7 Qe2 Nc6 Nf3 d6 O-O"
+      ]
+    },
+    {
+      "id": "dan-15",
+      "name": "Danish Gambit",
+      "vari": "Accepted: 4...d5 & 4...c2 Sidesteps",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 d5 Bxd5 Nf6 Nxc3 Nxd5 Nxd5 c6 Ne3 Qxd1+ Kxd1",
+      "notes": "Approach:\nNot every opponent greedily swallows the b2-pawn. When Black skips cxb2 with 4...d5 or pushes past with 4...c2, keep your development lead front and center: recapture smoothly, preserve bishop activity along the open diagonals, and punish any loss of tempo with active central piece play.\n\nWhat to keep in mind:\n• Against 4...d5 5.Bxd5 Nf6, develop with 6.Nxc3! rather than allowing immediate simplification—after ...Nxd5 Nxd5, you stay well ahead in piece mobilization even if queens come off.\n• If Black checks or accepts later via 4...d5 5.exd5 cxb2, take 6.Bxb2 and castle swiftly; you reach a favorable Danish/Schlechter position with an extra tempo on d5.\n• Against 4...c2, calmly scoop up the pawn with 5.Qxc2 and develop Nf3, Nc3, and O-O—the c-file is wide open for your rooks with zero pawns down.\n• Against 4...c2 5.Qxc2 Bb4+, meet it firmly with 6.Nc3 and Nge2/O-O, keeping effortless control of the open center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 d5 exd5 cxb2 Bxb2 Nf6 Nf3 Bd6 O-O O-O",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 c2 Qxc2 d6 Nf3 Nf6 Nc3 Be7 O-O",
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 c2 Qxc2 Bb4+ Nc3 Nf6 Ne2 O-O O-O"
+      ]
+    },
+    {
+      "id": "dan-16",
+      "name": "Danish Gambit",
+      "vari": "Half-Accepted: 4.Nxc3 Bb4 & 4...d6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 d6 Nf3 Nf6 O-O O-O Qb3 Bxc3 Qxc3",
+      "notes": "Approach:\nWhen you recapture 4.Nxc3 immediately, Black's most natural answers are the pinning 4...Bb4 and the solid 4...d6. Lean straight into classic Scotch/Göring Gambit attacking patterns: develop Bc4 aiming at f7, castle quickly, and harass Black's bishop or queen with Qb3 and Bg5.\n\nWhat to keep in mind:\n• Against 4...Bb4 5.Bc4 d6 6.Nf3 Nf6 7.O-O O-O, strike with 8.Qb3 attacking b4 and f7 simultaneously; after ...Bxc3 9.Qxc3, your bishop pair aims straight at Black's king.\n• Against 4...Bb4 5.Bc4 Nf6 6.Nf3 O-O, stay ready to recapture bxc3 after ...Bxc3 and fight for rapid d- and e-file activation despite Black grabbing e4.\n• Against 4...d6 5.Bc4 Nc6 6.Nf3 Nf6, unleash 7.Qb3 targeting f7 immediately; awkward 7...Qd7 lets you follow up with Ng5 or Bg5.\n• Against 4...d6 5.Bc4 Be6, trade with 6.Bxe6 fxe6 and fire 7.Qb3! double-attacking e6 and b7 with strong practical pressure.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 Nf6 Nf3 O-O O-O Bxc3 bxc3 Nxe4",
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 d6 Bc4 Nc6 Nf3 Nf6 Qb3 Qd7 Ng5",
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 d6 Bc4 Be6 Bxe6 fxe6 Qb3 Qc8 Nf3"
+      ]
+    },
+    {
+      "id": "dan-17",
+      "name": "Danish Gambit",
+      "vari": "Declined: Sørensen 6.Nf3 Bg4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 O-O-O Nc3 Bb4 O-O Qa5 Be3",
+      "notes": "Approach:\nIn the main Sørensen Declined IQP battle after 6.Nf3 Bg4, Black piles heavy pressure straight onto your d4-pawn with ...O-O-O and ...Qa5. Stay compact and principled: unpin with Be2, gain tempo against the queen with Nc3, castle kingside swiftly, and reinforce d4 with Be3 while activating your rooks down the c-file.\n\nWhat to keep in mind:\n• Against 7.Be2 O-O-O 8.Nc3 Bb4, keep your center secure with 9.O-O Qa5 10.Be3, neutralizing the pin and preparing Rc1 or Qb3.\n• Inserting 7.Nc3 before Be2 hits the queen immediately; after 7...Qa5 8.Be3 Nf6 9.Be2 O-O-O 10.O-O, prepare a3 and b4 queenside counterplay.\n• Watch out for Black's tactical shot ...Bxf3 Bxf3 Nxd4 if your d4-pawn is under-defended—always count attackers after ...O-O-O and ...Nf6.\n• Against 7.Nc3 Bxf3, the bold queen exchange 8.Nxd5 Bxd1 9.Kxd1 keeps material equal with the bishop pair and an immediate threat against c7—answer 9...O-O-O with 10.Bc4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Nc3 Qa5 Be3 Nf6 Be2 O-O-O O-O",
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 Nf6 Nc3 Qa5 O-O",
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Nc3 Bxf3 Nxd5 Bxd1 Kxd1"
+      ]
+    },
+    {
+      "id": "dan-18",
+      "name": "Danish Gambit",
+      "vari": "Declined: 3...Nf6 4.e5 d5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 Nf6 e5 d5 exf6 dxc3 Nxc3 Qxf6 Nxd5 Qe6+ Be2 Bd6",
+      "notes": "Approach:\nWhen Black counters 3...Nf6 4.e5 sharply with 4...d5, you have an exciting choice between opening the position with 5.exf6 or transposing into a solid Advance-style pawn center with 5.cxd4. Prioritize rapid development and king-safety checks on the e-file while fighting for the open central files.\n\nWhat to keep in mind:\n• After 5.exf6 dxc3 6.Nxc3 Qxf6, develop actively with 7.Nxd5 hitting the queen and c7; after ...Qe6+ 8.Be2, prepare Nf3 and O-O with smooth lead in development.\n• If Black recaptures 5...Qxf6 instead of 5...dxc3, regain d4 immediately with 6.Qxd4 Qe6+ 7.Be2 Nc6 and keep easy central activity.\n• If you prefer keeping the center closed with 5.cxd4, expect Black to jump into e4; answer actively with Nc3 and Qb3 to challenge d5 and b7.\n• Checking 5.Bb5+ forces ...Nfd7 (since ...c6 drops the knight), letting you recapture 6.cxd4 comfortably with extra space and easy development.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 Nf6 e5 d5 cxd4 Ne4 Nc3 Bb4 Qb3 Nc6",
+        "e4 e5 d4 exd4 c3 Nf6 e5 d5 exf6 Qxf6 Qxd4 Qe6+ Be2 Nc6",
+        "e4 e5 d4 exd4 c3 Nf6 e5 d5 Bb5+ Nfd7 cxd4 c6 Be2"
+      ]
+    },
+    {
+      "id": "dan-19",
+      "name": "Danish Gambit",
+      "vari": "Declined: 3...Bc5 & 3...Qe7 Sidelines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 Bc5 cxd4 Bb4+ Nc3 d5 exd5 Qxd5 Nf3 Nf6 Be2 O-O O-O",
+      "notes": "Approach:\nWhen Black declines on move 3 with 3...Bc5 (or tries the early queen sortie 3...Qe7), accept the free central pawn duo after cxd4 and develop with classic textbook speed. Claim central space, unpin cleanly with Be2 or Nc3, and turn every wasted Black move into quick attacking pressure.\n\nWhat to keep in mind:\n• Against 3...Bc5 4.cxd4 Bb4+, block naturally with 5.Nc3; after 5...d5 6.exd5 Qxd5 7.Nf3, smooth castling and Be2 reach a comfortable, harmonious IQP position.\n• If Black retreats 4...Bb6 instead of checking on b4, claim the whole center with Nf3, Nc3, and Bd3—no gambit pawns are even lost.\n• Playing 4.Nf3 against 3...Bc5 invites transpositions back into the Scotch/Göring Gambit if Black grabs 4...dxc3 5.Nxc3.\n• Against 3...Qe7 4.cxd4 Qxe4+, develop energetically with 5.Be3 Nf6 6.Nc3 Bb4 7.Nf3 O-O, keeping massive tempos attacking Black's exposed queen.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 Bc5 Nf3 dxc3 Nxc3 d6 Bc4 Nc6 O-O",
+        "e4 e5 d4 exd4 c3 Bc5 cxd4 Bb6 Nf3 d6 Nc3 Nf6 Bd3",
+        "e4 e5 d4 exd4 c3 Qe7 cxd4 Qxe4+ Be3 Nf6 Nc3 Bb4 Nf3 O-O"
+      ]
+    }
+  ]
+}

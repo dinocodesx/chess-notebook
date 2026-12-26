@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "wad-1",
+      "name": "Wade Defense",
+      "vari": "Main Line (3.c4 Nd7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 c4 Nd7 Nc3 e5 e3 Ngf6 Be2 Be7 h3 Bh5 O-O O-O b3 c6 Bb2 Re8 dxe5 dxe5",
+      "notes": "Approach:\nThe Wade Defense solves the classic Old Indian headache right away by developing the light-squared bishop outside the pawn chain on move two. Your plan is to hold the tension solidly with ...Nd7, stake a claim in the center with ...e5, tuck your pieces into a resilient shell (...Ngf6, ...Be7, ...O-O, ...c6, ...Re8), and steadily knock 1.d4 players out of their comfort zone.\n\nWhat to keep in mind:\n• Against White's quiet main line (4.Nc3 e5 5.e3), develop smoothly with ...Ngf6, ...Be7, ...O-O, ...c6, and ...Re8; if White kicks the bishop with h3, drop back to ...Bh5 to keep pressure alive.\n• When White grabs extra space with 4.e4, strike immediately with 4...e5. After 5.d5 Ngf6 6.Nc3, plant the knight actively on 6...Nc5 targeting e4, and secure that great outpost with ...a5.\n• Watch closely for early 4.Qb3 raids targeting your undefended b7-pawn after the bishop left c8; stay calm and meet it cleanly with 4...Rb8, defending b7 and carrying on with ...e5 and ...Ngf6.\n• Avoid trading ...Bxf3 unnecessarily against c4/Nc3 unless it clearly damages White's structure or wins you a concrete dark-square advantage.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 c4 Nd7 e4 e5 d5 Ngf6 Nc3 Nc5 Qc2 a5 Be2 Be7",
+        "d4 d6 Nf3 Bg4 c4 Nd7 Qb3 Rb8 Nc3 e5 e3 Ngf6 Be2 Be7 O-O O-O"
+      ]
+    },
+    {
+      "id": "wad-2",
+      "name": "Wade Defense",
+      "vari": "Classical Variation (3.e4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 e4 Nf6 Nc3 e6 h3 Bh5 Qe2 c6 g4 Bg6 Bg2 d5 e5 Nfd7 O-O c5",
+      "notes": "Approach:\nWhen White occupies the full center with 3.e4, your plan is to build a compact, flexible setup around ...Nf6 and ...e6 while keeping the g4-bishop active and well-protected. Once White overextends with g4 or e5, hit back hard in the center with ...d5 and ...c5 to open lines against White's loose central pawns.\n\nWhat to keep in mind:\n• After 3...Nf6 4.Nc3 e6 5.h3, drop back with 5...Bh5 so you have the safe ...Bg6 retreat ready if White pushes 7.g4; once e5 lands, counterattack immediately with ...d5 and ...c5.\n• If White asks the question early with 4.h3 before Nc3, trading 4...Bxf3 5.Qxf3 gives up the bishop pair yet buys effortless development with ...Nc6, ...e5, and ...Be7 (staying ready to reposition the knight after d5).\n• Against natural development with 5.Bd3 after 4.Nc3 e6, stay sturdy with ...Be7, tuck back to ...Bh5 after h3, and time ...d5! carefully to counter any e5 lunge.\n• Always double-check that your bishop on h5 has a safe escape on g6 before letting White push h3, g4, and e5 together.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 e4 Nf6 h3 Bxf3 Qxf3 Nc6 c3 e5 d5 Nb8 Be3 Be7",
+        "d4 d6 Nf3 Bg4 e4 Nf6 Nc3 e6 Bd3 Be7 h3 Bh5 O-O d5 e5 Nfd7"
+      ]
+    },
+    {
+      "id": "wad-3",
+      "name": "Wade Defense",
+      "vari": "Fianchetto Variation (3.g3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 g3 Bxf3 exf3 g6 Bg2 Bg7 O-O Nc6 c3 e6 Re1 Nge7",
+      "notes": "Approach:\nAgainst White's quiet fianchetto 3.g3, you have a clear positional choice: trade on f3 immediately to inflict permanent doubled f-pawns, or keep the bishop pair and play a flexible Old Indian structure. Either way, aim to keep the center slightly closed so White's bishops never slice open the board, and maneuver comfortably around the dark squares.\n\nWhat to keep in mind:\n• Taking 3...Bxf3 4.exf3 damages White's kingside structure for good; follow with a dark-square shell of ...g6, ...Bg7, ...Nc6, ...e6, and ...Nge7, keeping lines closed to blunt White's bishop pair.\n• If White pushes 4.c3 after ...Bxf3 exf3, clamping the center immediately with 4...d5 followed by ...e6, ...Nf6, ...Be7, and ...O-O takes the diagonal right away from White's g2-bishop.\n• Prefer keeping your own bishop pair? Answer 3.g3 with 3...Nd7, ...c6, and ...Ngf6, preparing a healthy ...e5 break and handling h3 cleanly with ...Bh5.\n• Remember the trade-off after 3...Bxf3 exf3: the position only favors you if you avoid opening diagonals unnecessarily for White's two bishops.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 g3 Nd7 Bg2 c6 O-O Ngf6 c4 e5 Nc3 Be7 h3 Bh5",
+        "d4 d6 Nf3 Bg4 g3 Bxf3 exf3 d5 Bg2 e6 O-O Nf6 c3 Be7 Re1 O-O"
+      ]
+    },
+    {
+      "id": "wad-4",
+      "name": "Wade Defense",
+      "vari": "Neo-Classical Variation (3.Nbd2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 Nbd2 Nd7 e4 e5 c3 Ngf6 Be2 Be7 O-O O-O Re1 c6 a4 Qc7",
+      "notes": "Approach:\nColle and Torre players often choose 3.Nbd2 to avoid doubled f-pawns while keeping the center sturdy. Match that flexibility with ...Nd7, ...e5, ...Ngf6, ...Be7, ...O-O, and ...c6—you reach a dream Old Indian/Philidor hybrid where your light-squared bishop is already active outside the pawn chain with zero structural weaknesses.\n\nWhat to keep in mind:\n• Against 4.e4, push 4...e5 immediately and finish smoothly with ...Ngf6, ...Be7, ...O-O, ...c6, and ...Qc7, maintaining a compact center with plenty of maneuvering room.\n• If White kicks the bishop with 4.h3, drop back cleanly to 4...Bh5 keeping tension alive—if g4 ever follows, ...Bg6 lands on a strong, unbothered diagonal.\n• Facing a fianchetto setup (4.g3) after 3.Nbd2, fight for the center smoothly with 4...e5, ...Ngf6, ...c6, ...Be7, and ...O-O for easy equality and harmonious development.\n• Enjoy the freedom of this line: without early tactical hazards, focus on coordinating your rooks and timing central exchanges carefully.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 Nbd2 Nd7 h3 Bh5 e4 e5 c3 Ngf6 Bd3 Be7 O-O O-O",
+        "d4 d6 Nf3 Bg4 Nbd2 Nd7 g3 e5 Bg2 Ngf6 O-O c6 e4 Be7 c3 O-O"
+      ]
+    },
+    {
+      "id": "wad-5",
+      "name": "Wade Defense",
+      "vari": "London–Wade Variation (3.Bf4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 Bf4 Nd7 e3 e5 dxe5 dxe5 Bg3 Bd6 Nbd2 Ngf6 Be2 O-O",
+      "notes": "Approach:\nThe Wade move order (1.d4 d6 2.Nf3 Bg4!) is a great way to pull London and Colle players straight out of their comfort zone. Your goal is to prepare ...e5 quickly via ...Nd7, attack White's light-squared bishop with tempo, and enjoy smooth development with ...Bd6, ...Ngf6, and early castling.\n\nWhat to keep in mind:\n• After 3.Bf4 Nd7 4.e3, blast the center immediately with 4...e5!. Once White plays 5.dxe5 dxe5, the bishop retreats awkwardly to g3 while you cruise out with ...Bd6, ...Ngf6, and ...O-O.\n• Against the quiet Colle-style 3.e3, stay with the exact same blueprint: ...Nd7 and ...e5 seize central space right away, followed by ...Ngf6, ...c6, and ...Be7 for total comfort.\n• If White prepares against ...e5 with 4.Nbd2 instead of e3, add ...c6 first and then push ...e5 anyway—if 5.Bg3 Ngf6 6.h3 Bh5 7.dxe5 dxe5, your pieces are active and well coordinated.\n• Notice how keeping the bishop outside your pawn chain denies London players their usual easy attack on e5 and f6.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 e3 Nd7 Be2 e5 dxe5 dxe5 O-O Ngf6 c4 c6 Nc3 Be7",
+        "d4 d6 Nf3 Bg4 Bf4 Nd7 Nbd2 c6 e3 e5 Bg3 Ngf6 h3 Bh5 dxe5 dxe5"
+      ]
+    },
+    {
+      "id": "wad-6",
+      "name": "Wade Defense",
+      "vari": "Anti-Wade: 3.h3 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 h3 Bxf3 exf3 d5 Bd3 e6 O-O c5 dxc5 Bxc5 c4 Nf6",
+      "notes": "Approach:\nWhen White immediately forces the issue with 3.h3, your simplest plan is to gladly damage White's pawn structure with 3...Bxf3. Once White's pawns are doubled on the f-file, stake out solid central control to blunt the bishop pair and then chip away at White's center with a timely ...c5 break.\n\nWhat to keep in mind:\n• After 4.exf3, stake a claim on the light squares with 4...d5 and 5...e6, castle early, and hit the center with ...c5—the doubled f-pawns become permanent targets once the game simplifies.\n• If White recaptures toward the center with 4.gxf3, crack the center immediately with 4...c5!. Follow with ...g6, ...Bg7, ...Nf6, and ...O-O so White's king lacks safe shelter while you put heavy pressure on the dark squares.\n• Want to keep your bishop pair instead? Retreat 3...Bh5, but calculate carefully after 4.c4 Nd7 5.g4 Bg6 so you're comfortable guiding ...e5, ...c6, and ...Be7 against White's kingside space.\n• After trading on f3, resist needlessly blowing open the board right away—solid structure turns White's extra space into a liability.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 h3 Bxf3 gxf3 c5 d5 g6 c4 Bg7 Nc3 Nf6 e4 O-O",
+        "d4 d6 Nf3 Bg4 h3 Bh5 c4 Nd7 g4 Bg6 Nc3 e5 Bg2 c6 O-O Be7"
+      ]
+    },
+    {
+      "id": "wad-7",
+      "name": "Wade Defense",
+      "vari": "Tartakower Exchange (3.c4 Bxf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 c4 Bxf3 gxf3 e6 Nc3 c6 e4 d5 cxd5 cxd5 Qb3 Nc6",
+      "notes": "Approach:\nThe Tartakower Exchange voluntarily gives up the bishop pair on move three to fracture White's kingside pawns with ...Bxf3. Your plan is to build a rock-solid dark-square structure—blocking diagonals cleanly while aiming your pawns and pieces at White's overextended center and loosened kingside.\n\nWhat to keep in mind:\n• Against 4.gxf3, anchor solidly with 4...e6, 5...c6, and 6...d5; when White charges out with 8.Qb3 after cxd5 cxd5, hit d4 directly with 8...Nc6!—just make sure to calculate the tension around b7 before jumping in.\n• If White recaptures calmly with 4.exf3, keep the center under wraps with a sturdy dark-square shell of ...g6, ...Bg7, ...e6, and ...Ne7, blunting White's h4–h5 plans with ...h5.\n• Against 4.gxf3 combined with a slower fianchetto response, ...g6, ...Bg7, ...Nd7, and a timely ...c5 break also work smoothly, turning White's central space into targets along the long diagonal.\n• Keep diagonals closed as long as White holds the bishop pair—doubled f-pawns shine brightest as endgame weaknesses when White's bishops stay boxed in.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 c4 Bxf3 exf3 g6 Nc3 Bg7 Be3 e6 Qd2 Ne7 h4 h5",
+        "d4 d6 Nf3 Bg4 c4 Bxf3 gxf3 g6 Nc3 Bg7 e4 Nd7 Be3 c5 d5 Ngf6"
+      ]
+    },
+    {
+      "id": "wad-8",
+      "name": "Wade Defense",
+      "vari": "Slav–Wade Hybrid (3.c4 Nf6 4.Nc3 c6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 d6 Nf3 Bg4 c4 Nf6 Nc3 c6 e4 e6 Be2 Be7 O-O O-O Be3 d5",
+      "notes": "Approach:\nWhen you don't want ...Nd7 blocking your queen early, steering into this Slav-meets-Wade hybrid with ...c6 and ...Nf6 keeps things rock solid. Your plan is to complete development harmoniously with ...e6, ...Be7, and ...O-O, neutralize any early b7 raids, and then challenge the center cleanly with ...d5! or ...e5.\n\nWhat to keep in mind:\n• After 3...Nf6 4.Nc3 c6 5.e4, stay calm with 5...e6, 6...Be7, and 7...O-O; once White settles in with Be3, strike the center actively with 8...d5!.\n• You can also start with 3...c6 first to keep your f8-knight flexible and completely stop early Qb3 threats—following up with ...Nd7, ...e5, ...Be7, and ...Ngf6 gives you an ultra-reliable structure.\n• Always watch for White's sharpest try after 3...Nf6: the early raid 4.Qb3! targeting b7. Stay cool with 4...Qc8 defending b7 solidly, then continue smoothly with ...c6, ...Nbd7, and ...e5.\n• Remember that once your bishop leaves c8, b7 is a target—always scan for Qb3 before pushing ...Nf6 without ...c6 already in place.",
+      "marks": {},
+      "branches": [
+        "d4 d6 Nf3 Bg4 c4 c6 Nc3 Nd7 e4 e5 Be2 Be7 O-O Ngf6 Be3 O-O",
+        "d4 d6 Nf3 Bg4 c4 Nf6 Qb3 Qc8 Nc3 c6 e4 Nbd7 Be2 e5 Be3 Be7"
+      ]
+    }
+  ]
+}

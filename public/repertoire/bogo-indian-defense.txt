@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "bog-1",
+      "name": "Bogo-Indian Defense",
+      "vari": "Main Line: 4.Bd2 Bxd2+",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 b6 Rc1 Bb7 cxd5 exd5",
+      "notes": "Approach:\nTrading dark-squared bishops with 4...Bxd2+ is the cleanest, most reliable way to handle the Bogo-Indian. Your aim is to strip away White's most dangerous attacker, clamp down on the e4-square, and settle into a harmonious, rock-solid middlegame with smooth development.\n\nWhat to keep in mind:\n• After 5.Qxd2 O-O 6.Nc3 d5 7.e3, fianchetto 7...b6 and ...Bb7 to stabilize the center. Recapturing 9...exd5 after 8.Rc1 Bb7 9.cxd5 opens the e-file and secures a comfortable symmetrical middlegame.\n• If White recaptures 5.Nbxd2 to keep the queen safe and prepare e4, shift solidly to 6...d6 and 7...Qe7 (after 6.e3). When White builds e4, answer firmly with 8...e5 to anchor dark squares.\n• You can also delay ...d5 after 5.Qxd2 by playing 5...b6 right away, pressuring the a8–h1 diagonal early. Follow with ...Bb7, ...O-O, and ...d6, keeping both ...c5 and ...Ne4 flexible.\n• Check whether White recaptures with the queen or knight on d2—that single choice decides whether ...d5 or ...d6/...e5 fits best.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Nbxd2 O-O e3 d6 Bd3 Qe7 O-O e5",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 b6 g3 Bb7 Bg2 O-O O-O d6"
+      ]
+    },
+    {
+      "id": "bog-2",
+      "name": "Bogo-Indian Defense",
+      "vari": "Nimzowitsch Variation (4.Bd2 Qe7)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O O-O e4 e5 d5 Nb8",
+      "notes": "Approach:\nThe ambitious 4...Qe7 keeps the tension instead of trading immediately, lining up ...Nc6 and the thematic ...e5 central strike. You want to coordinate smoothly, preserve piece activity, and punish any careless White move with active tactics along the center.\n\nWhat to keep in mind:\n• Against 5.g3 Nc6 6.Bg2, trade 6...Bxd2+ 7.Nbxd2 and then set up 7...d6, 8...O-O, and 9...e5. When White closes with 10.d5, calmly reroute 10...Nb8 heading via d7 to c5 (or plan ...a5 and ...Na6).\n• Stay alert for tactical chances if White develops loosely with 6.Nc3 after 5.g3 Nc6: snap 6...Bxc3 7.Bxc3 and jump immediately into 7...Ne4! That forces off White's strong dark-squared bishop or damages the pawn structure.\n• Against the quiet 5.e3, castle swiftly (5...O-O) and then swap 6...Bxd2+ 7.Nbxd2 before pushing ...d6 and ...e5. You reach an ultra-solid structure with zero weaknesses.\n• Your ...e5 push works because ...Qe7 backs it up—keep the queen coordinated there until the center takes shape.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Nc3 Bxc3 Bxc3 Ne4 Rc1 Nxc3 Rxc3 d6",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 e3 O-O Bd3 Bxd2+ Nbxd2 d6 O-O e5"
+      ]
+    },
+    {
+      "id": "bog-3",
+      "name": "Bogo-Indian Defense",
+      "vari": "Vitolins / 4.Bd2 a5 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 g3 d6 Bg2 Nbd7 O-O e5 Nc3 O-O",
+      "notes": "Approach:\nBacking up the bishop with 4...a5 dares White to spend time capturing on b4, which would leave you with an open a-file and a strong lead in development. Your real goal is a tough dark-square fortress—like a favorable King's Indian or Old Indian—without ever having to worry about White kicking your pieces with b4.\n\nWhat to keep in mind:\n• Against 5.g3, smoothly build the dark-square shell with 5...d6, 6...Nbd7, 7...e5, and 8...O-O. Your center is resilient and your pieces coordinate effortlessly.\n• If White develops 5.Nc3 first, castle promptly (5...O-O) and stick to the exact same ...d6, ...Nbd7, and ...e5 plan. White's bishop sits slightly awkwardly on d2 behind Nc3, making equality easy.\n• For a more open Queen's Indian twist against 5.g3, try 5...b6 and 6...Bb7 instead. With castling completed quickly, you hold strong queenside control while White's d2-bishop hunts for a good square (such as f4).\n• Always watch whether White threatens Bxb4—make sure your rook on a8 gets full counterplay down the a-file if White ever decides to cash in.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 Nc3 O-O e3 d6 Bd3 Nbd7 O-O e5",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 g3 b6 Bg2 Bb7 O-O O-O Bf4 Be7"
+      ]
+    },
+    {
+      "id": "bog-4",
+      "name": "Bogo-Indian Defense",
+      "vari": "Wade / 4.Bd2 c5 Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 c5 Bxb4 cxb4 g3 b6 Bg2 Bb7 O-O O-O",
+      "notes": "Approach:\nThe energetic 4...c5 immediately forces White to clarify the central tension before completing development. Whether White grabs the bishop or closes things up, you aim for active pieces, easy fianchetto play, and useful control over the c-file and dark squares.\n\nWhat to keep in mind:\n• If White grabs 5.Bxb4, recapture 5...cxb4. That advanced b4-pawn cramps White's queenside knights while you smoothly fianchetto ...b6 and ...Bb7 and castle safely with a very healthy position.\n• When White defends d4 quietly with 5.e3, castle first (5...O-O) and meet 6.Bxb4 cxb4 with ...d6 and ...Nc6. The c-file and dark-square grip give you pleasant practical play.\n• Against 5.g3, bring out 5...Nc6 and swap 6...Bxd2+ before simplifying with 7...cxd4 8.Nxd4 and castling. Relieving central tension leaves you comfortably equalized.\n• Notice the hidden benefit of ...cxb4: besides cramping White's b1-knight, it opens the c-file for your rook right out of the opening.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 c5 e3 O-O Bxb4 cxb4 Nbd2 d6 Bd3 Nc6",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 c5 g3 Nc6 Bg2 Bxd2+ Qxd2 cxd4 Nxd4 O-O"
+      ]
+    },
+    {
+      "id": "bog-5",
+      "name": "Bogo-Indian Defense",
+      "vari": "Grünfeld Variation (4.Nbd2 b6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 a3 Bxd2+ Qxd2 Bb7 e3 O-O Be2 d6 O-O Nbd7 b4 c5",
+      "notes": "Approach:\nWhen White blocks with 4.Nbd2 to avoid trading bishops, the knight temporarily locks in the c1-bishop. Strike immediately with 4...b6 to fight for the a8–h1 diagonal and e4-square, staying ready to transpose smoothly into a favorable Queen's Indian setup.\n\nWhat to keep in mind:\n• If White forces the issue with 5.a3, happily swap 5...Bxd2+ 6.Qxd2 and fianchetto 6...Bb7. You clamp down on e4 instantly and follow with ...O-O, ...d6, ...Nbd7, and the active ...c5 break against White's 10.b4.\n• When White skips a3 and plays 5.e3, complete your fianchetto and castle quickly. When White hits your bishop later with 8.a3 after 7...d5, calmly drop back to 8...Be7 for a harmonious Queen's Indian structure.\n• Against the double-fianchetto 5.g3, stay faithful to 5...Bb7, 6...O-O, and retreat 7...Be7 before hitting the center with 8...d5.\n• Keep checking if b4 comes with tempo—...d6 and ...c5 give you a sturdy base against White's queenside expansion.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 e3 Bb7 Bd3 O-O O-O d5 a3 Be7",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 g3 Bb7 Bg2 O-O O-O Be7 b3 d5"
+      ]
+    },
+    {
+      "id": "bog-6",
+      "name": "Bogo-Indian Defense",
+      "vari": "4.Nbd2 O-O Variation",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O a3 Be7 e4 d6 Bd3 Nc6 O-O e5 d5 Nb8",
+      "notes": "Approach:\nCastling on move 4 (4...O-O) gives you maximum flexibility against 4.Nbd2 while tucking your king safely away before White decides on a setup. Read White's next move and pick your ideal central plan: ...d6/...e5 against central expansion, or ...d5 against a slow fianchetto.\n\nWhat to keep in mind:\n• If White pushes hard with 5.a3 Be7 6.e4, fight straight back with 6...d6, 7...Nc6, and 8...e5. After 9.d5, tuck the knight neatly back to b8 (9...Nb8) eyeing d7–c5 or ...a5 and ...Na6–c5.\n• Against the calm 5.e3, set up 5...d6 and answer 6.a3 with 6...Bxd2+ 7.Bxd2. Coordinate smoothly with ...Nbd7 and ...Qe7 while keeping ...e5 primed to contest the center.\n• If White fianchettoes with 5.g3, strike sharply with 5...d5. After 6.Bg2 dxc4, hold the pawn dynamically with 7...b5 if White goes 7.Qc2, generating immediate flank activity.\n• Early castling keeps you safe from tactical surprises and lets you punish White whenever Nd2 leaves the center or b5 slightly awkward.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O e3 d6 a3 Bxd2+ Bxd2 Nbd7 Bc3 Qe7",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 O-O g3 d5 Bg2 dxc4 Qc2 b5"
+      ]
+    },
+    {
+      "id": "bog-7",
+      "name": "Bogo-Indian Defense",
+      "vari": "4.Nbd2 b6 (Bxd2+ Bxd2)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 a3 Bxd2+ Bxd2 Bb7 e3 O-O Bd3 d6 O-O Nbd7 Bc3 Ne4",
+      "notes": "Approach:\nWhen White answers 4...b6 5.a3 Bxd2+ with 6.Bxd2 to keep the queen safe, shift smoothly into a light-square bind. Develop your bishop to b7, castle, play ...d6 and ...Nbd7, and aim for active central counterplay anchored by the ...Ne4 outpost.\n\nWhat to keep in mind:\n• After 6...Bb7 7.e3 O-O 8.Bd3 d6 9.O-O Nbd7 10.Bc3, hop right in with 10...Ne4. That immediately challenges White's dark-squared bishop and frees your entire position.\n• If White delays a3 with 5.e3, develop 5...Bb7, castle, and strike early with 7...c5 to put immediate pressure on d4 before White fully consolidates (answering 8.a3 with 8...Bxd2 and 9...d6).\n• Against 5.g3, hit the center swiftly with 6...c5 after 5...Bb7 6.Bg2. After 7.dxc5 Bxc5, your bishop sits on an active diagonal while your knight and rooks come out effortlessly.\n• Keep an eye on the e4-square throughout—landing your knight there (often supported by ...Bb7 and ...d6) is the signature move of this structure.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 e3 Bb7 Bd3 O-O O-O c5 a3 Bxd2 Bxd2 d6",
+        "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6 g3 Bb7 Bg2 c5 dxc5 Bxc5 O-O O-O"
+      ]
+    },
+    {
+      "id": "bog-8",
+      "name": "Bogo-Indian Defense",
+      "vari": "Catalan–Bogo Transposition (3.g3 Bb4+)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "d4 Nf6 c4 e6 g3 Bb4+ Bd2 Qe7 Bg2 Nc6 Nf3 Bxd2+ Qxd2 Ne4 Qc2 Qb4+ Nbd2 Nxd2 Qxd2 Qxc4",
+      "notes": "Approach:\nWhen White opens with 3.g3 before Nf3, firing off 3...Bb4+ steers into a clever Catalan–Bogo hybrid. You aim to disrupt White's smooth Catalan coordination, stay vigilant for concrete tactics against White's unprotected center, and fall back on a sturdy dark-square setup whenever White plays accurately.\n\nWhat to keep in mind:\n• Against 4.Bd2 Qe7 5.Bg2 Nc6 6.Nf3 Bxd2+ 7.Qxd2, spring the crisp tactical sequence 7...Ne4 8.Qc2 Qb4+ 9.Nbd2 Nxd2 10.Qxd2 Qxc4! You win the c4-pawn cleanly by hitting White's loose center and b4 check.\n• If you prefer a quieter, ultra-solid approach against 4.Bd2, drop back with 4...Be7 and follow up with ...d5, ...O-O, ...c6, and ...Nbd7. That yields a rock-solid Closed Catalan with zero structural weaknesses.\n• When White blocks with 4.Nd2 instead of Bd2, attack the center right away with 4...c5. After 5.dxc5 Bxc5 6.Bg2 O-O, your pieces flow actively and prepare ...Nc6 and ...d5.\n• Always calculate ...Qe7/...Nc6/...Ne4/...Qb4+ motifs when White plays g3 and Bd2—tactical looseness around c4 and d2 pops up surprisingly often.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 c4 e6 g3 Bb4+ Bd2 Be7 Bg2 d5 Nf3 O-O O-O c6 Qc2 Nbd7",
+        "d4 Nf6 c4 e6 g3 Bb4+ Nd2 c5 dxc5 Bxc5 Bg2 O-O Ngf3 Nc6 O-O d5"
+      ]
+    }
+  ]
+}

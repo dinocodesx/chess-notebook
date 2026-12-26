@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "col-1",
+      "name": "Colle System",
+      "vari": "Classical Colle: Main Line (e4 Break)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 Qc7 Qe2 h6 Nb3 Bb6",
+      "notes": "Approach:\nThe Classical Colle System is built like a coiled spring: tuck the pawns on c3, d4, and e3, line up Bd3, Nbd2, and O-O, then release all the energy in one shot with dxc5 followed by e4! Once the center explodes open, your bishops and knights aim straight at Black's castled king.\n\nWhat to keep in mind:\n• Prepare the e4! break with Re1 if you want to hold d5 tension a bit longer; against ...e5, dxc5 Bxc5 followed by e4! still leaves you with lively open lines toward Black's king.\n• When Black captures on e4 (...dxe4), joyfully recapture 10.Nxe4! pointing directly at f6 and h7—keep checking for Bxh7+! Greek Gift sacrifices anytime the f6-knight gets traded or deflected.\n• After your own e4! push, always calculate whether e5 forks Black's knight on f6 and bishop on d6!\n• Don't play c3 and Nbd2 on autopilot if Black brings the c8-bishop out early to f5 or g4—those setups invite sharper c4/Qb3 strikes instead.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Re1 Qc7 dxc5 Bxc5 e4",
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 dxe4 Nxe4"
+      ]
+    },
+    {
+      "id": "col-2",
+      "name": "Colle System",
+      "vari": "Colle–Zukertort: Main Line (b3 & Bb2)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O Nbd2 b6 a3 Bb7 Ne5 Qe7 f4",
+      "notes": "Approach:\nInstead of aiming for c3 and e4!, the Colle–Zukertort fianchettoes the dark-squared bishop to b2, creating a ferocious attacking diagonal straight at h7 and g7. Anchor a knight on e5 backed by f4, pair it with Bd3, and prepare a devastating Rf3–h3 rook lift toward Black's king.\n\nWhat to keep in mind:\n• Whenever Black captures on d4 (...cxd4), ALWAYS recapture exd4! to keep your b2-bishop's diagonal wide open and preserve firm pawn support for the e5-outpost.\n• If Black prepares ...b6 and ...Bb7 calmly, drop in a prophylactic a3! before launching Ne5 and f4 so Black can never harass your prized d3-bishop with ...Nb4.\n• Remember to castle early before throwing f4 forward—your power comes from smooth coordination between Bd3, Bb2, Ne5, and the lifted rook.\n• Keep an eye on Black's ...Ne4 jumps trying to blunt the b2-bishop; trade carefully only if it helps your kingside attack or nets concrete concessions.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O Nbd2 cxd4 exd4 b6 Ne5",
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 b6 O-O Bb7 Nbd2 Bd6 Ne5"
+      ]
+    },
+    {
+      "id": "col-3",
+      "name": "Colle System",
+      "vari": "Classical Colle vs ...c5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 c5 c3 Nc6 Nbd2 e6 Bd3 Bd6 O-O O-O dxc5 Bxc5 e4 e5 exd5 Qxd5 Bc4",
+      "notes": "Approach:\nAgainst an early ...c5, reinforce d4 immediately with c3 and stick to the pure Colle blueprint: Nbd2, Bd3, O-O, then dxc5 and e4! Even after ...c5, your central breakthrough keeps full punch and aims to seize active tempos against Black's queen and f7-square.\n\nWhat to keep in mind:\n• After dxc5 Bxc5 e4 e5 exd5 Qxd5, unleash Bc4! hitting the queen and eyeing f7 while accelerating your development with tempos.\n• If Black releases all central tension with an early ...c4?, calmly step back to Bc2 and launch e4! with practically zero resistance from Black.\n• When Black trades ...cxd4, recapture exd4! right away to free your c1-bishop and set up smooth play with Re1 and Bg5 down the open lines.\n• Avoid forcing e4 before completing castling and Nbd2—your tactical ideas with Bc4 and exd5 only work when Black can't punish your uncastled king.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 c5 c3 Nc6 Nbd2 e6 Bd3 c4 Bc2 Bd6 O-O O-O e4",
+        "d4 d5 Nf3 Nf6 e3 c5 c3 Nc6 Nbd2 cxd4 exd4 Bg4 Bd3 e6 O-O Bd6 Re1"
+      ]
+    },
+    {
+      "id": "col-4",
+      "name": "Colle System",
+      "vari": "Colle vs King’s Indian Setup (...g6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Nf3 g6 e3 Bg7 Bd3 O-O O-O d6 Nbd2 Nbd7 c3 e5 dxe5 dxe5 e4 Qe7 Nc4",
+      "notes": "Approach:\nWhen Black plays a King's Indian setup (...g6, ...Bg7), there's no ...d5 pawn to aim the classical Colle attack at, so adapt flexibly. Switch smoothly to Nbd2, c3, and e4! to claim central space and fight over the c4- and e5-outposts, or adopt a Zukertort fianchetto to challenge Black's g7-bishop.\n\nWhat to keep in mind:\n• The Colle–Zukertort works wonderfully against fianchettos too: after 4.b3 O-O 5.Bb2 d6 6.Bd3 Nbd7 7.O-O e5, your b2-bishop directly neutralizes Black's dark-squared bishop along the long diagonal.\n• If Black strikes with ...c5 instead of ...e5 early, support d4 calmly with c3 and develop Nbd2 and Qe2 to keep central control before choosing between e4 or taking on c5.\n• In the main ...e5 dxe5 dxe5 e4 line, reroute the knight via Nbd2–c4 to pressure e5 and create lingering weaknesses around Black's queenside and center.\n• Stay alert to Black's ...e5–...e4 pushes or ...d5 counterbreaks; keep your pieces centralized rather than chasing premature kingside attacks against a well-defended g7-bishop.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Nf3 g6 e3 Bg7 b3 O-O Bb2 d6 Bd3 Nbd7 O-O e5 Nbd2 Re8",
+        "d4 Nf6 Nf3 g6 e3 Bg7 Bd3 O-O O-O c5 c3 d6 Nbd2 Nc6 Qe2"
+      ]
+    },
+    {
+      "id": "col-5",
+      "name": "Colle System",
+      "vari": "Colle vs ...Bf5 (Anti-Colle)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 Bf5 c4 e6 Nc3 c6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7 O-O Bd6 h3",
+      "notes": "Approach:\nWhen Black brings the light-squared bishop out early with ...Bf5, don't sleepwalk into c3! Black has weakened the b7-pawn, so strike actively with 4.c4! (hitting d5 and preparing Qb3) or chase down the bishop with Nh4 to claim the bishop pair.\n\nWhat to keep in mind:\n• Playing 4.c4 e6 5.Nc3 c6 6.Nh4 Bg6 7.Nxg6 hxg6 leaves you with the bishop pair and long-term positional superiority—just keep your king safe after ...hxg6 opens the h-file.\n• For a clean, familiar positional fight, offer the bishop swap immediately with 4.Bd3 Bxd3 5.Qxd3, followed by O-O, Nbd2, and e4! once Black's best bishop is off the board.\n• After 4.c4 e6 5.Nc3 c6, adding 6.Qb3 puts fierce queenside pressure on b7 and d5; meet ...Qb6 with 7.c5! securing space and an open a-file after ...Qxb3 axb3.\n• Whichever path you choose, remember that ...Bf5 signals Black's intent to challenge e4—remove or punish the bishop instead of letting it control your attacking diagonal for free.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 Bf5 Bd3 Bxd3 Qxd3 e6 O-O Nbd7 Nbd2 Be7 e4 dxe4 Nxe4",
+        "d4 d5 Nf3 Nf6 e3 Bf5 c4 e6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7 b4"
+      ]
+    },
+    {
+      "id": "col-6",
+      "name": "Colle System",
+      "vari": "Colle vs ...Bg4 (London–Colle)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 Bg4 c4 e6 Qb3 Qc8 Ne5 Bf5 Nc3 c6 Bd2 Nbd7 cxd5 exd5",
+      "notes": "Approach:\nJust like ...Bf5, an early ...Bg4 abandons defense of the b7-pawn. Punish it right away with 4.c4! and 5.Qb3! creating uncomfortable double attacks on b7 and d5, or kick the bishop with h3 to scoop up the bishop pair.\n\nWhat to keep in mind:\n• In the immediate 4.c4 e6 5.Qb3 Qc8 line, jump in with Ne5 Bf5 Nc3 c6 Bd2 to keep huge developmental lead and queenside grip while Black's queen sits awkwardly on c8.\n• If you prefer keeping pawns solid, 4.h3 immediately asks the question: after 4...Bxf3 5.Qxf3 e6 6.Bd3, you enjoy the bishop pair and an effortless middlegame plan.\n• Combining both ideas with 4.c4 e6 5.h3 Bh5 6.Qb3 keeps fierce pressure on b7 while opening the option of g4/Bg6/Ne5 kingside aggression.\n• Remember to watch your own d4-pawn and knight pin—avoid committing e4 too early before resolving the pin on f3.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 Bg4 h3 Bxf3 Qxf3 e6 Bd3 c5 c3 Nc6 O-O Bd6",
+        "d4 d5 Nf3 Nf6 e3 Bg4 c4 e6 h3 Bh5 Qb3 Qc8 Nc3 c6 g4 Bg6 Ne5"
+      ]
+    },
+    {
+      "id": "col-7",
+      "name": "Colle System",
+      "vari": "Colle vs Slav Setup (...c6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 c6 Bd3 Bg4 c4 e6 Nbd2 Nbd7 O-O Bd6 Qc2 O-O b3 Qe7 Bb2",
+      "notes": "Approach:\nAgainst the solid Slav triangle (...c6, ...d5), blending classic Colle harmony with a timely c4 and a b3/Bb2 fianchetto puts steady pressure on Black's center while denying comfortable ...e5 breaks. Keep your structure flexible so you can pivot cleanly into Colle or Colle–Zukertort play depending on Black's bishop placement.\n\nWhat to keep in mind:\n• After 4.Bd3 Bg4, test the bishop right away with 5.h3 Bh5 (or ...Bxf3), then continue Nbd2, O-O, and c4/Qc2 to secure space and long-term attacking chances.\n• If you prefer waiting to see Black's c8-bishop before revealing c3 or b3, develop 4.Nbd2 first; against ...Bf5, swap with 5.Bd3 Bxd3 6.cxd3 (or Qxd3) and launch b3/Bb2.\n• Against setups where Black plays ...c6 and ...Bg4, watch for ...e5 breaks after you castle—keep Qc2, Re1, or Bb2 policing the e5-square.\n• Don't force a reckless e4! break until your center is reinforced and your pieces are ready to punish an opening position.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 c6 Bd3 Bg4 h3 Bh5 Nbd2 e6 O-O Nbd7 c4 Bd6 Qc2",
+        "d4 d5 Nf3 Nf6 e3 c6 Nbd2 Bf5 Bd3 Bxd3 cxd3 e6 O-O Be7 b3 O-O Bb2"
+      ]
+    },
+    {
+      "id": "col-8",
+      "name": "Colle System",
+      "vari": "Colle–Zukertort: Yusupov–Rubinstein System",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 b6 Ne5 Bb7 a3 Rc8 f4",
+      "notes": "Approach:\nPopularized by Yusupov and Rubinstein, this sharp blend of Colle–Zukertort and Stonewall aims for total domination of the e5-outpost. Back up your b2-bishop and d3-bishop with Ne5, f4, and a decisive Rf3–h3 rook lift targeting h7 and g7.\n\nWhat to keep in mind:\n• Play a prophylactic a3! before or right after Nbd2 so Black can never jump ...Nb4 to harass or trade off your prized attacking bishop on d3.\n• Whenever Black captures on d4 (...cxd4), recapture exd4! to rip open the long diagonal for your b2-bishop and strengthen your central grip around e5.\n• Keep an eye on Black's ...Rc8 and ...cxd4 counterplay down the c-file—time f4 carefully so your own e4-square doesn't become an easy outpost for Black's knights before your kingside attack gets rolling.\n• Once Ne5 and f4 lock the center, look closely for Rf3–h3, Bxh7+, or Qh5 mating motifs.",
+      "marks": {},
+      "branches": [
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O a3 b6 Ne5 Bb7 f4",
+        "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 cxd4 exd4 b6 a3"
+      ]
+    }
+  ]
+}

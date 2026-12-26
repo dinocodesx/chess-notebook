@@ -1,0 +1,329 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "sco-1",
+      "name": "Scotch Game",
+      "vari": "Classical Variation: Main Line (5.Be3 Qf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6 O-O d6 f4 Qxe4 Bf2 N5g6",
+      "notes": "Approach:\n5. Be3 develops actively while backing up d4, and 6. c3 cements a sturdy central wedge. Castle smoothly, stay alert when Black's queen swings to g6 hitting g2 and e4, and turn pawn sacrifices like f4! into huge piece activity and open attacking files.\n\nWhat to keep in mind:\n• After 6. c3 Nge7 7. Bc4 Ne5 8. Be2 Qg6 9. O-O d6 10. f4 Qxe4 11. Bf2 N5g6, sacrifice e4 deliberately to gain tremendous piece activity and open central lines.\n• If Black castles with 7...O-O instead of jumping ...Ne5, maintain a strong space advantage with O-O, f4, and Nd2 while preparing a kingside attack.\n• Kasparov's subtle 7. g3 prepares Bg2, O-O, and f4 while denying Black ...Ne5 harassment against the c4-bishop.\n• Opting for 7. Nc2 welcomes ...Bxe3 Nxe3, simplifying into a safe, strategically favorable structure where you control the d5-square.\n• Meeting 7...Ne5 8. Be2 Qg6 with 9. O-O d6 10. Bh5 offers a sharp tactical try driving Black's queen off the g6-perch.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O d6 f4",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 g3 d5 Bg2 O-O O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Nc2 Bxe3 Nxe3 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6 O-O d6 Bh5"
+      ]
+    },
+    {
+      "id": "sco-2",
+      "name": "Scotch Game",
+      "vari": "Classical Variation: Intermezzo (5.Nxc6 Qf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qf3 dxc6 Nd2 Be6 Nb3 Bd6",
+      "notes": "Approach:\nNever play 5. Nxc6 against 4...Bc5 without checking Black's sharp intermezzo 5...Qf6!, threatening mate on f2 and attacking your knight on c6 simultaneously. Defend f2 right away with Qf3 or Qd2, then untangle calmly before opening the center.\n\nWhat to keep in mind:\n• After 5. Nxc6 Qf6 6. Qf3 dxc6 7. Nd2 Be6 8. Nb3 Bd6, keep development tidy and avoid opening central lines prematurely.\n• Defending with 6. Qd2 keeps queens on the board and prepares Nc3, Bd3, and O-O-O for lively opposite-side castling play.\n• Choosing 6. f4 blocks the f-file and eyes e5, though watch Black's counterplay against your slightly weakened king after 6...Qxc6.\n• If Black forgets the 5...Qf6! intermezzo and recaptures 5...bxc6 immediately, you get a great position with 6. Bd3 and O-O attacking doubled c-pawns while keeping your healthy kingside majority.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6 Bd3 O-O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O Nf6",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 f4 Qxc6 Nc3 Nf6"
+      ]
+    },
+    {
+      "id": "sco-3",
+      "name": "Scotch Game",
+      "vari": "Classical Variation: Potter / 5.Nb3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Qe2 O-O Bg5 h6 Bh4 Re8 O-O-O",
+      "notes": "Approach:\nRetreating 5. Nb3 sidesteps ...Qf6 complications and lets Black drop back to b6 for free, yet modern play found sharp teeth in Nc3, Qe2, Bg5, and O-O-O!. Choose between launching an opposite-side castling attack against f6 or switching to calm Maroczy/positional play.\n\nWhat to keep in mind:\n• After 5...Bb6 6. Nc3 Nf6 7. Qe2 O-O 8. Bg5 h6 9. Bh4 Re8 10. O-O-O, embrace the exciting opposite-side castling battle and keep pressuring the pinned f6-knight.\n• Pushing 6. a4 threatens to trap the b6-bishop with a5, forcing ...a6 or ...a5 and handing you permanent dark-square control.\n• Playing 6. Be2 is a calmer, solid choice when you prefer kingside castling and positional play over O-O-O fireworks.\n• Advancing 6. c4 claims Maroczy-style queenside space, discouraging ...d5 while preparing Nc3 and Be2 or Be3.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 a6 Nc3 d6 Be2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 Be2 Nf6 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 c4 d6 Nc3 Nf6"
+      ]
+    },
+    {
+      "id": "sco-4",
+      "name": "Scotch Game",
+      "vari": "Mieses / Schmidt Variation (4...Nf6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 Bg7 Qf2 Nb6",
+      "notes": "Approach:\nIn the Mieses mainline, kicking Black's knight with 6. e5! creates immediate central tension and bold kingside space. Stay sharp against Black's tricky pin on c4 with 8...Ba6!, unpin calmly, and use your extra space and f4/Qf2 energy to maintain a lasting grip.\n\nWhat to keep in mind:\n• After 6. e5 Qe7 7. Qe2 Nd5 8. c4 Ba6, unpin cleanly with 9. b3 g6 10. f4 Bg7 11. Qf2 Nb6, preparing Bb2 and leveraging your big central grip.\n• For energetic alternatives against 8...Ba6, 9. Nd2 develops swiftly while defending f4/e5, while 9. h4 launches an early kingside pawn assault before Black castles.\n• Playing 9. Qe4 protects c4 actively and prepares Nf6/d4 pressure down the center.\n• If Black skips the pin and retreats 8...Nb6 directly, keep advancing with Nc3, f4, and Qe4/Qf2 to preserve your commanding space advantage.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nc3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Nd2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 h4",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Qe4"
+      ]
+    },
+    {
+      "id": "sco-5",
+      "name": "Scotch Game",
+      "vari": "Schmidt Variation: 6.Bd3 Line",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O Be7 Re1 O-O Nc3",
+      "notes": "Approach:\n6. Bd3 is a rock-solid strategic weapon when you prefer clean positional play over wild Mieses ...Ba6 pins. Castle swiftly, activate Re1 and Nc3, and use your healthy 4-vs-3 kingside pawn majority to pressure Black's central hanging pawns.\n\nWhat to keep in mind:\n• After 6. Bd3 d5 7. exd5 cxd5 8. O-O Be7 9. Re1 O-O 10. Nc3, aim your pieces down the e-file and target Black's central pawns with Bf4/Bg5.\n• Pushing 7. e5 immediately against 6...d5 drives the knight away (7...Ng4) and claims instant kingside space while cramping Black's bishop.\n• If Black skips ...Qe7 against 6. e5 and jumps 6...Ne4, push the knight back cleanly with Bd3 Nc5 and O-O while keeping a comfortable space edge.\n• Playing 5. Nc3 instead of 5. Nxc6 transposes cleanly into the Scotch Four Knights—great for balanced, low-memorization middlegames.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Ne4 Bd3 Nc5 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 e5 Ng4 O-O"
+      ]
+    },
+    {
+      "id": "sco-6",
+      "name": "Scotch Game",
+      "vari": "Steinitz Variation (4...Qh4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8 O-O",
+      "notes": "Approach:\nBlack attacks e4 early with the queen to catch you off balance, so stay calm and focus on fast development plus relentless threats against c7. Offer e4 gladly whenever it lets you strike with Nb5!, castle fast, and rip open Black's stranded king.\n\nWhat to keep in mind:\n• After 4...Qh4 5. Nc3 Bb4 6. Be2 Qxe4, strike with 7. Nb5! threatening the crushing fork on c7; after 7...Bxc3+ 8. bxc3 Kd8 9. O-O, your attack against the king is fierce.\n• Playing 5. Nc3 Bb4 6. Nb5 keeps the knight immediately hitting c7 before Be2, forcing Black into tight defense after ...Qxe4+.\n• The direct 5. Nb5 Horwitz Attack targets c7 straightaway, sacrificing e4 for massive development energy against Black's exposed king.\n• If Black wisely refuses the poisoned e4-pawn with 6...Nf6, simply castle and recapture bxc3 after ...Bxc3, retaining the bishop pair and strong central play.\n• Against 4...Qh4 5. Nc3 Bb4 6. Be2 Nf6 7. O-O O-O, push 8. Nf5 trapping Black's queen in embarrassing traffic!",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nb5 Qxe4+ Be2 Bb4+ Nd2 Kd8 O-O Bxd2 Bxd2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Nb5 Qxe4+ Be2 Bxc3+ bxc3 Kd8 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Nf6 O-O Bxc3 bxc3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4 Be2 Nf6 O-O O-O Nf5"
+      ]
+    },
+    {
+      "id": "sco-7",
+      "name": "Scotch Game",
+      "vari": "Scotch Gambit (4.Bc4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5 f3 Ng5",
+      "notes": "Approach:\nDeveloping Bc4 before recapturing on d4 turns the Scotch into an energetic gambit aimed at f7 and the open e-file. Push e5! against ...Nf6 to chase the knight, castle quickly, and exploit open central lines before Black catches up.\n\nWhat to keep in mind:\n• After 4...Nf6 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 10. f3 Ng5, f3 kicks the e4-knight away and leaves Black with doubled c-pawns and awkward coordination.\n• Castling with 5. O-O against 4...Nf6 transposes into the sharp Max Lange/Scotch-Italian complex with huge e-file threats after ...Nxe4 Re1.\n• Against 4...Bc5, transpose into a sharp Italian/Giuoco Piano hybrid via 5. c3, keeping full attacking tempo against f7.\n• If Black declines to capture on c3 with 4...Bc5 5. c3 d3, expand on the queenside with b4 and a4 while keeping your lead in development.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 Nf6 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5",
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 d3 b4 Bb6 a4 a6 Qxd3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3"
+      ]
+    },
+    {
+      "id": "sco-8",
+      "name": "Scotch Game",
+      "vari": "Göring Gambit (4.c3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 O-O Nf6 Ng5",
+      "notes": "Approach:\nPure attacking chess: offer one or two pawns to aim monster twin bishops directly at Black's kingside with a huge development lead. Castle swiftly, leap Ng5 directly onto f7, and strike hard before Black finishes castling.\n\nWhat to keep in mind:\n• After 4...dxc3 5. Bc4 cxb2 6. Bxb2 d6 7. O-O Nf6 8. Ng5, pile straight onto f7 while Black scrambles to defend and castle.\n• If Black checks actively with 6...Bb4+, simply block with 7. Nc3 and stay ready to punish greedy captures on c3 or e4.\n• Choosing 5. Nxc3 offers only a single pawn instead of the b-pawn too, giving clean rapid development with Bc4, O-O, and Qb3.\n• Against Black's sharpest refusal 4...d5, recapture 5. exd5 Qxd5 6. cxd4 and fight for open files with Be2, Nc3, and O-O.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Bg4 Be2 O-O-O Nc3",
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 Bb4 Bc4 d6 O-O Bxc3 bxc3",
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6"
+      ]
+    },
+    {
+      "id": "sco-9",
+      "name": "Scotch Game",
+      "vari": "Malaniuk Variation (4...Bb4+)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Bc5 Be3 Bb6 Nd2 Nf6 Bd3",
+      "notes": "Approach:\nBlack checks on b4 to provoke c3 so your knight cannot develop there. Stay completely calm—c3 reinforces your d4 outpost cleanly, allowing easy space and fast castling with Be3, Nd2, and Bd3.\n\nWhat to keep in mind:\n• After 4...Bb4+ 5. c3 Bc5 6. Be3 Bb6 7. Nd2 Nf6 8. Bd3, enjoy harmonious development, solid central backing, and quick castling.\n• If Black retreats passively with 5...Be7 instead of ...Bc5, jump 6. Nf5! right away to harass g7 and secure the bishop pair.\n• Against a passive Philidor-like 3...d6 instead of ...exd4, trade queens into a dream endgame with 4. dxe5 Nxe5 5. Nxe5 dxe5 6. Qxd8+ Kxd8 7. Bc4! attacking f7 immediately.\n• If you prefer keeping queens on the board against 3...d6, pin the c6-knight Spanish-style with 4. Bb5 for easy space and pressure on e5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 d6 dxe5 Nxe5 Nxe5 dxe5 Qxd8+ Kxd8 Bc4 Be6 Bxe6 fxe6",
+        "e4 e5 Nf3 Nc6 d4 d6 Bb5 Bd7 O-O Nf6 Nc3 Be7 Re1 exd4",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Be7 Nf5 Bf6 Bf4"
+      ]
+    },
+    {
+      "id": "sco-10",
+      "name": "Scotch Game",
+      "vari": "Mieses Main Line (6.e5 Qe7 7.Qe2)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 Bg7 g3 O-O Ba3",
+      "notes": "Approach:\nKasparov's razor-sharp weapon forces Black to untangle around your dominating e5-f4-c4 pawn chain. After 8...Ba6 9. b3 g6 10. f4, choose between 11. g3 (supporting f4 and eyeing Bg2) or 11. Qf2, preparing Ba3! to strike Black's queen and f8-rook.\n\nWhat to keep in mind:\n• After 9. b3 g6 10. f4 Bg7 11. g3 O-O 12. Ba3, skewering Black's queen and rook wins dynamic central control.\n• Playing 10...f6 instead of ...Bg7 undermines e5 immediately; respond energetically with 11. exf6 Qxf6 or 11. Bb2 while guarding your king.\n• Meeting 8...Ba6 with 9. b3 O-O-O?? walks into tactical fire along the b-file and dark squares—castle fast and challenge the center.\n• Remember the subtle 9. Qe4 alternative, stepping off the a6-f1 diagonal immediately to attack d5 without weakening b3.\n• If Black plays 6...Qe7 7. Qe2 Nd5 8. c4 Nb6, develop comfortably with 9. Nc3 and 10. f4 preserving massive central space.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 f6",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 g6 f4 Bg7 Qf2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 O-O-O Ba3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nc3 g6 f4"
+      ]
+    },
+    {
+      "id": "sco-11",
+      "name": "Scotch Game",
+      "vari": "Mieses: 7...Nd5 8.c4 Ba6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Nd2 g6 Nf3 Bg7 Bg5 Qb4+",
+      "notes": "Approach:\nSkipping 9. b3 in favor of 9. Nd2 keeps your queenside pawns sturdy and aims the knight straight at f3 to reinforce e5 and d4. Brace for sharp tactics around ...g6, ...Bg7, and ...Qb4+, using fast piece activity to keep Black's king unsettled.\n\nWhat to keep in mind:\n• After 9. Nd2 g6 10. Nf3 Bg7 11. Bg5 Qb4+ 12. Qd2 Qxd2+ 13. Kxd2, your active bishop pair and central space shine even after queens trade.\n• Against 9. Nd2 Nf4 threatening d3 and e5, sidestep sharply with 10. Qe4 Ne6 11. Nb3 to hold a big space advantage.\n• Meeting 8...Ba6 with 9. h4 challenges Black's kingside pawn structure before ...g6 and ...O-O can settle.\n• When Black answers 9. h4 with 9...O-O-O, push Bg5 or b3 aggressively while aiming pieces directly at the c6-weakness.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Nd2 Nf4 Qe4 Ne6",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 h4 g6 b3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 Nd2 g6 Nf3 Bg7 Qe4"
+      ]
+    },
+    {
+      "id": "sco-12",
+      "name": "Scotch Game",
+      "vari": "Mieses: 7...Nd5 8.c4 & 7...Ng8 Retreat",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nc3 a5 Bf4 Ba6 b3",
+      "notes": "Approach:\nSometimes Black avoids ...Ba6 pins altogether, retreating 8...Nb6 (or even the rare prophylactic 7...Ng8 keeping d5 clear). Seize effortless development and towering central space with Nc3, Bf4, and Qe4/b3, never letting Black break free with ...d6 or ...f6 without resistance.\n\nWhat to keep in mind:\n• After 8...Nb6 9. Nc3 a5 10. Bf4 Ba6 11. b3, hold back Black's queenside counterplay while lining up Qe4, Bd3, and O-O-O (or O-O).\n• Against 8...Nb6 9. Nc3 Qe6 attacking c4, protect it calmly with 10. b3 Bb4 11. Bb2 while maintaining dominant central control.\n• Against the ultra-passive retreat 7...Ng8, punish the lost tempo smoothly with 8. Nc3 g6 9. b3 Bg7 10. Bb2 and O-O-O.\n• Remember to keep your e5-pawn well supported before advancing f4 so Black never steals it cheaply with ...f6.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Nb6 Nc3 Qe6 b3 Bb4 Bb2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Ng8 Nc3 g6 b3 Bg7 Bb2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Ng8 Nc3 d6 exd6 Qxe2+ Bxe2"
+      ]
+    },
+    {
+      "id": "sco-13",
+      "name": "Scotch Game",
+      "vari": "Schmidt Variation: 5...bxc6 & 4...Nf6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O Be7 Re1 O-O Bg5 c6 Nd2",
+      "notes": "Approach:\nAgainst 4...Nf6, the positional Schmidt system (5. Nxc6 bxc6 6. Bd3) hands you a lasting structural edge with zero tactical gamble. Castle quickly, place Re1 on the open e-file, and maneuver Bg5, Nd2, and c4/Qf3 targeting Black's hanging c6-d5 duo.\n\nWhat to keep in mind:\n• After 6. Bd3 d5 7. exd5 cxd5 8. O-O Be7 9. Re1 O-O 10. Bg5 c6 11. Nd2, build quietly against Black's central squares and keep your bishop pair flexible.\n• If Black recaptures strangely with 5...dxc6?? against 5. Nxc6, immediately swap queens into a dream endgame via 6. Qxd8+ Kxd8 7. Nc3 or 7. Bc4.\n• Choosing Tartakower's 6. Nd2 develops flexibly and prepares Bd3 or Qe2 while discouraging early ...d5 shocks.\n• Against 6. e5 Ne4, avoid rushing c4 before securing your center—develop 7. Bd3 Nc5 8. O-O cleanly.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 dxc6 Qxd8+ Kxd8 Nc3 Bd6 Bg5 Be6 O-O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Nd2 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Qxd7",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 Qe2 dxe4 Nc3 Be7 Nxe4"
+      ]
+    },
+    {
+      "id": "sco-14",
+      "name": "Scotch Game",
+      "vari": "Classical: 5.Be3 Qf6 6.c3 Nge7 7.Bc4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O Bb6 f4 d6 Na3",
+      "notes": "Approach:\nWith 7. Bc4, you seize the active a2-g8 diagonal while building toward f4 and rapid castling. Whether Black responds with ...O-O, ...Bb6, or ...Ne5, your central wedge (c3+e4+f4) grants dynamic space and straightforward kingside attacking plans.\n\nWhat to keep in mind:\n• After 7. Bc4 O-O 8. O-O Bb6 9. f4 d6 10. Na3, swing your knight to c2 to support e4 and d4 while readying your rooks.\n• When Black jumps 7...Ne5 right away, step back 8. Be2! preserving your bishop pair; if 8...d5, strike back actively with 9. Nd2.\n• Against 7...d6 delaying castling, follow smoothly with 8. O-O Bb6 9. f4 keeping strong kingside momentum.\n• Watch out for premature 8. f4?? before castling, which invites sharp tactical strikes along the a7-g1 diagonal.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 d5 Nd2 O-O O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 d6 O-O Ne5 Be2",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 O-O O-O Ne5 Be2 d6 f4"
+      ]
+    },
+    {
+      "id": "sco-15",
+      "name": "Scotch Game",
+      "vari": "Classical: 5.Nb3 Bb6 6.Nc3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Qe2 d6 Bg5 h6 Bh4 O-O O-O-O",
+      "notes": "Approach:\n6. Nc3 turns the quiet 5. Nb3 retreat into a fierce opposite-side castling battle! Line up Qe2, Bg5, and O-O-O while targeting f6 and d5—or switch smoothly into calm kingside castling with Be2 whenever Black forces quiet moves.\n\nWhat to keep in mind:\n• After 5. Nb3 Bb6 6. Nc3 Nf6 7. Qe2 d6 8. Bg5 h6 9. Bh4 O-O 10. O-O-O, push f3/g4 or Nd5 aggressively while protecting your king on b1/c1.\n• If Black plays 6...d6 immediately, develop cleanly with 7. Be2 Nf6 8. O-O O-O 9. Bg5 h6 10. Bh4 for harmonious central control.\n• Against the aggressive 6...Qf6 threatening mate on f2, block cleanly with 7. Qe2 (eyeing Nd5!) winning key tempos on Black's queen.\n• Watch out for 7...a5? leaving the b6-bishop short of squares after a4/Nd5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Qf6 Qe2 Nge7 Be3 O-O O-O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 Be2 Nf6 O-O O-O Bg5",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 Nf6 Bg5 h6 Bh4 O-O Qe2"
+      ]
+    },
+    {
+      "id": "sco-16",
+      "name": "Scotch Game",
+      "vari": "Classical: Potter Variation (5.Nb3 & a4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 a6 Nc3 Qf6 Qe2 Nge7 a5 Ba7",
+      "notes": "Approach:\nAdding a4 immediately against 5...Bb6 threatens to trap Black's active bishop with a5!, forcing a structural concession (...a6 or ...a5) before you finish developing. Claim the queenside dark squares and maneuver harmoniously with Nc3, Be3, and O-O-O or O-O.\n\nWhat to keep in mind:\n• After 5. Nb3 Bb6 6. a4 a6 7. Nc3 Qf6 8. Qe2 Nge7 9. a5 Ba7, keep your strong queenside grip and bring Be3 or Nd5 straight into action.\n• If Black answers 6. a4 with 6...a5 preventing further expansion, jump immediately onto the weakened b5-square with 7. Nc3 and Bb5.\n• Remember the tricky 6. a4 Qf6? aiming at f2—defend cleanly with 7. Qd2 or 7. Qe2 keeping your bishop attack alive.\n• Against 6. a4 Qh4? threatening e4 and f2, simply castle-prep with 7. Qe2 Nf6 8. Nc3 O-O 9. a5 winning huge tempo.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 a5 Bb5 Nf6 Nc3 O-O O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 Qf6 Qd2 a6 Nc3 Nge7 a5",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 a4 Qh4 Qe2 Nf6 Nc3 O-O a5"
+      ]
+    },
+    {
+      "id": "sco-17",
+      "name": "Scotch Game",
+      "vari": "Classical: 5.Nxc6 bxc6 Exchange",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O Nf6 Nc3 O-O",
+      "notes": "Approach:\nIf Black skips the 5...Qf6! intermezzo and recaptures 5...bxc6 immediately, you get a clean positional gift: Black owns doubled c-pawns and has no forcing attack on f2. Develop rapidly with Bd3, O-O, and Nc3 while pressuring Black's center along the open e-file.\n\nWhat to keep in mind:\n• After 5. Nxc6 bxc6 6. Bd3 d5 7. exd5 cxd5 8. O-O Nf6 9. Nc3 O-O, bring Bg5 and Re1 into play to tie Black down to the d5-pawn.\n• Meeting 6. Bd3 with 6...Nf6 opens up the aggressive central pin 7. e5! Ng4 8. O-O (avoid grabbing e4 blindly).\n• Playing 6. Bd3 Qh4 avoids ...d5 initially; castle cleanly with 7. O-O Nf6 8. Nd2! and push back Black's queen.\n• Check 5...bxc6 6. Nc3 aiming for fast queenside flexibility whenever Black plays solidly with ...d6.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 Nf6 e5 Ng4 O-O Qh4 h3",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 d6 O-O Nf6 Nc3 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 bxc6 Bd3 Qh4 O-O Nf6 Nd2 d6"
+      ]
+    },
+    {
+      "id": "sco-18",
+      "name": "Scotch Game",
+      "vari": "Malaniuk: 4...Bb4+ 5.c3 Bc5",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Bc5 Be3 Bb6 Na3 Nf6 f3 O-O Qd2",
+      "notes": "Approach:\nPlaying 4...Bb4+ tries to mess up your queenside knight square with 5. c3. Turn it into a strength: c3 reinforces d4 like a fortress, while your knight swings cleanly via Na3-c4 (or Nd2) and Be3 pairs with Qd2 and O-O-O for dynamic attacking play.\n\nWhat to keep in mind:\n• After 5. c3 Bc5 6. Be3 Bb6 7. Na3 Nf6 8. f3 O-O 9. Qd2, you hold a rock-solid center and easy plans with Nc4 or O-O-O.\n• If Black tries 5...Bc5 6. Be3 Qf6, use the extra tempo from c3 already being played with 7. Bc4 or 7. Nc2 trading dark-squared bishops cleanly.\n• Meeting 5...Bc5 6. Be3 Bb6 7. Nd2 with 7...d5 allows 8. Bb5! winning crisp initiative against the pinned c6-knight.\n• Be alert for 4...Bb4+ 5. c3 Ba5—drop 6. Nxc6 bxc6 7. Bd3 and enjoy effortless space.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Bc5 Be3 Qf6 Nc2 Bxe3 Nxe3 Nge7",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Bc5 Be3 Bb6 Nd2 d5 Bb5 Ne7",
+        "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bb4+ c3 Ba5 Nxc6 bxc6 Bd3 Nf6 O-O"
+      ]
+    },
+    {
+      "id": "sco-19",
+      "name": "Scotch Game",
+      "vari": "Göring Gambit Accepted (5.Bc4 cxb2 & 4...d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qc2 d6 O-O-O",
+      "notes": "Approach:\nWhen Black bravely accepts both gambit pawns (4...dxc3 5. Bc4 cxb2 6. Bxb2), you receive monster bishops aimed right at g7 and h7. Keep pouring fuel on the fire with Nc3, Qc2, and O-O-O—or meet Black's solid refusal 4...d5 with 5. exd5 Qxd5 6. cxd4 for active open-file play.\n\nWhat to keep in mind:\n• After 6. Bxb2 Bb4+ 7. Nc3 Nf6 8. Qc2 d6 9. O-O-O, prepare e5! ripping open the center straight toward Black's king.\n• If Black plays 6. Bxb2 d6 instead of ...Bb4+, castle kingside fast with 7. O-O Nf6 8. Ng5 Ne5 9. Bxe5 dxe5 10. Bxf7+ winning big.\n• Against the resilient refusal 4...d5 5. exd5 Qxd5 6. cxd4, develop aggressively with Nc3 Bb4 7. Be2 and O-O.\n• Keep checking tactical sacrifices on f7 and e5 whenever Black grabs b2 without developing the kingside.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 O-O Nf6 Ng5 Ne5 Bxe5 dxe5 Bxf7+",
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Bb4+ Nc3 Bg4 Be2 O-O-O O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d6 Qb3 Qd7 Bc3"
+      ]
+    },
+    {
+      "id": "sco-20",
+      "name": "Scotch Game",
+      "vari": "Scotch Gambit: Dubois–Réti (4...Nf6 5.e5 d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5 f3 Ng5 f4",
+      "notes": "Approach:\nThe Dubois–Réti clash is the sharpest test of the Scotch Gambit: push 5. e5! against 4...Nf6, pin the knight with 6. Bb5!, recapture on d4, and clamp down with f3 and f4! to kick Black's knight off e4 and roll a dangerous kingside pawn storm.\n\nWhat to keep in mind:\n• After 5. e5 d5 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 10. f3 Ng5 11. f4, you seize commanding kingside space and keep Black's c-pawns weak.\n• Remember the defensive trick 7...Bc5!—keep calm with 8. Nxc6?? losing to 8...Bxf2+!, and instead play 8. Be3 securing d4.\n• Playing 6. exf6?? allows 6...dxc4 7. O-O Qxf6—always pin first with 6. Bb5!.\n• Against the retreat 5...Ng4 attacking e5, castle cleanly with 6. O-O or play 6. Bf4 protecting your central wedge.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bc5 Be3 Bd7 Bxc6 bxc6 O-O",
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Be7",
+        "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 Ng4 O-O Be7 Bf4 O-O h3 Nh6 Bxh6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1666 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "puz-m3p-001",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #1 (988)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "rn4k1/pp4pp/2p5/2P1p3/6bq/6p1/PP1PB1P1/R1B2QK1 w - - 1 18",
+      "moves": "Bc4+ Be6 Bxe6+ Kh8 Qf8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 988). Black just blundered with Bg4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 3.\n• After Bc4+, be ready for alternative defenses: Kh8 runs into Qf8#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a English Opening structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bc4+ Kh8 Qf8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-002",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #2 (1346)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5rkr/2pRRppp/p7/2B5/5b2/8/PPK3P1/8 w - - 7 31",
+      "moves": "Rxf7 Rxf7 Rd8+ Rf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1346). Black just blundered with Rf8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After Rxf7, be ready for alternative defenses: Re8 runs into Rxg7#; Rd8 runs into Rxg7#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/SWz3tFoZ/black#60).",
+      "marks": {},
+      "branches": [
+        "Rxf7 Re8 Rxg7#",
+        "Rxf7 Rd8 Rxg7#"
+      ]
+    },
+    {
+      "id": "puz-m3p-003",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #3 (1469)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/4R3/3p4/5Kp1/4P3/6rp/8/8 w - - 0 43",
+      "moves": "Kg6 Rf3 Re8+ Rf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1469). Black just blundered with h3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3, Rook Endgame.\n• After Kg6, be ready for alternative defenses: Kg8 runs into Re8#; d5 runs into Re8#.\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/sWFUK8Xs/black#84).",
+      "marks": {},
+      "branches": [
+        "Kg6 Kg8 Re8#",
+        "Kg6 d5 Re8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-004",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #4 (1849)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r1r3k/q3Npp1/3Qb2p/8/8/P2B2P1/1PP5/1K5R w - - 0 36",
+      "moves": "Rxh6+ gxh6 Qe5+ f6 Qxf6#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1849). Black just blundered with h6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After your opening move Rxh6+, calculate Black's sharpest resistance (gxh6) and verify the exact follow-up (Qe5+).\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/ftb3ovzN/black#70).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-005",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #5 (2129)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "Q2r3r/1ppkbp2/3p2p1/3Pq3/2B1Pnp1/2N2P2/PPP4P/1R3K2 w - - 2 22",
+      "moves": "Bb5+ c6 Bxc6+ bxc6 Qxc6#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2129). Black just blundered with Kd7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, X-Ray Attack.\n• After your opening move Bb5+, calculate Black's sharpest resistance (c6) and verify the exact follow-up (Bxc6+).\n• Look straight through an enemy piece to defenders and mating squares sitting behind it on the same file, rank, or diagonal.\n• Source: real Lichess game (lichess.org/PgWr8xXT/black#42).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-006",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #6 (899)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r4k1/1p4pp/p4b2/3R4/5n2/2P5/qP2QPPP/3R2K1 w - - 2 27",
+      "moves": "Rd8+ Rxd8 Rxd8+ Bxd8 Qe8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 899). Black just blundered with Nf4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After Rd8+, be ready for alternative defenses: Kf7 runs into Qe8#; Bxd8 runs into Qe8#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/e1ccf8Zp/black#52).",
+      "marks": {},
+      "branches": [
+        "Rd8+ Kf7 Qe8#",
+        "Rd8+ Bxd8 Qe8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-007",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #7 (1380)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r1r2/p2p1ppk/1p2n2p/4PN1R/6R1/2P3P1/P1PK4/8 w - - 11 29",
+      "moves": "Rxg7+ Nxg7 Rxh6+ Kg8 Ne7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1380). Black just blundered with Rad8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Mate in 3, Sacrifice.\n• After Rxg7+, be ready for alternative defenses: Kh8 runs into Rxh6#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/SfMathLl/black#56).",
+      "marks": {},
+      "branches": [
+        "Rxg7+ Kh8 Rxh6#"
+      ]
+    },
+    {
+      "id": "puz-m3p-008",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #8 (1452)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/8/1P1p2k1/3P2pp/4q3/6PK/1P1Q3P/8 b - - 0 47",
+      "moves": "g4+ Kh4 Qe7+ Qg5+ Qxg5#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1452). White just blundered with b6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Queen Endgame.\n• After your opening move g4+, calculate White's sharpest resistance (Kh4) and verify the exact follow-up (Qe7+).\n• Beware perpetual check! Centralize your queen, cover checking lanes, and coordinate checks with pawn advances.\n• Source: real Lichess game (lichess.org/15NcH5N1#93).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-009",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #9 (2038)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/p2Q4/3p2p1/8/3qPn2/5P2/PP3RPP/6K1 b - - 3 37",
+      "moves": "Ne2+ Kh1 Qd1+ Rf1 Qxf1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2038). White just blundered with Rf2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Pin.\n• After Ne2+, be ready for alternative defenses: Kf1 runs into Qd1#.\n• Exploit an absolute or relative pin by piling pressure onto the immobilized piece or attacking behind it.\n• Source: real Lichess game (lichess.org/WNpzh8ee#73).",
+      "marks": {},
+      "branches": [
+        "Ne2+ Kf1 Qd1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-010",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #10 (2136)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/8/6pp/8/7K/6PP/6k1/8 b - - 2 51",
+      "moves": "Kf3 g4 Kf4 g5 hxg5#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2136). White just blundered with Kh4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Pawn Endgame, Zugzwang.\n• After your opening move Kf3, calculate White's sharpest resistance (g4) and verify the exact follow-up (Kf4).\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/YTzEzQxW#101).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-011",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #11 (963)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2Q5/p7/8/8/8/6p1/P4k2/7K b - - 0 39",
+      "moves": "g2+ Kh2 g1=Q+ Kh3 Qg3#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 963). White just blundered with c8=Q. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Exposed King, Mate in 3, Promotion.\n• After your opening move g2+, calculate White's sharpest resistance (Kh2) and verify the exact follow-up (g1=Q+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/bQ5x0py1#77).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-012",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #12 (1361)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/1p4kp/3p2p1/2p1p1P1/2P1Pr1P/1P1Q2RK/3N1q2/8 b - - 2 31",
+      "moves": "Rxh4+ Kxh4 Qh2+ Rh3 Qf4#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1361). White just blundered with Kh3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Sacrifice.\n• After your opening move Rxh4+, calculate White's sharpest resistance (Kxh4) and verify the exact follow-up (Qh2+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/DEaKT35g#61).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-013",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #13 (1502)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5k1r/1pQnp1b1/p1p5/5b2/3P4/2N2P2/PPP3Pr/R1B2RK1 b - - 0 18",
+      "moves": "Bxd4+ Be3 Bxe3+ Rf2 Rh1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1502). White just blundered with f3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 3, Pin.\n• After Bxd4+, be ready for alternative defenses: Rf2 runs into Rh1#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Nimzowitsch Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bxd4+ Rf2 Rh1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-014",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #14 (2079)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/pp2r1p1/2p4n/3p3B/3P2Q1/1P6/PKPq4/5R2 w - - 4 33",
+      "moves": "Rf8+ Kxf8 Qc8+ Re8 Qxe8#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2079). Black just blundered with Nh6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Sacrifice.\n• After Rf8+, be ready for alternative defenses: Kh7 runs into Bg6#.\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/jz80lSC3/black#64).",
+      "marks": {},
+      "branches": [
+        "Rf8+ Kh7 Bg6#"
+      ]
+    },
+    {
+      "id": "puz-m3p-015",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #15 (2143)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "Q7/8/3B4/2p5/1rkn4/K7/8/8 b - - 2 54",
+      "moves": "Nb5+ Ka2 Nc3+ Ka1 Rb1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2143). White just blundered with Ka3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Arabian Mate, Exposed King, Fork, Master Game.\n• After your opening move Nb5+, calculate White's sharpest resistance (Ka2) and verify the exact follow-up (Nc3+).\n• Pair a rook on the 7th/8th rank with a knight protecting the rook and cutting off the king’s diagonal escape square.\n• Source: real Lichess game (lichess.org/AQkAsoMX#107).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-016",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #16 (874)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r1k1/pR6/3p3B/6p1/8/1P1n1P2/P4P1P/6K1 b - - 0 32",
+      "moves": "Re1+ Kg2 Nf4+ Kg3 Rg1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 874). White just blundered with Bxh6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Re1+, calculate White's sharpest resistance (Kg2) and verify the exact follow-up (Nf4+).\n• Source: real Lichess game (lichess.org/7gZpRrNl#63).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-017",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #17 (1441)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/kp6/p7/8/8/2Q2b2/PPPq1P1K/R7 b - - 0 30",
+      "moves": "Qxf2+ Kh3 Qg2+ Kh4 Qg4#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1441). White just blundered with Kxh2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Kh3) and verify the exact follow-up (Qg2+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/0eQ8w97W#59).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-018",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #18 (1610)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4rr1k/p1pp3p/1p4p1/3Q4/2P4q/8/PP2RPPP/4R1K1 b - - 6 19",
+      "moves": "Qxf2+ Rxf2 Rxe1+ Rf1 Rexf1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1610). White just blundered with Rae1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Kingside Attack, Mate in 3, Sacrifice.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Rxf2) and verify the exact follow-up (Rxe1+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/JwmAomdx#37).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-019",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #19 (1852)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2r3k1/5p1p/3Qbqp1/1B6/PP3PP1/8/P6P/1K1R4 b - - 0 32",
+      "moves": "Bxa2+ Kxa2 Rc2+ Kb3 Qb2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1852). White just blundered with f4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Sacrifice.\n• After your opening move Bxa2+, calculate White's sharpest resistance (Kxa2) and verify the exact follow-up (Rc2+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/EaOZOMsJ#63).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-020",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #20 (2221)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6r1/ppq2p1k/8/5R2/1B1NP1r1/8/P5p1/R2Q2K1 b - - 0 30",
+      "moves": "Qh2+ Kxh2 g1=Q+ Qxg1 Rh4#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2221). White just blundered with Rxf5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Attraction, Exposed King, Mate in 3.\n• After your opening move Qh2+, calculate White's sharpest resistance (Kxh2) and verify the exact follow-up (g1=Q+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/PV2SyW4p#59).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-021",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #21 (874)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r5k1/1p2Rp1p/p4qp1/8/1Q1pR3/1P1P3P/1Pr2PP1/6K1 w - - 0 25",
+      "moves": "Re8+ Rxe8 Rxe8+ Kg7 Qf8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 874). Black just blundered with Rxc2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 3.\n• After Re8+, be ready for alternative defenses: Kg7 runs into Qf8#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/QsOjuPj1/black#48).",
+      "marks": {},
+      "branches": [
+        "Re8+ Kg7 Qf8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-022",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #22 (1197)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r4r1k/pR2Nppp/3q4/3B4/Q2n4/8/P4PP1/5RK1 b - - 2 21",
+      "moves": "Ne2+ Kh1 Qh6+ Qh4 Qxh4#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1197). White just blundered with Kg1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Ne2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Qh6+).\n• Source: real Lichess game (lichess.org/l2DB0J79#41).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-023",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #23 (1568)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1rb1k2r/1p2bppp/p7/1N6/8/2P2N2/P4PPP/2KRR3 w k - 2 18",
+      "moves": "Nc7+ Kf8 Rd8+ Bxd8 Re8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1568). Black just blundered with Be7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After your opening move Nc7+, calculate Black's sharpest resistance (Kf8) and verify the exact follow-up (Rd8+).\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Arises from a Englund Gambit structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-024",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #24 (1999)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r2r1kb/2q1Bp2/3R2p1/p7/5P2/1Pp4P/P1Q3R1/1K6 w - - 0 34",
+      "moves": "Rdxg6+ fxg6 Qxg6+ Bg7 Qxg7#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 1999). Black just blundered with hxg6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After Rdxg6+, be ready for alternative defenses: Kh7 runs into Rf6#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/xEQfCzOh/black#66).",
+      "marks": {},
+      "branches": [
+        "Rdxg6+ Kh7 Rf6#"
+      ]
+    },
+    {
+      "id": "puz-m3p-025",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #25 (2322)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/6p1/p6p/1p3p1k/1Pqp1Q2/P4P2/6P1/7K w - - 0 38",
+      "moves": "g4+ Kh4 gxf5+ Kh5 Qg4#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2322). Black just blundered with Kxh5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Discovered Check, Mate in 3, Queen Endgame.\n• After g4+, be ready for alternative defenses: fxg4 runs into Qxg4#; Kg6 runs into Qxf5#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/olNWXzk3/black#74).",
+      "marks": {},
+      "branches": [
+        "g4+ fxg4 Qxg4#",
+        "g4+ Kg6 Qxf5#"
+      ]
+    },
+    {
+      "id": "puz-m3p-026",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #26 (1007)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3r2k1/1pQ2ppp/8/2B2R2/1P5q/8/3rn1PP/1R5K w - - 6 32",
+      "moves": "Qxf7+ Kh8 Qf8+ Rxf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1007). Black just blundered with Rad2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 3, Sacrifice.\n• After your opening move Qxf7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qf8+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/jTl4pgxT/black#62).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-027",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #27 (1371)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r6k/3QR1pp/p2P4/1pp5/3q4/2N5/PPP2rPP/2K1R3 b - - 0 22",
+      "moves": "Qd2+ Kb1 Qxc2+ Ka1 Qxb2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1371). White just blundered with Qxd7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Queenside Attack.\n• After your opening move Qd2+, calculate White's sharpest resistance (Kb1) and verify the exact follow-up (Qxc2+).\n• Blast open files against the queenside king and watch for diagonal pins on the c-file or a2–g8 diagonal.\n• Source: real Lichess game (lichess.org/RL3nPRkY#43).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-028",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #28 (1464)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3R4/4rkpp/p4P2/1pb4P/2n2B2/5N2/PP2qPP1/6K1 w - - 0 26",
+      "moves": "Ng5+ Kxf6 Rf8+ Rf7 Rxf7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1464). Black just blundered with Qxe2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Master Game, Mate in 3.\n• After your opening move Ng5+, calculate Black's sharpest resistance (Kxf6) and verify the exact follow-up (Rf8+).\n• Source: real Lichess game (lichess.org/ODaEI4HN/black#50).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-029",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #29 (2068)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4r1k1/p4ppp/1pp5/2b3Bn/2P5/5P1q/PPP2P1P/3RR1K1 w - - 0 23",
+      "moves": "Rxe8+ Bf8 Rxf8+ Kxf8 Rd8#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2068). Black just blundered with Rxe8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Kingside Attack, Mate in 3.\n• After your opening move Rxe8+, calculate Black's sharpest resistance (Bf8) and verify the exact follow-up (Rxf8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/3fCX2Yyl/black#44).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-030",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #30 (2225)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r2k/1p3Q2/p4N1p/5P2/1P6/P1Pn1K2/4r3/6R1 b - - 0 36",
+      "moves": "R8e3+ Kg4 Ne5+ Kh5 Rh2#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2225). White just blundered with Qxf7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Fork, Mate in 3.\n• After your opening move R8e3+, calculate White's sharpest resistance (Kg4) and verify the exact follow-up (Ne5+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/cFwPoNNu#71).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-031",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #31 (1024)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/pp4pp/2b1pr2/2q1N3/2P3R1/1P4QP/P5P1/4R2K b - - 6 26",
+      "moves": "Rf1+ Rxf1 Rxf1+ Kh2 Qg1#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1024). White just blundered with Qg3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Master Game, Mate in 3.\n• After Rf1+, be ready for alternative defenses: Kh2 runs into Qg1#.\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/tuyuKtYm#51).",
+      "marks": {},
+      "branches": [
+        "Rf1+ Kh2 Qg1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-032",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #32 (1365)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4R3/3n1pBk/2p4p/1b1p1r1N/8/1P4K1/6PP/8 w - - 0 32",
+      "moves": "Rh8+ Kg6 Rxh6+ Kg5 h4#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1365). Black just blundered with Rxf5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Rh8+, calculate Black's sharpest resistance (Kg6) and verify the exact follow-up (Rxh6+).\n• Source: real Lichess game (lichess.org/7x8GO3VZ/black#62).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-033",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #33 (1502)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2k4r/ppq2pp1/2p1pNp1/8/P1BP4/5Q2/1PP2PPb/R4R1K b - - 0 19",
+      "moves": "Bg1+ Qh3 Rxh3+ gxh3 Qh2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1502). White just blundered with Nxf6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 3.\n• After Bg1+, be ready for alternative defenses: Nh7 runs into Qh2#; Nh5 runs into Qh2#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/9cJ3YrB6#37).",
+      "marks": {},
+      "branches": [
+        "Bg1+ Nh7 Qh2#",
+        "Bg1+ Nh5 Qh2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-034",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #34 (1859)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6rk/6qB/r1pP4/4P2Q/P7/2p2P2/5RPK/5bN1 b - - 0 51",
+      "moves": "Qg3+ Kh1 Bxg2+ Rxg2 Qxg2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1859). White just blundered with Bxh7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Fork, Mate in 3.\n• After your opening move Qg3+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Bxg2+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/9Xy5jtdb#101).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-035",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #35 (2378)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5r1k/R1Q5/1p1N2p1/1P2p1np/4P2K/6P1/5qP1/8 b - - 3 35",
+      "moves": "Rf4+ Kxg5 Rg4+ Kh6 Qd2#",
+      "notes": "Approach:\nBlack to move (Master · Rating 2378). White just blundered with Kh4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Pin, Sacrifice.\n• After your opening move Rf4+, calculate White's sharpest resistance (Kxg5) and verify the exact follow-up (Rg4+).\n• Exploit an absolute or relative pin by piling pressure onto the immobilized piece or attacking behind it.\n• Source: real Lichess game (lichess.org/mrek0uGV#69).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-036",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #36 (538)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/5ppp/1p2b3/8/2P5/6P1/1r1r1P1P/R1R3K1 w - - 0 23",
+      "moves": "Ra8+ Bc8 Rxc8+ Rd8 Rxd8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 538). Black just blundered with cxb6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 3.\n• After Ra8+, be ready for alternative defenses: Rd8 runs into Rxd8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/kbfCg9mc/black#44).",
+      "marks": {},
+      "branches": [
+        "Ra8+ Rd8 Rxd8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-037",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #37 (1380)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "kr3r2/p1p1n3/QpPp4/3Pp2p/3qp1p1/5P2/2R1B1PP/4K3 w - - 0 37",
+      "moves": "Qxa7+ Kxa7 Ra2+ Qa4 Rxa4#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1380). Black just blundered with fxe4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Queenside Attack, Sacrifice.\n• After your opening move Qxa7+, calculate Black's sharpest resistance (Kxa7) and verify the exact follow-up (Ra2+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/Uf9rFA9K/black#72).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-038",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #38 (1626)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q1r2/2pb3k/p2p2n1/1p1P4/2P1pB1P/1P6/P4P2/b2Q1KR1 w - - 0 22",
+      "moves": "Qh5+ Kg8 Qxg6+ Bg7 Qxg7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1626). Black just blundered with Nxg6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Exposed King, Mate in 3.\n• After your opening move Qh5+, calculate Black's sharpest resistance (Kg8) and verify the exact follow-up (Qxg6+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/7TYNM4Ax/black#42).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-039",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #39 (1905)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/P7/8/4bBp1/6Pp/5R1K/3r4/5k2 b - - 2 46",
+      "moves": "Kg1 Rf1+ Kxf1 a8=Q Rh2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1905). White just blundered with Rf3+. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Defensive Move, Mate in 3.\n• After Kg1, be ready for alternative defenses: a8=Q runs into Rh2#; a8=R runs into Rh2#.\n• When under fire, look for the exact counter-threat, block, or simplification that kills the opponent’s attack.\n• Source: real Lichess game (lichess.org/cXrU7EO7#91).",
+      "marks": {},
+      "branches": [
+        "Kg1 a8=Q Rh2#",
+        "Kg1 a8=R Rh2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-040",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #40 (2166)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r3k2r/1p2ppbp/pq1p2p1/3N4/3nPPn1/3B4/PPPQ2PP/R1B2RK1 b kq - 3 16",
+      "moves": "Ne2+ Kh1 Qg1+ Rxg1 Nf2#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2166). White just blundered with Nd5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Discovered Check, Double Check, Kingside Attack, Mate in 3.\n• After your opening move Ne2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Qg1+).\n• Use the revealed check to win material or deliver mate with the moving piece on a free turn.\n• Arises from a Pirc Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-041",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #41 (969)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2k4r/ppp2Q2/8/4qp2/8/2N1pb1P/PP4P1/3R3K w - - 0 26",
+      "moves": "Qd7+ Kb8 Qd8+ Rxd8 Rxd8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 969). Black just blundered with Bxf3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 3, Sacrifice.\n• After your opening move Qd7+, calculate Black's sharpest resistance (Kb8) and verify the exact follow-up (Qd8+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/PCygUPdo/black#50).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-042",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #42 (1410)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "rn2k2r/pp2q1pp/2p5/5QB1/4n3/2P2p2/P1P2PPP/2KR1B1R b kq - 3 14",
+      "moves": "Qa3+ Kb1 Nxc3+ Ka1 Qxa2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1410). White just blundered with Kc1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Fork, Mate in 3.\n• After your opening move Qa3+, calculate White's sharpest resistance (Kb1) and verify the exact follow-up (Nxc3+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Arises from a Latvian Gambit Accepted structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-043",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #43 (1767)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r2q3k/5P2/2n3Bp/3p2pP/pp1b2Q1/6B1/1PP5/6K1 w - - 0 40",
+      "moves": "Qxd4+ Nxd4 Be5+ Qf6 Bxf6#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1767). Black just blundered with Bxd4+. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Fork, Mate in 3, Sacrifice.\n• After Qxd4+, be ready for alternative defenses: Qf6 runs into Qxf6#.\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/37v3pkKy/black#78).",
+      "marks": {},
+      "branches": [
+        "Qxd4+ Qf6 Qxf6#"
+      ]
+    },
+    {
+      "id": "puz-m3p-044",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #44 (1966)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2Q2rk1/1Q4p1/4P2p/p3p3/8/P2B4/1P1q1RPP/6K1 b - - 0 32",
+      "moves": "Qxf2+ Kh1 Qe1+ Bf1 Qxf1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 1966). White just blundered with Rxf2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Qe1+).\n• Source: real Lichess game (lichess.org/mdbNwpOd#63).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-045",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #45 (2161)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5rk1/5ppb/1pN5/3P1P1P/1PP1n3/4q2P/rQK5/5BR1 w - - 7 32",
+      "moves": "Rxg7+ Kh8 Rg8+ Kxg8 Ne7#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2161). Black just blundered with Ra2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Discovered Check, Double Check, Kingside Attack.\n• After your opening move Rxg7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Rg8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/QglO5BZO/black#62).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-046",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #46 (827)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3Q3Q/p7/5rk1/5q1p/8/2P5/P4PPP/3R2K1 b - - 0 34",
+      "moves": "Qxf2+ Kh1 Qf1+ Rxf1 Rxf1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 827). White just blundered with d8=Q. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 3, Sacrifice.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Qf1+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/ajHxHon0#67).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-047",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #47 (1342)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2k4r/ppp2ppp/r7/1Nb5/3Qnq2/1P6/P1P2PPP/1K1R3R w - - 2 19",
+      "moves": "Qd7+ Kb8 Qd8+ Rxd8 Rxd8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1342). Black just blundered with Bc5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Queenside Attack, Sacrifice.\n• After your opening move Qd7+, calculate Black's sharpest resistance (Kb8) and verify the exact follow-up (Qd8+).\n• Blast open files against the queenside king and watch for diagonal pins on the c-file or a2–g8 diagonal.\n• Arises from a Scandinavian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-048",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #48 (1502)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r7/kp6/3R4/1p4p1/8/1QP3PP/1P4PK/4qr2 w - - 2 34",
+      "moves": "Qa3+ Kb8 Rd8+ Kc7 Qd6#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1502). Black just blundered with Ka7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qa3+, calculate Black's sharpest resistance (Kb8) and verify the exact follow-up (Rd8+).\n• Source: real Lichess game (lichess.org/O9Pf2QvK/black#66).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-049",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #49 (2062)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3r1rk1/5qpp/p1p1p3/1pN1P3/4Q3/4P3/PP3PPP/3R1RK1 b - - 3 25",
+      "moves": "Qxf2+ Rxf2 Rxd1+ Rf1 Rdxf1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2062). White just blundered with Qe4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Kingside Attack, Mate in 3, Sacrifice.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Rxf2) and verify the exact follow-up (Rxd1+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/OK6YUx7y#49).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-050",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #50 (2112)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 2 47",
+      "moves": "Kd6 Rc2 Rb8+ Rc8 Rxc8#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2112). Black just blundered with Ke8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3, Rook Endgame.\n• After Kd6, be ready for alternative defenses: Kf8 runs into Rb8#; Kd8 runs into Rb8#.\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/eyRa905P/black#92).",
+      "marks": {},
+      "branches": [
+        "Kd6 Kf8 Rb8#",
+        "Kd6 Kd8 Rb8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-051",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #51 (825)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r3k1/5ppp/3P4/8/4P3/1Q3R1P/3q2P1/q1r2BK1 w - - 0 33",
+      "moves": "Qxf7+ Kh8 Qf8+ Rxf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 825). Black just blundered with a1=Q. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 3, Sacrifice.\n• After your opening move Qxf7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qf8+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/uY9gCw1o/black#64).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-052",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #52 (1207)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5r2/3R1Bbk/Q5p1/1p2qp1p/8/4p2P/5PP1/6K1 w - - 0 37",
+      "moves": "Qxg6+ Kh8 Qxh5+ Bh6 Qxh6#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1207). Black just blundered with e3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qxg6+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qxh5+).\n• Source: real Lichess game (lichess.org/iTEjJPIz/black#72).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-053",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #53 (1734)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5R2/p2rp1k1/7p/1p3Qp1/3P1p2/1BP2K2/P1Pq2PP/8 b - - 8 33",
+      "moves": "Qe3+ Kg4 Qe2+ Kh3 Qh5#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1734). White just blundered with Kf3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3.\n• After your opening move Qe3+, calculate White's sharpest resistance (Kg4) and verify the exact follow-up (Qe2+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/k6QBnzgk#65).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-054",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #54 (1884)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r5k1/p4pp1/4p1b1/3p2Q1/8/1PBr3R/P3q1P1/R6K w - - 13 31",
+      "moves": "Rh8+ Kxh8 Qh6+ Kg8 Qxg7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1884). Black just blundered with Rd3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Pin, Sacrifice.\n• After your opening move Rh8+, calculate Black's sharpest resistance (Kxh8) and verify the exact follow-up (Qh6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/SkEHeqgP/black#60).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-055",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #55 (2100)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4r1k/5p1p/3p2pQ/q1pP1P2/1pn1P3/7P/PP4P1/1R3R1K w - - 2 25",
+      "moves": "fxg6 fxg6 Rxf8+ Rxf8 Qxf8#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2100). Black just blundered with Kh8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Kingside Attack, Mate in 3.\n• After fxg6, be ready for alternative defenses: Rab8 runs into Qxh7#; Rac8 runs into Qxh7#.\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/1ZquV7E8/black#48).",
+      "marks": {},
+      "branches": [
+        "fxg6 Rab8 Qxh7#",
+        "fxg6 Rac8 Qxh7#"
+      ]
+    },
+    {
+      "id": "puz-m3p-056",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #56 (976)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5r1k/1p4p1/p1p1Q3/2q5/7p/2P2r1P/PP2R1P1/4R2K b - - 1 32",
+      "moves": "Rf1+ Rxf1 Rxf1+ Kh2 Qg1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 976). White just blundered with Kh1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After Rf1+, be ready for alternative defenses: Kh2 runs into Qg1#.\n• Source: real Lichess game (lichess.org/alijWT1j#63).",
+      "marks": {},
+      "branches": [
+        "Rf1+ Kh2 Qg1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-057",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #57 (1355)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/4R2p/3R4/1p6/5rn1/1P6/P1r5/6KB w - - 0 32",
+      "moves": "Rd8+ Rf8 Bd5+ Kh8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1355). Black just blundered with Rxf4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 3.\n• After your opening move Rd8+, calculate Black's sharpest resistance (Rf8) and verify the exact follow-up (Bd5+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/ZCReUozv/black#62).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-058",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #58 (1510)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/5p1p/4pQpP/4P3/3p1P2/pbq5/P4KP1/3R3R b - - 3 31",
+      "moves": "Qe3+ Kf1 Bc4+ Rd3 Bxd3#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1510). White just blundered with Kf2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qe3+, calculate White's sharpest resistance (Kf1) and verify the exact follow-up (Bc4+).\n• Source: real Lichess game (lichess.org/moRSKgUN#61).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-059",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #59 (2098)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3r2k1/p7/6p1/8/6q1/1PQ2p2/P4P1P/6RK b - - 1 38",
+      "moves": "Qxg1+ Kxg1 Rd1+ Qe1 Rxe1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2098). White just blundered with Rg1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After your opening move Qxg1+, calculate White's sharpest resistance (Kxg1) and verify the exact follow-up (Rd1+).\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/28lKw08v#75).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-060",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #60 (2171)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r4rk1/1pp2p1p/p4Qp1/3n3P/P2Nq3/8/1B4R1/5B1K w - - 0 37",
+      "moves": "Qg7+ Kxg7 Nf5+ Kg8 Nh6#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2171). Black just blundered with Nxd5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Discovered Check, Double Check, Mate in 3.\n• After your opening move Qg7+, calculate Black's sharpest resistance (Kxg7) and verify the exact follow-up (Nf5+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/seEUcuvw/black#72).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-061",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #61 (862)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "nrr3k1/4nppp/1p2p3/pQ2P3/P1RP1PP1/4Bq2/7P/2R3K1 w - - 0 24",
+      "moves": "Rxc8+ Rxc8 Rxc8+ Nxc8 Qe8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 862). Black just blundered with Qxf3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After Rxc8+, be ready for alternative defenses: Nxc8 runs into Qe8#.\n• Source: real Lichess game (lichess.org/7tuVoxBW/black#46).",
+      "marks": {},
+      "branches": [
+        "Rxc8+ Nxc8 Qe8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-062",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #62 (1144)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r4r1/2q2ppk/2pb1n2/1p2pN1p/4P3/4Q1RP/PP3PP1/R5K1 w - - 0 26",
+      "moves": "Rxg7+ Rxg7 Qh6+ Kg8 Qxg7#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1144). Black just blundered with Nxf6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Fork, Mate in 3, Sacrifice.\n• After your opening move Rxg7+, calculate Black's sharpest resistance (Rxg7) and verify the exact follow-up (Qh6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/PtrA8zgf/black#50).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-063",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #63 (1610)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/p5pp/2k5/4Q3/4N3/P3n1PK/P4q1P/8 b - - 7 35",
+      "moves": "Qg2+ Kh4 Qxh2+ Kg5 Qh6#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1610). White just blundered with Ne4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 3.\n• After your opening move Qg2+, calculate White's sharpest resistance (Kh4) and verify the exact follow-up (Qxh2+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/OogAAQBk#69).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-064",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #64 (1824)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r2k/2pR2p1/3b1q2/8/2B3Q1/1P3p1P/P1P2P2/6K1 b - - 1 29",
+      "moves": "Re1+ Bf1 Rxf1+ Kxf1 Qa1#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1824). White just blundered with Kg1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 3, Sacrifice.\n• After your opening move Re1+, calculate White's sharpest resistance (Bf1) and verify the exact follow-up (Rxf1+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/16CyiVxP#57).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-065",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #65 (2143)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/p4pp1/2Q5/3n1PPP/8/2P5/Pq1r4/4R1K1 w - - 0 37",
+      "moves": "Re8+ Kh7 Qg6+ fxg6 fxg6#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2143). Black just blundered with Nxd5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After your opening move Re8+, calculate Black's sharpest resistance (Kh7) and verify the exact follow-up (Qg6+).\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/TOvh41fK/black#72).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-066",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #66 (978)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3r4/1p1q2k1/p3Q1P1/2p2pb1/6p1/2PP2N1/PP3P2/1K2R3 b - - 0 26",
+      "moves": "Qxd3+ Ka1 Qd1+ Rxd1 Rxd1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 978). White just blundered with Qxe6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Master Game, Mate in 3, Sacrifice.\n• After your opening move Qxd3+, calculate White's sharpest resistance (Ka1) and verify the exact follow-up (Qd1+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/2R2dF8dS#51).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-067",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #67 (1148)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/R4rpp/2p5/6q1/3P4/P1P1n2P/6P1/5R1K w - - 0 24",
+      "moves": "Ra8+ Qd8 Rxd8+ Rf8 Rfxf8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1148). Black just blundered with Rxf7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After Ra8+, be ready for alternative defenses: Rf8 runs into Raxf8#.\n• Source: real Lichess game (lichess.org/du6ll9Zo/black#46).",
+      "marks": {},
+      "branches": [
+        "Ra8+ Rf8 Raxf8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-068",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #68 (1581)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5r1k/pR4q1/6Pp/3Q4/P7/6b1/3N2P1/7K b - - 0 31",
+      "moves": "Qa1+ Rb1 Qxb1+ Nxb1 Rf1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1581). White just blundered with Rxb7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Sacrifice.\n• After Qa1+, be ready for alternative defenses: Nf1 runs into Rxf1#; Nb1 runs into Rf1#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/OvPP9SNA#61).",
+      "marks": {},
+      "branches": [
+        "Qa1+ Nf1 Rxf1#",
+        "Qa1+ Nb1 Rf1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-069",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #69 (1853)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/pp4pn/2pp3p/8/1r6/7q/4Q3/2RK1R2 w - - 0 31",
+      "moves": "Qe8+ Nf8 Rxf8+ Kh7 Rh8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1853). Black just blundered with Rxb4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qe8+, calculate Black's sharpest resistance (Nf8) and verify the exact follow-up (Rxf8+).\n• Source: real Lichess game (lichess.org/1sYzwP4a/black#60).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-070",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #70 (2197)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2k5/Rnp4r/4N3/4Pp1p/6q1/5bP1/2R2P1P/5K2 w - - 3 39",
+      "moves": "Ra8+ Kd7 Nf8+ Ke7 Rxc7#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2197). Black just blundered with Rh7. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 3.\n• After your opening move Ra8+, calculate Black's sharpest resistance (Kd7) and verify the exact follow-up (Nf8+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/Ijm0QZxY/black#76).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-071",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #71 (982)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4r1k1/1p3ppp/p2q4/3B2bP/8/5Q2/8/5K2 w - - 0 41",
+      "moves": "Qxf7+ Kh8 Qxe8+ Qf8+ Qxf8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 982). Black just blundered with Bxg5. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Fork, Mate in 3.\n• After your opening move Qxf7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qxe8+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/m3IvvOzT/black#80).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-072",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #72 (1395)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1k1r3r/ppp2p2/6p1/4P3/8/1P3B2/P2PRqPP/R2Q3K b - - 3 21",
+      "moves": "Rxh2+ Kxh2 Rh8+ Bh5 Rxh5#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1395). White just blundered with Re2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Kingside Attack, Mate in 3, Sacrifice.\n• After your opening move Rxh2+, calculate White's sharpest resistance (Kxh2) and verify the exact follow-up (Rh8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/VcCxLGpm#41).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-073",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #73 (1521)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/7p/4p1p1/QP2Pp2/P1pq4/5bR1/7K/6R1 b - - 0 39",
+      "moves": "Qh4+ Rh3 Qf2+ Rg2 Qxg2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1521). White just blundered with Kxh2. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3.\n• After your opening move Qh4+, calculate White's sharpest resistance (Rh3) and verify the exact follow-up (Qf2+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/GlWr58Ue#77).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-074",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #74 (1863)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2k4r/R5p1/1pp5/8/1PB2Bp1/2P3Pq/7P/7K w - - 6 33",
+      "moves": "Be6+ Kd8 Bg5+ Ke8 Ra8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1863). Black just blundered with Kc8. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 3, Pillsbury's Mate.\n• After your opening move Be6+, calculate Black's sharpest resistance (Kd8) and verify the exact follow-up (Bg5+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/2rAJcTja/black#64).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-075",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #75 (2285)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5r2/pp5R/8/2p2p2/P1P1p1n1/1P2pkP1/3PN3/5K2 w - - 0 43",
+      "moves": "Ng1+ Kxg3 Ne2+ Kf3 Rh3#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2285). Black just blundered with dxe3. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Ng1+, calculate Black's sharpest resistance (Kxg3) and verify the exact follow-up (Ne2+).\n• Source: real Lichess game (lichess.org/OhtzYU6h/black#84).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-076",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #76 (1068)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/p1p3pp/8/2q2p2/4pP2/1QP3P1/PP4KP/3r4 w - - 0 27",
+      "moves": "Qb8+ Rd8 Qxd8+ Qf8 Qxf8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1068). Black just blundered with Rxd1. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After Qb8+, be ready for alternative defenses: Qf8 runs into Qxf8#.\n• Source: real Lichess game (lichess.org/1p7RHuLS/black#52).",
+      "marks": {},
+      "branches": [
+        "Qb8+ Qf8 Qxf8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-077",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #77 (1403)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5Q2/p6p/2n1p1p1/4p3/2q1P2k/P1P4P/4r3/5RK1 w - - 1 30",
+      "moves": "Qh6+ Kg3 Qg5+ Kxh3 Rf3#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1403). Black just blundered with Kh4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3.\n• After your opening move Qh6+, calculate Black's sharpest resistance (Kg3) and verify the exact follow-up (Qg5+).\n• Source: real Lichess game (lichess.org/41AFhn7A/black#58).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-078",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #78 (1685)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "3brr1k/pp3p1p/1qp4B/3pP3/4n3/2P3R1/PP1Q1PPP/R5K1 w - - 4 22",
+      "moves": "Bg7+ Kg8 Bf6+ Nxg3 Qg5#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1685). Black just blundered with Ne4. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Discovered Attack, Fork, Mate in 3, Sacrifice.\n• After your opening move Bg7+, calculate Black's sharpest resistance (Kg8) and verify the exact follow-up (Bf6+).\n• Move a blocking piece with tempo (a check or threat) to unleash a hidden attack from the rook, bishop, or queen behind.\n• Source: real Lichess game (lichess.org/vXQLLPRg/black#42).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-079",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #79 (1875)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2kr2nr/pp1b1ppp/2nB4/1B1N4/Q2P4/7P/Pq1NKP2/8 w - - 2 16",
+      "moves": "Nb6+ axb6 Qa8+ Nb8 Qxb8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1875). Black just blundered with O-O-O. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Mate in 3, Queenside Attack, Sacrifice.\n• After your opening move Nb6+, calculate Black's sharpest resistance (axb6) and verify the exact follow-up (Qa8+).\n• Blast open files against the queenside king and watch for diagonal pins on the c-file or a2–g8 diagonal.\n• Arises from a English Opening structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-080",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 3 #80 (2344)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r5k1/1p2Rp2/p1qn2pP/3p4/7B/2p2P2/6Q1/6K1 w - - 3 44",
+      "moves": "Qxg6+ fxg6 h7+ Kh8 Bf6#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2344). Black just blundered with Qc6. Calculate forcing candidates deeply: checks, captures, and quiet mating-net moves that leave the opponent with zero lasting escapes.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 3, Sacrifice.\n• After Qxg6+, be ready for alternative defenses: Kh8 runs into Qg7#; Kf8 runs into Qg7#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/of8T9n0V/black#86).",
+      "marks": {},
+      "branches": [
+        "Qxg6+ Kh8 Qg7#",
+        "Qxg6+ Kf8 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-m3p-081",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #1 (991)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "qr3b2/5k2/5pp1/3Np3/4P1Q1/1P4N1/r5PP/6K1 w - - 0 29",
+      "moves": "Qd7+ Be7 Qxe7+ Kg8 Nxf6+ Kh8 Qh7#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 991). Black just blundered with exf6. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 4.\n• After your opening move Qd7+, calculate Black's sharpest resistance (Be7) and verify the exact follow-up (Qxe7+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/g6e5qgaR/black#56).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-082",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #2 (1403)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1k4r1/pp6/1q1p3r/5R2/8/1Q3PP1/PPP2PK1/3R4 b - - 4 23",
+      "moves": "Rh2+ Kxh2 Qxf2+ Kh1 Rh8+ Rh5 Rxh5#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1403). White just blundered with Qb3. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Deflection, Master Game, Mate in 4.\n• After Rh2+, be ready for alternative defenses: Kg1 runs into Qxf2#; Kf1 runs into Qxf2#.\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/vgM6aVQn#45).",
+      "marks": {},
+      "branches": [
+        "Rh2+ Kg1 Qxf2#",
+        "Rh2+ Kf1 Qxf2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-083",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #3 (1550)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/p1N1ppb1/5n1p/2Pp4/3P4/2NBPbPp/P1Q2P2/1R3RK1 b - - 0 24",
+      "moves": "Ng4 Bh7+ Kh8 Rfc1 h2+ Kf1 h1=Q#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1550). White just blundered with Nxc7. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Deflection, Mate in 4, Promotion.\n• After Ng4, be ready for alternative defenses: Na8 runs into h2#; Ne8 runs into h2#.\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/0gbWRCMA#47).",
+      "marks": {},
+      "branches": [
+        "Ng4 Na8 h2#",
+        "Ng4 Ne8 h2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-084",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #4 (2090)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r3/6k1/6p1/3p1p2/1p4n1/1P1BbK2/2P1R1P1/R7 b - - 1 35",
+      "moves": "Nh2+ Kg3 f4+ Kh4 Rh8+ Kg5 Rh5#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2090). White just blundered with Ra1. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 4.\n• After your opening move Nh2+, calculate White's sharpest resistance (Kg3) and verify the exact follow-up (f4+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/J7DULoou#69).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-085",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #5 (2199)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4R3/6pk/3Q3p/3b4/2p2P2/5P2/r4qPP/6RK b - - 5 34",
+      "moves": "Qxg2+ Rxg2 Ra1+ Re1 Rxe1+ Rg1 Bxf3#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2199). White just blundered with Rg1. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4, Sacrifice.\n• After your opening move Qxg2+, calculate White's sharpest resistance (Rxg2) and verify the exact follow-up (Ra1+).\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/LpwI6tfP#67).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-086",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #6 (613)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6k1/p3rppp/1n2p3/3q4/8/P1Q1PP2/6PP/2R3K1 w - - 0 27",
+      "moves": "Qc8+ Nxc8 Rxc8+ Qd8 Rxd8+ Re8 Rxe8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 613). Black just blundered with Rxe7. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 4, Sacrifice.\n• After Qc8+, be ready for alternative defenses: Re8 runs into Qxe8#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/vZ9pfVuX/black#52).",
+      "marks": {},
+      "branches": [
+        "Qc8+ Re8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-087",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #7 (1143)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2k3r1/1p1r4/1P1b3p/2p2q2/2P2p2/R2P1R1P/Q5P1/7K w - - 2 35",
+      "moves": "Ra8+ Bb8 Rxb8+ Kxb8 Qa7+ Kc8 Qa8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1143). Black just blundered with Kc8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 4, Queenside Attack, Sacrifice.\n• After your opening move Ra8+, calculate Black's sharpest resistance (Bb8) and verify the exact follow-up (Rxb8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/3DSiLMT2/black#68).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-088",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #8 (1511)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/pk5p/1pp1Q3/8/3R2P1/P1P1K2n/2q2r2/8 w - - 0 36",
+      "moves": "Rd7+ Ka6 Qc4+ b5 Qxc6+ Ka5 Rxa7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1511). Black just blundered with Qxc2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Mate in 4.\n• After Rd7+, be ready for alternative defenses: Ka8 runs into Qe8#; Kb8 runs into Qe8#.\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/jcy73kOF/black#70).",
+      "marks": {},
+      "branches": [
+        "Rd7+ Ka8 Qe8#",
+        "Rd7+ Kb8 Qe8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-089",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #9 (1801)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5R2/pp1b2pk/1q2p3/3pN3/1n1P4/4Q3/PK4PP/7R b - - 0 24",
+      "moves": "Nd3+ Kc2 Qb2+ Kxd3 Bb5+ Nc4 Bxc4#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1801). White just blundered with Kxb2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Double Check, Mate in 4, Sacrifice.\n• After Nd3+, be ready for alternative defenses: Ka3 runs into Qb4#; Ka1 runs into Qb2#.\n• Remember the opponent’s ONLY legal response to double check is moving the king — blocks and captures are illegal.\n• Source: real Lichess game (lichess.org/LiMH8942#47).",
+      "marks": {},
+      "branches": [
+        "Nd3+ Ka3 Qb4#",
+        "Nd3+ Ka1 Qb2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-090",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #10 (2258)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/p3rk2/6p1/3P4/3BpPq1/1Q3bPr/P4R1P/4R1K1 b - - 0 31",
+      "moves": "Rxg3+ hxg3 Qxg3+ Kf1 Qh3+ Rg2 Qxg2#",
+      "notes": "Approach:\nBlack to move (Master · Rating 2258). White just blundered with cxd5. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4, Sacrifice.\n• After Rxg3+, be ready for alternative defenses: Kf1 runs into Rg1#.\n• Calculate strictly past the capture: only sacrifice when the forced follow-up yields mate or decisive material.\n• Source: real Lichess game (lichess.org/ZNLGh4V6#61).",
+      "marks": {},
+      "branches": [
+        "Rxg3+ Kf1 Rg1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-091",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #11 (918)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/1b2n2k/p2rP1p1/1p3p2/3B2r1/P5P1/2P2K2/3RR3 w - - 1 38",
+      "moves": "Rh1+ Bxh1 Rxh1+ Rh4 Rxh4+ Kg8 Rh8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 918). Black just blundered with Rg4. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4, Opera Mate, Sacrifice.\n• After Rh1+, be ready for alternative defenses: Kg8 runs into Rh8#.\n• Pin or clear the back rank and use a bishop protecting a rook on the 8th/1st rank against a king boxed in by its own piece.\n• Source: real Lichess game (lichess.org/UrFlzKfA/black#74).",
+      "marks": {},
+      "branches": [
+        "Rh1+ Kg8 Rh8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-092",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #12 (1237)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2rr2k1/pp1qbppp/4p3/4P3/8/1Q2B3/PP2RPPP/2R3K1 b - - 0 17",
+      "moves": "Rxc1+ Bxc1 Qd1+ Qxd1 Rxd1+ Re1 Rxe1#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1237). White just blundered with Rxe2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Fork, Mate in 4.\n• After Rxc1+, be ready for alternative defenses: Re1 runs into Rxe1#.\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Arises from a Caro-Kann Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Rxc1+ Re1 Rxe1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-093",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #13 (1586)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4r1k1/pp3ppp/7q/2bB4/8/2P2QP1/PP2r2P/4R2K w - - 0 25",
+      "moves": "Qxf7+ Kh8 Qxe8+ Rxe8 Rxe8+ Bf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1586). Black just blundered with Rxe2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 4, X-Ray Attack.\n• After your opening move Qxf7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qxe8+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/DyeBZTZB/black#48).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-094",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #14 (2083)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5r1k/5P1p/8/4R2K/3n2P1/7P/8/8 w - - 1 43",
+      "moves": "Kh6 Ne6 Rxe6 Rxf7 Re8+ Rf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2083). Black just blundered with Rf8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After Kh6, be ready for alternative defenses: Re8 runs into fxe8=Q#.\n• Source: real Lichess game (lichess.org/R4SADKhG/black#84).",
+      "marks": {},
+      "branches": [
+        "Kh6 Re8 fxe8=Q#"
+      ]
+    },
+    {
+      "id": "puz-m3p-095",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #15 (2267)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "4Q3/k1p3r1/p1R5/1p3p1p/1P2r3/1P4P1/1P2pq1P/6RK w - - 4 30",
+      "moves": "Rxa6+ Kxa6 Qc6+ Ka7 Ra1+ Kb8 Ra8#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2267). Black just blundered with Re4. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 4, Sacrifice.\n• After Rxa6+, be ready for alternative defenses: Kb7 runs into Qa8#.\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/hBx1VkOa/black#58).",
+      "marks": {},
+      "branches": [
+        "Rxa6+ Kb7 Qa8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-096",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #16 (953)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/pp3rbp/4R1p1/2qp4/6Q1/1P1B4/PBP2PPP/1R4K1 b - - 0 20",
+      "moves": "Qxf2+ Kh1 Qf1+ Bxf1 Rxf1+ Rxf1 Rxf1#",
+      "notes": "Approach:\nBlack to move (Beginner · Rating 953). White just blundered with Qxg4. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 4, Sacrifice.\n• After your opening move Qxf2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Qf1+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/YFKd6hcr#39).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-097",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #17 (1397)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r3rk1/pp3p1p/3pBQpP/2p1q3/7P/8/5R2/6K1 w - - 6 31",
+      "moves": "Bxf7+ Rxf7 Qxf7+ Kh8 Qf8+ Rxf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1397). Black just blundered with Qe5. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After your opening move Bxf7+, calculate Black's sharpest resistance (Rxf7) and verify the exact follow-up (Qxf7+).\n• Source: real Lichess game (lichess.org/hUFwXGMs/black#60).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-098",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #18 (1706)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2r3r1/3p1R2/2kP4/4p3/1Q2P2p/1P5q/2P2K2/5R2 b - - 5 39",
+      "moves": "Rg2+ Ke1 Qe3+ Kd1 Qe2+ Kc1 Qxc2#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1706). White just blundered with Kf2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 4.\n• After your opening move Rg2+, calculate White's sharpest resistance (Ke1) and verify the exact follow-up (Qe3+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/iauBB0ce#77).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-099",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #19 (1835)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2R2R2/2p1r2k/pr5p/2p1N1p1/3pP1P1/nP1P2K1/2P5/8 w - - 14 43",
+      "moves": "Rh8+ Kg7 Rcg8+ Kf6 Rxh6+ Kxe5 Rxg5#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1835). Black just blundered with Re7. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Deflection, Interference, Mate in 4.\n• After your opening move Rh8+, calculate Black's sharpest resistance (Kg7) and verify the exact follow-up (Rcg8+).\n• Force an overworked defender away from protecting a critical square, piece, or back-rank threat.\n• Source: real Lichess game (lichess.org/dauqkE7M/black#84).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-100",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #20 (2242)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/p1r2rp1/1p2p1Qp/1Pbp1p1R/4qP2/7R/P1P3PP/7K w - - 2 32",
+      "moves": "Rxh6+ gxh6 Rxh6+ Rh7 Qe8+ Kg7 Rg6#",
+      "notes": "Approach:\nWhite to move (Expert · Rating 2242). Black just blundered with Bc5. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Kill Box Mate, Kingside Attack, Mate in 4, Sacrifice.\n• After Rxh6+, be ready for alternative defenses: Kg8 runs into Rh8#.\n• Build a tight cage around the king with queen and rook orthogonally supporting one another so no escape exists.\n• Source: real Lichess game (lichess.org/HBuBTWI0/black#62).",
+      "marks": {},
+      "branches": [
+        "Rxh6+ Kg8 Rh8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-101",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #21 (1058)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "6R1/1pr4p/pR6/5p1k/5n2/r1P2P2/P5PP/6K1 w - - 2 33",
+      "moves": "g4+ fxg4 fxg4+ Kh4 Rh6+ Nh5 Rxh5#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1058). Black just blundered with Kh5. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After your opening move g4+, calculate Black's sharpest resistance (fxg4) and verify the exact follow-up (fxg4+).\n• Source: real Lichess game (lichess.org/I77hMqJF/black#64).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-102",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #22 (1434)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5rk1/p5pp/2p2q2/Q1p5/2P1R3/1B6/PP1r1PPP/R2N2K1 b - - 1 26",
+      "moves": "Rxd1+ Rxd1 Qxf2+ Kh1 Qf1+ Rxf1 Rxf1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1434). White just blundered with Nd1. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 4, Sacrifice.\n• After your opening move Rxd1+, calculate White's sharpest resistance (Rxd1) and verify the exact follow-up (Qxf2+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/qkzL03uV#51).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-103",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #23 (1597)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "1k1r2nr/p1p2ppp/Q1Pb4/8/3q4/4Bp2/1PP2PPP/R3KB1R b KQ - 1 17",
+      "moves": "Bb4+ c3 Bxc3+ bxc3 Qxc3+ Bd2 Qxd2#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1597). White just blundered with Be3. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After Bb4+, be ready for alternative defenses: Bd2 runs into Qxd2#.\n• Arises from a Scandinavian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": [
+        "Bb4+ Bd2 Qxd2#"
+      ]
+    },
+    {
+      "id": "puz-m3p-104",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #24 (1834)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1r4rk/p4p1p/1qp2PpQ/2bpp3/8/2P5/PP4PP/R1B2R1K w - - 4 21",
+      "moves": "Rf3 Bf8 Qxh7+ Kxh7 Rh3+ Bh6 Rxh6#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1834). Black just blundered with Rg8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Kingside Attack, Master Game, Mate in 4.\n• After Rf3, be ready for alternative defenses: Rg7 runs into Qxg7#; Rgf8 runs into Qg7#.\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/s8P9STPc/black#40).",
+      "marks": {},
+      "branches": [
+        "Rf3 Rg7 Qxg7#",
+        "Rf3 Rgf8 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-m3p-105",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #25 (2337)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/8/q6p/6p1/5n1k/5P2/6PK/6Q1 w - - 0 46",
+      "moves": "Qe1+ Kh5 Qe8+ Ng6 g4+ Kh4 Qe1#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2337). Black just blundered with Qxa6. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After your opening move Qe1+, calculate Black's sharpest resistance (Kh5) and verify the exact follow-up (Qe8+).\n• Source: real Lichess game (lichess.org/WHRwU1nW/black#90).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-106",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #26 (982)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r1r1k1/pp3ppp/8/4q3/1PQ1P3/P4RP1/5RKP/2b5 w - - 3 28",
+      "moves": "Qxf7+ Kh8 Qf8+ Rxf8 Rxf8+ Rxf8 Rxf8#",
+      "notes": "Approach:\nWhite to move (Beginner · Rating 982). Black just blundered with Rc8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Back-Rank Mate, Mate in 4, Sacrifice.\n• After your opening move Qxf7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Qf8+).\n• Look for a king trapped behind its own unmoved pawns and force your rook or queen onto the 1st/8th rank.\n• Source: real Lichess game (lichess.org/7OT5XHsV/black#54).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-107",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #27 (1430)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3kr2r/3p1R2/1p1Qp3/p3P1p1/P2P4/2P3P1/1P3RKP/3q4 b - - 2 32",
+      "moves": "Rxh2+ Kxh2 Rh8+ Rh7 Rxh7+ Kg2 Qh1#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1430). White just blundered with Kg2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 4, Sacrifice.\n• After your opening move Rxh2+, calculate White's sharpest resistance (Kxh2) and verify the exact follow-up (Rh8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/3KKCU9IV#63).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-108",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #28 (1569)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "5rk1/pp5p/1q2pP2/3p4/1P6/P4Q1B/4b1KP/8 w - - 0 27",
+      "moves": "Qg3+ Bg4 Qxg4+ Kf7 Qg7+ Ke8 Qe7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1569). Black just blundered with Bxe2. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After Qg3+, be ready for alternative defenses: Kh8 runs into Qg7#.\n• Source: real Lichess game (lichess.org/P2EOM1r4/black#52).",
+      "marks": {},
+      "branches": [
+        "Qg3+ Kh8 Qg7#"
+      ]
+    },
+    {
+      "id": "puz-m3p-109",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #29 (1848)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r5k1/pppn2p1/3qb2p/3pN3/3P4/2PB2PP/PPQ3K1/5R2 w - - 2 21",
+      "moves": "Bh7+ Kh8 Ng6+ Kxh7 Nf8+ Kg8 Qh7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1848). Black just blundered with Qd6. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Discovered Check, Double Check, Kingside Attack, Mate in 4.\n• After your opening move Bh7+, calculate Black's sharpest resistance (Kh8) and verify the exact follow-up (Ng6+).\n• Use the revealed check to win material or deliver mate with the moving piece on a free turn.\n• Source: real Lichess game (lichess.org/Zf6BpZ9d/black#40).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-110",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #30 (2126)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "5r1k/1Q6/p2pB1pp/3Pp3/3pP3/3P2PP/PP4R1/5qbK b - - 4 30",
+      "moves": "Bf2+ Kh2 Bxg3+ Rxg3 Rf2+ Rg2 Rxg2#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2126). White just blundered with Kh1. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Clearance, Discovered Attack, Discovered Check, Exposed King.\n• After Bf2+, be ready for alternative defenses: Rg1 runs into Qxg1#.\n• Evacuate a key square, file, or diagonal with tempo so a stronger piece can step right in.\n• Source: real Lichess game (lichess.org/Ktt7agOe#59).",
+      "marks": {},
+      "branches": [
+        "Bf2+ Rg1 Qxg1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-111",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #31 (1017)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "r1b2r1k/ppp1q1pp/2n5/8/1PB1p2N/2P1n1P1/PBQ5/R5K1 w - - 4 21",
+      "moves": "Ng6+ hxg6 Qh2+ Bh3 Qxh3+ Qh4 Qxh4#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1017). Black just blundered with Ne3. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 4, Sacrifice.\n• After your opening move Ng6+, calculate Black's sharpest resistance (hxg6) and verify the exact follow-up (Qh2+).\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/5fdXLMre/black#40).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-112",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #32 (1335)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/6p1/5bPp/3Qq2P/8/8/2q2PK1/8 w - - 1 44",
+      "moves": "Qa8+ Qc8 Qxc8+ Bd8 Qxd8+ Qe8 Qxe8#",
+      "notes": "Approach:\nWhite to move (Club · Rating 1335). Black just blundered with Kh8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Mate in 4.\n• After Qa8+, be ready for alternative defenses: Qe8 runs into Qxe8#.\n• Source: real Lichess game (lichess.org/UlSN2TpM/black#86).",
+      "marks": {},
+      "branches": [
+        "Qa8+ Qe8 Qxe8#"
+      ]
+    },
+    {
+      "id": "puz-m3p-113",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #33 (1506)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "4r2r/2R1pk2/b2p1p2/3P1P2/3PQ1P1/6KB/3q4/4R3 b - - 12 35",
+      "moves": "Rxh3+ Kxh3 Rh8+ Kg3 Qh2+ Kf3 Rh3#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1506). White just blundered with Kg3. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 4, Sacrifice.\n• After your opening move Rxh3+, calculate White's sharpest resistance (Kxh3) and verify the exact follow-up (Rh8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/yXHYkX5v#69).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-114",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #34 (1921)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "rn2Qbk1/ppp2ppp/8/8/2P3b1/3P1qP1/P2B1P1P/R3R1K1 w - - 2 19",
+      "moves": "Qxf8+ Kxf8 Bb4+ c5 Bxc5+ Kg8 Re8#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1921). Black just blundered with Bf8. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Back-Rank Mate, Mate in 4, Sacrifice.\n• After your opening move Qxf8+, calculate Black's sharpest resistance (Kxf8) and verify the exact follow-up (Bb4+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Arises from a Elephant Gambit structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-115",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 4 #35 (2661)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "k2r1r2/p5p1/BpR5/3p1qn1/N2P2b1/P3P1B1/1P5P/2Q3K1 w - - 7 30",
+      "moves": "Bb7+ Kxb7 Rxb6+ axb6 Qc7+ Ka6 Qxb6#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2661). Black just blundered with Ng5. Stay disciplined with checks and sacrificial deflections — every opponent defense must be forced into a shrinking mating box.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Clearance, Mate in 4, Queenside Attack.\n• After your opening move Bb7+, calculate Black's sharpest resistance (Kxb7) and verify the exact follow-up (Rxb6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/frBJlQFm/black#58).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-116",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #1 (2643)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r1bk3r/ppN2pp1/8/3p4/1B3Pp1/3BP1q1/PPP3P1/R2QR1K1 b - - 2 16",
+      "moves": "Qh2+ Kf1 Qh1+ Kf2 g3+ Kf3 Qh5+ Kxg3 Qh4+ Kf3 Bg4#",
+      "notes": "Approach:\nBlack to move (Master · Rating 2643). White just blundered with Re1. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 5.\n• After your opening move Qh2+, calculate White's sharpest resistance (Kf1) and verify the exact follow-up (Qh1+).\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Arises from a Englund Gambit structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-117",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #2 (1937)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "8/1Q5p/2p1Q1pk/4PRq1/3Pp3/4P1br/6P1/2B3K1 b - - 0 36",
+      "moves": "Rh1+ Kxh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Ke2 Qe1#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1937). White just blundered with Rxf5. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 5, Sacrifice.\n• After your opening move Rh1+, calculate White's sharpest resistance (Kxh1) and verify the exact follow-up (Qh4+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/0wviwDNX#71).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-118",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #3 (1505)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/8/6p1/7p/7P/1K6/p7/k7 w - - 0 69",
+      "moves": "Kc2 g5 hxg5 h4 g6 h3 g7 h2 g8=Q h1=Q Qg7#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1505). Black just blundered with a2. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Advanced Pawn, Mate in 5, Pawn Endgame, Promotion.\n• After your opening move Kc2, calculate Black's sharpest resistance (g5) and verify the exact follow-up (hxg5).\n• Check opposition, key squares, pawn breakthroughs, and the rule of the square before moving your king.\n• Source: real Lichess game (lichess.org/5YguiO0c/black#136).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-119",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #4 (1967)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3q2k1/1Q2Ppb1/4n2p/2P3p1/8/P5P1/1P4BP/3R2K1 b - - 0 36",
+      "moves": "Qxd1+ Bf1 Bd4+ Kg2 Nf4+ gxf4 Qg4+ Kh1 Qg1#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 1967). White just blundered with dxe7. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Hanging Piece, Mate in 5.\n• After Qxd1+, be ready for alternative defenses: Kf2 runs into Bd4#.\n• Always scan undefended enemy pieces and loose defenders before committing to a quiet positional move.\n• Source: real Lichess game (lichess.org/g7P5S6O1#71).",
+      "marks": {},
+      "branches": [
+        "Qxd1+ Kf2 Bd4#"
+      ]
+    },
+    {
+      "id": "puz-m3p-120",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #5 (2358)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "1k4r1/2p5/1p5b/1P1NPrqp/2bP4/5Q1K/2P2R2/R7 w - - 0 34",
+      "moves": "Ra8+ Kxa8 Nxb6+ Ka7 Qa3+ Kb7 Qa6+ Kb8 Qa8#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2358). Black just blundered with Rxf5. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Discovered Check, Double Check, Mate in 5.\n• After your opening move Ra8+, calculate Black's sharpest resistance (Kxa8) and verify the exact follow-up (Nxb6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/0szxvfJn/black#66).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-121",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #6 (1588)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "8/pp2k3/2n5/2p1P1N1/4N1n1/2P5/Pr5r/3K1R2 w - - 0 34",
+      "moves": "Rf7+ Kd8 Ne6+ Kc8 Nd6+ Kb8 Rf8+ Nd8 Rxd8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1588). Black just blundered with Rxb2. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 5.\n• After your opening move Rf7+, calculate Black's sharpest resistance (Kd8) and verify the exact follow-up (Ne6+).\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/31qIehlr/black#66).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-122",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #7 (1568)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "7k/pp2q1p1/1n2p1B1/1b3pp1/1n1P3P/8/PP1K1PP1/1Q5R w - - 0 25",
+      "moves": "hxg5+ Kg8 Rh8+ Kxh8 Qh1+ Kg8 Qh7+ Kf8 Qh8#",
+      "notes": "Approach:\nWhite to move (Intermediate · Rating 1568). Black just blundered with hxg5. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Discovered Attack, Discovered Check, Kingside Attack.\n• After your opening move hxg5+, calculate Black's sharpest resistance (Kg8) and verify the exact follow-up (Rh8+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/BLp2HacV/black#48).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-123",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #8 (1901)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2r2r1k/2q1b1pp/4Q3/3pp1P1/1p1pP3/1P1P4/1PP2PK1/2B4R w - - 4 28",
+      "moves": "Rxh7+ Kxh7 g6+ Kh8 Qh3+ Bh4 Qxh4+ Kg8 Qh7#",
+      "notes": "Approach:\nWhite to move (Advanced · Rating 1901). Black just blundered with Qc7. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Kingside Attack, Mate in 5, Sacrifice.\n• After your opening move Rxh7+, calculate Black's sharpest resistance (Kxh7) and verify the exact follow-up (g6+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/TNAz8scz/black#54).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-124",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #9 (2475)",
+      "kind": "Puzzle",
+      "side": "w",
+      "fen": "2Q5/4b3/2r1r1pk/5p2/p3p3/8/1P3PPK/8 w - - 2 45",
+      "moves": "Qh8+ Kg5 g3 Kg4 Kg2 f4 Qh3+ Kg5 Qh4+ Kf5 Qxf4#",
+      "notes": "Approach:\nWhite to move (Master · Rating 2475). Black just blundered with Rac6. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Mate in 5, Quiet Move, Swallow's Tail Mate.\n• After your opening move Qh8+, calculate Black's sharpest resistance (Kg5) and verify the exact follow-up (g3).\n• Not every winning move is a check or capture — watch for slow threats of mate or unstoppable double attacks.\n• Source: real Lichess game (lichess.org/DQgwW8Hz/black#88).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-125",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #10 (2047)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2rk2r1/1R3p2/2R1p3/3pP3/Q1pP1q1p/2P1nN1P/5BP1/6K1 b - - 0 27",
+      "moves": "Rxg2+ Kh1 Rh2+ Nxh2 Qe4+ Nf3 Qxf3+ Kg1 Qg2#",
+      "notes": "Approach:\nBlack to move (Expert · Rating 2047). White just blundered with Rxc6. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Fork, Mate in 5, Sacrifice.\n• After your opening move Rxg2+, calculate White's sharpest resistance (Kh1) and verify the exact follow-up (Rh2+).\n• Target two high-value undefended pieces (or the king plus a loose piece) with a single attacking move.\n• Source: real Lichess game (lichess.org/2HCIEqX3#53).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-126",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #11 (1910)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/1R1N1p2/3b2p1/1P1p1p2/3P2qp/2P3P1/1Q3P1P/6K1 b - - 1 29",
+      "moves": "Qd1+ Kg2 h3+ Kxh3 Qf1+ Kh4 Be7+ Nf6+ Bxf6#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1910). White just blundered with Nd7. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Mate in 5.\n• After your opening move Qd1+, calculate White's sharpest resistance (Kg2) and verify the exact follow-up (h3+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Source: real Lichess game (lichess.org/o8BDDxxy#57).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-127",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #12 (1604)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "3q2rk/1b3Rr1/8/2p5/2BP3P/2P3P1/P4P1K/2Q4R b - - 2 33",
+      "moves": "Qxh4+ gxh4 Rg2+ Kh3 Bc8+ Rd7 Bxd7+ Be6 Bxe6#",
+      "notes": "Approach:\nBlack to move (Intermediate · Rating 1604). White just blundered with Kh2. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Mate in 5, Morphy's Mate, Sacrifice.\n• After Qxh4+, be ready for alternative defenses: Kg1 runs into Qxh1#.\n• Coordinate a bishop guarding the escape diagonal with a rook delivering the fatal check down the open file beside the king.\n• Source: real Lichess game (lichess.org/E055blu5#65).",
+      "marks": {},
+      "branches": [
+        "Qxh4+ Kg1 Qxh1#"
+      ]
+    },
+    {
+      "id": "puz-m3p-128",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #13 (1766)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "r2q1k1r/p4Pp1/b1p5/2b1N3/2p5/3PB1p1/PPP1Q1P1/R3R1K1 b - - 3 18",
+      "moves": "Rh1+ Kxh1 Qh4+ Kg1 Qh2+ Kf1 Qh1+ Bg1 Qxg1#",
+      "notes": "Approach:\nBlack to move (Advanced · Rating 1766). White just blundered with Be3. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Attraction, Kingside Attack, Mate in 5, Sacrifice.\n• After your opening move Rh1+, calculate White's sharpest resistance (Kxh1) and verify the exact follow-up (Qh4+).\n• Sacrifice or lure a high-value enemy piece onto a poisoned square where a fork, pin, skewer, or mate awaits.\n• Arises from a Sicilian Defense structure — verify the move order and king safety.",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-129",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #14 (1210)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "2kr4/2pr4/ppQ2p1n/N5pp/4B3/1P3PP1/P6P/3R3K b - - 0 31",
+      "moves": "Rxd1+ Kg2 R8d2+ Kh3 g4+ fxg4 hxg4+ Kh4 Rxh2#",
+      "notes": "Approach:\nBlack to move (Club · Rating 1210). White just blundered with Rxd1. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Kingside Attack, Mate in 5.\n• After your opening move Rxd1+, calculate White's sharpest resistance (Kg2) and verify the exact follow-up (R8d2+).\n• Remove key castled defenders (often on f6/f3, g7/g2, or h7/h2) and bring every nearby piece into the attack.\n• Source: real Lichess game (lichess.org/SIHbkDRY#61).",
+      "marks": {},
+      "branches": []
+    },
+    {
+      "id": "puz-m3p-130",
+      "name": "Checkmate: Mate in 3+",
+      "vari": "Mate in 5 #15 (2258)",
+      "kind": "Puzzle",
+      "side": "b",
+      "fen": "6k1/8/p3q3/1pQ1n1B1/2Pp1P2/PP1P2P1/8/6K1 b - f3 0 37",
+      "moves": "Nf3+ Kf1 Qe1+ Kg2 Qe2+ Kh3 Ng1+ Kh4 Qh2+ Kg4 Qh3#",
+      "notes": "Approach:\nBlack to move (Master · Rating 2258). White just blundered with f4. Break the calculation into forced segments: pull the king out of shelter, eliminate defenders, and verify the final mating pattern.\n\nWhat to keep in mind:\n• Key motifs: Exposed King, Mate in 5.\n• After Nf3+, be ready for alternative defenses: Kh1 runs into Qh3#.\n• Keep checking the bare king with tempo and cut off escape squares toward the center or friendly pieces.\n• Source: real Lichess game (lichess.org/BMbFUOiH#73).",
+      "marks": {},
+      "branches": [
+        "Nf3+ Kh1 Qh3#"
+      ]
+    }
+  ]
+}

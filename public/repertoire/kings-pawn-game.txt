@@ -1,0 +1,133 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "kpg-1",
+      "name": "King's Pawn Game",
+      "vari": "Bishop’s Opening (2.Bc4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O exd5 cxd5 Bg5 Be6 Nc3 Bc7 Bxf6 gxf6",
+      "notes": "Approach:\n2. Bc4 aims immediately at f7 while sidestepping Petrov surprises and keeping both Italian and Vienna transpositions open. Develop smoothly with d3, Nf3, and O-O, tuck the bishop safely on b3, and seize kingside structural chances whenever Black attacks the center with ...c6 and ...d5.\n\nWhat to keep in mind:\n• After 2...Nf6 3. d3 c6 4. Nf3 d5 5. Bb3 Bd6 6. O-O O-O 7. exd5 cxd5 8. Bg5 Be6 9. Nc3 Bc7, capture 10. Bxf6 gxf6 to shatter Black's kingside pawn structure.\n• If Black develops 3...Nc6 instead of ...c6, continue harmoniously with Nc3 and answer ...Na5 with Bb3 Nxb3 axb3, keeping central flexibility against ...d5 Nf3.\n• Playing 3. Nc3 instead of 3. d3 steers into a rich Vienna-Italian hybrid where f4 lurks; if Black grabs 3...Nxe4, unleash 4. Qh5 Nd6 5. Bb3 Nc6 6. Nb5 g6 7. Qf3 f5 8. Qd5! with devastating threats.\n• Against 2...Bc5, transpose effortlessly into Giuoco Piano setups with Nf3, c3, d3, O-O, and a4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Bc4 Nf6 Nc3 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5",
+        "e4 e5 Bc4 Bc5 Nf3 Nc6 c3 Nf6 d3 d6 O-O a6 a4 Ba7",
+        "e4 e5 Bc4 Nf6 d3 Nc6 Nc3 Na5 Bb3 Nxb3 axb3 d5 Nf3"
+      ]
+    },
+    {
+      "id": "kpg-2",
+      "name": "King's Pawn Game",
+      "vari": "Urusov Gambit (2.Bc4 Nf6 3.d4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 c6 O-O-O d5 Rhe1",
+      "notes": "Approach:\nAn aggressive surprise gambit out of the Bishop's Opening: sacrifice a central pawn for blazing development targeting e8 and f7. Castle queenside, pin f6 with Bg5, and rush Rhe1 down the wide-open e-file before Black escapes.\n\nWhat to keep in mind:\n• After 3...exd4 4. Nf3 Nxe4 5. Qxd4 Nf6 6. Bg5 Be7 7. Nc3 c6 8. O-O-O d5 9. Rhe1, coordinate every piece straight against Black's central king.\n• Even if Black castles early with 7...O-O instead of ...c6, follow through with 8. O-O-O and Rhe1 to keep the attack roaring down the central files.\n• Against Black's safest reply 4...d5, keep developing swiftly with 5. exd5 Bb4+ 6. c3 Qe7+ 7. Be2 dxc3 8. bxc3 to maintain lively initiative.\n• Against 4...Nc6, play transposes straight into a sharp Scotch Gambit hybrid where 5. O-O Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 generates a crushing e-file pin.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Bc4 Nf6 d4 exd4 Nf3 d5 exd5 Bb4+ c3 Qe7+ Be2 dxc3 bxc3",
+        "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nc6 O-O Nxe4 Re1 d5 Bxd5 Qxd5 Nc3",
+        "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Bg5 Be7 Nc3 O-O O-O-O"
+      ]
+    },
+    {
+      "id": "kpg-3",
+      "name": "King's Pawn Game",
+      "vari": "Center Game (2.d4 exd4 3.Qxd4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8 Bc4",
+      "notes": "Approach:\nBlasting the center on move two forces immediate concessions. Tuck the queen safely on e3 (or a4) so you can develop Nc3, Bd2, and O-O-O at top speed, launching a fast kingside storm with Bc4 targeting f7.\n\nWhat to keep in mind:\n• After 3...Nc6 4. Qe3 Nf6 5. Nc3 Bb4 6. Bd2 O-O 7. O-O-O Re8 8. Bc4, keep an eye on e4 while aiming straight at Black's kingside and f7.\n• If Black fianchettoes with 4...g6 to hit your queen with ...Bg7, stay solid with Nc3, Bd2, and O-O-O while stabilizing the center.\n• Against solid development with 5...Be7 preparing ...d5, meet ...d5 with exd5 Nxd5 and activate your pieces rapidly along the open files.\n• Retreating 4. Qa4 instead of 4. Qe3 offers a safer Scandinavian-style setup that avoids e-file checks before Nc3, Bd2, and O-O-O.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 Qxd4 Nc6 Qa4 Nf6 Nc3 Bb4 Bd2 O-O O-O-O",
+        "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 Bd2 Nf6 O-O-O O-O",
+        "e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Be7 Bd2 d5 exd5 Nxd5"
+      ]
+    },
+    {
+      "id": "kpg-4",
+      "name": "King's Pawn Game",
+      "vari": "Danish Gambit (2.d4 exd4 3.c3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2 c5",
+      "notes": "Approach:\nFearless attacking chess: sacrifice two pawns to unleash monster twin bishops on b2 and c4 aimed directly at Black's castling wing. Develop relentlessly, stay sharp on key tactical equalizers like 5...d5!, and keep pressure high before Black consolidates.\n\nWhat to keep in mind:\n• Against Black's best equalizer 3...dxc3 4. Bc4 cxb2 5. Bxb2 d5, know the forcing sequence 6. Bxd5 Nf6 7. Bxf7+! Kxf7 8. Qxd8 Bb4+ 9. Qd2 Bxd2+ 10. Nxd2—you stay equal with lively piece play.\n• If Black delays ...d5 to disrupt you with 5...Bb4+, block cleanly with 6. Nc3, castle fast, and maintain twin-bishop pressure toward g7 and e8.\n• Choosing 4. Nxc3 offers only a single pawn (without giving up b2), securing fast development with Bc4, Nf3, and O-O.\n• Against Black's refusal 3...d5, recapture 4. exd5 Qxd5 5. cxd4 and enjoy harmonious, open-file play with Nc3, Nf3, and Be2.",
+      "marks": {},
+      "branches": [
+        "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Nf3 Nxe4 O-O",
+        "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2",
+        "e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Nf3 Bb4 Bc4 d6 O-O"
+      ]
+    },
+    {
+      "id": "kpg-5",
+      "name": "King's Pawn Game",
+      "vari": "Damiano Defense (2.Nf3 f6)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+ Qe7 Qxh8 Qxe4+ Kd1 Kf7 Qxh7+ Bg7 Nc3",
+      "notes": "Approach:\nGuarding e5 with ...f6 fatally weakens Black's kingside diagonal. Punish it immediately with the ruthless 3. Nxe5! sacrifice—opening Black's king to decisive checks from your queen and bishop, or staying comfortably ahead if Black declines.\n\nWhat to keep in mind:\n• If Black accepts with 3...fxe5, fork king and e5 with 4. Qh5+ g6 5. Qxe5+ Qe7 6. Qxh8 Qxe4+ 7. Kd1, scooping up the h8-rook with a crushing attack (just consolidate neatly against back-rank checks).\n• If Black avoids shielding with ...Qe7 and plays 5...Kf7 instead, crash straight through with 6. Bc4+! d5 7. Bxd5+ while the king stays stranded.\n• Stepping out with 4...Ke7 walks directly into a forced mating net after 5. Qxe5+ Kf7 6. Bc4+! d5 7. Bxd5+ Kg6.\n• Against Black's only practical try 3...Qe7 refusing the sacrifice, retreat 4. Nf3 calmly, answer 4...Qxe4+ with 5. Be2, and develop fast while Black's queen blocks the bishop.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 f6 Nxe5 Qe7 Nf3 Qxe4+ Be2 d5 O-O Bd6 Nc3",
+        "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+ d5 Bxd5+ Kg6",
+        "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+ Kf7 Bc4+ d5 Bxd5+"
+      ]
+    },
+    {
+      "id": "kpg-6",
+      "name": "King's Pawn Game",
+      "vari": "Elephant Gambit (2.Nf3 d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Qxd5 Nbd2 Be7 dxe4 Qe6 Nd4",
+      "notes": "Approach:\nThis reckless countergambit tries to confuse unprepared players in the center. Refute it calmly by capturing on d5, clamping down on the overextended e4-pawn with Qe2 and d3 (or Nxe5), and converting your clean extra pawn with smooth development.\n\nWhat to keep in mind:\n• After 2...d5 3. exd5 e4 4. Qe2 Nf6 5. d3 Qxd5 6. Nbd2 Be7 7. dxe4 Qe6 8. Nd4, stay centralized and enjoy a clean extra pawn with effortless development.\n• If Black develops calmly with 3...Bd6 instead of pushing ...e4, seize space with 4. d4 e4 5. Ne5, anchoring a strong outpost while remaining up a pawn.\n• If Black recaptures immediately with 3...Qxd5, gain instant tempo with 4. Nc3! attacking the queen, followed by Bb5+ and rapid castling.\n• Capturing 3. Nxe5 is equally strong; meet 3...dxe4 4. Bc4 Qg5 with sharp central counterplay like 5. d4! Qxg2 6. Bxf7+ Kd8 7. Rf1.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 d5 Nxe5 dxe4 Bc4 Qg5 d4 Qxg2 Bxf7+ Kd8 Rf1",
+        "e4 e5 Nf3 d5 exd5 Bd6 d4 e4 Ne5 Nf6 Nc3 O-O Be2",
+        "e4 e5 Nf3 d5 exd5 Qxd5 Nc3 Qe6 Bb5+ Bd7 O-O Bd6"
+      ]
+    },
+    {
+      "id": "kpg-7",
+      "name": "King's Pawn Game",
+      "vari": "Latvian Gambit (2.Nf3 f5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 f3 exf3 Qxf3",
+      "notes": "Approach:\nThe Latvian Gambit mimics a reversed King's Gambit and dangerously weakens Black's king right away. Punish it sharply with 3. Nxe5! (or 3. Bc4), opening the f- and e-files before Black can develop or castle safely.\n\nWhat to keep in mind:\n• After 3. Nxe5 Qf6 4. d4 d6 5. Nc4 fxe4 6. Nc3 Qg6 7. f3 exf3 8. Qxf3, rip open the f- and e-files while Black struggles to escape the center.\n• If Black tries 6...Qf7 instead of ...Qg6 to guard e4/d5, push 7. d5! seizing central space and keeping Black's pieces cramped.\n• Against 3...Nc6 avoiding ...Qf6, strike the weakened kingside right away with 4. Qh5+! g6 5. Nxg6 Nf6 6. Qh3 Rg8 7. Nxf8.\n• Choosing 3. Bc4 targets f7 before taking pawns; after 3...fxe4 4. Nxe5 Qg5 5. d4 Qxg2 6. Qh5+ g6 7. Bf7+ Kd8, stay sharp in the wild attack.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 f5 Nxe5 Nc6 Qh5+ g6 Nxg6 Nf6 Qh3 Rg8 Nxf8",
+        "e4 e5 Nf3 f5 Bc4 fxe4 Nxe5 Qg5 d4 Qxg2 Qh5+ g6 Bf7+ Kd8",
+        "e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qf7 d5"
+      ]
+    },
+    {
+      "id": "kpg-8",
+      "name": "King's Pawn Game",
+      "vari": "Ponziani Opening (3.c3)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6 Qd4 Nf6 Nxg6 hxg6 Bg5",
+      "notes": "Approach:\nA sneaky, principled 1. e4 e5 setup preparing a rapid d4 takeover backed by the c-pawn. Strike the center early, kick the c6-knight with d5 when Black grabs e4, and enjoy an active centralized queen and clear space edge.\n\nWhat to keep in mind:\n• After 3...Nf6 4. d4 Nxe4 5. d5 Ne7 6. Nxe5 Ng6 7. Qd4 Nf6 8. Nxg6 hxg6 9. Bg5, regain the pawn with strong central space and an active queen.\n• Against passive 4...d6, simplify directly into a comfortable queenless endgame with 5. dxe5 Nxe5 6. Nxe5 dxe5 7. Qxd8+ Kxd8, stripping Black's castling rights early.\n• Against Black's sharpest counter 3...d5, pin the c6-knight with 4. Qa4!—forcing awkward concessions like 4...f6 to hold e5, then attacking with Bb5 and exd5.\n• If Black develops calmly with 3...Bc5, roll straight over the center with 4. d4 exd4 5. cxd4 Bb4+ 6. Nc3, building a dream pawn center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nf3 Nc6 c3 d5 Qa4 f6 Bb5 Ne7 exd5 Qxd5 O-O",
+        "e4 e5 Nf3 Nc6 c3 Bc5 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Qxd5",
+        "e4 e5 Nf3 Nc6 c3 Nf6 d4 d6 dxe5 Nxe5 Nxe5 dxe5 Qxd8+ Kxd8"
+      ]
+    }
+  ]
+}

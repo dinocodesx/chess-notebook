@@ -1,0 +1,125 @@
+{
+  "app": "chess-notebook",
+  "games": [
+    {
+      "id": "mod-1",
+      "name": "Modern Defense",
+      "vari": "Tiger’s Modern (3...d6 & ...a6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 Bd3 Nd7 Nf3 Bb7 O-O c5 dxc5 Nxc5",
+      "notes": "Approach:\nTiger's Modern delays ...Nf6 on purpose so the g7-bishop keeps a clear diagonal toward d4 and White can't gain tempos chasing a knight with e5. Your plan is to grab early queenside space with ...a6, ...b5, and ...Bb7 before castling, then strike the center with ...c5 so both fianchettoed bishops come alive on the dark and light squares.\n\nWhat to keep in mind:\n• Against 5.Qd2, expand with ...b5, ...Nd7, and ...Bb7; once White castles kingside, hit back with ...c5 and recapture ...Nxc5, targeting the d3-bishop and claiming great dark-square control.\n• Facing the sharper f3 + Be3 + Qd2 clamp (5.f3), continue mobilizing on the queenside with ...b5, ...Bb7, ...Nd7, and ...Rc8, while using ...h5 to slow down h4–h5 storms. Hold off on castling kingside until your counterplay lands.\n• If White develops smoothly with 5.Nf3 before Qd2, stick to the exact same ...b5, ...Bb7, ...Nd7, and ...c5 blueprint—recapturing ...Nxc5 after dxc5 gives your two bishops tremendous scope.\n• Don't rush ...Nf6 just out of habit; keeping the long diagonal unobstructed is what gives Tiger's Modern its bite.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 f3 b5 Qd2 Bb7 h4 h5 Nh3 Nd7 Ng5 Rc8",
+        "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Nf3 b5 Qd2 Bb7 Bd3 Nd7 O-O c5 dxc5 Nxc5"
+      ]
+    },
+    {
+      "id": "mod-2",
+      "name": "Modern Defense",
+      "vari": "Gurgenidze System (3...c6 & ...d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 c6 Nf3 d5 h3 Nf6 e5 Ne4 Nxe4 dxe4 Ng5 c5 Bc4 O-O c3 cxd4 cxd4 Nc6",
+      "notes": "Approach:\nThe Gurgenidze combines Caro-Kann ...c6–...d5 solidity with the biting dark-squared bishop on g7. Rather than giving White a free attack on the kingside, you contest the center immediately with ...d5, welcome central tension or an e5 advance, and then hammer White's overextended pawn chain with ...c5 and active piece play.\n\nWhat to keep in mind:\n• After 4.Nf3 d5 5.h3 Nf6 6.e5, jump actively into 6...Ne4. Once White trades on e4, recapture ...dxe4 and immediately hit the center with ...c5, piling pressure onto d4 and e5 after ...cxd4 and ...Nc6.\n• If White pushes 5.e5 immediately without h3, pin the knight with 5...Bg4 before locking the chain with ...e6 and ...c5—you reach a strong French-style structure with your light-squared bishop already outside the pawns.\n• Against the aggressive 4.f4, stay calm and answer 4...d5 5.e5 with 5...h5!, locking down the kingside squares before bringing the bishop out to g4 and routing the knight to h6 (targeting f5).\n• Always look to challenge d4 with ...c5 once White commits to e5; without that break, your g7-bishop stays hemmed in.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nc3 c6 Nf3 d5 e5 Bg4 h3 Bxf3 Qxf3 e6 Bd3 c5 dxc5 Nd7",
+        "e4 g6 d4 Bg7 Nc3 c6 f4 d5 e5 h5 Nf3 Bg4 Be3 e6 h3 Bxf3 Qxf3 Nh6"
+      ]
+    },
+    {
+      "id": "mod-3",
+      "name": "Modern Defense",
+      "vari": "Hippopotamus Defense",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 d6 Nf3 b6 Be2 Bb7 O-O e6 Re1 Ne7 Bf1 h6 Be3 Nd7",
+      "notes": "Approach:\nThe Hippopotamus tucks pawns onto the sixth rank (b6, d6, e6, g6, h6, and often a6), puts knights on d7 and e7, and fianchettoes both bishops onto b7 and g7. It looks passive on the surface, yet it leaves zero targets and acts like a coiled spring—wait for White to overcommit with e5 or d5, then break out sharply with ...c5, ...f5, or ...e5.\n\nWhat to keep in mind:\n• Against standard development (3.Nc3 d6 4.Nf3), complete the full shell calmly with ...b6, ...Bb7, ...e6, ...Ne7, ...h6, and ...Nd7 before deciding where to castle or strike.\n• Even when White claims a broad center with 3.c4, the Hippo formation remains hard to crack; once your knights land on d7 and e7, pick cleanly between ...f5 and ...c5 depending on which side White locks down.\n• Facing an aggressive Be3 + Qd2 + O-O-O setup, keep your king uncommitted in the center while finishing ...b6, ...Bb7, ...Nd7, ...e6, ...h6, and ...Ne7—don't castle kingside into a ready-made pawn storm.\n• Patience is the whole skill here: never push a break pawn just because you feel cramped; strike only when White's center becomes overextended.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 c4 d6 Nc3 b6 Nf3 Bb7 Be2 e6 O-O Nd7 Re1 Ne7 Bf1 h6",
+        "e4 g6 d4 Bg7 Nc3 d6 Be3 b6 Qd2 Bb7 f3 Nd7 Nge2 e6 h4 h6 O-O-O Ne7"
+      ]
+    },
+    {
+      "id": "mod-4",
+      "name": "Modern Defense",
+      "vari": "Averbakh System (3.c4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 c4 d6 Nc3 e5 Nf3 Nc6 d5 Nce7 Be2 Nf6 O-O O-O Ne1 Nd7",
+      "notes": "Approach:\nWhen White grabs extra space with 3.c4, the Modern smoothly turns into a King's Indian or Benoni battle where keeping your knights flexible pays off. By striking with ...e5 (or ...c5) before committing ...Nf6, you keep the best version of the classic kingside ...f5 attack or dark-square counterplay against White's broad center.\n\nWhat to keep in mind:\n• After 3...d6 4.Nc3 e5 5.Nf3 Nc6 6.d5, tuck the knight back with 6...Nce7, bring the other knight to f6, castle, and prepare the classic King's Indian ...f5 break via ...Ne1 and ...Nd7.\n• If White closes the center immediately with 5.d5 before playing Nf3, retreat 5...Ne7 and launch 6...f5 right away—after 7.exf5 Nxf5, you castle smoothly and reroute smoothly with ...Nd7.\n• For a sharper Benoni-style counter, try 4...c5 hitting d4 directly. After 5.d5 Bxc3+ 6.bxc3 f5, you give up the bishop pair to wreck White's queenside pawns and seize dark-square play.\n• Remember that delaying ...Nf6 stops White from pinning or cramping your kingside too early and keeps the ...f5 break lightning fast.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 c4 d6 Nc3 e5 d5 Ne7 Be2 f5 exf5 Nxf5 Nf3 O-O O-O Nd7",
+        "e4 g6 d4 Bg7 c4 d6 Nc3 c5 d5 Bxc3+ bxc3 f5 exf5 Bxf5 Nf3 Nf6 Bd3"
+      ]
+    },
+    {
+      "id": "mod-5",
+      "name": "Modern Defense",
+      "vari": "Austrian Attack: Standard (4.f4 c6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 d6 f4 c6 Nf3 d5 e5 h5 Bd3 Nh6 O-O Bf5",
+      "notes": "Approach:\nAgainst the aggressive 4.f4 push without having played ...Nf6, you enjoy the Modern move-order bonus: steering straight into a sturdy dark-square blockade with ...c6 and ...d5. Once White closes the center with e5, freeze the kingside pawns with ...h5! and trade off your light-squared bishop on f5 to neutralize White's attacking potential.\n\nWhat to keep in mind:\n• After 4...c6 5.Nf3 d5 6.e5, play 6...h5! immediately to clamp down on g4 and stop White's kingside pawns from rolling. Follow with ...Nh6 and ...Bf5 to neutralize White's strong d3-bishop.\n• If White guards d4 with 5.Be3 instead of Nf3, the exact same 5...d5 6.e5 h5! blockade works smoothly, preparing ...Nh6, ...Bf5, and a solid ...e6.\n• When you want sharper imbalance instead of a blockade, 4...a6 switches into Tiger-style play with ...b5, ...Nd7, and ...c5, keeping your king flexible while undermining d4.\n• Once you commit to the ...d5 and ...h5 setup, don't wait too long to bring the knight to h6 and challenge the f5-square before White maneuvers to control it.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nc3 d6 f4 a6 Nf3 b5 Bd3 Nd7 e5 c5 Be4 Rb8 O-O cxd4",
+        "e4 g6 d4 Bg7 Nc3 d6 f4 c6 Be3 d5 e5 h5 Nf3 Nh6 Qd2 Bf5 h3 e6"
+      ]
+    },
+    {
+      "id": "mod-6",
+      "name": "Modern Defense",
+      "vari": "Pseudo-Austrian Attack (4.f4 c5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 d6 f4 c5 dxc5 Qa5 Bd3 Qxc5 Qe2 Nf6 Nf3 O-O Be3 Qa5",
+      "notes": "Approach:\nBecause your g8-knight hasn't blocked the long diagonal yet, 4...c5 strikes straight at White's d4-pawn with full support from the g7-bishop. Your goal is to crack open White's broad c/d/e/f pawn front immediately, regain the c5-pawn cleanly or win open-file pressure, and enjoy dynamic piece play against an overextended center.\n\nWhat to keep in mind:\n• If White takes with 5.dxc5, jump out with 5...Qa5 putting pressure on c5 and eyeing ...Nxe4 ideas once Nf6 arrives; after 6.Bd3 Qxc5, you've already dismantled the center and castle smoothly.\n• When White keeps the tension with 5.Nf3, trade immediately with 5...cxd4 6.Nxd4 and develop actively with ...Nc6, ...Nf6, ...O-O, and ...Bd7, targeting White's loose f4-e4 complex.\n• Against the interrupting check 5.Bb5+, stay calm and answer with 5...Bd7 6.Bxd7+ Nxd7, keeping ...cxd4 and ...Nf6 ready with zero structural weaknesses.\n• Always check whether ...Qxc5 leaves the queen exposed to Be3 tempos—stepping back to a5 keeps pressure along the diagonal without dropping time.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nc3 d6 f4 c5 Nf3 cxd4 Nxd4 Nc6 Be3 Nf6 Be2 O-O O-O Bd7",
+        "e4 g6 d4 Bg7 Nc3 d6 f4 c5 Bb5+ Bd7 Bxd7+ Nxd7 Nf3 cxd4 Nxd4 Ngf6"
+      ]
+    },
+    {
+      "id": "mod-7",
+      "name": "Modern Defense",
+      "vari": "Robatsch Counterattack (3...c5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nc3 c5 dxc5 Bxc3+ bxc3 Qa5 Qd4 Nf6 Qb4 Qc7 Nf3 Na6",
+      "notes": "Approach:\nThe daring 3...c5 attacks d4 on move three before even playing ...d6, putting immediate tactical and structural questions to White's center. Depending on White's reply, you steer smoothly into doubled-pawn pressure with ...Bxc3+ and ...Qa5, an active Hyperaccelerated Dragon setup, or an ideal Benoni where White hasn't even pushed c4.\n\nWhat to keep in mind:\n• If White captures 4.dxc5, snag the structure damage with 4...Bxc3+ 5.bxc3 Qa5. Watch out for 6.Qd4—you must play 6...Nf6! so you don't hang the h8-rook, then retreat ...Qc7 after Qb4 and target both c3 and c5.\n• When White refuses to take and plays 4.Nf3, trade 4...cxd4 5.Nxd4 and follow with ...Nc6, ...d6, and ...Nf6, turning the game into a lively Dragon-style battle with an active g7-bishop.\n• Against 4.d5, celebrate reaching a favorable Modern Benoni without White's c4-pawn—develop with ...d6, ...Nf6, ...O-O, and strike the center immediately with ...e6 and ...Re8.\n• Double-check the a1–h8 diagonal tactic after 4.dxc5 Bxc3+ 5.bxc3 Qa5 6.Qd4 before touching anything other than 6...Nf6.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nc3 c5 Nf3 cxd4 Nxd4 Nc6 Be3 d6 Bc4 Nf6 f3 O-O Qd2",
+        "e4 g6 d4 Bg7 Nc3 c5 d5 d6 Nf3 Nf6 Be2 O-O O-O e6 h3 exd5 exd5 Re8"
+      ]
+    },
+    {
+      "id": "mod-8",
+      "name": "Modern Defense",
+      "vari": "Two Knights / Quiet System (3.Nf3 d6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 g6 d4 Bg7 Nf3 d6 c3 Nf6 Bd3 O-O O-O Nc6 h3 e5 Re1 a6 Nbd2 Nh5",
+      "notes": "Approach:\nAgainst quiet 3.Nf3 setups, White doesn't threaten an early knockout, giving you time to finish development cleanly and fight for the center on equal terms. Your plan is to bring out ...Nf6, castle early, and contest d4/e4 directly with ...Nc6 and ...e5—or borrow the classic ...c6, ...a5, and ...Na6–b4 setup whenever White clamps quietly.\n\nWhat to keep in mind:\n• Facing the slow 4.c3 setup, develop smoothly with ...Nf6, ...O-O, ...Nc6, and ...e5; maneuvering the knight to ...Nh5 eyes the juicy f4 outpost if White loosens up around the king.\n• Against 4.Be2, you transpose into calm Classical Pirc waters—answer with ...Nf6, ...O-O, ...c6, ...a5, and the ...Na6–b4 knight route for effortless positional balance.\n• Always watch for 4.Bc4 in these quiet move orders. Develop with 4...Nf6 and ...O-O, stay ready to hit the exposed bishop, and after 5.Qe2 O-O 6.O-O Nc6, meet 7.e5 dxe5 8.dxe5 with the active jump 8...Nd5.\n• Take advantage of White's slow pace by claiming central space early with ...e5 whenever you're safely castled.",
+      "marks": {},
+      "branches": [
+        "e4 g6 d4 Bg7 Nf3 d6 Be2 Nf6 Nc3 O-O O-O c6 a4 a5 h3 Na6 Be3 Nb4",
+        "e4 g6 d4 Bg7 Nf3 d6 Bc4 Nf6 Qe2 O-O O-O Nc6 e5 dxe5 dxe5 Nd5"
+      ]
+    }
+  ]
+}
