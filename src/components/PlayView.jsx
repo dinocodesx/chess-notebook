@@ -10,10 +10,15 @@ import {
   parseMoves,
   uid,
 } from "../lib/chessUtils.js";
-import { MARK_COLOR_LABELS, MARK_COLORS, PHASES } from "../lib/constants.js";
+import { MARK_COLOR_LABELS, MARK_COLORS } from "../lib/constants.js";
+import { getMoveSoundKind, playChessSound } from "../lib/sound.js";
+import BackButton from "./BackButton.jsx";
 import Board from "./Board.jsx";
-import CapturedPieces from "./CapturedPieces.jsx";
+import { PlayerBar } from "./CapturedPieces.jsx";
 import DangerButton from "./DangerButton.jsx";
+import FenBuilderView from "./FenBuilderView.jsx";
+import GameEditForm from "./GameEditForm.jsx";
+import MoveList from "./MoveList.jsx";
 import PromotionDialog from "./PromotionDialog.jsx";
 
 const TABS = [
@@ -33,6 +38,8 @@ function computeSnap(form, comments, tree) {
     form.notes,
     form.white,
     form.black,
+    form.whiteFlag,
+    form.blackFlag,
     form.place,
     form.year,
     comments || {},
@@ -46,8 +53,11 @@ export default function PlayView({
   settings,
   onSaveGame,
   onUpdateMarks,
+  onRecordReview,
+  onExportPgn,
   onBack,
   onDirtyChange,
+  onNotify,
 }) {
   const { game: initialGame, mode: initialMode, drill } = session;
   const initBoard = makeBoard(initialGame.fen || "");
@@ -68,6 +78,8 @@ export default function PlayView({
     notes: initialGame.notes || "",
     white: initialGame.white || "",
     black: initialGame.black || "",
+    whiteFlag: initialGame.whiteFlag || "",
+    blackFlag: initialGame.blackFlag || "",
     place: initialGame.place || "",
     year: initialGame.year || "",
   };
@@ -113,6 +125,7 @@ export default function PlayView({
   const [wasSaved, setWasSaved] = useState(false);
   const [leaveArmed, setLeaveArmed] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [fenEditorOpen, setFenEditorOpen] = useState(false);
 
   const autoTimerRef = useRef(null);
   const leaveTimerRef = useRef(null);
@@ -162,6 +175,56 @@ export default function PlayView({
       ? doneChess.move(line[done])
       : null;
 
+  const playSoundIfEnabled = useCallback(
+    (kind) => {
+      if (+settings.sound) playChessSound(kind);
+    },
+    [settings.sound],
+  );
+
+  const reportLineComplete = useCallback(
+    (chosenLine, curMisses) => {
+      const hit = drill
+        ? items.find(
+            (x) =>
+              x.name === form.name &&
+              [x.moves, ...(x.branches || [])].includes(chosenLine.join(" ")),
+          )
+        : null;
+      const reviewTargetId = drill ? hit?.id : gameId;
+      let reviewSuffix = "";
+      if (+settings.reviewEnabled && reviewTargetId && onRecordReview) {
+        const rev = onRecordReview(reviewTargetId, curMisses);
+        if (rev?.interval) {
+          reviewSuffix = ` Next review in ${rev.interval} day${rev.interval === 1 ? "" : "s"}.`;
+        }
+      }
+      playSoundIfEnabled("complete");
+      setMsg(
+        `Line complete${drill ? ` (${hit ? hit.vari : ""})` : ""}. Wrong moves: ${curMisses}.${reviewSuffix}`,
+      );
+    },
+    [
+      drill,
+      items,
+      form.name,
+      gameId,
+      settings.reviewEnabled,
+      onRecordReview,
+      playSoundIfEnabled,
+    ],
+  );
+
+  const copyCurrentFen = useCallback(async () => {
+    const fen = currentChess.fen();
+    try {
+      await navigator.clipboard.writeText(fen);
+      onNotify?.("Current FEN copied.");
+    } catch {
+      onNotify?.("Could not copy FEN.");
+    }
+  }, [currentChess, onNotify]);
+
   const scheduleAuto = useCallback(
     (nextDone, nextLine, nextMode, nextSide, nextFen, nextMisses) => {
       clearTimeout(autoTimerRef.current);
@@ -189,26 +252,19 @@ export default function PlayView({
         setDone(nd);
         setView(nd);
         const played = chosenLine[nextDone];
+        const boardAfter = getBoardAt(nextFen, chosenLine, nd);
+        const lastVerbose = boardAfter.history({ verbose: true }).pop();
         if (nd === chosenLine.length) {
-          const hit = drill
-            ? items.find(
-                (x) =>
-                  x.name === form.name &&
-                  [x.moves, ...(x.branches || [])].includes(
-                    chosenLine.join(" "),
-                  ),
-              )
-            : null;
-          setMsg(
-            `Line complete${drill ? ` (${hit ? hit.vari : ""})` : ""}. Wrong moves: ${nextMisses}.`,
-          );
+          playSoundIfEnabled(getMoveSoundKind(lastVerbose, boardAfter));
+          reportLineComplete(chosenLine, nextMisses);
         } else {
+          playSoundIfEnabled(getMoveSoundKind(lastVerbose, boardAfter));
           setMsg(`Opponent played ${played}.`);
         }
         scheduleAuto(nd, chosenLine, nextMode, nextSide, nextFen, nextMisses);
       }, +settings.speed);
     },
-    [pool, drill, items, form.name, settings.speed],
+    [pool, settings.speed, playSoundIfEnabled, reportLineComplete],
   );
 
   // Always scroll to the top of the page when entering the board view
@@ -243,7 +299,7 @@ export default function PlayView({
     [mode, done, line.length],
   );
 
-  // Keyboard shortcuts: Left, Right, f
+  // Keyboard shortcuts: Arrows, Home/End, f, h, r, n, c
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -254,13 +310,29 @@ export default function PlayView({
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         go(view + 1);
+      } else if (e.key === "ArrowUp" || e.key === "Home") {
+        e.preventDefault();
+        go(0);
+      } else if (e.key === "ArrowDown" || e.key === "End") {
+        e.preventDefault();
+        go(mode === "practice" ? done : line.length);
       } else if (e.key === "f") {
         setFlipped((v) => !v);
+      } else if (e.key === "h" && mode === "practice" && !!settings.hints) {
+        setHint((h) => Math.min(h + 1, 2));
+      } else if (e.key === "r" && mode === "practice") {
+        resetMode("practice", side, tree, line);
+      } else if (e.key === "n" && mode === "practice" && pool && pool.length > 1) {
+        const nextLine =
+          pool[(pool.indexOf(line) + 1) % pool.length] || pool[0];
+        resetMode("practice", side, tree, nextLine);
+      } else if (e.key === "c") {
+        copyCurrentFen();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, view]);
+  });
 
   function resetMode(
     nextMode,
@@ -348,16 +420,7 @@ export default function PlayView({
 
   function finishLineCheck(nd, chosenLine, curMisses) {
     if (nd === chosenLine.length) {
-      const hit = drill
-        ? items.find(
-            (x) =>
-              x.name === form.name &&
-              [x.moves, ...(x.branches || [])].includes(chosenLine.join(" ")),
-          )
-        : null;
-      setMsg(
-        `Line complete${drill ? ` (${hit ? hit.vari : ""})` : ""}. Wrong moves: ${curMisses}.`,
-      );
+      reportLineComplete(chosenLine, curMisses);
       return true;
     }
     return false;
@@ -427,6 +490,7 @@ export default function PlayView({
     }
 
     if (mode === "record") {
+      playSoundIfEnabled(getMoveSoundKind(mv, c));
       const nextSeq = activeLine.slice(0, view).concat(mv.san);
       let nextTree = tree.slice();
       let found = nextTree.find(
@@ -459,6 +523,7 @@ export default function PlayView({
 
     if (mv.san !== want.san) {
       const nm = misses + 1;
+      playSoundIfEnabled("wrong");
       setMisses(nm);
       setBad(to);
       setMsg(
@@ -474,6 +539,7 @@ export default function PlayView({
     setDone(nd);
     setView(nd);
     setHint(0);
+    playSoundIfEnabled(getMoveSoundKind(mv, c));
     if (!finishLineCheck(nd, activeLine, misses)) {
       setMsg(`Correct: ${mv.san}`);
       scheduleAuto(nd, activeLine, mode, side, form.fen, misses);
@@ -619,8 +685,11 @@ export default function PlayView({
       comments,
       white: form.white.trim(),
       black: form.black.trim(),
+      whiteFlag: form.whiteFlag || "",
+      blackFlag: form.blackFlag || "",
       place: form.place.trim(),
       year: form.year.trim(),
+      ...(asNew || !initialGame.review ? {} : { review: initialGame.review }),
       branches: tree
         .slice(1)
         .filter((l) => l.length && !parseMoves(l.join(" "), fen).error)
@@ -657,22 +726,84 @@ export default function PlayView({
   const shownMoves = mode === "practice" ? line.slice(0, done) : line;
   const moveRows = buildMoveRows(shownMoves, form.fen);
   const step = mode === "practice" ? done : view;
-  const showPlayers =
-    form.kind === "Games" &&
-    (form.white.trim() ||
-      form.black.trim() ||
-      form.place.trim() ||
-      form.year.trim());
   const title = form.name
     ? `${form.name}${form.vari ? `: ${form.vari}` : ""}`
     : "New game";
 
+  if (fenEditorOpen) {
+    return (
+      <FenBuilderView
+        initialFen={form.fen}
+        onNotify={onNotify}
+        onClose={() => setFenEditorOpen(false)}
+        onUseFen={(nextFen, turn) => {
+          setFenEditorOpen(false);
+          setSide(turn);
+          setFlipped(turn === "b");
+          const f = nextFen.trim();
+          const r = parseMoves(form.pgn, f);
+          const nextMoves = r.error ? [] : r.moves;
+          const nextTree = [
+            nextMoves,
+            ...tree.slice(1).filter((l) => !parseMoves(l.join(" "), f).error),
+          ];
+          const nextForm = {
+            ...form,
+            fen: f,
+            pgn: r.error ? "" : form.pgn,
+            side: turn,
+          };
+          setForm(nextForm);
+          setTree(nextTree);
+          setLine(nextMoves);
+          setDone(nextMoves.length);
+          setView(nextMoves.length);
+          if (r.error) {
+            setMsg("Start position updated. Previous moves didn’t fit this FEN and were cleared.");
+          } else {
+            setMsg(
+              computeSnap(nextForm, comments, nextTree) !== baseSnap
+                ? "Changes not saved"
+                : wasSaved
+                  ? "Changes saved"
+                  : "No changes",
+            );
+          }
+        }}
+      />
+    );
+  }
+
+  const topSide = flipped ? "w" : "b";
+  const bottomSide = flipped ? "b" : "w";
+  const playerName = (s) => {
+    if (form.kind !== "Games") return s === "w" ? "White" : "Black";
+    const raw = s === "w" ? form.white.trim() : form.black.trim();
+    return raw || (s === "w" ? "White" : "Black");
+  };
+  const playerFlag = (s) =>
+    form.kind === "Games" ? (s === "w" ? form.whiteFlag : form.blackFlag) : "";
+  const eventMeta =
+    form.kind === "Games"
+      ? [form.place.trim(), form.year.trim()].filter(Boolean).join(" ")
+      : "";
+
   return (
-    <main className="play-root flex flex-wrap items-start justify-center gap-8 px-4 py-6">
-      <div>
-        <button type="button" className="btn mb-4" onClick={handleBackClick}>
-          {leaveArmed ? "Unsaved changes. Press again to leave" : "All games"}
-        </button>
+    <main className="play-root flex flex-wrap items-start justify-center gap-8 px-4 py-8">
+      <div className="min-w-0 max-w-full">
+        <BackButton
+          className="btn mb-4 inline-flex items-center gap-1.5 whitespace-nowrap"
+          label={leaveArmed ? "Unsaved changes. Press again to leave" : "Back"}
+          onClick={handleBackClick}
+        />
+
+        <PlayerBar
+          chess={currentChess}
+          side={topSide}
+          name={playerName(topSide)}
+          flag={playerFlag(topSide)}
+          className="mb-2"
+        />
 
         <Board
           chess={currentChess}
@@ -705,26 +836,17 @@ export default function PlayView({
           isPlayView
         />
 
-        <CapturedPieces chess={currentChess} />
+        <PlayerBar
+          chess={currentChess}
+          side={bottomSide}
+          name={playerName(bottomSide)}
+          flag={playerFlag(bottomSide)}
+          className="mt-2"
+        />
 
-        {showPlayers && (
-          <div className="mt-3 text-center">
-            <div>
-              <i className="mr-1.5 inline-block h-[11px] w-[11px] rounded-full border border-ink bg-white" />
-              <span>White: </span>
-              <strong>{form.white.trim() || "Unknown"}</strong>
-              <span> vs </span>
-              <i className="mr-1.5 inline-block h-[11px] w-[11px] rounded-full border border-ink bg-black" />
-              <span>Black: </span>
-              <strong>{form.black.trim() || "Unknown"}</strong>
-            </div>
-            {(form.place.trim() || form.year.trim()) && (
-              <div>
-                {[form.place.trim(), form.year.trim()]
-                  .filter(Boolean)
-                  .join(" ")}
-              </div>
-            )}
+        {eventMeta && (
+          <div className="ml-[28px] mt-1.5 text-[0.85em] opacity-65">
+            {eventMeta}
           </div>
         )}
       </div>
@@ -850,6 +972,23 @@ export default function PlayView({
         >
           Flip board
         </button>
+        <button
+          type="button"
+          className="btn"
+          title="Copy current position FEN (c)"
+          onClick={copyCurrentFen}
+        >
+          Copy FEN
+        </button>
+        {gameId && mode !== "practice" && (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => onExportPgn?.([gameId])}
+          >
+            Export PGN
+          </button>
+        )}
 
         {(branchChoices.length > 1 || (mode === "record" && view > 0)) && (
           <div className="flex w-full flex-wrap items-center gap-1.5">
@@ -898,34 +1037,15 @@ export default function PlayView({
           </div>
         )}
 
-        <div
-          ref={movesRef}
-          className="play-moves relative grid max-h-[220px] w-full grid-cols-[36px_1fr_1fr] content-start overflow-auto"
-        >
-          {moveRows.map((item) => {
-            if (item.type === "num")
-              return <span key={item.key}>{item.label}</span>;
-            if (item.type === "ellipsis") return <span key={item.key}>…</span>;
-            const isActive = view === item.index + 1;
-            const isFork =
-              mode !== "practice" &&
-              getBranchChoices(tree, line, item.index).length > 1;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                className={`cursor-pointer rounded border-0 px-1.5 py-0.5 text-left ${
-                  isActive
-                    ? "mv-on bg-ink text-bg"
-                    : "bg-transparent text-inherit"
-                }${isFork ? " underline decoration-dotted underline-offset-4" : ""}`}
-                onClick={() => go(item.index + 1)}
-              >
-                {item.san}
-              </button>
-            );
-          })}
-        </div>
+        <MoveList
+          moveRows={moveRows}
+          movesRef={movesRef}
+          view={view}
+          mode={mode}
+          tree={tree}
+          line={line}
+          onGo={go}
+        />
 
         {mode !== "record" && (
           <div className="flex w-full items-center gap-2 border-t border-line pt-3">
@@ -971,123 +1091,18 @@ export default function PlayView({
         )}
 
         {mode === "record" ? (
-          <div className="flex w-full flex-wrap gap-2">
-            <input
-              className="field w-full"
-              placeholder="Game or opening name"
-              aria-label="Game name"
-              value={form.name}
-              onChange={(e) => updateForm({ name: e.target.value })}
-            />
-            <input
-              className="field w-full"
-              placeholder="Variation name"
-              aria-label="Variation name"
-              value={form.vari}
-              onChange={(e) => updateForm({ vari: e.target.value })}
-            />
-            <select
-              className="field-select w-full"
-              aria-label="Phase of game"
-              value={form.kind}
-              onChange={(e) => updateForm({ kind: e.target.value })}
-            >
-              {PHASES.map((k) => (
-                <option key={k} value={k}>
-                  {k}
-                </option>
-              ))}
-            </select>
-            <select
-              className="field-select w-full"
-              aria-label="You play as"
-              value={form.side}
-              onChange={(e) => {
-                const s = e.target.value;
-                setSide(s);
-                setFlipped(s === "b");
-                updateForm({ side: s });
-              }}
-            >
-              <option value="w">Play as White</option>
-              <option value="b">Play as Black</option>
-            </select>
-
-            {form.kind === "Games" && (
-              <div className="grid w-full gap-2">
-                <input
-                  className="field w-full"
-                  placeholder="White player, e.g. GM Anand"
-                  aria-label="White player"
-                  value={form.white}
-                  onChange={(e) => updateForm({ white: e.target.value })}
-                />
-                <input
-                  className="field w-full"
-                  placeholder="Black player, e.g. GM Carlsen"
-                  aria-label="Black player"
-                  value={form.black}
-                  onChange={(e) => updateForm({ black: e.target.value })}
-                />
-                <input
-                  className="field w-full"
-                  placeholder="Location or event, e.g. Paris"
-                  aria-label="Location or event"
-                  value={form.place}
-                  onChange={(e) => updateForm({ place: e.target.value })}
-                />
-                <input
-                  className="field w-full"
-                  inputMode="numeric"
-                  maxLength={4}
-                  placeholder="Year"
-                  aria-label="Year"
-                  value={form.year}
-                  onChange={(e) => updateForm({ year: e.target.value })}
-                />
-              </div>
-            )}
-
-            <input
-              className="field w-full"
-              placeholder="Start position (FEN), blank for normal"
-              aria-label="Start position"
-              value={form.fen}
-              onChange={(e) => updateForm({ fen: e.target.value })}
-              onBlur={(e) => applyPgnOrFen(form.pgn, e.target.value)}
-            />
-            <textarea
-              className="field-area w-full"
-              rows={3}
-              placeholder="Moves: 1. e4 e5 2. Nf3"
-              aria-label="Moves"
-              value={form.pgn}
-              onChange={(e) => updateForm({ pgn: e.target.value })}
-              onBlur={(e) => applyPgnOrFen(e.target.value, form.fen)}
-            />
-            <textarea
-              className="field-area w-full"
-              rows={4}
-              placeholder="Notes: plans, ideas, traps"
-              aria-label="Notes"
-              value={form.notes}
-              onChange={(e) => updateForm({ notes: e.target.value })}
-            />
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => handleSave(false)}
-            >
-              Save
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => handleSave(true)}
-            >
-              Save as new variation
-            </button>
-          </div>
+          <GameEditForm
+            form={form}
+            onUpdateForm={updateForm}
+            onChangeSide={(s) => {
+              setSide(s);
+              setFlipped(s === "b");
+              updateForm({ side: s });
+            }}
+            onApplyPgnOrFen={applyPgnOrFen}
+            onOpenFenBuilder={() => setFenEditorOpen(true)}
+            onSave={handleSave}
+          />
         ) : (
           form.notes.trim() && (
             <div className="w-full border-t border-line pt-3">

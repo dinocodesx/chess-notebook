@@ -1,3 +1,4 @@
+import { accountStorageKey } from "./auth.js";
 import {
   cleanMarks,
   extractInfo,
@@ -10,28 +11,37 @@ import {
   INFO_KEYS,
   NUMERIC_SETTING_KEYS,
 } from "./constants.js";
+import { looksLikePgnFile, parsePgn } from "./pgnImport.js";
 
-export function loadGames() {
+export function loadGames(accountId = null) {
   try {
-    return JSON.parse(localStorage.getItem("notebook")) || [];
+    return (
+      JSON.parse(localStorage.getItem(accountStorageKey("notebook", accountId))) ||
+      []
+    );
   } catch {
     return [];
   }
 }
 
-export function saveGames(items) {
+export function saveGames(items, accountId = null) {
   try {
-    localStorage.setItem("notebook", JSON.stringify(items));
+    localStorage.setItem(
+      accountStorageKey("notebook", accountId),
+      JSON.stringify(items),
+    );
     return true;
   } catch {
     return false;
   }
 }
 
-export function loadSettings() {
+export function loadSettings(accountId = null) {
   const merged = { ...DEFAULT_SETTINGS };
   try {
-    const stored = JSON.parse(localStorage.getItem("settings"));
+    const stored = JSON.parse(
+      localStorage.getItem(accountStorageKey("settings", accountId)),
+    );
     if (stored && typeof stored === "object") Object.assign(merged, stored);
   } catch {
     // ignore invalid JSON
@@ -42,32 +52,46 @@ export function loadSettings() {
   return merged;
 }
 
-export function saveSettings(settings) {
+export function saveSettings(settings, accountId = null) {
   try {
-    localStorage.setItem("settings", JSON.stringify(settings));
+    localStorage.setItem(
+      accountStorageKey("settings", accountId),
+      JSON.stringify(settings),
+    );
     return true;
   } catch {
     return false;
   }
 }
 
-export function getStoredTime(key) {
+export function getStoredTime(key, accountId = null) {
   try {
-    return +localStorage.getItem(key) || 0;
+    return +localStorage.getItem(accountStorageKey(key, accountId)) || 0;
   } catch {
     return 0;
   }
 }
 
-export function setStoredTime(key, value = Date.now()) {
+export function setStoredTime(key, value = Date.now(), accountId = null) {
   try {
-    localStorage.setItem(key, String(value));
+    localStorage.setItem(accountStorageKey(key, accountId), String(value));
   } catch {
     // ignore storage errors
   }
 }
 
-export function exportGamesToFile(items, target) {
+export function clearAccountLocalStorage(accountId) {
+  if (!accountId) return;
+  try {
+    for (const k of ["notebook", "settings", "backupAt", "exportedAt"]) {
+      localStorage.removeItem(accountStorageKey(k, accountId));
+    }
+  } catch {
+    // ignore
+  }
+}
+
+export function exportGamesToFile(items, target, accountId = null) {
   const list = Array.isArray(target)
     ? items.filter((x) => target.includes(x.id))
     : target
@@ -94,8 +118,8 @@ export function exportGamesToFile(items, target) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     if (!target) {
-      setStoredTime("backupAt");
-      setStoredTime("exportedAt");
+      setStoredTime("backupAt", Date.now(), accountId);
+      setStoredTime("exportedAt", Date.now(), accountId);
     }
     return {
       ok: true,
@@ -110,7 +134,32 @@ export function exportGamesToFile(items, target) {
   }
 }
 
-export async function parseImportFiles(files, existingItems) {
+export function mergeGamesWithDedup(incoming, existingItems) {
+  const keys = ["name", "vari", "kind", "side", "fen", "moves", "notes"];
+  const next = existingItems.slice();
+  let added = 0;
+  let same = 0;
+
+  for (const g of incoming) {
+    const isMatch = (a) =>
+      JSON.stringify(a.branches || []) === JSON.stringify(g.branches || []) &&
+      keys.concat(INFO_KEYS).every((k) => (a[k] || "") === (g[k] || "")) &&
+      JSON.stringify(a.marks || {}) === JSON.stringify(g.marks || {}) &&
+      JSON.stringify(a.comments || {}) === JSON.stringify(g.comments || {});
+
+    if (next.some(isMatch)) {
+      same++;
+      continue;
+    }
+    const copy = next.some((a) => a.id === g.id) ? { ...g, id: uid() } : g;
+    next.push(copy);
+    added++;
+  }
+
+  return { next, added, same };
+}
+
+export async function parseImportFiles(files, existingItems, options = {}) {
   const batch = [...files];
   if (!batch.length) return null;
 
@@ -118,13 +167,27 @@ export async function parseImportFiles(files, existingItems) {
   let same = 0;
   let failed = 0;
   let badFiles = 0;
-  const next = existingItems.slice();
-  const keys = ["name", "vari", "kind", "side", "fen", "moves", "notes"];
+  let next = existingItems.slice();
 
   for (const file of batch) {
+    const text = await file.text();
+    if (looksLikePgnFile(file.name, text)) {
+      const parsed = parsePgn(text, options);
+      if (!parsed.games.length) {
+        failed += Math.max(1, parsed.errors.length);
+        continue;
+      }
+      failed += parsed.errors.length;
+      const merged = mergeGamesWithDedup(parsed.games, next);
+      next = merged.next;
+      added += merged.added;
+      same += merged.same;
+      continue;
+    }
+
     let list;
     try {
-      list = JSON.parse(await file.text()).games;
+      list = JSON.parse(text).games;
     } catch {
       list = null;
     }
@@ -132,6 +195,7 @@ export async function parseImportFiles(files, existingItems) {
       badFiles++;
       continue;
     }
+    const validGames = [];
     for (const x of list) {
       const str = (k) => (x && typeof x[k] === "string" ? x[k] : "");
       const fen = str("fen");
@@ -140,7 +204,7 @@ export async function parseImportFiles(files, existingItems) {
         failed++;
         continue;
       }
-      const g = {
+      validGames.push({
         id: str("id") || uid(),
         name: str("name"),
         vari: str("vari") || "Main line",
@@ -160,30 +224,20 @@ export async function parseImportFiles(files, existingItems) {
             (e) => typeof e[1] === "string",
           ),
         ),
-      };
-      const isMatch = (a) =>
-        JSON.stringify(a.branches || []) === JSON.stringify(g.branches) &&
-        keys.concat(INFO_KEYS).every((k) => (a[k] || "") === g[k]) &&
-        JSON.stringify(a.marks || {}) === JSON.stringify(g.marks) &&
-        JSON.stringify(a.comments || {}) === JSON.stringify(g.comments);
-
-      if (next.some(isMatch)) {
-        same++;
-        continue;
-      }
-      if (next.some((a) => a.id === g.id)) {
-        g.id = uid();
-      }
-      next.push(g);
-      added++;
+        ...(x.review && typeof x.review === "object" ? { review: x.review } : {}),
+      });
     }
+    const merged = mergeGamesWithDedup(validGames, next);
+    next = merged.next;
+    added += merged.added;
+    same += merged.same;
   }
 
   if (batch.length === 1 && badFiles === 1) {
     return {
       added: 0,
       next: existingItems,
-      message: "That isn’t a Chess Notebook export file.",
+      message: "That isn’t a Chess Notebook export or PGN file.",
     };
   }
 

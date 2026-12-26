@@ -10,7 +10,14 @@ export const BOARD_COLORS = {
 
 export const PHASES = ["Games", "Opening", "Middlegame", "Endgame", "Puzzle"];
 
-export const INFO_KEYS = ["white", "black", "place", "year"];
+export const INFO_KEYS = [
+  "white",
+  "black",
+  "whiteFlag",
+  "blackFlag",
+  "place",
+  "year",
+];
 
 export const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 
@@ -21,12 +28,19 @@ export const DEFAULT_SETTINGS = {
   last: 1,
   dots: 1,
   slide: 1,
+  sound: 1,
   speed: 600,
   hints: 1,
   wrong: "retry",
   side: "w",
   kind: "Opening",
   remind: 7,
+  // Optional spaced repetition / review settings
+  reviewEnabled: 0,
+  reviewInterval: 1,
+  reviewMaxMistakes: 0,
+  reviewOrder: "due",
+  reviewShowBadge: 1,
 };
 
 const ON_OFF = [
@@ -65,6 +79,7 @@ export const SETTINGS_SCHEMA = [
       ["last", "Highlight last move", ON_OFF],
       ["dots", "Move dots", ON_OFF],
       ["slide", "Piece sliding", ON_OFF],
+      ["sound", "Move sounds", ON_OFF],
     ],
   ],
   [
@@ -120,14 +135,50 @@ export const SETTINGS_SCHEMA = [
   ],
 ];
 
+export const REVIEW_SETTINGS_ROWS = [
+  [
+    "reviewInterval",
+    "Starting interval",
+    [
+      [1, "1 day"],
+      [2, "2 days"],
+      [3, "3 days"],
+    ],
+  ],
+  [
+    "reviewMaxMistakes",
+    "Max mistakes to pass",
+    [
+      [0, "Perfect only (0)"],
+      [1, "Up to 1"],
+      [2, "Up to 2"],
+    ],
+  ],
+  [
+    "reviewOrder",
+    "Drill order",
+    [
+      ["due", "Due first"],
+      ["weak", "Weakest first"],
+      ["random", "Random"],
+    ],
+  ],
+  ["reviewShowBadge", "Show due badge on rows", ON_OFF],
+];
+
 export const NUMERIC_SETTING_KEYS = [
   "coords",
   "last",
   "dots",
   "slide",
+  "sound",
   "hints",
   "speed",
   "remind",
+  "reviewEnabled",
+  "reviewInterval",
+  "reviewMaxMistakes",
+  "reviewShowBadge",
 ];
 
 export const PIECE_ORDER = ["p", "b", "n", "r", "q"];

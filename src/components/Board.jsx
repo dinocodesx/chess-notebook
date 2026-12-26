@@ -127,7 +127,7 @@ export default function Board({
   }, [view, prevMove, settings.slide, fenKey]);
 
   return (
-    <div className="grid grid-cols-[18px_auto] gap-1 text-[12px]">
+    <div className="grid grid-cols-[24px_auto] gap-1 text-[18px] leading-none">
       <div className="board-coords grid grid-rows-8 items-center text-center">
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i}>{flipped ? i + 1 : 8 - i}</div>

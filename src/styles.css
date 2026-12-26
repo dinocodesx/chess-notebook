@@ -84,7 +84,7 @@
     position: relative;
     display: grid;
     grid-template: repeat(8, 1fr) / repeat(8, 1fr);
-    width: min(calc(92vw - 22px), 76vh, 560px);
+    width: min(calc((92vw - 22px) * 0.9), 68.4vh, 504px);
     aspect-ratio: 1;
     container-type: inline-size;
 }
@@ -92,13 +92,14 @@
 @media (min-width: 900px) {
     .play-root {
         font-size: 17px;
-        padding-block: 16px;
+        padding-top: 36px;
+        padding-bottom: 36px;
     }
 
     .play-board {
         width: max(
-            360px,
-            min(calc(100vh - 150px), calc(100vw - 520px), 1000px)
+            324px,
+            min(calc((100vh - 190px) * 0.9), calc((100vw - 520px) * 0.9), 900px)
         );
     }
 
@@ -228,4 +229,28 @@ details.more summary::-webkit-details-marker {
 .item-row:not(.is-sub):hover .item-title {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+/* Notion-style hover/active row selection checkboxes */
+.row-check {
+    opacity: 0;
+    transition: opacity 140ms ease;
+}
+
+.item-row:hover .row-check,
+.item-row:focus-within .row-check,
+.has-selection .row-check,
+.row-check[data-checked="true"] {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .row-check {
+        opacity: 0.45;
+    }
+
+    .has-selection .row-check,
+    .row-check[data-checked="true"] {
+        opacity: 1;
+    }
 }

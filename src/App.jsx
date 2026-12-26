@@ -1,37 +1,85 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AuthView from "./components/AuthView.jsx";
+import FenBuilderView from "./components/FenBuilderView.jsx";
 import HomeView from "./components/HomeView.jsx";
+import LibraryView from "./components/LibraryView.jsx";
+import PgnImportView from "./components/PgnImportView.jsx";
 import PlayView from "./components/PlayView.jsx";
 import SettingsView from "./components/SettingsView.jsx";
+import Sidebar from "./components/Sidebar.jsx";
 import Toasts from "./components/Toasts.jsx";
+import {
+  accountStorageKey,
+  deleteAccountRecord,
+  getActiveAccount,
+  signOutAccount,
+} from "./lib/auth.js";
 import { makeBoard } from "./lib/chessUtils.js";
 import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
+  idbDeleteAccountGames,
+  idbLoadGames,
+  idbSaveGames,
+} from "./lib/db.js";
+import { exportGamesToPgnFile } from "./lib/pgnExport.js";
+import { getDueGames, recordReviewResult, sortForReview } from "./lib/review.js";
+import {
+  clearAccountLocalStorage,
   exportGamesToFile,
   getStoredTime,
   loadGames,
   loadSettings,
+  mergeGamesWithDedup,
   parseImportFiles,
   saveGames,
   saveSettings,
   setStoredTime,
 } from "./lib/storage.js";
 
+function loadDesktopSidebarPref() {
+  try {
+    const raw = localStorage.getItem("sidebarOpen");
+    return raw === null ? true : raw === "1";
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
-  const [items, setItems] = useState(() => loadGames());
-  const [settings, setSettings] = useState(() => loadSettings());
-  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'settings'
+  const [activeUser, setActiveUser] = useState(() => getActiveAccount());
+  const accountId = activeUser?.id || null;
+  const [legacyGameCount, setLegacyGameCount] = useState(
+    () => loadGames(null).length,
+  );
+  const [authNotice, setAuthNotice] = useState("");
+
+  const [items, setItems] = useState(() => loadGames(accountId));
+  const [settings, setSettings] = useState(() => loadSettings(accountId));
+  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
+  const [phaseFilter, setPhaseFilter] = useState(""); // '' | 'Games' | 'Opening' | ...
+  const [searchQuery, setSearchQuery] = useState("");
+  const [returnScreen, setReturnScreen] = useState("home");
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() =>
+    loadDesktopSidebarPref(),
+  );
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [session, setSession] = useState(null);
   const [sessionKey, setSessionKey] = useState(0);
   const [expanded, setExpanded] = useState(() => new Set());
   const [statusMsg, setStatusMsg] = useState("");
   const [trash, setTrash] = useState([]);
   const [exportStamp, setExportStamp] = useState(() =>
-    getStoredTime("exportedAt"),
+    getStoredTime("exportedAt", accountId),
   );
-  const [backupAt, setBackupAt] = useState(() => getStoredTime("backupAt"));
+  const [backupAt, setBackupAt] = useState(() =>
+    getStoredTime("backupAt", accountId),
+  );
   const [isDirty, setIsDirty] = useState(false);
+  const [pendingSwReg, setPendingSwReg] = useState(null);
 
   const fileInputRef = useRef(null);
+  const searchInputRef = useRef(null);
   const statusTimerRef = useRef(null);
   const trashTimerRef = useRef(null);
   const itemsRef = useRef(items);
@@ -41,6 +89,93 @@ export default function App() {
     setStatusMsg(msg);
     clearTimeout(statusTimerRef.current);
     statusTimerRef.current = setTimeout(() => setStatusMsg(""), 4000);
+  }, []);
+
+  const toggleSidebar = useCallback(() => {
+    if (window.matchMedia("(min-width: 900px)").matches) {
+      setDesktopSidebarOpen((prev) => {
+        const next = !prev;
+        try {
+          localStorage.setItem("sidebarOpen", next ? "1" : "0");
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    } else {
+      setMobileSidebarOpen((v) => !v);
+    }
+  }, []);
+
+  // Keyboard shortcuts: '[' toggles sidebar, '/' focuses sidebar search
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (screen === "play") return;
+      if (e.key === "[") {
+        e.preventDefault();
+        toggleSidebar();
+      } else if (e.key === "/") {
+        e.preventDefault();
+        if (window.matchMedia("(min-width: 900px)").matches) {
+          setDesktopSidebarOpen(true);
+          requestAnimationFrame(() => searchInputRef.current?.focus());
+        } else {
+          setMobileSidebarOpen(true);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [screen, toggleSidebar]);
+
+  // Load account data from IndexedDB (and migrate legacy localStorage notebook if needed)
+  useEffect(() => {
+    let active = true;
+    const legacy = loadGames(accountId);
+    setItems(legacy);
+    itemsRef.current = legacy;
+    setSettings(loadSettings(accountId));
+    setExportStamp(getStoredTime("exportedAt", accountId));
+    setBackupAt(getStoredTime("backupAt", accountId));
+    setTrash([]);
+    setExpanded(new Set());
+
+    idbLoadGames(accountId).then((idbGames) => {
+      if (!active) return;
+      if (idbGames !== null) {
+        setItems(idbGames);
+        itemsRef.current = idbGames;
+      } else if (legacy.length > 0) {
+        idbSaveGames(legacy, accountId);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [accountId]);
+
+  // Keep track of legacy pre-auth games so first account signup can migrate them
+  useEffect(() => {
+    let active = true;
+    idbLoadGames(null).then((idbLegacy) => {
+      if (!active) return;
+      const count = idbLegacy?.length || loadGames(null).length;
+      setLegacyGameCount(count);
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeUser]);
+
+  // Listen for service worker updates
+  useEffect(() => {
+    const onSwUpdate = (e) => {
+      setPendingSwReg(e.detail || true);
+    };
+    window.addEventListener("sw-update-available", onSwUpdate);
+    return () => window.removeEventListener("sw-update-available", onSwUpdate);
   }, []);
 
   // Apply theme, board colors, and coordinate visibility
@@ -64,12 +199,15 @@ export default function App() {
     }
   }, [screen, sessionKey]);
 
-  // Sync across browser tabs
+  // Sync across browser tabs (strictly scoped to the active account)
   useEffect(() => {
-    const onStorage = () => setItems(loadGames());
+    const myKey = accountStorageKey("notebook", accountId);
+    const onStorage = (e) => {
+      if (e.key === myKey) setItems(loadGames(accountId));
+    };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [accountId]);
 
   // Warn before unloading with unsaved changes
   useEffect(() => {
@@ -87,10 +225,10 @@ export default function App() {
   useEffect(() => {
     if (!backupAt && items.length) {
       const now = Date.now();
-      setStoredTime("backupAt", now);
+      setStoredTime("backupAt", now, accountId);
       setBackupAt(now);
     }
-  }, [backupAt, items.length]);
+  }, [backupAt, items.length, accountId]);
 
   useEffect(
     () => () => {
@@ -100,19 +238,33 @@ export default function App() {
     [],
   );
 
+  const requireAuth = useCallback(
+    (actionLabel = "create or upload games") => {
+      if (accountId) return true;
+      setAuthNotice(`Please sign in to ${actionLabel}.`);
+      setScreen("auth");
+      showStatus(`Please sign in to ${actionLabel}.`);
+      return false;
+    },
+    [accountId, showStatus],
+  );
+
   const commitItems = useCallback(
     (next) => {
+      if (!accountId) return false;
       setItems(next);
       itemsRef.current = next;
-      const ok = saveGames(next);
-      if (!ok) {
+      idbSaveGames(next, accountId);
+      const lsOk = saveGames(next, accountId);
+      if (!lsOk && typeof indexedDB === "undefined") {
         showStatus(
           "This browser can’t save. Changes will be lost when you close the page.",
         );
+        return false;
       }
-      return ok;
+      return true;
     },
-    [showStatus],
+    [accountId, showStatus],
   );
 
   const handleSaveGame = useCallback(
@@ -131,6 +283,20 @@ export default function App() {
       return commitItems(next);
     },
     [commitItems],
+  );
+
+  const handleRecordReview = useCallback(
+    (gameId, misses) => {
+      if (!+settings.reviewEnabled) return null;
+      const prev = itemsRef.current;
+      const target = prev.find((x) => x.id === gameId);
+      if (!target) return null;
+      const review = recordReviewResult(target, misses, settings);
+      const next = prev.map((x) => (x.id === gameId ? { ...x, review } : x));
+      commitItems(next);
+      return review;
+    },
+    [commitItems, settings],
   );
 
   const handleDeleteIds = useCallback(
@@ -180,23 +346,36 @@ export default function App() {
       const value = NUMERIC_SETTING_KEYS.includes(key) ? +rawValue : rawValue;
       setSettings((prev) => {
         const next = { ...prev, [key]: value };
-        if (!saveSettings(next)) {
+        if (!saveSettings(next, accountId)) {
           showStatus("This browser can’t save settings.");
         }
         return next;
       });
+      if (key === "reviewEnabled" && !+value && homeFilter === "due") {
+        setHomeFilter("all");
+      }
     },
-    [showStatus],
+    [accountId, homeFilter, showStatus],
   );
 
   const handleExport = useCallback(
     (target) => {
-      const res = exportGamesToFile(itemsRef.current, target);
+      const res = exportGamesToFile(itemsRef.current, target, accountId);
       if (res.fullExport && res.ok) {
         const now = Date.now();
+        setStoredTime("backupAt", now, accountId);
+        setStoredTime("exportedAt", now, accountId);
         setExportStamp(now);
         setBackupAt(now);
       }
+      showStatus(res.message);
+    },
+    [accountId, showStatus],
+  );
+
+  const handleExportPgn = useCallback(
+    (target) => {
+      const res = exportGamesToPgnFile(itemsRef.current, target);
       showStatus(res.message);
     },
     [showStatus],
@@ -204,6 +383,7 @@ export default function App() {
 
   const handleImportFiles = useCallback(
     async (files) => {
+      if (!requireAuth("upload files")) return;
       const prev = itemsRef.current;
       const res = await parseImportFiles(files, prev);
       if (!res) return;
@@ -216,26 +396,61 @@ export default function App() {
       }
       showStatus(res.message);
     },
-    [commitItems, showStatus],
+    [commitItems, requireAuth, showStatus],
   );
 
-  const openPlay = useCallback((game, mode, drill = null) => {
-    setSession({ game, mode, drill });
-    setSessionKey((k) => k + 1);
-    setIsDirty(false);
-    setScreen("play");
-  }, []);
+  const handleImportPackUrl = useCallback(
+    async (url, label) => {
+      if (!requireAuth("load library packs")) return;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Failed to fetch pack");
+        const text = await res.text();
+        const file = new File([text], `${label}.txt`, { type: "text/plain" });
+        const parsed = await parseImportFiles([file], itemsRef.current);
+        if (!parsed) {
+          showStatus(`Couldn’t load ${label}.`);
+          return;
+        }
+        if (parsed.added > 0) {
+          commitItems(parsed.next);
+        }
+        showStatus(
+          parsed.added > 0
+            ? `Loaded ${parsed.added} variation(s) from ${label}.`
+            : `${label} is already in your notebook.`,
+        );
+      } catch {
+        showStatus(`Couldn’t load ${label}. Check your connection.`);
+      }
+    },
+    [commitItems, requireAuth, showStatus],
+  );
+
+  const openPlay = useCallback(
+    (game, mode, drill = null) => {
+      if (!requireAuth("open or create games")) return;
+      setSession({ game, mode, drill });
+      setSessionKey((k) => k + 1);
+      setIsDirty(false);
+      setScreen("play");
+    },
+    [requireAuth],
+  );
 
   const handlePractiseAll = useCallback(
     (all) => {
       const sideOf = (g) => g.side || makeBoard(g.fen || "").turn();
       const first = all[0];
-      const set = all.filter(
+      let set = all.filter(
         (g) => g.moves && g.fen === first.fen && sideOf(g) === sideOf(first),
       );
       if (!set.length) {
         showStatus("Add some moves to these variations first.");
         return;
+      }
+      if (+settings.reviewEnabled) {
+        set = sortForReview(set, settings.reviewOrder);
       }
       const drillLines = set
         .flatMap((g) => [g.moves, ...(g.branches || [])])
@@ -257,8 +472,130 @@ export default function App() {
         );
       }
     },
-    [openPlay, showStatus],
+    [openPlay, settings.reviewEnabled, settings.reviewOrder, showStatus],
   );
+
+  const handleImportPgnGames = useCallback(
+    (games, openFirst = false) => {
+      if (!requireAuth("import PGN games")) return;
+      const prev = itemsRef.current;
+      const merged = mergeGamesWithDedup(games, prev);
+      if (merged.added > 0) {
+        if (!commitItems(merged.next)) {
+          setItems(prev);
+          itemsRef.current = prev;
+          return;
+        }
+      }
+      const msg =
+        merged.added > 0
+          ? `Imported ${merged.added} game(s)` +
+            (merged.same > 0 ? `. Already there: ${merged.same}.` : ".")
+          : `Already in notebook (${merged.same} duplicate(s)).`;
+      showStatus(msg);
+
+      if (openFirst && games.length === 1) {
+        const target =
+          merged.added > 0
+            ? games[0]
+            : prev.find(
+                (a) => a.moves === games[0].moves && a.name === games[0].name,
+              ) || games[0];
+        openPlay(target, "study");
+      } else {
+        setScreen("home");
+      }
+    },
+    [commitItems, openPlay, requireAuth, showStatus],
+  );
+
+  const handleNavigate = useCallback(
+    (target, opts = {}) => {
+      if (target === "pgn" || target === "fen" || target === "auth") {
+        setReturnScreen(screen === "play" ? "home" : screen);
+      }
+      if (target === "home") {
+        if (opts.filter !== undefined) setHomeFilter(opts.filter);
+        if (opts.phase !== undefined) setPhaseFilter(opts.phase);
+      }
+      setScreen(target);
+    },
+    [screen],
+  );
+
+  const handleAuthSuccess = useCallback(
+    async (account, isSignup, opts = {}) => {
+      setAuthNotice("");
+      if (isSignup && opts.importLegacy) {
+        const legacyGames = (await idbLoadGames(null)) || loadGames(null);
+        if (legacyGames.length > 0) {
+          await idbSaveGames(legacyGames, account.id);
+          saveGames(legacyGames, account.id);
+          setItems(legacyGames);
+          itemsRef.current = legacyGames;
+        }
+      }
+      setActiveUser(account);
+      setHomeFilter("all");
+      setPhaseFilter("");
+      setSearchQuery("");
+      setSession(null);
+      setIsDirty(false);
+      setScreen("home");
+      showStatus(
+        isSignup
+          ? `Created account "${account.username}".`
+          : `Signed in as "${account.username}".`,
+      );
+    },
+    [showStatus],
+  );
+
+  const handleSignOut = useCallback(() => {
+    signOutAccount();
+    setActiveUser(null);
+    setAuthNotice("");
+    setHomeFilter("all");
+    setPhaseFilter("");
+    setSearchQuery("");
+    setSession(null);
+    setIsDirty(false);
+    setScreen("auth");
+    showStatus("Signed out.");
+  }, [showStatus]);
+
+  const handleDeleteAccount = useCallback(() => {
+    if (!activeUser) return;
+    const id = activeUser.id;
+    const name = activeUser.username;
+    idbDeleteAccountGames(id);
+    clearAccountLocalStorage(id);
+    deleteAccountRecord(id);
+    setActiveUser(null);
+    setAuthNotice("");
+    setHomeFilter("all");
+    setPhaseFilter("");
+    setSearchQuery("");
+    setSession(null);
+    setIsDirty(false);
+    setScreen("auth");
+    showStatus(`Deleted account "${name}".`);
+  }, [activeUser, showStatus]);
+
+  const reviewEnabled = !!+settings.reviewEnabled;
+  const dueCount = useMemo(
+    () => (reviewEnabled ? getDueGames(items).length : 0),
+    [items, reviewEnabled],
+  );
+
+  const phaseCounts = useMemo(() => {
+    const counts = {};
+    for (const g of items) {
+      const k = g.kind || "Games";
+      counts[k] = (counts[k] || 0) + 1;
+    }
+    return counts;
+  }, [items]);
 
   const showReminder =
     items.length > 0 &&
@@ -266,12 +603,40 @@ export default function App() {
     settings.remind > 0 &&
     Date.now() - backupAt > settings.remind * 864e5;
 
+  const showSidebar = screen !== "play";
+
+  if (!activeUser) {
+    return (
+      <>
+        <AuthView
+          activeUser={null}
+          isGate
+          notice={authNotice}
+          legacyGameCount={legacyGameCount}
+          onAuthSuccess={handleAuthSuccess}
+          onSignOut={handleSignOut}
+          onClose={() => {}}
+        />
+        <Toasts
+          statusMsg={statusMsg}
+          undoCount={0}
+          onUndo={() => {}}
+          updateReady={!!pendingSwReg}
+          onApplyUpdate={() => {
+            setPendingSwReg(null);
+            window.location.reload();
+          }}
+        />
+      </>
+    );
+  }
+
   return (
-    <>
+    <div className={showSidebar ? "flex min-h-screen" : ""}>
       <input
         ref={fileInputRef}
         type="file"
-        accept=".txt,.json,text/plain"
+        accept=".txt,.json,.pgn,text/plain,application/x-chess-pgn"
         multiple
         hidden
         onChange={(e) => {
@@ -281,74 +646,179 @@ export default function App() {
         }}
       />
 
-      {screen === "home" && (
-        <HomeView
-          items={items}
-          expanded={expanded}
-          onToggleExpand={(name) =>
-            setExpanded((prev) => {
-              const next = new Set(prev);
-              if (next.has(name)) next.delete(name);
-              else next.add(name);
-              return next;
-            })
-          }
-          onOpenSettings={() => setScreen("settings")}
+      {showSidebar && (
+        <Sidebar
+          activeScreen={screen}
+          homeFilter={homeFilter}
+          phaseFilter={phaseFilter}
+          phaseCounts={phaseCounts}
+          totalCount={items.length}
+          dueCount={dueCount}
+          reviewEnabled={reviewEnabled}
+          activeUser={activeUser}
+          searchQuery={searchQuery}
+          searchInputRef={searchInputRef}
+          desktopOpen={desktopSidebarOpen}
+          mobileOpen={mobileSidebarOpen}
+          onSearchChange={(val) => {
+            setSearchQuery(val);
+            if (screen !== "home" && val.trim()) setScreen("home");
+          }}
+          onToggleDesktop={toggleSidebar}
+          onCloseMobile={() => setMobileSidebarOpen(false)}
           onNewGame={() =>
             openPlay({ kind: settings.kind, side: settings.side }, "record")
           }
-          onOpenGame={(g, mode) => openPlay(g, mode)}
-          onAddVariation={(name, sample) => {
-            setExpanded((prev) => new Set(prev).add(name));
-            openPlay({ name, kind: sample.kind, fen: sample.fen }, "record");
-          }}
-          onPractiseAll={handlePractiseAll}
-          onExport={handleExport}
-          onRenameGroup={handleRenameGroup}
-          onDeleteIds={handleDeleteIds}
-          showReminder={showReminder}
+          onNavigate={handleNavigate}
         />
       )}
 
-      {screen === "settings" && (
-        <SettingsView
-          settings={settings}
-          exportStamp={exportStamp}
-          onChangeSetting={handleChangeSetting}
-          onClose={() => setScreen("home")}
-          onExportAll={() => handleExport()}
-          onImportTrigger={() => fileInputRef.current?.click()}
-          onDeleteAll={() => {
-            if (!itemsRef.current.length) {
-              showStatus("There are no games to delete.");
-              return;
+      <div className={showSidebar ? "min-w-0 flex-1" : ""}>
+        {screen === "home" && (
+          <HomeView
+            items={items}
+            expanded={expanded}
+            homeFilter={homeFilter}
+            phaseFilter={phaseFilter}
+            searchQuery={searchQuery}
+            reviewEnabled={reviewEnabled}
+            reviewShowBadge={!!+settings.reviewShowBadge}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onToggleExpand={(name) =>
+              setExpanded((prev) => {
+                const next = new Set(prev);
+                if (next.has(name)) next.delete(name);
+                else next.add(name);
+                return next;
+              })
             }
-            handleDeleteIds(itemsRef.current.map((g) => g.id));
-          }}
-        />
-      )}
+            onOpenGame={(g, mode) => openPlay(g, mode)}
+            onAddVariation={(name, sample) => {
+              setExpanded((prev) => new Set(prev).add(name));
+              openPlay({ name, kind: sample.kind, fen: sample.fen }, "record");
+            }}
+            onPractiseAll={handlePractiseAll}
+            onExport={handleExport}
+            onExportPgn={handleExportPgn}
+            onRenameGroup={handleRenameGroup}
+            onDeleteIds={handleDeleteIds}
+            onOpenLibrary={() => setScreen("library")}
+            showReminder={showReminder}
+          />
+        )}
 
-      {screen === "play" && session && (
-        <PlayView
-          key={sessionKey}
-          session={session}
-          items={items}
-          settings={settings}
-          onSaveGame={handleSaveGame}
-          onUpdateMarks={handleUpdateMarks}
-          onBack={() => {
-            setIsDirty(false);
-            setScreen("home");
-          }}
-          onDirtyChange={setIsDirty}
-        />
-      )}
+        {screen === "library" && (
+          <LibraryView
+            items={items}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onImportPackUrl={handleImportPackUrl}
+            onToggleSidebar={toggleSidebar}
+          />
+        )}
+
+        {screen === "settings" && (
+          <SettingsView
+            items={items}
+            settings={settings}
+            activeUser={activeUser}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            exportStamp={exportStamp}
+            onChangeSetting={handleChangeSetting}
+            onToggleSidebar={toggleSidebar}
+            onOpenAuth={() => {
+              setReturnScreen("settings");
+              setScreen("auth");
+            }}
+            onSignOut={handleSignOut}
+            onDeleteAccount={handleDeleteAccount}
+            onExportAll={() => handleExport()}
+            onExportAllPgn={() => handleExportPgn()}
+            onImportTrigger={() => fileInputRef.current?.click()}
+            onOpenPgnImport={() => {
+              setReturnScreen("settings");
+              setScreen("pgn");
+            }}
+            onOpenFenBuilder={() => {
+              setReturnScreen("settings");
+              setScreen("fen");
+            }}
+            onOpenLibrary={() => setScreen("library")}
+            onDeleteAll={() => {
+              if (!itemsRef.current.length) {
+                showStatus("There are no games to delete.");
+                return;
+              }
+              handleDeleteIds(itemsRef.current.map((g) => g.id));
+            }}
+          />
+        )}
+
+        {screen === "auth" && (
+          <AuthView
+            activeUser={activeUser}
+            onAuthSuccess={handleAuthSuccess}
+            onSignOut={handleSignOut}
+            onClose={() => setScreen(returnScreen)}
+          />
+        )}
+
+        {screen === "pgn" && (
+          <PgnImportView
+            defaultSide={settings.side}
+            onClose={() => setScreen(returnScreen)}
+            onImportGames={(games) => handleImportPgnGames(games, false)}
+            onOpenImportedGame={(game) => handleImportPgnGames([game], true)}
+          />
+        )}
+
+        {screen === "fen" && (
+          <FenBuilderView
+            onClose={() => setScreen(returnScreen)}
+            onNotify={showStatus}
+            onOpenPosition={(fen, turn) =>
+              openPlay(
+                {
+                  kind: fen ? "Puzzle" : settings.kind,
+                  side: turn,
+                  fen,
+                },
+                "record",
+              )
+            }
+          />
+        )}
+
+        {screen === "play" && session && (
+          <PlayView
+            key={sessionKey}
+            session={session}
+            items={items}
+            settings={settings}
+            onSaveGame={handleSaveGame}
+            onUpdateMarks={handleUpdateMarks}
+            onRecordReview={handleRecordReview}
+            onExportPgn={handleExportPgn}
+            onBack={() => {
+              setIsDirty(false);
+              setScreen("home");
+            }}
+            onDirtyChange={setIsDirty}
+            onNotify={showStatus}
+          />
+        )}
+      </div>
 
       <Toasts
         statusMsg={statusMsg}
         undoCount={trash.length}
         onUndo={handleUndo}
+        updateReady={!!pendingSwReg}
+        onApplyUpdate={() => {
+          setPendingSwReg(null);
+          window.location.reload();
+        }}
       />
-    </>
+    </div>
   );
 }
