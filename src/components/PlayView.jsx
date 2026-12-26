@@ -112,6 +112,7 @@ export default function PlayView({
   );
   const [wasSaved, setWasSaved] = useState(false);
   const [leaveArmed, setLeaveArmed] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
 
   const autoTimerRef = useRef(null);
   const leaveTimerRef = useRef(null);
@@ -209,6 +210,11 @@ export default function PlayView({
     },
     [pool, drill, items, form.name, settings.speed],
   );
+
+  // Always scroll to the top of the page when entering the board view
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
   // Trigger initial opponent move when entering practice mode as Black
   useEffect(() => {
@@ -1083,7 +1089,29 @@ export default function PlayView({
             </button>
           </div>
         ) : (
-          <p className="m-0 w-full whitespace-pre-wrap">{form.notes}</p>
+          form.notes.trim() && (
+            <div className="w-full border-t border-line pt-3">
+              <button
+                type="button"
+                aria-expanded={notesOpen}
+                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-line bg-bg px-3 py-2 text-left text-ink transition-colors hover:border-ink"
+                onClick={() => setNotesOpen((v) => !v)}
+              >
+                <span className="flex items-center gap-2 font-medium">
+                  <span>{notesOpen ? "▾" : "▸"}</span>
+                  <span>Notes</span>
+                </span>
+                <span className="text-[13px] opacity-60">
+                  {notesOpen ? "Hide" : "Show"}
+                </span>
+              </button>
+              {notesOpen && (
+                <p className="m-0 mt-3 w-full whitespace-pre-wrap text-[0.95em] leading-relaxed">
+                  {form.notes}
+                </p>
+              )}
+            </div>
+          )
         )}
       </aside>
 

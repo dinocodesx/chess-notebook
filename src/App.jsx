@@ -57,6 +57,13 @@ export default function App() {
     document.body.classList.toggle("nocoords", !+settings.coords);
   }, [settings]);
 
+  // Always start at the top when opening the chess board page
+  useEffect(() => {
+    if (screen === "play") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [screen, sessionKey]);
+
   // Sync across browser tabs
   useEffect(() => {
     const onStorage = () => setItems(loadGames());
