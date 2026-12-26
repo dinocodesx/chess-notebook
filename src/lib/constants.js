@@ -1,0 +1,133 @@
+export const MARK_COLORS = ["#f2a81d", "#e0524d", "#3f9b4a"];
+
+export const MARK_COLOR_LABELS = ["Orange", "Red", "Green"];
+
+export const BOARD_COLORS = {
+  brown: ["#e9d8c0", "#9c755a"],
+  blue: ["#dee6ee", "#6f8faf"],
+  green: ["#eeeed2", "#769656"],
+};
+
+export const PHASES = ["Games", "Opening", "Middlegame", "Endgame", "Puzzle"];
+
+export const INFO_KEYS = ["white", "black", "place", "year"];
+
+export const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+
+export const DEFAULT_SETTINGS = {
+  theme: "auto",
+  board: "brown",
+  coords: 1,
+  last: 1,
+  dots: 1,
+  slide: 1,
+  speed: 600,
+  hints: 1,
+  wrong: "retry",
+  side: "w",
+  kind: "Opening",
+  remind: 7,
+};
+
+const ON_OFF = [
+  [1, "On"],
+  [0, "Off"],
+];
+
+export const SETTINGS_SCHEMA = [
+  [
+    "Appearance",
+    [
+      [
+        "theme",
+        "Theme",
+        [
+          ["auto", "Match device"],
+          ["light", "Light"],
+          ["dark", "Dark"],
+        ],
+      ],
+    ],
+  ],
+  [
+    "Board",
+    [
+      [
+        "board",
+        "Colours",
+        [
+          ["brown", "Brown"],
+          ["blue", "Blue"],
+          ["green", "Green"],
+        ],
+      ],
+      ["coords", "a–h and 1–8 labels", ON_OFF],
+      ["last", "Highlight last move", ON_OFF],
+      ["dots", "Move dots", ON_OFF],
+      ["slide", "Piece sliding", ON_OFF],
+    ],
+  ],
+  [
+    "Practice",
+    [
+      [
+        "speed",
+        "Opponent reply",
+        [
+          [300, "Fast"],
+          [600, "Normal"],
+          [1200, "Slow"],
+        ],
+      ],
+      ["hints", "Hints", ON_OFF],
+      [
+        "wrong",
+        "After a wrong move",
+        [
+          ["retry", "Let me retry"],
+          ["show", "Show the answer"],
+        ],
+      ],
+    ],
+  ],
+  [
+    "Defaults for a new game",
+    [
+      [
+        "side",
+        "I play",
+        [
+          ["w", "White"],
+          ["b", "Black"],
+        ],
+      ],
+      ["kind", "Section", PHASES.map((k) => [k, k])],
+    ],
+  ],
+  [
+    "Backup reminder",
+    [
+      [
+        "remind",
+        "Remind me",
+        [
+          [7, "Weekly"],
+          [30, "Monthly"],
+          [0, "Never"],
+        ],
+      ],
+    ],
+  ],
+];
+
+export const NUMERIC_SETTING_KEYS = [
+  "coords",
+  "last",
+  "dots",
+  "slide",
+  "hints",
+  "speed",
+  "remind",
+];
+
+export const PIECE_ORDER = ["p", "b", "n", "r", "q"];

@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #fff;
+        --ink: #000;
+        --line: #ddd;
+        color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            --bg: #000;
+            --ink: #fff;
+            --line: #333;
+            color-scheme: dark;
+        }
+    }
+
+    :root[data-theme="dark"] {
+        --bg: #000;
+        --ink: #fff;
+        --line: #333;
+        color-scheme: dark;
+    }
+
+    body {
+        @apply m-0 bg-bg text-ink;
+        font:
+            15px/1.5 system-ui,
+            sans-serif;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply cursor-pointer rounded-md border border-line bg-bg px-3 py-[7px] text-ink min-h-[38px] transition-colors duration-150;
+    }
+
+    .btn:hover:not(:disabled) {
+        border-color: var(--ink);
+    }
+
+    .btn:active:not(:disabled) {
+        transform: translateY(1px);
+    }
+
+    .btn:disabled {
+        @apply cursor-default opacity-40;
+    }
+
+    .btn-primary {
+        @apply border-ink bg-ink text-bg;
+    }
+
+    .field {
+        @apply h-[44px] rounded-md border border-line bg-bg px-[14px] text-ink;
+    }
+
+    .field-select {
+        @apply field cursor-pointer appearance-none pr-[38px];
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+    }
+
+    .field-area {
+        @apply rounded-md border border-line bg-bg px-3 py-[7px] text-ink;
+    }
+}
+
+/* Chess board squares & SVG pieces */
+.board-grid {
+    position: relative;
+    display: grid;
+    grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+    width: min(calc(92vw - 22px), 76vh, 560px);
+    aspect-ratio: 1;
+    container-type: inline-size;
+}
+
+@media (min-width: 900px) {
+    .play-root {
+        font-size: 17px;
+        padding-block: 16px;
+    }
+
+    .play-board {
+        width: max(
+            360px,
+            min(calc(100vh - 150px), calc(100vw - 520px), 1000px)
+        );
+    }
+
+    .play-aside {
+        width: 420px;
+    }
+
+    .play-moves {
+        max-height: max(220px, calc(100vh - 500px));
+    }
+}
+
+.sq {
+    border: 0;
+    padding: 0;
+    background: var(--sl, #e9d8c0);
+    font-size: 11cqw;
+    line-height: 1;
+    cursor: pointer;
+    font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+}
+
+.sq.d {
+    background: var(--sd, #9c755a);
+}
+
+.sq.last {
+    background: #f0dc6e;
+}
+
+.sq.d.last {
+    background: #c4a63a;
+}
+
+.sq.sel {
+    box-shadow: inset 0 0 0 4px #2f6bd8;
+}
+
+.sq.hint {
+    box-shadow: inset 0 0 0 5px #2e7d32;
+}
+
+.sq.bad {
+    background: #d9534f;
+}
+
+.sq.dot {
+    background-image: radial-gradient(
+        circle,
+        rgba(0, 0, 0, 0.3) 17%,
+        transparent 19%
+    );
+}
+
+.sq.cap {
+    background-image: radial-gradient(
+        circle,
+        transparent 58%,
+        rgba(0, 0, 0, 0.3) 60%
+    );
+}
+
+.sq.check {
+    background: #f4948e !important;
+}
+
+svg.piece-w,
+svg.piece-b {
+    width: 80%;
+    height: 80%;
+    display: block;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+svg.piece-w {
+    fill: #fff;
+    stroke: #222;
+}
+
+svg.piece-b {
+    fill: #262626;
+    stroke: #000;
+}
+
+svg.piece-w .x {
+    stroke: #222;
+}
+
+svg.piece-b .x {
+    stroke: #fff;
+}
+
+.taken svg.piece-w,
+.taken svg.piece-b {
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    fill: var(--ink);
+    stroke: var(--bg);
+}
+
+.taken svg + svg {
+    margin-left: -14px;
+}
+
+.taken svg .x {
+    stroke: var(--bg);
+}
+
+.nocoords .board-coords {
+    visibility: hidden;
+}
+
+details.more summary {
+    list-style: none;
+}
+
+details.more summary::-webkit-details-marker {
+    display: none;
+}
+
+.item-row:not(.is-sub):hover .item-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
