@@ -739,8 +739,8 @@ export default function PlayView({
                 key={m}
                 type="button"
                 aria-pressed={mode === m}
-                className={`flex-1 cursor-pointer rounded-[7px] border-0 p-2 text-inherit ${
-                  mode === m ? "bg-ink text-bg" : "bg-transparent"
+                className={`flex-1 cursor-pointer rounded-[7px] border-0 p-2 ${
+                  mode === m ? "bg-ink text-bg" : "bg-transparent text-inherit"
                 }`}
                 onClick={() => {
                   if (mode !== m) resetMode(m);
