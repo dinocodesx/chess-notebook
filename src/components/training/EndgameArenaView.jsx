@@ -8,6 +8,7 @@ import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 export default function EndgameArenaView({
   items = [],
+  botsEnabled = true,
   sidebarDesktopOpen,
   onToggleSidebar,
   onStartEndgame,
@@ -69,6 +70,13 @@ export default function EndgameArenaView({
         rotate out and 12 new challenges arrive
         {poolSize >= 24 ? ` (rotating through ${poolSize} positions).` : "."}
       </p>
+
+      {!botsEnabled && (
+        <div className="mt-3 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[13px] text-muted">
+          Sparring requires the <strong className="text-ink">Play vs Bots</strong>{" "}
+          plugin. Enable it in Settings → Tool plugins to start a challenge.
+        </div>
+      )}
 
       <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {challenges.map((eg) => (

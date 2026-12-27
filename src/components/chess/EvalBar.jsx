@@ -107,14 +107,14 @@ export function EvalGraph({ evals, currentPly, onSelectPly }) {
           y1="0"
           x2={curX}
           y2={height}
-          stroke="#81b64c"
+          stroke="var(--accent)"
           strokeWidth="2.2"
         />
         <circle
           cx={curX}
           cy={curY}
           r="3.8"
-          fill="#81b64c"
+          fill="var(--accent)"
           stroke="#111111"
           strokeWidth="1.2"
         />

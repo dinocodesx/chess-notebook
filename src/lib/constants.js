@@ -1,3 +1,6 @@
+import { DEFAULT_ENABLED_PLUGINS } from "./plugins.js";
+import { DEFAULT_ACCENT_COLOR } from "./themeColor.js";
+
 export const MARK_COLORS = ["#f2a81d", "#e0524d", "#3f9b4a"];
 
 export const MARK_COLOR_LABELS = ["Orange", "Red", "Green"];
@@ -23,6 +26,8 @@ export const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 
 export const DEFAULT_SETTINGS = {
   theme: "auto",
+  accentColor: DEFAULT_ACCENT_COLOR,
+  plugins: DEFAULT_ENABLED_PLUGINS,
   board: "brown",
   pieceStyle: "classic",
   coords: 1,

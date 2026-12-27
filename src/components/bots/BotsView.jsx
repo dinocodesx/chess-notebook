@@ -93,10 +93,14 @@ export default function BotsView({
         settings={settings}
         onToggleSound={onToggleSound}
         onGameFinished={onArchiveGame}
-        onAnalyze={(data) => {
-          exitMatch();
-          onAnalyze?.(data);
-        }}
+        onAnalyze={
+          onAnalyze
+            ? (data) => {
+                exitMatch();
+                onAnalyze(data);
+              }
+            : undefined
+        }
         onSaveGame={onSaveGame}
         onBack={exitMatch}
         onNotify={onNotify}
@@ -303,8 +307,10 @@ export default function BotsView({
       ) : (
         <BotArchivePanel
           archive={archive}
-          onAnalyzeGame={(entry) =>
-            onAnalyze?.({ tab: "pgn", pgn: entry.pgn })
+          onAnalyzeGame={
+            onAnalyze
+              ? (entry) => onAnalyze({ tab: "pgn", pgn: entry.pgn })
+              : undefined
           }
           onSaveToNotebook={handleSaveArchived}
           onExportPgn={handleExportArchivedPgn}

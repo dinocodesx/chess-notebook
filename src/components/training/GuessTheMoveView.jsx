@@ -349,15 +349,17 @@ export default function GuessTheMoveView({
                 >
                   Replay
                 </button>
-                <button
-                  type="button"
-                  className="btn flex-1 text-[13px]"
-                  onClick={() =>
-                    onAnalyze?.({ tab: "pgn", pgn: activeGame.moves })
-                  }
-                >
-                  Analyze
-                </button>
+                {onAnalyze && (
+                  <button
+                    type="button"
+                    className="btn flex-1 text-[13px]"
+                    onClick={() =>
+                      onAnalyze({ tab: "pgn", pgn: activeGame.moves })
+                    }
+                  >
+                    Analyze
+                  </button>
+                )}
               </div>
             </>
           ) : (

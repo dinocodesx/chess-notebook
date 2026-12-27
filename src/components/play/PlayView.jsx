@@ -44,6 +44,7 @@ export default function PlayView({
   session,
   items,
   settings,
+  fenBuilderEnabled = true,
   onSaveGame,
   onUpdateMarks,
   onRecordReview,
@@ -754,7 +755,7 @@ export default function PlayView({
     ? `${form.name}${form.vari ? `: ${form.vari}` : ""}`
     : "New game";
 
-  if (fenEditorOpen) {
+  if (fenEditorOpen && fenBuilderEnabled) {
     return (
       <FenBuilderView
         initialFen={form.fen}
@@ -944,7 +945,9 @@ export default function PlayView({
           updateForm({ side: s });
         }}
         onApplyPgnOrFen={applyPgnOrFen}
-        onOpenFenBuilder={() => setFenEditorOpen(true)}
+        onOpenFenBuilder={
+          fenBuilderEnabled ? () => setFenEditorOpen(true) : undefined
+        }
         onSave={handleSave}
       />
 

@@ -105,13 +105,15 @@ export default function GameEditForm({
           onChange={(e) => onUpdateForm({ fen: e.target.value })}
           onBlur={(e) => onApplyPgnOrFen(form.pgn, e.target.value)}
         />
-        <button
-          type="button"
-          className="btn whitespace-nowrap px-3 text-[13px]"
-          onClick={onOpenFenBuilder}
-        >
-          Build FEN
-        </button>
+        {onOpenFenBuilder && (
+          <button
+            type="button"
+            className="btn whitespace-nowrap px-3 text-[13px]"
+            onClick={onOpenFenBuilder}
+          >
+            Build FEN
+          </button>
+        )}
       </div>
       <textarea
         className="field-area w-full"

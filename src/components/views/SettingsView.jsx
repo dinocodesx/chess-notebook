@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
 import { REVIEW_SETTINGS_ROWS, SETTINGS_SCHEMA } from "../../lib/constants.js";
+import {
+  isPluginEnabled,
+  TOOL_PLUGIN_GROUPS,
+  TOOL_PLUGINS,
+} from "../../lib/plugins.js";
 import { estimateStorageUsage, formatBytes } from "../../lib/storage/db.js";
 import { getStoredTime } from "../../lib/storage/storage.js";
+import {
+  DEFAULT_ACCENT_COLOR,
+  normalizeHexColor,
+} from "../../lib/themeColor.js";
 import DangerButton from "../ui/DangerButton.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
@@ -11,6 +20,8 @@ export default function SettingsView({
   activeUser,
   sidebarDesktopOpen,
   onChangeSetting,
+  onTogglePlugin,
+  onSetAllPlugins,
   onToggleSidebar,
   onOpenAuth,
   onSignOut,
@@ -31,6 +42,61 @@ export default function SettingsView({
   );
   const [swReady, setSwReady] = useState(false);
   const [storageInfo, setStorageInfo] = useState(null);
+  const activeAccent =
+    normalizeHexColor(settings.accentColor) || DEFAULT_ACCENT_COLOR;
+  const [accentDraft, setAccentDraft] = useState(activeAccent);
+  const [accentError, setAccentError] = useState("");
+
+  useEffect(() => {
+    setAccentDraft(activeAccent);
+    setAccentError("");
+  }, [activeAccent]);
+
+  const handleAccentInput = (raw) => {
+    setAccentDraft(raw);
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      setAccentError("Enter a valid hex color (e.g. #80B74D).");
+      return;
+    }
+    const normalized = normalizeHexColor(trimmed);
+    if (normalized) {
+      setAccentError("");
+      if (normalized !== activeAccent) {
+        onChangeSetting("accentColor", normalized);
+      }
+    } else {
+      setAccentError("Enter a valid hex color (e.g. #80B74D).");
+    }
+  };
+
+  const handleAccentBlur = () => {
+    const normalized = normalizeHexColor(accentDraft);
+    if (normalized) {
+      setAccentDraft(normalized);
+      setAccentError("");
+      if (normalized !== activeAccent) {
+        onChangeSetting("accentColor", normalized);
+      }
+    } else {
+      setAccentDraft(activeAccent);
+      setAccentError("");
+    }
+  };
+
+  const handleAccentReset = () => {
+    setAccentDraft(DEFAULT_ACCENT_COLOR);
+    setAccentError("");
+    if (activeAccent !== DEFAULT_ACCENT_COLOR) {
+      onChangeSetting("accentColor", DEFAULT_ACCENT_COLOR);
+    }
+  };
+
+  const pgnEnabled = isPluginEnabled(settings.plugins, "pgn");
+  const fenEnabled = isPluginEnabled(settings.plugins, "fen");
+  const enabledCount = TOOL_PLUGINS.filter((p) =>
+    isPluginEnabled(settings.plugins, p.id),
+  ).length;
 
   useEffect(() => {
     const onOnline = () => setOnline(true);
@@ -152,6 +218,79 @@ export default function SettingsView({
               </select>
             </label>
           ))}
+          {title === "Appearance" && (
+            <div className="py-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <label htmlFor="accent-color-hex">Accent color</label>
+                  <div className="text-[12px] text-muted">
+                    Default: {DEFAULT_ACCENT_COLOR}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    aria-label="Pick accent color"
+                    className="h-[40px] w-[44px] cursor-pointer rounded-md border border-line bg-bg p-1"
+                    value={activeAccent}
+                    onChange={(e) => {
+                      const next = e.target.value.toUpperCase();
+                      setAccentDraft(next);
+                      setAccentError("");
+                      onChangeSetting("accentColor", next);
+                    }}
+                  />
+                  <input
+                    id="accent-color-hex"
+                    type="text"
+                    inputMode="text"
+                    spellCheck={false}
+                    maxLength={7}
+                    placeholder={DEFAULT_ACCENT_COLOR}
+                    aria-label="Accent color hex value"
+                    aria-invalid={accentError ? "true" : undefined}
+                    className={`h-[40px] w-[112px] rounded-md border bg-bg px-2.5 font-mono text-[13.5px] uppercase text-ink placeholder:text-muted ${
+                      accentError ? "border-blunder" : "border-line"
+                    }`}
+                    value={accentDraft}
+                    onChange={(e) => handleAccentInput(e.target.value)}
+                    onBlur={handleAccentBlur}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        const normalized = normalizeHexColor(accentDraft);
+                        if (normalized) {
+                          setAccentDraft(normalized);
+                          setAccentError("");
+                          onChangeSetting("accentColor", normalized);
+                          e.currentTarget.blur();
+                        } else {
+                          setAccentError(
+                            "Enter a valid hex color (e.g. #80B74D).",
+                          );
+                        }
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="btn min-h-[40px] px-3 text-[13px]"
+                    disabled={
+                      activeAccent === DEFAULT_ACCENT_COLOR &&
+                      accentDraft.trim().toUpperCase() === DEFAULT_ACCENT_COLOR
+                    }
+                    onClick={handleAccentReset}
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+              {accentError && (
+                <p className="m-0 mt-1 text-right text-[12px] text-blunder">
+                  {accentError}
+                </p>
+              )}
+            </div>
+          )}
         </section>
       ))}
 
@@ -201,22 +340,130 @@ export default function SettingsView({
       </section>
 
       <section className="border-t border-line py-4">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="m-0 text-[1.1rem] font-bold">
+            Tool plugins{" "}
+            <span className="ml-1 text-[13px] font-medium text-muted">
+              ({enabledCount}/{TOOL_PLUGINS.length} on)
+            </span>
+          </h2>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
+              disabled={enabledCount === TOOL_PLUGINS.length}
+              onClick={() => onSetAllPlugins?.(true)}
+            >
+              Enable all
+            </button>
+            <button
+              type="button"
+              className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
+              disabled={enabledCount === 0}
+              onClick={() => onSetAllPlugins?.(false)}
+            >
+              Disable all
+            </button>
+          </div>
+        </div>
+        <p className="mb-3 text-[13px] opacity-70">
+          Turn optional tools on or off to keep the sidebar focused. Library
+          packs is always available.
+        </p>
+        <div className="grid gap-4">
+          {TOOL_PLUGIN_GROUPS.map((group) => {
+            const groupOn = group.plugins.filter((p) =>
+              isPluginEnabled(settings.plugins, p.id),
+            ).length;
+            return (
+              <div key={group.id}>
+                <div className="mb-1.5 flex items-center justify-between px-0.5">
+                  <h3 className="m-0 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-muted">
+                    {group.label}
+                  </h3>
+                  <span className="text-[11.5px] text-muted">
+                    {groupOn}/{group.plugins.length} on
+                  </span>
+                </div>
+                <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
+                  {group.plugins.map((plugin) => {
+                    const enabled = isPluginEnabled(
+                      settings.plugins,
+                      plugin.id,
+                    );
+                    return (
+                      <div
+                        key={plugin.id}
+                        className="flex items-center justify-between gap-3 px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[14px] font-semibold text-ink">
+                            {plugin.name}
+                          </div>
+                          <div className="text-[12.5px] text-muted">
+                            {plugin.description}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={enabled}
+                          aria-label={`Toggle ${plugin.name}`}
+                          className="relative inline-flex h-[26px] w-[46px] flex-none cursor-pointer items-center rounded-full border transition-colors duration-150"
+                          style={{
+                            background: enabled
+                              ? "var(--accent)"
+                              : "var(--surface-hover)",
+                            borderColor: enabled
+                              ? "var(--accent)"
+                              : "var(--line-strong)",
+                          }}
+                          onClick={() => onTogglePlugin?.(plugin.id, !enabled)}
+                        >
+                          <span
+                            className={`inline-block h-[18px] w-[18px] rounded-full transition-transform duration-150 ${
+                              enabled
+                                ? "translate-x-[23px]"
+                                : "translate-x-[3px]"
+                            }`}
+                            style={{
+                              background: enabled
+                                ? "var(--accent-ink)"
+                                : "var(--ink-muted)",
+                            }}
+                          />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="border-t border-line py-4">
         <h2 className="mb-2 text-[1.1rem] font-bold">Tools</h2>
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn text-[13px]"
-            onClick={onOpenPgnImport}
-          >
-            Import PGN
-          </button>
-          <button
-            type="button"
-            className="btn text-[13px]"
-            onClick={onOpenFenBuilder}
-          >
-            Position to FEN
-          </button>
+          {pgnEnabled && (
+            <button
+              type="button"
+              className="btn text-[13px]"
+              onClick={onOpenPgnImport}
+            >
+              Import PGN
+            </button>
+          )}
+          {fenEnabled && (
+            <button
+              type="button"
+              className="btn text-[13px]"
+              onClick={onOpenFenBuilder}
+            >
+              Position to FEN
+            </button>
+          )}
           <button
             type="button"
             className="btn text-[13px]"

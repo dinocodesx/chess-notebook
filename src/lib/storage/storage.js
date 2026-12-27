@@ -13,6 +13,8 @@ import {
   NUMERIC_SETTING_KEYS,
 } from "../constants.js";
 import { looksLikePgnFile, parsePgn } from "../pgn/pgnImport.js";
+import { normalizePlugins } from "../plugins.js";
+import { DEFAULT_ACCENT_COLOR, normalizeHexColor } from "../themeColor.js";
 
 export function loadGames(accountId = null) {
   try {
@@ -50,6 +52,9 @@ export function loadSettings(accountId = null) {
   for (const k of NUMERIC_SETTING_KEYS) {
     merged[k] = +merged[k];
   }
+  merged.accentColor =
+    normalizeHexColor(merged.accentColor) || DEFAULT_ACCENT_COLOR;
+  merged.plugins = normalizePlugins(merged.plugins);
   return merged;
 }
 

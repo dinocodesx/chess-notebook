@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { PHASES } from "../../lib/constants.js";
+import { isPluginEnabled, TOOL_PLUGIN_GROUPS } from "../../lib/plugins.js";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 function NavIcon({ name }) {
@@ -157,6 +158,7 @@ export default function Sidebar({
   totalCount,
   dueCount,
   reviewEnabled,
+  plugins,
   activeUser,
   searchQuery,
   searchInputRef,
@@ -168,21 +170,6 @@ export default function Sidebar({
   onNewGame,
   onNavigate,
 }) {
-  const [online, setOnline] = useState(() =>
-    typeof navigator !== "undefined" ? navigator.onLine : true,
-  );
-
-  useEffect(() => {
-    const onOnline = () => setOnline(true);
-    const onOffline = () => setOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-    return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-    };
-  }, []);
-
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e) => {
@@ -280,9 +267,16 @@ export default function Sidebar({
         className="flex flex-1 flex-col gap-4 overflow-y-auto"
       >
         <div className="grid gap-0.5">
-          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
-            Sections
-          </div>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "library")}
+            onClick={() => go("library")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="library" />
+              <span>Library packs</span>
+            </span>
+          </button>
           <button
             type="button"
             className={itemClass(
@@ -342,111 +336,32 @@ export default function Sidebar({
           )}
         </div>
 
-        <div className="grid gap-0.5">
-          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
-            Tools
-          </div>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "bots")}
-            onClick={() => go("bots")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="bots" />
-              <span>Play vs Bots</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "rush")}
-            onClick={() => go("rush")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="rush" />
-              <span>Puzzle Rush</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "coords")}
-            onClick={() => go("coords")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="coords" />
-              <span>Coordinates</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "endgames")}
-            onClick={() => go("endgames")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="endgames" />
-              <span>Endgames</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "guess")}
-            onClick={() => go("guess")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="guess" />
-              <span>Guess the Move</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "stats")}
-            onClick={() => go("stats")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="stats" />
-              <span>Stats</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "analyze")}
-            onClick={() => go("analyze")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="analyze" />
-              <span>Analyze</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "pgn")}
-            onClick={() => go("pgn")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="pgn" />
-              <span>Import PGN</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "fen")}
-            onClick={() => go("fen")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="fen" />
-              <span>Position to FEN</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "library")}
-            onClick={() => go("library")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="library" />
-              <span>Library packs</span>
-            </span>
-          </button>
-        </div>
+        {TOOL_PLUGIN_GROUPS.map((group) => {
+          const visible = group.plugins.filter((plugin) =>
+            isPluginEnabled(plugins, plugin.id),
+          );
+          if (!visible.length) return null;
+          return (
+            <div key={group.id} className="grid gap-0.5">
+              <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
+                {group.label}
+              </div>
+              {visible.map((plugin) => (
+                <button
+                  key={plugin.id}
+                  type="button"
+                  className={itemClass(activeScreen === plugin.id)}
+                  onClick={() => go(plugin.id)}
+                >
+                  <span className="flex items-center gap-2">
+                    <NavIcon name={plugin.icon} />
+                    <span>{plugin.name}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          );
+        })}
 
         <div className="mt-auto grid gap-1 border-t border-line pt-3">
           <button
@@ -471,15 +386,6 @@ export default function Sidebar({
               </span>
             </span>
           </button>
-          <div className="flex items-center gap-2 px-2.5 pt-1 text-[11.5px] opacity-60">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                online ? "bg-[#3f9b4a]" : "bg-[#f2a81d]"
-              }`}
-              aria-hidden="true"
-            />
-            <span>{online ? "Online · offline ready" : "Offline mode"}</span>
-          </div>
         </div>
       </nav>
     </div>

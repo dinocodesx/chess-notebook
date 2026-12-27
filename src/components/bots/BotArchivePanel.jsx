@@ -169,13 +169,15 @@ export default function BotArchivePanel({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
-                onClick={() => onAnalyzeGame(entry)}
-              >
-                Analyze
-              </button>
+              {onAnalyzeGame && (
+                <button
+                  type="button"
+                  className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
+                  onClick={() => onAnalyzeGame(entry)}
+                >
+                  Analyze
+                </button>
+              )}
               <button
                 type="button"
                 className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"

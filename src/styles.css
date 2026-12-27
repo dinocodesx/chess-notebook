@@ -19,9 +19,9 @@
         --line-strong: #b0b0b0;
 
         /* Chess.com / Lichess-inspired semantic accents */
-        --accent: #5c8a30;
-        --accent-hover: #4f7729;
-        --accent-ink: #eeeeee;
+        --accent: #80b74d;
+        --accent-hover: #71a144;
+        --accent-ink: #111111;
         --good: #629924;
         --inaccuracy: #c98e1e;
         --mistake: #d16a29;
@@ -47,9 +47,9 @@
             --line: #2e2e2e;
             --line-strong: #454545;
 
-            --accent: #81b64c;
-            --accent-hover: #90c25d;
-            --accent-ink: #161b11;
+            --accent: #80b74d;
+            --accent-hover: #8fc062;
+            --accent-ink: #111111;
             --good: #81b64c;
             --inaccuracy: #e5a93c;
             --mistake: #e07b39;
@@ -74,9 +74,9 @@
         --line: #2e2e2e;
         --line-strong: #454545;
 
-        --accent: #81b64c;
-        --accent-hover: #90c25d;
-        --accent-ink: #161b11;
+        --accent: #80b74d;
+        --accent-hover: #8fc062;
+        --accent-ink: #111111;
         --good: #81b64c;
         --inaccuracy: #e5a93c;
         --mistake: #e07b39;

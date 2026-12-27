@@ -40,6 +40,15 @@ import {
 import { makeBoard } from "./lib/chess/chessUtils.js";
 import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
+  DEFAULT_ENABLED_PLUGINS,
+  getToolPlugin,
+  isPluginEnabled,
+  normalizePlugins,
+  TOOL_PLUGIN_IDS,
+  TOOL_PLUGINS,
+} from "./lib/plugins.js";
+import { computeAccentPalette } from "./lib/themeColor.js";
+import {
   idbDeleteAccountGames,
   idbLoadGames,
   idbSaveGames,
@@ -218,7 +227,7 @@ export default function App() {
     return () => window.removeEventListener("sw-update-available", onSwUpdate);
   }, []);
 
-  // Apply theme, board colors, and coordinate visibility
+  // Apply theme, custom accent color, board colors, and coordinate visibility
   useEffect(() => {
     const root = document.documentElement;
     if (settings.theme === "auto") {
@@ -226,12 +235,35 @@ export default function App() {
     } else {
       root.dataset.theme = settings.theme;
     }
+    const mq =
+      typeof window !== "undefined" && window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+    const applyAccent = () => {
+      const isDark =
+        settings.theme === "dark" ||
+        (settings.theme === "auto" && (mq ? mq.matches : true));
+      const { accent, hover, ink } = computeAccentPalette(
+        settings.accentColor,
+        isDark,
+      );
+      root.style.setProperty("--accent", accent);
+      root.style.setProperty("--accent-hover", hover);
+      root.style.setProperty("--accent-ink", ink);
+    };
+    applyAccent();
     const [light, dark] = BOARD_COLORS[settings.board] || BOARD_COLORS.brown;
     root.style.setProperty("--sl", light);
     root.style.setProperty("--sd", dark);
     document.body.classList.toggle("nocoords", !+settings.coords);
     document.body.dataset.pieces = settings.pieceStyle || "classic";
     setSoundPack(settings.soundPack || "classic");
+
+    if (settings.theme === "auto" && mq) {
+      mq.addEventListener("change", applyAccent);
+      return () => mq.removeEventListener("change", applyAccent);
+    }
+    return undefined;
   }, [settings]);
 
   // Always start at the top when opening the chess board page
@@ -255,6 +287,7 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash || "";
     if (!hash.startsWith("#fen=")) return;
+    if (!isPluginEnabled(settings.plugins, "analyze")) return;
     try {
       const fen = decodeURIComponent(hash.slice(5)).trim();
       if (fen) {
@@ -265,6 +298,7 @@ export default function App() {
     } catch {
       // ignore invalid hash
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Warn before unloading with unsaved changes
@@ -409,6 +443,52 @@ export default function App() {
       }
     },
     [accountId, homeFilter, showStatus],
+  );
+
+  const handleTogglePlugin = useCallback(
+    (pluginId, enabled) => {
+      if (!TOOL_PLUGIN_IDS.has(pluginId)) return;
+      setSettings((prev) => {
+        const nextPlugins = {
+          ...normalizePlugins(prev.plugins),
+          [pluginId]: !!enabled,
+        };
+        const next = { ...prev, plugins: nextPlugins };
+        if (!saveSettings(next, accountId)) {
+          showStatus("This browser can’t save settings.");
+        }
+        return next;
+      });
+      if (!enabled) {
+        if (screen === pluginId) setScreen("home");
+        if (returnScreen === pluginId) setReturnScreen("home");
+        if (pluginId === "bots") setPlayingBot(false);
+        if (pluginId === "rush") setPlayingRush(false);
+      }
+    },
+    [accountId, returnScreen, screen, showStatus],
+  );
+
+  const handleSetAllPlugins = useCallback(
+    (enabled) => {
+      const nextPlugins = enabled
+        ? { ...DEFAULT_ENABLED_PLUGINS }
+        : Object.fromEntries(TOOL_PLUGINS.map((p) => [p.id, false]));
+      setSettings((prev) => {
+        const next = { ...prev, plugins: nextPlugins };
+        if (!saveSettings(next, accountId)) {
+          showStatus("This browser can’t save settings.");
+        }
+        return next;
+      });
+      if (!enabled) {
+        if (TOOL_PLUGIN_IDS.has(screen)) setScreen("home");
+        if (TOOL_PLUGIN_IDS.has(returnScreen)) setReturnScreen("home");
+        setPlayingBot(false);
+        setPlayingRush(false);
+      }
+    },
+    [accountId, returnScreen, screen, showStatus],
   );
 
   const handleExport = useCallback(
@@ -564,6 +644,13 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (target, opts = {}) => {
+      if (TOOL_PLUGIN_IDS.has(target) && !isPluginEnabled(settings.plugins, target)) {
+        const plugin = getToolPlugin(target);
+        showStatus(
+          `${plugin?.name || "This tool"} is turned off. Enable it in Settings → Tool plugins.`,
+        );
+        return;
+      }
       if (target !== "bots") setPlayingBot(false);
       if (
         target === "pgn" ||
@@ -584,7 +671,7 @@ export default function App() {
       }
       setScreen(target);
     },
-    [screen],
+    [screen, settings.plugins, showStatus],
   );
 
   const handleAuthSuccess = useCallback(
@@ -729,10 +816,38 @@ export default function App() {
     handleChangeSetting("sound", +settings.sound ? 0 : 1);
   }, [handleChangeSetting, settings.sound]);
 
-  const handlePlayFromPosition = useCallback((setup) => {
-    setBotInitialSetup(setup);
-    setScreen("bots");
-  }, []);
+  const handlePlayFromPosition = useCallback(
+    (setup) => {
+      if (!isPluginEnabled(settings.plugins, "bots")) {
+        showStatus(
+          "Play vs Bots is turned off. Enable it in Settings → Tool plugins.",
+        );
+        return;
+      }
+      setBotInitialSetup(setup);
+      setScreen("bots");
+    },
+    [settings.plugins, showStatus],
+  );
+
+  // Redirect to home if the active screen belongs to a disabled plugin
+  useEffect(() => {
+    if (TOOL_PLUGIN_IDS.has(screen) && !isPluginEnabled(settings.plugins, screen)) {
+      setPlayingBot(false);
+      setPlayingRush(false);
+      setScreen("home");
+    }
+  }, [screen, settings.plugins]);
+
+  const botsEnabled = isPluginEnabled(settings.plugins, "bots");
+  const rushEnabled = isPluginEnabled(settings.plugins, "rush");
+  const coordsEnabled = isPluginEnabled(settings.plugins, "coords");
+  const endgamesEnabled = isPluginEnabled(settings.plugins, "endgames");
+  const guessEnabled = isPluginEnabled(settings.plugins, "guess");
+  const statsEnabled = isPluginEnabled(settings.plugins, "stats");
+  const analyzeEnabled = isPluginEnabled(settings.plugins, "analyze");
+  const pgnEnabled = isPluginEnabled(settings.plugins, "pgn");
+  const fenEnabled = isPluginEnabled(settings.plugins, "fen");
 
   const showSidebar =
     screen !== "play" &&
@@ -790,6 +905,7 @@ export default function App() {
           totalCount={items.length}
           dueCount={dueCount}
           reviewEnabled={reviewEnabled}
+          plugins={settings.plugins}
           activeUser={activeUser}
           searchQuery={searchQuery}
           searchInputRef={searchInputRef}
@@ -850,6 +966,8 @@ export default function App() {
             sidebarDesktopOpen={desktopSidebarOpen}
             exportStamp={exportStamp}
             onChangeSetting={handleChangeSetting}
+            onTogglePlugin={handleTogglePlugin}
+            onSetAllPlugins={handleSetAllPlugins}
             onToggleSidebar={toggleSidebar}
             onOpenAuth={() => {
               setReturnScreen("settings");
@@ -881,7 +999,7 @@ export default function App() {
           />
         )}
 
-        {screen === "bots" && (
+        {screen === "bots" && botsEnabled && (
           <BotsView
             archive={botArchive}
             nemesisElo={nemesisElo}
@@ -894,18 +1012,22 @@ export default function App() {
             onArchiveGame={handleArchiveBotGame}
             onDeleteArchivedGame={handleDeleteBotGame}
             onClearArchive={handleClearBotArchive}
-            onAnalyze={(data) => {
-              setReturnScreen("bots");
-              setAnalyzeInitial(data);
-              setScreen("analyze");
-            }}
+            onAnalyze={
+              analyzeEnabled
+                ? (data) => {
+                    setReturnScreen("bots");
+                    setAnalyzeInitial(data);
+                    setScreen("analyze");
+                  }
+                : undefined
+            }
             onSaveGame={handleSaveGame}
             onNotify={showStatus}
             onPlayingChange={setPlayingBot}
           />
         )}
 
-        {screen === "coords" && (
+        {screen === "coords" && coordsEnabled && (
           <CoordinateTrainerView
             accountId={accountId}
             settings={settings}
@@ -916,19 +1038,26 @@ export default function App() {
           />
         )}
 
-        {screen === "endgames" && (
+        {screen === "endgames" && endgamesEnabled && (
           <EndgameArenaView
             items={items}
+            botsEnabled={botsEnabled}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
             onStartEndgame={(endgame) => {
+              if (!botsEnabled) {
+                showStatus(
+                  "Enable Play vs Bots in Settings → Tool plugins to spar endgames.",
+                );
+                return;
+              }
               setBotInitialSetup({ endgame });
               setScreen("bots");
             }}
           />
         )}
 
-        {screen === "guess" && (
+        {screen === "guess" && guessEnabled && (
           <GuessTheMoveView
             items={items}
             settings={settings}
@@ -936,11 +1065,15 @@ export default function App() {
             onToggleSidebar={toggleSidebar}
             onToggleSound={handleToggleSound}
             onActivity={handleRecordActivity}
-            onAnalyze={(data) => {
-              setReturnScreen("guess");
-              setAnalyzeInitial(data);
-              setScreen("analyze");
-            }}
+            onAnalyze={
+              analyzeEnabled
+                ? (data) => {
+                    setReturnScreen("guess");
+                    setAnalyzeInitial(data);
+                    setScreen("analyze");
+                  }
+                : undefined
+            }
           />
         )}
 
@@ -953,7 +1086,7 @@ export default function App() {
           />
         )}
 
-        {screen === "pgn" && (
+        {screen === "pgn" && pgnEnabled && (
           <PgnImportView
             defaultSide={settings.side}
             onClose={() => setScreen(returnScreen)}
@@ -962,11 +1095,11 @@ export default function App() {
           />
         )}
 
-        {screen === "fen" && (
+        {screen === "fen" && fenEnabled && (
           <FenBuilderView
             onClose={() => setScreen(returnScreen)}
             onNotify={showStatus}
-            onPlayFromPosition={handlePlayFromPosition}
+            onPlayFromPosition={botsEnabled ? handlePlayFromPosition : undefined}
             onOpenPosition={(fen, turn) =>
               openPlay(
                 {
@@ -980,7 +1113,7 @@ export default function App() {
           />
         )}
 
-        {screen === "rush" && (
+        {screen === "rush" && rushEnabled && (
           <PuzzleRushView
             items={items}
             accountId={accountId}
@@ -994,7 +1127,7 @@ export default function App() {
           />
         )}
 
-        {screen === "stats" && (
+        {screen === "stats" && statsEnabled && (
           <StatsView
             items={items}
             botArchive={botArchive}
@@ -1008,14 +1141,14 @@ export default function App() {
           />
         )}
 
-        {screen === "analyze" && (
+        {screen === "analyze" && analyzeEnabled && (
           <AnalyzeView
             key={analyzeInitial ? `${analyzeInitial.tab}-${(analyzeInitial.pgn || analyzeInitial.fen || "").slice(0, 32)}` : "analyze"}
             initialData={analyzeInitial}
             items={items}
             settings={settings}
             onToggleSound={handleToggleSound}
-            onPlayFromPosition={handlePlayFromPosition}
+            onPlayFromPosition={botsEnabled ? handlePlayFromPosition : undefined}
             onSaveGame={handleSaveGame}
             onBack={() => {
               setAnalyzeInitial(null);
@@ -1034,17 +1167,22 @@ export default function App() {
             session={session}
             items={items}
             settings={settings}
+            fenBuilderEnabled={fenEnabled}
             onSaveGame={handleSaveGame}
             onUpdateMarks={handleUpdateMarks}
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
             onToggleSound={handleToggleSound}
-            onPlayFromPosition={handlePlayFromPosition}
-            onAnalyze={(data) => {
-              setReturnScreen("play");
-              setAnalyzeInitial(data);
-              setScreen("analyze");
-            }}
+            onPlayFromPosition={botsEnabled ? handlePlayFromPosition : undefined}
+            onAnalyze={
+              analyzeEnabled
+                ? (data) => {
+                    setReturnScreen("play");
+                    setAnalyzeInitial(data);
+                    setScreen("analyze");
+                  }
+                : undefined
+            }
             onBack={() => {
               setIsDirty(false);
               setScreen("home");

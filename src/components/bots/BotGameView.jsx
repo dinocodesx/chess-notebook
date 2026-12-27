@@ -625,13 +625,15 @@ export default function BotGameView({
               >
                 Rematch
               </button>
-              <button
-                type="button"
-                className="btn flex-1 text-[13px]"
-                onClick={() => onAnalyze?.({ tab: "pgn", pgn: currentPgn })}
-              >
-                Analyze
-              </button>
+              {onAnalyze && (
+                <button
+                  type="button"
+                  className="btn flex-1 text-[13px]"
+                  onClick={() => onAnalyze({ tab: "pgn", pgn: currentPgn })}
+                >
+                  Analyze
+                </button>
+              )}
               {!savedToNotebook && (
                 <button
                   type="button"
