@@ -72,6 +72,7 @@ export default function Board({
   hintMove,
   targets,
   marks,
+  heatmap = null,
   drawing,
   settings,
   onSquareClick,
@@ -159,6 +160,19 @@ export default function Board({
             hint > 0 &&
             (hintMove.from === sq || (hint > 1 && hintMove.to === sq));
           const hl = marks.find((m) => m[0] === sq && m[1] === sq);
+          const heatEntry = heatmap ? heatmap[sq] : null;
+          let heatBg = null;
+          if (heatEntry) {
+            const diff = heatEntry.w - heatEntry.b;
+            const total = heatEntry.w + heatEntry.b;
+            if (diff > 0) {
+              heatBg = `rgba(129, 182, 76, ${Math.min(0.62, 0.16 + diff * 0.12)})`;
+            } else if (diff < 0) {
+              heatBg = `rgba(224, 82, 77, ${Math.min(0.62, 0.16 + Math.abs(diff) * 0.12)})`;
+            } else if (total > 0) {
+              heatBg = `rgba(229, 169, 60, ${Math.min(0.5, 0.14 + total * 0.08)})`;
+            }
+          }
 
           const cls = [
             "sq",
@@ -179,7 +193,13 @@ export default function Board({
               type="button"
               data-sq={sq}
               className={cls}
-              style={hl ? { background: MARK_COLORS[hl[2]] } : undefined}
+              style={
+                hl
+                  ? { background: MARK_COLORS[hl[2]] }
+                  : heatBg
+                    ? { backgroundImage: `linear-gradient(${heatBg}, ${heatBg})` }
+                    : undefined
+              }
               aria-label={sq + (p ? ` ${p.color} ${p.type}` : "")}
               draggable={!!p && !drawing}
               onContextMenu={(e) => e.preventDefault()}

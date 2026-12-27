@@ -1,6 +1,7 @@
 import { isUnderLine } from "../../lib/chessUtils.js";
 import { MARK_COLOR_LABELS, MARK_COLORS } from "../../lib/constants.js";
 import { gameToPgn } from "../../lib/pgnExport.js";
+import { openPrintableStudySheet } from "../../lib/printSheet.js";
 import MoveList from "../chess/MoveList.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
@@ -27,6 +28,9 @@ export default function PlayControls({
   settings,
   onToggleSound,
   opening,
+  blindfold = "off",
+  onBlindfoldChange,
+  onPlayFromPosition,
   gameId,
   form,
   currentChess,
@@ -226,6 +230,54 @@ export default function PlayControls({
           >
             Analyze
           </button>
+        )}
+        {onPlayFromPosition && (
+          <button
+            type="button"
+            className="btn text-[13px]"
+            title="Play vs Bot from this position"
+            onClick={() =>
+              onPlayFromPosition({
+                fen: currentChess.fen(),
+                side: currentChess.turn(),
+              })
+            }
+          >
+            vs Bot
+          </button>
+        )}
+        {mode !== "practice" && (
+          <button
+            type="button"
+            className="btn text-[13px]"
+            title="Open printable study sheet / PDF"
+            onClick={() =>
+              openPrintableStudySheet({
+                title,
+                fen: form.fen,
+                moves: tree[0]?.length ? tree[0] : line,
+                notes: form.notes,
+                flipped: side === "b",
+                meta: [form.kind, form.white && form.black ? `${form.white} vs ${form.black}` : "", form.place, form.year]
+                  .filter(Boolean)
+                  .join(" · "),
+              })
+            }
+          >
+            Print PDF
+          </button>
+        )}
+        {onBlindfoldChange && (
+          <select
+            className="field-select h-[34px] text-[12.5px]"
+            aria-label="Blindfold mode"
+            value={blindfold}
+            onChange={(e) => onBlindfoldChange(e.target.value)}
+          >
+            <option value="off">Pieces: Normal</option>
+            <option value="fade">Pieces: Faded</option>
+            <option value="hidden">Pieces: Blindfold</option>
+          </select>
         )}
       </div>
 

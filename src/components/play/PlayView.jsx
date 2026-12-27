@@ -48,6 +48,7 @@ export default function PlayView({
   onRecordReview,
   onExportPgn,
   onAnalyze,
+  onPlayFromPosition,
   onToggleSound,
   onBack,
   onDirtyChange,
@@ -120,6 +121,7 @@ export default function PlayView({
   const [leaveArmed, setLeaveArmed] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const [fenEditorOpen, setFenEditorOpen] = useState(false);
+  const [blindfold, setBlindfold] = useState("off");
 
   const autoTimerRef = useRef(null);
   const leaveTimerRef = useRef(null);
@@ -799,6 +801,15 @@ export default function PlayView({
           className="mb-2"
         />
 
+        <div
+          className={
+            blindfold === "fade"
+              ? "board-fade"
+              : blindfold === "hidden"
+                ? "board-hidden"
+                : ""
+          }
+        >
         <Board
           chess={currentChess}
           flipped={flipped}
@@ -829,6 +840,7 @@ export default function PlayView({
           }}
           isPlayView
         />
+        </div>
 
         <PlayerBar
           chess={currentChess}
@@ -860,6 +872,9 @@ export default function PlayView({
         settings={settings}
         onToggleSound={onToggleSound}
         opening={!form.fen ? detectOpening(line.slice(0, view)) : null}
+        blindfold={blindfold}
+        onBlindfoldChange={setBlindfold}
+        onPlayFromPosition={onPlayFromPosition}
         gameId={gameId}
         form={form}
         currentChess={currentChess}

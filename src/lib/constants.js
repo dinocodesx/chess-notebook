@@ -24,11 +24,14 @@ export const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 export const DEFAULT_SETTINGS = {
   theme: "auto",
   board: "brown",
+  pieceStyle: "classic",
   coords: 1,
   last: 1,
   dots: 1,
   slide: 1,
   sound: 1,
+  soundPack: "classic",
+  dailyGoal: 10,
   speed: 600,
   hints: 1,
   wrong: "retry",
@@ -75,6 +78,15 @@ export const SETTINGS_SCHEMA = [
           ["green", "Green"],
         ],
       ],
+      [
+        "pieceStyle",
+        "Piece style",
+        [
+          ["classic", "Classic"],
+          ["neo", "Neo"],
+          ["minimal", "Minimal"],
+        ],
+      ],
       ["coords", "a–h and 1–8 labels", ON_OFF],
       ["last", "Highlight last move", ON_OFF],
       ["dots", "Move dots", ON_OFF],
@@ -83,7 +95,32 @@ export const SETTINGS_SCHEMA = [
   ],
   [
     "Sound",
-    [["sound", "Game sounds", ON_OFF]],
+    [
+      ["sound", "Game sounds", ON_OFF],
+      [
+        "soundPack",
+        "Sound theme",
+        [
+          ["classic", "Classic"],
+          ["wood", "Wood"],
+          ["retro", "Retro"],
+        ],
+      ],
+    ],
+  ],
+  [
+    "Goals",
+    [
+      [
+        "dailyGoal",
+        "Daily practice goal",
+        [
+          [5, "5 activities / day"],
+          [10, "10 activities / day"],
+          [20, "20 activities / day"],
+        ],
+      ],
+    ],
   ],
   [
     "Practice",
@@ -175,6 +212,7 @@ export const NUMERIC_SETTING_KEYS = [
   "dots",
   "slide",
   "sound",
+  "dailyGoal",
   "hints",
   "speed",
   "remind",

@@ -62,6 +62,28 @@ function NavIcon({ name }) {
           <polyline points="12 7 12 12 15 15" />
         </svg>
       );
+    case "coords":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+        </svg>
+      );
+    case "endgames":
+      return (
+        <svg {...common}>
+          <path d="M12 2L9 7h6l-3-5zM9 7l-1 10h8L15 7M6 21h12M7 17h10" />
+        </svg>
+      );
+    case "guess":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7" />
+          <circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none" />
+        </svg>
+      );
     case "rush":
       return (
         <svg {...common}>
@@ -342,6 +364,36 @@ export default function Sidebar({
             <span className="flex items-center gap-2">
               <NavIcon name="rush" />
               <span>Puzzle Rush</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "coords")}
+            onClick={() => go("coords")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="coords" />
+              <span>Coordinates</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "endgames")}
+            onClick={() => go("endgames")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="endgames" />
+              <span>Endgames</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "guess")}
+            onClick={() => go("guess")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="guess" />
+              <span>Guess the Move</span>
             </span>
           </button>
           <button

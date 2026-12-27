@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStockfish } from "../../hooks/useStockfish.js";
 import Chess from "../../lib/chess.js";
+import { generateChess960Fen } from "../../lib/chess960.js";
 import { isValidFen, makeBoard, uid } from "../../lib/chessUtils.js";
+import { computeAttackHeatmap } from "../../lib/coachNotes.js";
 import {
   buildAnnotatedPgn,
   classifyMove,
@@ -44,6 +46,7 @@ export default function AnalyzeView({
   items = [],
   settings,
   onToggleSound,
+  onPlayFromPosition,
   onSaveGame,
   onBack,
   onNotify,
@@ -53,6 +56,7 @@ export default function AnalyzeView({
   const [sel, setSel] = useState(null);
   const [promo, setPromo] = useState(null);
   const [autoPlaying, setAutoPlaying] = useState(false);
+  const [showHeatmap, setShowHeatmap] = useState(false);
   const dragFromRef = useRef(null);
 
   const engine = useStockfish();
@@ -533,6 +537,11 @@ export default function AnalyzeView({
     return null;
   }, [tab, parsedGame, altLine, pgnPly, fenBase, fenMoves, fenPly]);
 
+  const heatmapData = useMemo(
+    () => (showHeatmap ? computeAttackHeatmap(currentChess) : null),
+    [showHeatmap, currentChess],
+  );
+
   const notebookMoves = useMemo(() => {
     if (tab === "pgn" && parsedGame) {
       if (parsedGame.baseFen === STARTING_FEN) {
@@ -977,6 +986,7 @@ export default function AnalyzeView({
               hintMove={null}
               targets={targets}
               marks={boardMarks}
+              heatmap={heatmapData}
               drawing={false}
               settings={settings}
               onSquareClick={(sq, pieceOnSq) => {
@@ -1096,6 +1106,44 @@ export default function AnalyzeView({
           >
             Link
           </button>
+          <button
+            type="button"
+            aria-pressed={showHeatmap}
+            className={`btn text-[12.5px]${showHeatmap ? " btn-primary" : ""}`}
+            title="Toggle attacked squares coverage heatmap"
+            onClick={() => setShowHeatmap((v) => !v)}
+          >
+            Map
+          </button>
+          {onPlayFromPosition && (
+            <button
+              type="button"
+              className="btn text-[12.5px]"
+              title="Play vs Bot from this position"
+              onClick={() =>
+                onPlayFromPosition({
+                  fen: currentChess.fen(),
+                  side: currentChess.turn(),
+                })
+              }
+            >
+              vs Bot
+            </button>
+          )}
+          {tab === "fen" && (
+            <button
+              type="button"
+              className="btn text-[12.5px]"
+              title="Generate random Chess960 starting position"
+              onClick={() => {
+                const f = generateChess960Fen();
+                setFenInput(f);
+                if (applyFenInput(f)) runFenAnalysis(f);
+              }}
+            >
+              960
+            </button>
+          )}
         </div>
 
         {tab === "pgn" ? (

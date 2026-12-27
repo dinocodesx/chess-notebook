@@ -438,6 +438,55 @@ svg.piece-b .x {
     stroke: #eeeeee;
 }
 
+/* Piece style variants */
+body[data-pieces="neo"] svg.piece-w {
+    fill: #ffffff;
+    stroke: #1b1b1b;
+    stroke-width: 1.8;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+body[data-pieces="neo"] svg.piece-b {
+    fill: #1f1f1f;
+    stroke: #000000;
+    stroke-width: 1.4;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+body[data-pieces="minimal"] svg.piece-w {
+    fill: #f0f0ec;
+    stroke: #444;
+    stroke-width: 1.1;
+}
+
+body[data-pieces="minimal"] svg.piece-b {
+    fill: #353535;
+    stroke: #222;
+    stroke-width: 1;
+}
+
+body[data-pieces="minimal"] svg.piece-w .x,
+body[data-pieces="minimal"] svg.piece-b .x {
+    opacity: 0.45;
+}
+
+/* Blindfold / Fade pieces training modes */
+.board-fade svg.piece-w,
+.board-fade svg.piece-b {
+    opacity: 0.22;
+    transition: opacity 200ms ease;
+}
+
+.board-fade .sq:hover svg.piece-w,
+.board-fade .sq:hover svg.piece-b {
+    opacity: 0.85;
+}
+
+.board-hidden svg.piece-w,
+.board-hidden svg.piece-b {
+    opacity: 0;
+}
+
 .taken svg.piece-w,
 .taken svg.piece-b {
     width: 24px;

@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BOTS, TIME_CONTROLS } from "../../lib/bots.js";
+import { generateChess960Fen } from "../../lib/chess960.js";
 import { uid } from "../../lib/chessUtils.js";
+import { buildNemesisBot } from "../../lib/nemesis.js";
 import PieceIcon from "../chess/PieceIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 import BotArchivePanel from "./BotArchivePanel.jsx";
@@ -8,6 +10,9 @@ import BotGameView from "./BotGameView.jsx";
 
 export default function BotsView({
   archive,
+  nemesisElo = 1400,
+  initialSetup = null,
+  onClearInitialSetup,
   settings,
   onToggleSound,
   sidebarDesktopOpen,
@@ -23,14 +28,50 @@ export default function BotsView({
   const [tab, setTab] = useState("play"); // 'play' | 'archive'
   const [colorPref, setColorPref] = useState("w"); // 'w' | 'b' | 'random'
   const [timeControlId, setTimeControlId] = useState("none");
-  const [activeMatch, setActiveMatch] = useState(null); // { bot, playerColor, timeControl }
+  const [chess960, setChess960] = useState(false);
+  const [pendingSetup, setPendingSetup] = useState(initialSetup);
+  const [activeMatch, setActiveMatch] = useState(null);
+
+  useEffect(() => {
+    if (!initialSetup) return;
+    setPendingSetup(initialSetup);
+    if (initialSetup.endgame) {
+      // Launch endgame sparring directly against Stockfish Max
+      const stockfish = BOTS[BOTS.length - 1];
+      setActiveMatch({
+        bot: stockfish,
+        playerColor: initialSetup.endgame.side || "w",
+        timeControl: TIME_CONTROLS[0],
+        initialFen: initialSetup.endgame.fen,
+        isChess960: false,
+        endgame: initialSetup.endgame,
+      });
+      onPlayingChange?.(true);
+    }
+    onClearInitialSetup?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSetup]);
 
   const startMatch = (bot) => {
     const resolvedColor =
-      colorPref === "random" ? (Math.random() < 0.5 ? "w" : "b") : colorPref;
+      pendingSetup?.side ||
+      (colorPref === "random" ? (Math.random() < 0.5 ? "w" : "b") : colorPref);
     const tc =
       TIME_CONTROLS.find((t) => t.id === timeControlId) || TIME_CONTROLS[0];
-    setActiveMatch({ bot, playerColor: resolvedColor, timeControl: tc });
+    const startFen = pendingSetup?.fen
+      ? pendingSetup.fen
+      : chess960
+        ? generateChess960Fen()
+        : "";
+    setActiveMatch({
+      bot,
+      playerColor: resolvedColor,
+      timeControl: tc,
+      initialFen: startFen,
+      isChess960: !pendingSetup?.fen && chess960,
+      endgame: null,
+    });
+    setPendingSetup(null);
     onPlayingChange?.(true);
   };
 
@@ -45,6 +86,9 @@ export default function BotsView({
         bot={activeMatch.bot}
         playerColor={activeMatch.playerColor}
         timeControl={activeMatch.timeControl}
+        initialFen={activeMatch.initialFen}
+        isChess960={activeMatch.isChess960}
+        endgame={activeMatch.endgame}
         settings={settings}
         onToggleSound={onToggleSound}
         onGameFinished={onArchiveGame}
@@ -150,6 +194,22 @@ export default function BotsView({
 
       {tab === "play" ? (
         <>
+          {pendingSetup?.fen && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-accent bg-surface px-3.5 py-2.5 text-[13px]">
+              <span>
+                <strong>Custom position ready:</strong> Pick any bot below to
+                play from this position.
+              </span>
+              <button
+                type="button"
+                className="btn min-h-[30px] px-2.5 py-0.5 text-[12px]"
+                onClick={() => setPendingSetup(null)}
+              >
+                Use standard start
+              </button>
+            </div>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface p-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="mr-1 text-[13px] font-medium text-muted">
@@ -174,24 +234,37 @@ export default function BotsView({
               ))}
             </div>
 
-            <label className="flex items-center gap-2 text-[13px]">
-              <span className="text-muted">Time:</span>
-              <select
-                className="field-select h-[36px] min-w-[160px] text-[13px]"
-                value={timeControlId}
-                onChange={(e) => setTimeControlId(e.target.value)}
-              >
-                {TIME_CONTROLS.map((tc) => (
-                  <option key={tc.id} value={tc.id}>
-                    {tc.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex cursor-pointer items-center gap-2 text-[13px]">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-accent"
+                  checked={chess960}
+                  disabled={!!pendingSetup?.fen}
+                  onChange={(e) => setChess960(e.target.checked)}
+                />
+                <span>Chess960</span>
+              </label>
+
+              <label className="flex items-center gap-2 text-[13px]">
+                <span className="text-muted">Time:</span>
+                <select
+                  className="field-select h-[36px] min-w-[160px] text-[13px]"
+                  value={timeControlId}
+                  onChange={(e) => setTimeControlId(e.target.value)}
+                >
+                  {TIME_CONTROLS.map((tc) => (
+                    <option key={tc.id} value={tc.id}>
+                      {tc.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {BOTS.map((bot) => (
+            {[buildNemesisBot(nemesisElo), ...BOTS].map((bot) => (
               <div
                 key={bot.id}
                 role="button"

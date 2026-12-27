@@ -83,7 +83,17 @@ export function setStoredTime(key, value = Date.now(), accountId = null) {
 export function clearAccountLocalStorage(accountId) {
   if (!accountId) return;
   try {
-    for (const k of ["notebook", "settings", "backupAt", "exportedAt", "botArchive"]) {
+    for (const k of [
+      "notebook",
+      "settings",
+      "backupAt",
+      "exportedAt",
+      "botArchive",
+      "dailyActivity",
+      "nemesisElo",
+      "coordBest",
+      "puzzleRushBest",
+    ]) {
       localStorage.removeItem(accountStorageKey(k, accountId));
     }
   } catch {

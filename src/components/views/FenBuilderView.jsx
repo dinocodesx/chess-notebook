@@ -31,6 +31,7 @@ export default function FenBuilderView({
   onClose,
   onUseFen,
   onOpenPosition,
+  onPlayFromPosition,
   onNotify,
 }) {
   const [pos, setPos] = useState(() => fenToState(initialFen || STARTING_FEN));
@@ -467,6 +468,21 @@ export default function FenBuilderView({
                 onClick={() => onOpenPosition(normalizedForNotebook, pos.turn)}
               >
                 Open in notebook
+              </button>
+            )}
+            {onPlayFromPosition && (
+              <button
+                type="button"
+                className="btn text-[13px]"
+                disabled={!validation.valid}
+                onClick={() =>
+                  onPlayFromPosition({
+                    fen: liveFen,
+                    side: pos.turn,
+                  })
+                }
+              >
+                Play vs Bot
               </button>
             )}
           </div>

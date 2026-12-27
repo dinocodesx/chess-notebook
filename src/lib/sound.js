@@ -1,4 +1,9 @@
 let audioCtx = null;
+let currentPack = "classic";
+
+export function setSoundPack(pack) {
+  currentPack = pack === "wood" || pack === "retro" ? pack : "classic";
+}
 
 function getCtx() {
   if (typeof window === "undefined") return null;
@@ -17,7 +22,11 @@ function getCtx() {
   return audioCtx;
 }
 
-function playTone(freq, duration, { type = "triangle", gain = 0.08, delay = 0, freqEnd } = {}) {
+function playTone(
+  freq,
+  duration,
+  { type = "triangle", gain = 0.08, delay = 0, freqEnd } = {},
+) {
   const ctx = getCtx();
   if (!ctx) return;
   const now = ctx.currentTime + delay;
@@ -27,7 +36,10 @@ function playTone(freq, duration, { type = "triangle", gain = 0.08, delay = 0, f
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
   if (typeof freqEnd === "number") {
-    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(40, freqEnd),
+      now + duration,
+    );
   }
 
   vol.gain.setValueAtTime(0.0001, now);
@@ -41,9 +53,49 @@ function playTone(freq, duration, { type = "triangle", gain = 0.08, delay = 0, f
 }
 
 /**
- * Plays a lightweight offline synthesized chess sound effect.
+ * Plays a lightweight offline synthesized chess sound effect in the active pack.
  */
-export function playChessSound(kind) {
+export function playChessSound(kind, pack = currentPack) {
+  if (pack === "wood") {
+    switch (kind) {
+      case "move":
+        playTone(170, 0.055, { type: "sine", gain: 0.12, freqEnd: 85 });
+        return;
+      case "capture":
+        playTone(230, 0.045, { type: "triangle", gain: 0.12, freqEnd: 70 });
+        playTone(115, 0.065, { type: "sine", gain: 0.1, delay: 0.018, freqEnd: 55 });
+        return;
+      case "castle":
+        playTone(175, 0.05, { type: "sine", gain: 0.1, freqEnd: 90 });
+        playTone(205, 0.06, { type: "sine", gain: 0.1, delay: 0.085, freqEnd: 95 });
+        return;
+      default:
+        break;
+    }
+  } else if (pack === "retro") {
+    switch (kind) {
+      case "move":
+        playTone(340, 0.045, { type: "square", gain: 0.04, freqEnd: 220 });
+        return;
+      case "capture":
+        playTone(460, 0.05, { type: "square", gain: 0.045, freqEnd: 140 });
+        return;
+      case "castle":
+        playTone(300, 0.04, { type: "square", gain: 0.04 });
+        playTone(420, 0.06, { type: "square", gain: 0.04, delay: 0.06 });
+        return;
+      case "check":
+        playTone(620, 0.06, { type: "square", gain: 0.045 });
+        playTone(880, 0.08, { type: "square", gain: 0.04, delay: 0.06 });
+        return;
+      case "wrong":
+        playTone(180, 0.14, { type: "square", gain: 0.045, freqEnd: 90 });
+        return;
+      default:
+        break;
+    }
+  }
+
   switch (kind) {
     case "move":
       playTone(210, 0.075, { type: "triangle", gain: 0.09, freqEnd: 110 });

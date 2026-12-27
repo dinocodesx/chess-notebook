@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { buildHeatmapWeeks, computeStreak } from "../../lib/activity.js";
 import { accountStorageKey } from "../../lib/auth.js";
 import { computeArchiveStats } from "../../lib/botArchive.js";
 import { PHASES } from "../../lib/constants.js";
@@ -22,6 +23,9 @@ function loadRushBest(accountId) {
 export default function StatsView({
   items,
   botArchive,
+  activityMap = {},
+  nemesisElo = 1400,
+  dailyGoal = 10,
   accountId,
   reviewEnabled,
   sidebarDesktopOpen,
@@ -29,6 +33,11 @@ export default function StatsView({
 }) {
   const stats = useMemo(() => computeArchiveStats(botArchive), [botArchive]);
   const rushBest = useMemo(() => loadRushBest(accountId), [accountId]);
+  const streak = useMemo(() => computeStreak(activityMap), [activityMap]);
+  const heatmap = useMemo(
+    () => buildHeatmapWeeks(activityMap, 52),
+    [activityMap],
+  );
   const dueCount = useMemo(
     () => (reviewEnabled ? getDueGames(items).length : 0),
     [items, reviewEnabled],
@@ -42,6 +51,7 @@ export default function StatsView({
 
   const winRate =
     stats.total > 0 ? Math.round((stats.wins / stats.total) * 100) : null;
+  const goalPct = Math.min(100, Math.round((streak.todayCount / Math.max(1, dailyGoal)) * 100));
 
   const phaseBreakdown = useMemo(() => {
     const counts = Object.fromEntries(PHASES.map((p) => [p, 0]));
@@ -57,7 +67,6 @@ export default function StatsView({
     }));
   }, [items]);
 
-  // Recent bot Elo trend (oldest -> newest)
   const trendPoints = useMemo(() => {
     const recent = [...botArchive].slice(0, 20).reverse();
     if (recent.length < 2) return null;
@@ -67,7 +76,10 @@ export default function StatsView({
     const maxElo = 3600;
     const toX = (i) => 16 + (i / (recent.length - 1)) * (width - 32);
     const toY = (elo) =>
-      height - 16 - ((Math.max(minElo, Math.min(maxElo, elo)) - minElo) / (maxElo - minElo)) * (height - 32);
+      height -
+      16 -
+      ((Math.max(minElo, Math.min(maxElo, elo)) - minElo) / (maxElo - minElo)) *
+        (height - 32);
     const pts = recent.map((g, i) => ({
       x: toX(i),
       y: toY(g.botElo || 1200),
@@ -78,6 +90,13 @@ export default function StatsView({
     const line = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
     return { width, height, pts, line };
   }, [botArchive]);
+
+  const cellColor = (count) => {
+    if (count <= 0) return "var(--bg)";
+    if (count < 3) return "color-mix(in srgb, var(--accent) 32%, var(--bg))";
+    if (count < 7) return "color-mix(in srgb, var(--accent) 62%, var(--bg))";
+    return "var(--accent)";
+  };
 
   return (
     <div id="stats" className="mx-auto max-w-[920px] px-4 pb-12">
@@ -95,12 +114,15 @@ export default function StatsView({
       {/* Overview KPIs */}
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-[12px] text-muted">Notebook items</div>
-          <div className="mt-1 text-[1.6rem] font-bold">{items.length}</div>
+          <div className="text-[12px] text-muted">Daily streak</div>
+          <div className="mt-1 text-[1.6rem] font-bold text-accent">
+            {streak.current}d
+          </div>
+          <div className="text-[11.5px] text-muted">Best: {streak.longest}d</div>
         </div>
         <div className="rounded-lg border border-line bg-surface p-4">
           <div className="text-[12px] text-muted">Bot win rate</div>
-          <div className="mt-1 text-[1.6rem] font-bold text-accent">
+          <div className="mt-1 text-[1.6rem] font-bold">
             {winRate !== null ? `${winRate}%` : "—"}
           </div>
           <div className="text-[11.5px] text-muted">
@@ -108,10 +130,15 @@ export default function StatsView({
           </div>
         </div>
         <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-[12px] text-muted">Highest bot beaten</div>
+          <div className="text-[12px] text-muted">Nemesis Elo</div>
           <div className="mt-1 font-mono text-[1.6rem] font-bold">
-            {highestWinElo ? `${highestWinElo}` : "—"}
+            {nemesisElo}
           </div>
+          {highestWinElo && (
+            <div className="text-[11.5px] text-muted">
+              Best win: {highestWinElo}
+            </div>
+          )}
         </div>
         <div className="rounded-lg border border-line bg-surface p-4">
           <div className="text-[12px] text-muted">Puzzle Rush best</div>
@@ -121,6 +148,99 @@ export default function StatsView({
           )}
         </div>
       </div>
+
+      {/* Daily goal + full-width 52-week contribution heatmap */}
+      <section className="mt-5 rounded-lg border border-line bg-surface p-5">
+        <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="m-0 text-[1.05rem] font-bold">
+            Daily Goal &amp; Activity
+          </h2>
+          <span className="text-[12.5px] text-muted">
+            Today: <strong className="text-ink">{streak.todayCount}</strong> /{" "}
+            {dailyGoal} ({goalPct}%)
+          </span>
+        </div>
+
+        {/* Visible progress bar track */}
+        <div className="mb-4 h-2 overflow-hidden rounded-full border border-line bg-bg">
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-300"
+            style={{ width: `${goalPct}%` }}
+          />
+        </div>
+
+        <div className="overflow-x-auto pb-1">
+          <div className="min-w-[680px]">
+            {/* Month labels row */}
+            <div className="mb-1.5 flex items-end pl-[34px]">
+              <div
+                className="grid flex-1 gap-[3px]"
+                style={{ gridTemplateColumns: "repeat(52, minmax(0, 1fr))" }}
+              >
+                {heatmap.monthLabels.map((lbl, idx) => (
+                  <span
+                    key={idx}
+                    className="whitespace-nowrap text-[10px] leading-none text-muted"
+                  >
+                    {lbl}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Day labels + 52 week columns */}
+            <div className="flex gap-2">
+              <div className="grid w-[26px] flex-none grid-rows-7 gap-[3px] text-right text-[10px] leading-none text-muted">
+                <span />
+                <span className="flex items-center justify-end">Mon</span>
+                <span />
+                <span className="flex items-center justify-end">Wed</span>
+                <span />
+                <span className="flex items-center justify-end">Fri</span>
+                <span />
+              </div>
+
+              <div
+                className="grid flex-1 gap-[3px]"
+                style={{ gridTemplateColumns: "repeat(52, minmax(0, 1fr))" }}
+              >
+                {heatmap.columns.map((col, wIdx) => (
+                  <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
+                    {col.map((day) =>
+                      day.count < 0 ? (
+                        <div key={day.date} className="aspect-square" />
+                      ) : (
+                        <div
+                          key={day.date}
+                          title={`${day.date}: ${day.count} ${day.count === 1 ? "activity" : "activities"}`}
+                          className="aspect-square rounded-[2.5px] border border-line"
+                          style={{ background: cellColor(day.count) }}
+                        />
+                      ),
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer summary + legend */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+              <span>Last 12 months</span>
+              <div className="flex items-center gap-1">
+                <span className="mr-0.5">Less</span>
+                {[0, 1, 4, 8].map((n) => (
+                  <span
+                    key={n}
+                    className="inline-block h-[11px] w-[11px] rounded-[2px] border border-line"
+                    style={{ background: cellColor(n) }}
+                  />
+                ))}
+                <span className="ml-0.5">More</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Bot game history chart */}
       <section className="mt-5 rounded-lg border border-line bg-surface p-4">
@@ -205,7 +325,7 @@ export default function StatsView({
       {/* Notebook section breakdown */}
       <section className="mt-5 rounded-lg border border-line bg-surface p-4">
         <h2 className="m-0 mb-3 text-[1.05rem] font-bold">
-          Notebook Breakdown
+          Notebook Breakdown ({items.length} total)
         </h2>
         <div className="grid gap-2.5">
           {phaseBreakdown.map((row) => (

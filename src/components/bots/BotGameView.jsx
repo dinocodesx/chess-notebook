@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStockfish } from "../../hooks/useStockfish.js";
 import { pickBookMove } from "../../lib/bots.js";
 import Chess from "../../lib/chess.js";
-import { buildMoveRows, uid } from "../../lib/chessUtils.js";
+import { buildMoveRows, makeBoard, uid } from "../../lib/chessUtils.js";
+import { explainMove } from "../../lib/coachNotes.js";
 import { detectOpening } from "../../lib/openingDetector.js";
 import { gameToPgn } from "../../lib/pgnExport.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
@@ -20,7 +21,7 @@ function formatClock(sec) {
   return `${m}:${String(r).padStart(2, "0")}`;
 }
 
-function buildBotPgn(bot, playerColor, moves, resultStr, timeControlLabel, date) {
+function buildBotPgn(bot, playerColor, moves, resultStr, timeControlLabel, date, initialFen = "") {
   const whiteName =
     playerColor === "w" ? "You" : `${bot.name} (${bot.elo})`;
   const blackName =
@@ -29,7 +30,7 @@ function buildBotPgn(bot, playerColor, moves, resultStr, timeControlLabel, date)
     name: `${whiteName} vs ${blackName}`,
     vari: timeControlLabel || "Bot game",
     kind: "Games",
-    fen: "",
+    fen: initialFen || "",
     moves: moves.join(" "),
     white: whiteName,
     black: blackName,
@@ -46,6 +47,9 @@ export default function BotGameView({
   bot,
   playerColor,
   timeControl,
+  initialFen = "",
+  isChess960 = false,
+  endgame = null,
   settings,
   onToggleSound,
   onGameFinished,
@@ -62,6 +66,9 @@ export default function BotGameView({
   const [thinking, setThinking] = useState(false);
   const [hintArrow, setHintArrow] = useState(null);
   const [hintLoading, setHintLoading] = useState(false);
+  const [blindfold, setBlindfold] = useState("off"); // 'off' | 'fade' | 'hidden'
+  const [coachOn, setCoachOn] = useState(true);
+  const [coachNote, setCoachNote] = useState("");
   const [gameOver, setGameOver] = useState(null); // { result: 'win'|'loss'|'draw', reason, pgnResult }
   const [savedToNotebook, setSavedToNotebook] = useState(false);
   const [clocks, setClocks] = useState(() => ({
@@ -76,16 +83,16 @@ export default function BotGameView({
   const engine = useStockfish();
 
   const liveChess = useMemo(() => {
-    const c = new Chess();
+    const c = makeBoard(initialFen || "");
     for (const san of moves) c.move(san);
     return c;
-  }, [moves]);
+  }, [initialFen, moves]);
 
   const viewChess = useMemo(() => {
-    const c = new Chess();
+    const c = makeBoard(initialFen || "");
     for (let i = 0; i < view && i < moves.length; i++) c.move(moves[i]);
     return c;
-  }, [moves, view]);
+  }, [initialFen, moves, view]);
 
   const isAtLatest = view === moves.length;
   const isPlayerTurn = !gameOver && liveChess.turn() === playerColor;
@@ -112,8 +119,9 @@ export default function BotGameView({
         playerColor,
         finalMoves,
         outcome.pgnResult,
-        timeControl.label,
+        isChess960 ? "Chess960" : timeControl.label,
         date,
+        initialFen,
       );
       onGameFinished?.({
         id: gameIdRef.current,
@@ -121,16 +129,17 @@ export default function BotGameView({
         botId: bot.id,
         botName: bot.name,
         botElo: bot.elo,
+        isNemesis: !!bot.isNemesis,
         playerColor,
         result: outcome.result,
         reason: outcome.reason,
-        timeControl: timeControl.label,
+        timeControl: isChess960 ? "Chess960" : timeControl.label,
         moves: finalMoves,
         moveCount: Math.ceil(finalMoves.length / 2),
         pgn,
       });
     },
-    [bot, engine, onGameFinished, playerColor, timeControl.label],
+    [bot, engine, initialFen, isChess960, onGameFinished, playerColor, timeControl.label],
   );
 
   // Check natural board game-over
@@ -226,8 +235,8 @@ export default function BotGameView({
     const run = async () => {
       const start = Date.now();
       try {
-        // Use personality opening book for early moves (1–3) if matched
-        const bookSan = pickBookMove(bot.id, moves);
+        // Use personality opening book only from the standard starting position
+        const bookSan = !initialFen ? pickBookMove(bot.id, moves) : null;
         let mv = null;
         const nextChess = new Chess(fen);
         if (bookSan) {
@@ -257,6 +266,7 @@ export default function BotGameView({
 
         const nextMoves = moves.concat(mv.san);
         playSound(getMoveSoundKind(mv, nextChess));
+        setCoachNote(explainMove(nextChess, mv));
         if (hasClocks && timeControl.incSec > 0) {
           const movedSide = mv.color;
           setClocks((prev) => ({
@@ -309,13 +319,14 @@ export default function BotGameView({
       return;
     }
 
-    const nextChess = new Chess();
+    const nextChess = makeBoard(initialFen || "");
     for (const san of moves) nextChess.move(san);
     const mv = nextChess.move({ from, to, promotion: promoPiece || "q" });
     if (!mv) return;
 
     const nextMoves = moves.concat(mv.san);
     setHintArrow(null);
+    setCoachNote(explainMove(nextChess, mv));
     playSound(getMoveSoundKind(mv, nextChess));
     if (hasClocks && timeControl.incSec > 0) {
       setClocks((prev) => ({
@@ -397,8 +408,9 @@ export default function BotGameView({
     playerColor,
     moves,
     gameOver?.pgnResult || "*",
-    timeControl.label,
+    isChess960 ? "Chess960" : timeControl.label,
     new Date().toISOString(),
+    initialFen,
   );
 
   const handleSaveToNotebook = () => {
@@ -434,10 +446,13 @@ export default function BotGameView({
     }
   };
 
-  const moveRows = useMemo(() => buildMoveRows(moves, ""), [moves]);
+  const moveRows = useMemo(
+    () => buildMoveRows(moves, initialFen || ""),
+    [moves, initialFen],
+  );
   const opening = useMemo(
-    () => detectOpening(moves.slice(0, view)),
-    [moves, view],
+    () => (!initialFen ? detectOpening(moves.slice(0, view)) : null),
+    [initialFen, moves, view],
   );
   const topSide = flipped ? "w" : "b";
   const bottomSide = flipped ? "b" : "w";
@@ -480,6 +495,15 @@ export default function BotGameView({
           )}
         </div>
 
+        <div
+          className={
+            blindfold === "fade"
+              ? "board-fade"
+              : blindfold === "hidden"
+                ? "board-hidden"
+                : ""
+          }
+        >
         <Board
           chess={viewChess}
           flipped={flipped}
@@ -516,6 +540,7 @@ export default function BotGameView({
           }}
           isPlayView
         />
+        </div>
 
         <div className="mt-2 flex items-center justify-between gap-2">
           <PlayerBar
@@ -717,6 +742,50 @@ export default function BotGameView({
           >
             Flip
           </button>
+        </div>
+
+        {endgame && (
+          <div className="w-full rounded-md border border-line bg-bg px-3 py-2 text-[12.5px]">
+            <div className="font-semibold">
+              {endgame.title} — Goal: {endgame.goal.toUpperCase()} (≤{" "}
+              {endgame.targetMoves} moves)
+            </div>
+            <div className="mt-0.5 text-muted">{endgame.tip}</div>
+          </div>
+        )}
+
+        {isChess960 && (
+          <div className="w-full rounded-md border border-line bg-bg px-2.5 py-1 text-[12px] text-muted">
+            Chess960 (Fischer Random)
+          </div>
+        )}
+
+        {coachOn && coachNote && (
+          <div className="w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px] text-muted">
+            <span className="font-semibold text-ink">Coach:</span> {coachNote}
+          </div>
+        )}
+
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-[12px]">
+          <label className="flex cursor-pointer items-center gap-1.5 text-muted">
+            <input
+              type="checkbox"
+              className="h-3.5 w-3.5 accent-accent"
+              checked={coachOn}
+              onChange={(e) => setCoachOn(e.target.checked)}
+            />
+            <span>Coach notes</span>
+          </label>
+          <select
+            className="field-select h-[30px] text-[12px]"
+            aria-label="Blindfold mode"
+            value={blindfold}
+            onChange={(e) => setBlindfold(e.target.value)}
+          >
+            <option value="off">Pieces: Normal</option>
+            <option value="fade">Pieces: Faded</option>
+            <option value="hidden">Pieces: Blindfold</option>
+          </select>
         </div>
 
         <div className="w-full rounded-lg border border-line bg-bg p-1.5">

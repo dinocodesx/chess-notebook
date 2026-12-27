@@ -3,6 +3,9 @@ import AnalyzeView from "./components/analyze/AnalyzeView.jsx";
 import BotsView from "./components/bots/BotsView.jsx";
 import Sidebar from "./components/layout/Sidebar.jsx";
 import PlayView from "./components/play/PlayView.jsx";
+import CoordinateTrainerView from "./components/training/CoordinateTrainerView.jsx";
+import EndgameArenaView from "./components/training/EndgameArenaView.jsx";
+import GuessTheMoveView from "./components/training/GuessTheMoveView.jsx";
 import Toasts from "./components/ui/Toasts.jsx";
 import AuthView from "./components/views/AuthView.jsx";
 import FenBuilderView from "./components/views/FenBuilderView.jsx";
@@ -19,11 +22,22 @@ import {
   signOutAccount,
 } from "./lib/auth.js";
 import {
+  clearActivity,
+  loadActivity,
+  recordActivity,
+} from "./lib/activity.js";
+import {
   appendBotGame,
   clearBotArchive,
   deleteBotGame,
   loadBotArchive,
 } from "./lib/botArchive.js";
+import {
+  clearNemesisElo,
+  loadNemesisElo,
+  updateNemesisElo,
+} from "./lib/nemesis.js";
+import { setSoundPack } from "./lib/sound.js";
 import { makeBoard } from "./lib/chessUtils.js";
 import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
@@ -68,6 +82,9 @@ export default function App() {
   const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'bots' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
   const [analyzeInitial, setAnalyzeInitial] = useState(null);
   const [botArchive, setBotArchive] = useState(() => loadBotArchive(accountId));
+  const [nemesisElo, setNemesisElo] = useState(() => loadNemesisElo(accountId));
+  const [activityMap, setActivityMap] = useState(() => loadActivity(accountId));
+  const [botInitialSetup, setBotInitialSetup] = useState(null);
   const [playingBot, setPlayingBot] = useState(false);
   const [playingRush, setPlayingRush] = useState(false);
   const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
@@ -163,6 +180,8 @@ export default function App() {
     setTrash([]);
     setExpanded(new Set());
     setBotArchive(loadBotArchive(accountId));
+    setNemesisElo(loadNemesisElo(accountId));
+    setActivityMap(loadActivity(accountId));
     setPlayingBot(false);
 
     idbLoadGames(accountId).then((idbGames) => {
@@ -213,6 +232,8 @@ export default function App() {
     root.style.setProperty("--sl", light);
     root.style.setProperty("--sd", dark);
     document.body.classList.toggle("nocoords", !+settings.coords);
+    document.body.dataset.pieces = settings.pieceStyle || "classic";
+    setSoundPack(settings.soundPack || "classic");
   }, [settings]);
 
   // Always start at the top when opening the chess board page
@@ -653,12 +674,25 @@ export default function App() {
     settings.remind > 0 &&
     Date.now() - backupAt > settings.remind * 864e5;
 
+  const handleRecordActivity = useCallback(
+    (amount = 1) => {
+      if (!accountId) return;
+      setActivityMap(recordActivity(accountId, amount));
+    },
+    [accountId],
+  );
+
   const handleArchiveBotGame = useCallback(
     (entry) => {
       const next = appendBotGame(entry, accountId);
       setBotArchive(next);
+      handleRecordActivity(2);
+      if (entry.isNemesis) {
+        const nextElo = updateNemesisElo(accountId, entry.result);
+        setNemesisElo(nextElo);
+      }
     },
-    [accountId],
+    [accountId, handleRecordActivity],
   );
 
   const handleDeleteBotGame = useCallback(
@@ -681,9 +715,13 @@ export default function App() {
     idbDeleteAccountGames(accountId);
     clearAccountLocalStorage(accountId);
     clearBotArchive(accountId);
+    clearActivity(accountId);
+    clearNemesisElo(accountId);
     setItems([]);
     itemsRef.current = [];
     setBotArchive([]);
+    setActivityMap({});
+    setNemesisElo(1400);
     setTrash([]);
     setExpanded(new Set());
     setExportStamp(0);
@@ -698,6 +736,11 @@ export default function App() {
   const handleToggleSound = useCallback(() => {
     handleChangeSetting("sound", +settings.sound ? 0 : 1);
   }, [handleChangeSetting, settings.sound]);
+
+  const handlePlayFromPosition = useCallback((setup) => {
+    setBotInitialSetup(setup);
+    setScreen("bots");
+  }, []);
 
   const showSidebar =
     screen !== "play" &&
@@ -859,6 +902,9 @@ export default function App() {
         {screen === "bots" && (
           <BotsView
             archive={botArchive}
+            nemesisElo={nemesisElo}
+            initialSetup={botInitialSetup}
+            onClearInitialSetup={() => setBotInitialSetup(null)}
             settings={settings}
             onToggleSound={handleToggleSound}
             sidebarDesktopOpen={desktopSidebarOpen}
@@ -874,6 +920,44 @@ export default function App() {
             onSaveGame={handleSaveGame}
             onNotify={showStatus}
             onPlayingChange={setPlayingBot}
+          />
+        )}
+
+        {screen === "coords" && (
+          <CoordinateTrainerView
+            accountId={accountId}
+            settings={settings}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onToggleSound={handleToggleSound}
+            onActivity={handleRecordActivity}
+          />
+        )}
+
+        {screen === "endgames" && (
+          <EndgameArenaView
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onStartEndgame={(endgame) => {
+              setBotInitialSetup({ endgame });
+              setScreen("bots");
+            }}
+          />
+        )}
+
+        {screen === "guess" && (
+          <GuessTheMoveView
+            items={items}
+            settings={settings}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onToggleSound={handleToggleSound}
+            onActivity={handleRecordActivity}
+            onAnalyze={(data) => {
+              setReturnScreen("guess");
+              setAnalyzeInitial(data);
+              setScreen("analyze");
+            }}
           />
         )}
 
@@ -899,6 +983,7 @@ export default function App() {
           <FenBuilderView
             onClose={() => setScreen(returnScreen)}
             onNotify={showStatus}
+            onPlayFromPosition={handlePlayFromPosition}
             onOpenPosition={(fen, turn) =>
               openPlay(
                 {
@@ -922,6 +1007,7 @@ export default function App() {
             onToggleSound={handleToggleSound}
             onOpenLibrary={() => setScreen("library")}
             onPlayingChange={setPlayingRush}
+            onActivity={handleRecordActivity}
           />
         )}
 
@@ -929,6 +1015,9 @@ export default function App() {
           <StatsView
             items={items}
             botArchive={botArchive}
+            activityMap={activityMap}
+            nemesisElo={nemesisElo}
+            dailyGoal={settings.dailyGoal || 10}
             accountId={accountId}
             reviewEnabled={reviewEnabled}
             sidebarDesktopOpen={desktopSidebarOpen}
@@ -943,6 +1032,7 @@ export default function App() {
             items={items}
             settings={settings}
             onToggleSound={handleToggleSound}
+            onPlayFromPosition={handlePlayFromPosition}
             onSaveGame={handleSaveGame}
             onBack={() => {
               setAnalyzeInitial(null);
@@ -966,6 +1056,7 @@ export default function App() {
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
             onToggleSound={handleToggleSound}
+            onPlayFromPosition={handlePlayFromPosition}
             onAnalyze={(data) => {
               setReturnScreen("play");
               setAnalyzeInitial(data);

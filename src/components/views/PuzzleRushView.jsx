@@ -43,6 +43,7 @@ export default function PuzzleRushView({
   onToggleSound,
   onOpenLibrary,
   onPlayingChange,
+  onActivity,
 }) {
   const puzzlePool = useMemo(
     () =>
@@ -122,8 +123,9 @@ export default function PuzzleRushView({
         setBest(finalScore);
         saveBest(finalScore, accountId);
       }
+      if (finalScore > 0) onActivity?.(1);
     },
-    [accountId, best],
+    [accountId, best, onActivity],
   );
 
   // Timer countdown
