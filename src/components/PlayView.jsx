@@ -11,6 +11,7 @@ import {
   uid,
 } from "../lib/chessUtils.js";
 import { MARK_COLOR_LABELS, MARK_COLORS } from "../lib/constants.js";
+import { gameToPgn } from "../lib/pgnExport.js";
 import { getMoveSoundKind, playChessSound } from "../lib/sound.js";
 import BackButton from "./BackButton.jsx";
 import Board from "./Board.jsx";
@@ -55,6 +56,7 @@ export default function PlayView({
   onUpdateMarks,
   onRecordReview,
   onExportPgn,
+  onAnalyze,
   onBack,
   onDirtyChange,
   onNotify,
@@ -790,7 +792,7 @@ export default function PlayView({
 
   return (
     <main className="play-root flex flex-wrap items-start justify-center gap-8 px-4 py-8">
-      <div className="min-w-0 max-w-full">
+      <div className="play-board-col min-w-0 max-w-full">
         <BackButton
           className="btn mb-4 inline-flex items-center gap-1.5 whitespace-nowrap"
           label={leaveArmed ? "Unsaved changes. Press again to leave" : "Back"}
@@ -987,6 +989,37 @@ export default function PlayView({
             onClick={() => onExportPgn?.([gameId])}
           >
             Export PGN
+          </button>
+        )}
+        {mode !== "practice" && onAnalyze && (
+          <button
+            type="button"
+            className="btn"
+            title="Analyze with Stockfish"
+            onClick={() => {
+              const activeMoves = tree[0]?.length ? tree[0] : line;
+              if (activeMoves.length) {
+                const pgn = gameToPgn({
+                  name: form.name || "Game",
+                  vari: form.vari || "",
+                  kind: form.kind,
+                  fen: form.fen,
+                  moves: activeMoves.join(" "),
+                  white: form.white,
+                  black: form.black,
+                  place: form.place,
+                  year: form.year,
+                  branches: [],
+                  comments: {},
+                  marks: {},
+                });
+                onAnalyze({ tab: "pgn", pgn });
+              } else {
+                onAnalyze({ tab: "fen", fen: currentChess.fen() });
+              }
+            }}
+          >
+            Analyze
           </button>
         )}
 

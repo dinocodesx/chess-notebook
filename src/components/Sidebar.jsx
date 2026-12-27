@@ -62,6 +62,12 @@ function NavIcon({ name }) {
           <polyline points="12 7 12 12 15 15" />
         </svg>
       );
+    case "analyze":
+      return (
+        <svg {...common}>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+      );
     case "pgn":
       return (
         <svg {...common}>
@@ -297,6 +303,16 @@ export default function Sidebar({
           <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
             Tools
           </div>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "analyze")}
+            onClick={() => go("analyze")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="analyze" />
+              <span>Analyze</span>
+            </span>
+          </button>
           <button
             type="button"
             className={itemClass(activeScreen === "pgn")}

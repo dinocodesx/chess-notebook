@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AnalyzeView from "./components/AnalyzeView.jsx";
 import AuthView from "./components/AuthView.jsx";
 import FenBuilderView from "./components/FenBuilderView.jsx";
 import HomeView from "./components/HomeView.jsx";
@@ -55,7 +56,8 @@ export default function App() {
 
   const [items, setItems] = useState(() => loadGames(accountId));
   const [settings, setSettings] = useState(() => loadSettings(accountId));
-  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [analyzeInitial, setAnalyzeInitial] = useState(null);
   const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
   const [phaseFilter, setPhaseFilter] = useState(""); // '' | 'Games' | 'Opening' | ...
   const [searchQuery, setSearchQuery] = useState("");
@@ -112,7 +114,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (screen === "play") return;
+      if (screen === "play" || screen === "analyze") return;
       if (e.key === "[") {
         e.preventDefault();
         toggleSidebar();
@@ -511,8 +513,11 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (target, opts = {}) => {
-      if (target === "pgn" || target === "fen" || target === "auth") {
-        setReturnScreen(screen === "play" ? "home" : screen);
+      if (target === "pgn" || target === "fen" || target === "auth" || target === "analyze") {
+        setReturnScreen(screen === "play" || screen === "analyze" ? "home" : screen);
+      }
+      if (target === "analyze") {
+        setAnalyzeInitial(opts.analyzeInitial || null);
       }
       if (target === "home") {
         if (opts.filter !== undefined) setHomeFilter(opts.filter);
@@ -603,7 +608,7 @@ export default function App() {
     settings.remind > 0 &&
     Date.now() - backupAt > settings.remind * 864e5;
 
-  const showSidebar = screen !== "play";
+  const showSidebar = screen !== "play" && screen !== "analyze";
 
   if (!activeUser) {
     return (
@@ -789,6 +794,20 @@ export default function App() {
           />
         )}
 
+        {screen === "analyze" && (
+          <AnalyzeView
+            key={analyzeInitial ? `${analyzeInitial.tab}-${(analyzeInitial.pgn || analyzeInitial.fen || "").slice(0, 32)}` : "analyze"}
+            initialData={analyzeInitial}
+            settings={settings}
+            onSaveGame={handleSaveGame}
+            onBack={() => {
+              setAnalyzeInitial(null);
+              setScreen(returnScreen === "analyze" ? "home" : returnScreen);
+            }}
+            onNotify={showStatus}
+          />
+        )}
+
         {screen === "play" && session && (
           <PlayView
             key={sessionKey}
@@ -799,6 +818,11 @@ export default function App() {
             onUpdateMarks={handleUpdateMarks}
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
+            onAnalyze={(data) => {
+              setReturnScreen("play");
+              setAnalyzeInitial(data);
+              setScreen("analyze");
+            }}
             onBack={() => {
               setIsDirty(false);
               setScreen("home");

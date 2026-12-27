@@ -92,7 +92,19 @@
 @media (min-width: 900px) {
     .play-root {
         font-size: 17px;
+        flex-wrap: nowrap;
+        height: calc(
+            100dvh - env(safe-area-inset-top, 0px) -
+                env(safe-area-inset-bottom, 0px)
+        );
+        overflow: hidden;
         padding-top: 36px;
+        padding-bottom: 0;
+    }
+
+    .play-board-col {
+        flex-shrink: 0;
+        max-height: 100%;
         padding-bottom: 36px;
     }
 
@@ -103,12 +115,25 @@
         );
     }
 
+    .play-root .play-board {
+        width: max(
+            324px,
+            min(calc(100dvh - 264px), calc((100vw - 520px) * 0.9), 900px)
+        );
+    }
+
     .play-aside {
-        width: 420px;
+        width: 426px;
+        flex-shrink: 0;
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 6px;
+        padding-bottom: 36px;
     }
 
     .play-moves {
-        max-height: max(220px, calc(100vh - 500px));
+        max-height: max(220px, calc(100dvh - 500px));
     }
 }
 
