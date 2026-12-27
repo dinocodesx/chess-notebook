@@ -1,24 +1,10 @@
 import { useMemo } from "react";
-import { buildHeatmapWeeks, computeStreak } from "../../lib/activity.js";
-import { accountStorageKey } from "../../lib/auth.js";
-import { computeArchiveStats } from "../../lib/botArchive.js";
+import { buildHeatmapWeeks, computeStreak } from "../../lib/storage/activity.js";
+import { loadAccountNumber } from "../../lib/browserUtils.js";
+import { computeArchiveStats } from "../../lib/bots/botArchive.js";
 import { PHASES } from "../../lib/constants.js";
-import { getDueGames } from "../../lib/review.js";
+import { getDueGames } from "../../lib/storage/review.js";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
-
-function loadRushBest(accountId) {
-  try {
-    return (
-      parseInt(
-        localStorage.getItem(accountStorageKey("puzzleRushBest", accountId)) ||
-          "0",
-        10,
-      ) || 0
-    );
-  } catch {
-    return 0;
-  }
-}
 
 export default function StatsView({
   items,
@@ -32,7 +18,10 @@ export default function StatsView({
   onToggleSidebar,
 }) {
   const stats = useMemo(() => computeArchiveStats(botArchive), [botArchive]);
-  const rushBest = useMemo(() => loadRushBest(accountId), [accountId]);
+  const rushBest = useMemo(
+    () => loadAccountNumber("puzzleRushBest", accountId, 0),
+    [accountId],
+  );
   const streak = useMemo(() => computeStreak(activityMap), [activityMap]);
   const heatmap = useMemo(
     () => buildHeatmapWeeks(activityMap, 52),

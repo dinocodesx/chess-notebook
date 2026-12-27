@@ -1,4 +1,5 @@
-import { accountStorageKey } from "./auth.js";
+import { uid } from "../chess/chessUtils.js";
+import { accountStorageKey } from "../storage/auth.js";
 
 function getArchiveKey(accountId) {
   return accountStorageKey("botArchive", accountId);
@@ -55,4 +56,44 @@ export function computeArchiveStats(entries) {
     else stats.draws++;
   }
   return stats;
+}
+
+/**
+ * Converts a live or archived bot game into a notebook game entry.
+ */
+export function buildBotNotebookGame({
+  botName,
+  botElo,
+  playerColor,
+  timeControlLabel,
+  moves,
+  result,
+  reason,
+  date,
+  fen = "",
+}) {
+  const whiteName = playerColor === "w" ? "You" : `${botName} (${botElo})`;
+  const blackName = playerColor === "b" ? "You" : `${botName} (${botElo})`;
+  const variParts = [timeControlLabel || "Bot game"];
+  if (reason) variParts.push(reason);
+
+  return {
+    id: uid(),
+    name: `${whiteName} vs ${blackName}`,
+    vari: variParts.join(" · "),
+    kind: "Games",
+    side: playerColor,
+    fen,
+    moves: (moves || []).join(" "),
+    notes: result && reason ? `Result: ${result.toUpperCase()} by ${reason}` : "",
+    white: whiteName,
+    black: blackName,
+    whiteFlag: "",
+    blackFlag: "",
+    place: "Bot Match",
+    year: String(new Date(date || Date.now()).getFullYear()),
+    branches: [],
+    marks: {},
+    comments: {},
+  };
 }

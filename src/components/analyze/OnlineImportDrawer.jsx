@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fetchOnlineGames } from "../../lib/onlineGames.js";
+import { fetchOnlineGames } from "../../lib/pgn/onlineGames.js";
 
 export default function OnlineImportDrawer({ onSelectPgn }) {
   const [open, setOpen] = useState(false);

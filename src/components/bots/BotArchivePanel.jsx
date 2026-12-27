@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { computeArchiveStats } from "../../lib/botArchive.js";
+import { computeArchiveStats } from "../../lib/bots/botArchive.js";
 import DangerButton from "../ui/DangerButton.jsx";
 
 const RESULT_FILTERS = [

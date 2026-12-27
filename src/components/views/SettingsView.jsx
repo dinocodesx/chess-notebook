@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { REVIEW_SETTINGS_ROWS, SETTINGS_SCHEMA } from "../../lib/constants.js";
-import { estimateStorageUsage, formatBytes } from "../../lib/db.js";
-import { getStoredTime } from "../../lib/storage.js";
+import { estimateStorageUsage, formatBytes } from "../../lib/storage/db.js";
+import { getStoredTime } from "../../lib/storage/storage.js";
 import DangerButton from "../ui/DangerButton.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 

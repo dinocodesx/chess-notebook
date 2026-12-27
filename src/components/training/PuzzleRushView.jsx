@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { accountStorageKey } from "../../lib/auth.js";
-import { makeBoard } from "../../lib/chessUtils.js";
+import { loadAccountNumber, saveAccountNumber } from "../../lib/browserUtils.js";
+import { makeBoard } from "../../lib/chess/chessUtils.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
 import Board from "../chess/Board.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
@@ -9,25 +9,6 @@ import SoundToggleButton from "../ui/SoundToggleButton.jsx";
 
 const RUSH_DURATION_SEC = 180;
 const MAX_STRIKES = 3;
-
-function loadBest(accountId) {
-  try {
-    return Math.max(
-      0,
-      parseInt(localStorage.getItem(accountStorageKey("puzzleRushBest", accountId)) || "0", 10) || 0,
-    );
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(score, accountId) {
-  try {
-    localStorage.setItem(accountStorageKey("puzzleRushBest", accountId), String(score));
-  } catch {
-    // ignore
-  }
-}
 
 function formatTime(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -60,7 +41,7 @@ export default function PuzzleRushView({
   const [score, setScore] = useState(0);
   const [strikes, setStrikes] = useState(0);
   const [timeLeft, setTimeLeft] = useState(RUSH_DURATION_SEC);
-  const [best, setBest] = useState(() => loadBest(accountId));
+  const [best, setBest] = useState(() => loadAccountNumber("puzzleRushBest", accountId, 0));
   const [sel, setSel] = useState(null);
   const [bad, setBad] = useState(null);
   const [promo, setPromo] = useState(null);
@@ -71,7 +52,7 @@ export default function PuzzleRushView({
   const replyTimerRef = useRef(null);
 
   useEffect(() => {
-    setBest(loadBest(accountId));
+    setBest(loadAccountNumber("puzzleRushBest", accountId, 0));
   }, [accountId]);
 
   useEffect(() => () => clearTimeout(replyTimerRef.current), []);
@@ -121,7 +102,7 @@ export default function PuzzleRushView({
       setFeedback("");
       if (finalScore > best) {
         setBest(finalScore);
-        saveBest(finalScore, accountId);
+        saveAccountNumber("puzzleRushBest", finalScore, accountId);
       }
       if (finalScore > 0) onActivity?.(1);
     },

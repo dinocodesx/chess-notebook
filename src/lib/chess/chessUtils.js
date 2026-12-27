@@ -1,5 +1,5 @@
 import Chess from "./chess.js";
-import { INFO_KEYS, PIECE_VALUES } from "./constants.js";
+import { INFO_KEYS, PIECE_VALUES } from "../constants.js";
 
 export const uid = () =>
   Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

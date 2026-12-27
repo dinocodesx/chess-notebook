@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { accountStorageKey } from "../../lib/auth.js";
+import { loadAccountNumber, saveAccountNumber } from "../../lib/browserUtils.js";
 import { playChessSound } from "../../lib/sound.js";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
@@ -13,27 +13,6 @@ function randomSquare(prev = "") {
     sq = `${FILES[Math.floor(Math.random() * 8)]}${1 + Math.floor(Math.random() * 8)}`;
   }
   return sq;
-}
-
-function loadBest(accountId) {
-  try {
-    return (
-      parseInt(
-        localStorage.getItem(accountStorageKey("coordBest", accountId)) || "0",
-        10,
-      ) || 0
-    );
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(val, accountId) {
-  try {
-    localStorage.setItem(accountStorageKey("coordBest", accountId), String(val));
-  } catch {
-    // ignore
-  }
 }
 
 export default function CoordinateTrainerView({
@@ -53,11 +32,11 @@ export default function CoordinateTrainerView({
   const [score, setScore] = useState(0);
   const [misses, setMisses] = useState(0);
   const [streak, setStreak] = useState(0);
-  const [best, setBest] = useState(() => loadBest(accountId));
+  const [best, setBest] = useState(() => loadAccountNumber("coordBest", accountId, 0));
   const [flash, setFlash] = useState(null); // { sq, ok }
 
   useEffect(() => {
-    setBest(loadBest(accountId));
+    setBest(loadAccountNumber("coordBest", accountId, 0));
   }, [accountId]);
 
   const endRun = useCallback(
@@ -65,7 +44,7 @@ export default function CoordinateTrainerView({
       setPhase("done");
       if (finalScore > best) {
         setBest(finalScore);
-        saveBest(finalScore, accountId);
+        saveAccountNumber("coordBest", finalScore, accountId);
       }
       if (finalScore > 0) onActivity?.(1);
     },

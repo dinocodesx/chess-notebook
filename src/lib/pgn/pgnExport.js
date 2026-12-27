@@ -1,5 +1,6 @@
-import Chess from "./chess.js";
-import { STARTING_FEN } from "./fenUtils.js";
+import Chess from "../chess/chess.js";
+import { STARTING_FEN } from "../chess/fenUtils.js";
+import { downloadFile } from "../browserUtils.js";
 
 const MARK_TO_PGN_COLOR = {
   0: "Y", // orange -> yellow (standard PGN color)
@@ -189,16 +190,8 @@ export function exportGamesToPgnFile(items, target) {
       : "chess-notebook";
   const filename = `${base}-${stamp}.pgn`;
 
-  try {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(
-      new Blob([pgn], { type: "application/x-chess-pgn" }),
-    );
-    a.download = filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    return { ok: true, message: `Exported ${list.length} game(s) as PGN.` };
-  } catch {
-    return { ok: false, message: "The PGN file wasn’t saved." };
-  }
+  const ok = downloadFile(pgn, filename, "application/x-chess-pgn");
+  return ok
+    ? { ok: true, message: `Exported ${list.length} game(s) as PGN.` }
+    : { ok: false, message: "The PGN file wasn’t saved." };
 }

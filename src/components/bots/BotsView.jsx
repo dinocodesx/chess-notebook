@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { BOTS, TIME_CONTROLS } from "../../lib/bots.js";
-import { generateChess960Fen } from "../../lib/chess960.js";
-import { uid } from "../../lib/chessUtils.js";
-import { buildNemesisBot } from "../../lib/nemesis.js";
+import { BOTS, TIME_CONTROLS } from "../../lib/bots/bots.js";
+import { buildBotNotebookGame } from "../../lib/bots/botArchive.js";
+import { buildNemesisBot } from "../../lib/bots/nemesis.js";
+import { downloadFile } from "../../lib/browserUtils.js";
+import { generateChess960Fen } from "../../lib/chess/chess960.js";
 import PieceIcon from "../chess/PieceIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 import BotArchivePanel from "./BotArchivePanel.jsx";
@@ -105,45 +106,25 @@ export default function BotsView({
 
   const handleSaveArchived = (entry) => {
     if (!onSaveGame) return;
-    const whiteName =
-      entry.playerColor === "w" ? "You" : `${entry.botName} (${entry.botElo})`;
-    const blackName =
-      entry.playerColor === "b" ? "You" : `${entry.botName} (${entry.botElo})`;
-    const ok = onSaveGame({
-      id: uid(),
-      name: `${whiteName} vs ${blackName}`,
-      vari: `${entry.timeControl || "Bot game"} · ${entry.reason}`,
-      kind: "Games",
-      side: entry.playerColor,
-      fen: "",
-      moves: (entry.moves || []).join(" "),
-      notes: `Result: ${entry.result.toUpperCase()} by ${entry.reason}`,
-      white: whiteName,
-      black: blackName,
-      whiteFlag: "",
-      blackFlag: "",
-      place: "Bot Match",
-      year: String(new Date(entry.date).getFullYear()),
-      branches: [],
-      marks: {},
-      comments: {},
-    });
+    const ok = onSaveGame(
+      buildBotNotebookGame({
+        botName: entry.botName,
+        botElo: entry.botElo,
+        playerColor: entry.playerColor,
+        timeControlLabel: entry.timeControl,
+        moves: entry.moves,
+        result: entry.result,
+        reason: entry.reason,
+        date: entry.date,
+      }),
+    );
     if (ok) onNotify?.("Saved archived game to your notebook.");
   };
 
   const handleExportArchivedPgn = (entry) => {
-    try {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([entry.pgn || ""], { type: "application/x-chess-pgn" }),
-      );
-      a.download = `bot-${entry.botName.toLowerCase().replace(/\s+/g, "-")}-${entry.botElo}.pgn`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      onNotify?.("Exported bot game as PGN.");
-    } catch {
-      onNotify?.("Could not export PGN.");
-    }
+    const filename = `bot-${entry.botName.toLowerCase().replace(/\s+/g, "-")}-${entry.botElo}.pgn`;
+    const ok = downloadFile(entry.pgn || "", filename, "application/x-chess-pgn");
+    onNotify?.(ok ? "Exported bot game as PGN." : "Could not export PGN.");
   };
 
   return (

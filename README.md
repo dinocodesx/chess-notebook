@@ -1,7 +1,6 @@
-# Chess Notebook (React + Vite + Tailwind)
+# Chess Notebook
 
-React conversion of `../index.html` using **Vite**, **React**, **Tailwind CSS**, and **pnpm**.
-The original `../index.html` file is untouched.
+Offline-first chess study, analysis, repertoire training, and Stockfish bot app built with **React**, **Vite**, **Tailwind CSS**, and **Stockfish 19 WASM**.
 
 ## Scripts
 
@@ -12,14 +11,34 @@ pnpm build     # Build production bundle to dist/
 pnpm preview   # Preview production build
 ```
 
-## Structure
+## Architecture
 
-- `src/lib/chess.js` — Embedded `chess.js` engine (identical to original `index.html`)
-- `src/lib/constants.js` — Theme/board palettes, settings schema, phases, piece values
-- `src/lib/chessUtils.js` — Move parsing, FEN validation, branching tree, captured pieces
-- `src/lib/storage.js` — `localStorage` persistence (`notebook`, `settings`, `backupAt`, `exportedAt`), export, and multi-file import with deduplication
-- `src/components/Board.jsx` — Interactive 8×8 board with drag-and-drop, arrow/highlight marks, sliding animations, hints, and checkmate overlay
-- `src/components/HomeView.jsx` — Search, phase filter, grouped variations, inline rename, multi-select, and **Practise all**
-- `src/components/PlayView.jsx` — Practise, Study, and Edit modes with branching tree, move list, marks toolbar, editor form, and keyboard shortcuts (`←`, `→`, `f`)
-- `src/components/SettingsView.jsx` — Appearance, Board, Practice, Defaults, Backup reminder, Export/Multi-file Import, and Danger zone
-- `src/components/PieceIcon.jsx`, `CapturedPieces.jsx`, `PromotionDialog.jsx`, `DangerButton.jsx`, `MoreMenu.jsx`, `Toasts.jsx`
+```text
+src/
+├── App.jsx                         # Root state, routing & account lifecycle
+├── main.jsx                        # App bootstrap & service worker registration
+├── styles.css                      # Theme tokens (#111111 / #eeeeee), board & layout CSS
+├── hooks/
+│   └── useStockfish.js             # Lazy Stockfish Web Worker lifecycle & cancellation
+├── lib/
+│   ├── constants.js                # Theme palettes, settings schema, phases, piece values
+│   ├── sound.js                    # Offline Web Audio sound engine (Classic / Wood / Retro)
+│   ├── browserUtils.js             # Shared clipboard, download & account storage helpers
+│   ├── chess/                      # Chess rules, Chess960, FEN, ECO detection, coach notes, explorer trie
+│   ├── engine/                     # Stockfish UCI worker wrapper & move evaluation/badges
+│   ├── bots/                       # 1000–3500 Elo bot roster, adaptive Nemesis & game archive
+│   ├── pgn/                        # PGN import/export, annotated PGN, online lookup & PDF print sheet
+│   ├── storage/                    # Local accounts, IndexedDB, localStorage, SRS review & activity streaks
+│   └── data/                       # Countries, theoretical endgames & library pack catalog
+└── components/
+    ├── ui/                         # Shared primitives (BackButton, DangerButton, MoreMenu, Toasts, etc.)
+    ├── layout/                     # Sidebar navigation shell
+    ├── chess/                      # Reusable chess UI (Board, EvalBar, MoveList, OpeningBadge, etc.)
+    ├── play/                       # Study, Practise & Edit views (PlayView, PlayControls, GameEditForm)
+    ├── analyze/                    # PGN Review & FEN Analysis (AnalyzeView, PgnReviewPanel, etc.)
+    ├── bots/                       # Play vs Bots & past game archive
+    ├── training/                   # Puzzle Rush, Coordinates, Endgames & Guess the Move
+    └── views/                      # Home list/grid, Group subpage, Library, Stats, Settings, Auth, Tools
+```
+
+`public/stockfish/` holds the single-threaded lite Stockfish 19 WASM build (~1.8 MB) and its GPLv3 license (`LICENSE.txt`). It is excluded from the initial service-worker precache so it downloads lazily on first use and caches offline afterward.

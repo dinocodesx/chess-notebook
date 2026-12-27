@@ -1,30 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStockfish } from "../../hooks/useStockfish.js";
-import Chess from "../../lib/chess.js";
-import { generateChess960Fen } from "../../lib/chess960.js";
-import { isValidFen, makeBoard, uid } from "../../lib/chessUtils.js";
-import { computeAttackHeatmap } from "../../lib/coachNotes.js";
-import {
-  buildAnnotatedPgn,
-  classifyMove,
-  computeAccuracy,
-  evalToWhiteWinPct,
-  getGamePhase,
-  getTerminalEval,
-} from "../../lib/engine.js";
-import { STARTING_FEN } from "../../lib/fenUtils.js";
+import { copyText, downloadFile } from "../../lib/browserUtils.js";
+import Chess from "../../lib/chess/chess.js";
+import { generateChess960Fen } from "../../lib/chess/chess960.js";
+import { isValidFen, makeBoard } from "../../lib/chess/chessUtils.js";
+import { computeAttackHeatmap } from "../../lib/chess/coachNotes.js";
+import { STARTING_FEN } from "../../lib/chess/fenUtils.js";
 import {
   buildNotebookIndex,
   lookupNotebookMoves,
-} from "../../lib/notebookExplorer.js";
-import { detectOpening } from "../../lib/openingDetector.js";
-import { parsePgn } from "../../lib/pgnImport.js";
+} from "../../lib/chess/notebookExplorer.js";
+import { detectOpening } from "../../lib/chess/openingDetector.js";
+import { getTerminalEval } from "../../lib/engine/evaluation.js";
+import { buildAnnotatedPgn } from "../../lib/pgn/annotatedPgn.js";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import { EvalBar } from "../chess/EvalBar.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
 import BackButton from "../ui/BackButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
+import {
+  buildAnalysisArrows,
+  buildMoveReviews,
+  buildPuzzleFromReview,
+  parseGameForReview,
+  summarizeReviews,
+} from "./analyzeUtils.js";
 import FenAnalyzePanel from "./FenAnalyzePanel.jsx";
 import PgnReviewPanel from "./PgnReviewPanel.jsx";
 
@@ -32,14 +33,6 @@ const MODE_TABS = [
   ["pgn", "Review PGN"],
   ["fen", "Analyze FEN"],
 ];
-
-function uciToArrow(uci, colorIdx) {
-  if (!uci || uci.length < 4) return null;
-  const a = uci.slice(0, 2);
-  const b = uci.slice(2, 4);
-  if (!/^[a-h][1-8]$/.test(a) || !/^[a-h][1-8]$/.test(b) || a === b) return null;
-  return [a, b, colorIdx];
-}
 
 export default function AnalyzeView({
   initialData,
@@ -60,11 +53,9 @@ export default function AnalyzeView({
   const dragFromRef = useRef(null);
 
   const engine = useStockfish();
-
-  // Offline notebook opening explorer index
   const notebookIndex = useMemo(() => buildNotebookIndex(items), [items]);
 
-  // --- PGN Review state ---
+  // PGN Review state
   const [pgnInput, setPgnInput] = useState(initialData?.pgn || "");
   const [pgnDepth, setPgnDepth] = useState(10);
   const [pgnError, setPgnError] = useState("");
@@ -77,13 +68,13 @@ export default function AnalyzeView({
   const [pgnFilterBadOnly, setPgnFilterBadOnly] = useState(false);
   const [pgnSaved, setPgnSaved] = useState(false);
 
-  // Alternate "what if" line explored directly on the Review PGN board
+  // Alternate "what if" line explored inline on the Review PGN board
   const [altLine, setAltLine] = useState(null);
   const [altPly, setAltPly] = useState(0);
   const [altResult, setAltResult] = useState(null);
   const [altSearching, setAltSearching] = useState(false);
 
-  // --- FEN Analysis state ---
+  // FEN Analysis state
   const [fenInput, setFenInput] = useState(initialData?.fen || STARTING_FEN);
   const [fenError, setFenError] = useState("");
   const [fenBase, setFenBase] = useState(() => {
@@ -112,69 +103,26 @@ export default function AnalyzeView({
   }, [engine]);
 
   const loadPgnText = useCallback((text) => {
-    setPgnError("");
     setPgnSaved(false);
     setPgnDeepResult(null);
     setAutoPlaying(false);
-    if (!text.trim()) {
-      setParsedGame(null);
-      setPgnEvals([]);
-      setPgnPly(0);
-      setAltLine(null);
-      setAltPly(0);
-      setAltResult(null);
-      return null;
-    }
-    const res = parsePgn(text, {
-      includeVariations: false,
-      includeComments: true,
-      includeMarks: false,
-    });
-    if (!res.games.length) {
-      setParsedGame(null);
-      setPgnEvals([]);
-      setPgnPly(0);
-      setPgnError(
-        res.errors[0] || "Could not parse any valid game from that PGN.",
-      );
-      return null;
-    }
-    const g = res.games[0];
-    const baseFen = g.fen || STARTING_FEN;
-    const moves = g.moves ? g.moves.split(" ").filter(Boolean) : [];
-    const board = makeBoard(g.fen || "");
-    const fens = [board.fen()];
-    const verboseMoves = [];
-    for (const san of moves) {
-      const mv = board.move(san);
-      if (!mv) break;
-      verboseMoves.push(mv);
-      fens.push(board.fen());
-    }
-    const data = {
-      game: g,
-      moves: verboseMoves.map((m) => m.san),
-      baseFen,
-      fens,
-      verboseMoves,
-    };
-    setParsedGame(data);
-    setPgnEvals(new Array(fens.length).fill(null));
-    setPgnPly(0);
     setAltLine(null);
     setAltPly(0);
     setAltResult(null);
     setSel(null);
+    const { data, error } = parseGameForReview(text);
+    setPgnError(error);
+    setParsedGame(data);
+    setPgnEvals(data ? new Array(data.fens.length).fill(null) : []);
+    setPgnPly(0);
     return data;
   }, []);
 
-  // Use MultiPV = 2 during game review so Great (!) / Incredible (✦) can measure #1 vs #2 gap
   const runPgnReview = useCallback(async () => {
     const data = loadPgnText(pgnInput);
     if (!data) return;
     stopAllAnalysis();
     engine.setError("");
-    setPgnDeepResult(null);
     const myRun = engine.nextRunId();
     const total = data.fens.length;
     setPgnAnalyzing(true);
@@ -209,107 +157,64 @@ export default function AnalyzeView({
     }
   }, [engine, loadPgnText, pgnDepth, pgnInput, stopAllAnalysis]);
 
-  const analyzeCurrentPgnPos = useCallback(async () => {
-    if (!parsedGame) return;
-    const fen = parsedGame.fens[pgnPly];
-    if (!fen) return;
-    stopAllAnalysis();
-    engine.setError("");
-    const myRun = engine.nextRunId();
-    engine.setBusy(true);
-    setPgnDeepResult({ fen, depth: 0, lines: [], score: null });
-
-    try {
-      const worker = engine.getEngine();
-      const res = await worker.analyze(fen, {
-        depth: Math.max(15, pgnDepth + 3),
-        multiPv: 3,
-        onUpdate: (partial) => {
-          if (engine.isCurrentRun(myRun)) setPgnDeepResult(partial);
-        },
-      });
-      if (engine.isCurrentRun(myRun) && !res?.cancelled) {
-        setPgnDeepResult(res);
-      }
-    } catch (err) {
-      if (engine.isCurrentRun(myRun)) {
-        engine.setError(err?.message || "Stockfish failed to run.");
-      }
-    } finally {
-      if (engine.isCurrentRun(myRun)) engine.setBusy(false);
-    }
-  }, [engine, parsedGame, pgnDepth, pgnPly, stopAllAnalysis]);
-
-  // Auto-play timer for stepping through reviewed game (A shortcut)
-  useEffect(() => {
-    if (!autoPlaying || tab !== "pgn" || !parsedGame || altLine) return;
-    if (pgnPly >= parsedGame.moves.length) {
-      setAutoPlaying(false);
-      return;
-    }
-    const timer = setTimeout(() => {
-      setPgnPly((p) => Math.min(p + 1, parsedGame.moves.length));
-    }, 950);
-    return () => clearTimeout(timer);
-  }, [autoPlaying, tab, parsedGame, altLine, pgnPly]);
-
-  const fenChess = useMemo(() => {
-    const c = makeBoard(fenBase === STARTING_FEN ? "" : fenBase);
-    for (let i = 0; i < fenPly && i < fenMoves.length; i++) {
-      c.move(fenMoves[i]);
-    }
-    return c;
-  }, [fenBase, fenMoves, fenPly]);
-  const activeFen = fenChess.fen();
-
-  const runFenAnalysis = useCallback(
-    async (targetFen = activeFen) => {
-      if (!isValidFen(targetFen)) return;
-      const myRun = engine.nextRunId();
-      engine.setError("");
-      setPgnAnalyzing(false);
-      setPgnProgress(null);
-
-      const term = getTerminalEval(targetFen);
+  const runSingleAnalysis = useCallback(
+    async (fen, { depth, multiPv, onResult, onSearching }) => {
+      const term = getTerminalEval(fen);
       if (term) {
-        setFenResult(term);
-        setFenSearching(false);
-        engine.setBusy(false);
+        onResult(term);
+        onSearching?.(false);
         return;
       }
-
-      setFenSearching(true);
+      const myRun = engine.nextRunId();
+      engine.setError("");
+      onSearching?.(true);
       engine.setBusy(true);
-      setFenResult((prev) =>
-        prev?.fen === targetFen
-          ? prev
-          : { fen: targetFen, depth: 0, lines: [], score: null },
+      onResult((prev) =>
+        prev?.fen === fen ? prev : { fen, depth: 0, lines: [], score: null },
       );
-
       try {
-        const worker = engine.getEngine();
-        const res = await worker.analyze(targetFen, {
-          depth: fenDepth,
-          multiPv: fenMultiPv,
+        const res = await engine.getEngine().analyze(fen, {
+          depth,
+          multiPv,
           onUpdate: (partial) => {
-            if (engine.isCurrentRun(myRun)) setFenResult(partial);
+            if (engine.isCurrentRun(myRun)) onResult(partial);
           },
         });
-        if (engine.isCurrentRun(myRun) && !res?.cancelled) {
-          setFenResult(res);
-        }
+        if (engine.isCurrentRun(myRun) && !res?.cancelled) onResult(res);
       } catch (err) {
         if (engine.isCurrentRun(myRun)) {
           engine.setError(err?.message || "Stockfish failed to run.");
         }
       } finally {
         if (engine.isCurrentRun(myRun)) {
-          setFenSearching(false);
+          onSearching?.(false);
           engine.setBusy(false);
         }
       }
     },
-    [activeFen, engine, fenDepth, fenMultiPv],
+    [engine],
+  );
+
+  const fenChess = useMemo(() => {
+    const c = makeBoard(fenBase === STARTING_FEN ? "" : fenBase);
+    for (let i = 0; i < fenPly && i < fenMoves.length; i++) c.move(fenMoves[i]);
+    return c;
+  }, [fenBase, fenMoves, fenPly]);
+  const activeFen = fenChess.fen();
+
+  const runFenAnalysis = useCallback(
+    (targetFen = activeFen) => {
+      if (!isValidFen(targetFen)) return;
+      setPgnAnalyzing(false);
+      setPgnProgress(null);
+      runSingleAnalysis(targetFen, {
+        depth: fenDepth,
+        multiPv: fenMultiPv,
+        onResult: setFenResult,
+        onSearching: setFenSearching,
+      });
+    },
+    [activeFen, fenDepth, fenMultiPv, runSingleAnalysis],
   );
 
   useEffect(() => {
@@ -337,126 +242,31 @@ export default function AnalyzeView({
     setPgnDeepResult(null);
   }, [pgnPly]);
 
-  // Compute move reviews with Brilliant (!!), Incredible (✦), Great (!), and phase metadata
-  const moveReviews = useMemo(() => {
-    if (!parsedGame) return [];
-    return parsedGame.verboseMoves.map((mv, i) => {
-      const prev = pgnEvals[i];
-      const next = pgnEvals[i + 1];
-      if (!prev?.score || !next?.score) return null;
-      const bestLine = prev.lines?.[0];
-      const secondLine = prev.lines?.[1];
-      const playedUci = `${mv.from}${mv.to}${mv.promotion || ""}`;
-
-      // Calculate win% gap between #1 and #2 engine candidate
-      let secondBestGapWin = 0;
-      if (bestLine && secondLine) {
-        const sign = mv.color === "w" ? 1 : -1;
-        const w1 = evalToWhiteWinPct(bestLine);
-        const w2 = evalToWhiteWinPct(secondLine);
-        secondBestGapWin = Math.max(0, sign * (w1 - w2));
-      }
-
-      const fenBefore = parsedGame.fens[i];
-      const fenAfter = parsedGame.fens[i + 1];
-      const phase = getGamePhase(fenBefore, i + 1);
-
-      return {
-        ply: i + 1,
-        san: mv.san,
-        color: mv.color,
-        playedUci,
-        prevEval: prev.score,
-        nextEval: next.score,
-        bestSan: bestLine?.bestMoveSan || null,
-        bestUci: bestLine?.bestMoveUci || null,
-        bestPvSan: bestLine?.pvSan || [],
-        fenBefore,
-        fenAfter,
-        phase,
-        ...classifyMove(
-          prev.score,
-          next.score,
-          mv.color,
-          playedUci,
-          bestLine?.bestMoveUci,
-          {
-            ply: i + 1,
-            movedPiece: mv.piece,
-            fenBefore,
-            fenAfter,
-            secondBestGapWin,
-          },
-        ),
-      };
-    });
-  }, [parsedGame, pgnEvals]);
-
-  const reviewSummary = useMemo(() => {
-    const makeSide = () => ({
-      winDrops: [],
-      byPhase: { opening: [], middlegame: [], endgame: [] },
-      brilliant: 0,
-      incredible: 0,
-      great: 0,
-      inaccuracy: 0,
-      mistake: 0,
-      blunder: 0,
-    });
-    const white = makeSide();
-    const black = makeSide();
-    const badPlies = [];
-    const swingCandidates = [];
-    let hasAny = false;
-
-    for (const r of moveReviews) {
-      if (!r) continue;
-      hasAny = true;
-      const bucket = r.color === "w" ? white : black;
-      bucket.winDrops.push(r.winDrop);
-      if (bucket.byPhase[r.phase]) {
-        bucket.byPhase[r.phase].push(r.winDrop);
-      }
-      if (r.kind in bucket) bucket[r.kind]++;
-      if (
-        r.kind === "inaccuracy" ||
-        r.kind === "mistake" ||
-        r.kind === "blunder"
-      ) {
-        badPlies.push(r.ply);
-      }
-      const swing = Math.max(r.winDrop || 0, r.winGain || 0);
-      if (swing >= 10) swingCandidates.push({ ...r, swing });
+  useEffect(() => {
+    if (!autoPlaying || tab !== "pgn" || !parsedGame || altLine) return;
+    if (pgnPly >= parsedGame.moves.length) {
+      setAutoPlaying(false);
+      return;
     }
+    const timer = setTimeout(
+      () => setPgnPly((p) => Math.min(p + 1, parsedGame.moves.length)),
+      950,
+    );
+    return () => clearTimeout(timer);
+  }, [autoPlaying, tab, parsedGame, altLine, pgnPly]);
 
-    const withAcc = (s) => ({
-      ...s,
-      openingAcc: computeAccuracy(s.byPhase.opening),
-      middlegameAcc: computeAccuracy(s.byPhase.middlegame),
-      endgameAcc: computeAccuracy(s.byPhase.endgame),
-    });
-
-    const turningPoints = swingCandidates
-      .sort((a, b) => b.swing - a.swing)
-      .slice(0, 3)
-      .sort((a, b) => a.ply - b.ply);
-
-    return {
-      white: withAcc(white),
-      black: withAcc(black),
-      badPlies,
-      turningPoints,
-      hasAny,
-      whiteAcc: computeAccuracy(white.winDrops),
-      blackAcc: computeAccuracy(black.winDrops),
-    };
-  }, [moveReviews]);
+  const moveReviews = useMemo(
+    () => buildMoveReviews(parsedGame, pgnEvals),
+    [parsedGame, pgnEvals],
+  );
+  const reviewSummary = useMemo(
+    () => summarizeReviews(moveReviews),
+    [moveReviews],
+  );
 
   const altChess = useMemo(() => {
     if (!altLine) return null;
-    const c = makeBoard(
-      altLine.baseFen === STARTING_FEN ? "" : altLine.baseFen,
-    );
+    const c = makeBoard(altLine.baseFen === STARTING_FEN ? "" : altLine.baseFen);
     for (let i = 0; i < altPly && i < altLine.moves.length; i++) {
       c.move(altLine.moves[i]);
     }
@@ -466,51 +276,15 @@ export default function AnalyzeView({
 
   useEffect(() => {
     if (tab !== "pgn" || !altLine || !altFen || pgnAnalyzing) return;
-    let active = true;
-    const timer = setTimeout(async () => {
-      const term = getTerminalEval(altFen);
-      if (term) {
-        if (active) {
-          setAltResult(term);
-          setAltSearching(false);
-        }
-        return;
-      }
-      const myRun = engine.nextRunId();
-      setAltSearching(true);
-      engine.setBusy(true);
-      setAltResult((prev) =>
-        prev?.fen === altFen
-          ? prev
-          : { fen: altFen, depth: 0, lines: [], score: null },
-      );
-      try {
-        const worker = engine.getEngine();
-        const res = await worker.analyze(altFen, {
-          depth: Math.max(13, pgnDepth + 2),
-          multiPv: 3,
-          onUpdate: (partial) => {
-            if (active && engine.isCurrentRun(myRun)) setAltResult(partial);
-          },
-        });
-        if (active && engine.isCurrentRun(myRun) && !res?.cancelled) {
-          setAltResult(res);
-        }
-      } catch (err) {
-        if (active && engine.isCurrentRun(myRun)) {
-          engine.setError(err?.message || "Stockfish failed to run.");
-        }
-      } finally {
-        if (active && engine.isCurrentRun(myRun)) {
-          setAltSearching(false);
-          engine.setBusy(false);
-        }
-      }
+    const timer = setTimeout(() => {
+      runSingleAnalysis(altFen, {
+        depth: Math.max(13, pgnDepth + 2),
+        multiPv: 3,
+        onResult: setAltResult,
+        onSearching: setAltSearching,
+      });
     }, 100);
-    return () => {
-      active = false;
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, altLine, altFen, pgnAnalyzing, pgnDepth]);
 
@@ -543,16 +317,13 @@ export default function AnalyzeView({
   );
 
   const notebookMoves = useMemo(() => {
-    if (tab === "pgn" && parsedGame) {
-      if (parsedGame.baseFen === STARTING_FEN) {
-        const prefix = altLine
-          ? parsedGame.moves
-              .slice(0, altLine.anchorPly)
-              .concat(altLine.moves.slice(0, altPly))
-          : parsedGame.moves.slice(0, pgnPly);
-        return lookupNotebookMoves(notebookIndex, currentChess.fen(), prefix);
-      }
-      return lookupNotebookMoves(notebookIndex, currentChess.fen(), null);
+    if (tab === "pgn" && parsedGame && parsedGame.baseFen === STARTING_FEN) {
+      const prefix = altLine
+        ? parsedGame.moves
+            .slice(0, altLine.anchorPly)
+            .concat(altLine.moves.slice(0, altPly))
+        : parsedGame.moves.slice(0, pgnPly);
+      return lookupNotebookMoves(notebookIndex, currentChess.fen(), prefix);
     }
     if (tab === "fen" && fenBase === STARTING_FEN) {
       return lookupNotebookMoves(
@@ -562,7 +333,19 @@ export default function AnalyzeView({
       );
     }
     return lookupNotebookMoves(notebookIndex, currentChess.fen(), null);
-  }, [notebookIndex, tab, parsedGame, altLine, altPly, pgnPly, fenBase, fenMoves, fenPly, activeFen, currentChess]);
+  }, [
+    notebookIndex,
+    tab,
+    parsedGame,
+    altLine,
+    altPly,
+    pgnPly,
+    fenBase,
+    fenMoves,
+    fenPly,
+    activeFen,
+    currentChess,
+  ]);
 
   const currentReview =
     tab === "pgn" && !altLine && pgnPly > 0 ? moveReviews[pgnPly - 1] : null;
@@ -579,56 +362,35 @@ export default function AnalyzeView({
           ? pgnDeepResult.score
           : pgnEvals[pgnPly]?.score || null;
 
-  const boardMarks = useMemo(() => {
-    const arrows = [];
-    if (tab === "fen") {
-      if (fenResult?.fen === activeFen && fenResult.lines?.length) {
-        const l1 = uciToArrow(fenResult.lines[0]?.bestMoveUci, 2);
-        const l2 = uciToArrow(fenResult.lines[1]?.bestMoveUci, 0);
-        if (l1) arrows.push(l1);
-        if (l2) arrows.push(l2);
-      }
-      return arrows;
-    }
-
-    if (altLine) {
-      if (altResult?.fen === altFen && altResult.lines?.length) {
-        const l1 = uciToArrow(altResult.lines[0]?.bestMoveUci, 2);
-        const l2 = uciToArrow(altResult.lines[1]?.bestMoveUci, 0);
-        if (l1) arrows.push(l1);
-        if (l2) arrows.push(l2);
-      }
-      return arrows;
-    }
-
-    if (
-      pgnDeepResult?.fen === parsedGame?.fens[pgnPly] &&
-      pgnDeepResult?.lines?.[0]?.bestMoveUci
-    ) {
-      const deep = uciToArrow(pgnDeepResult.lines[0].bestMoveUci, 2);
-      if (deep) arrows.push(deep);
-      return arrows;
-    }
-
-    if (
-      currentReview &&
-      (currentReview.kind === "blunder" ||
-        currentReview.kind === "mistake" ||
-        currentReview.kind === "inaccuracy")
-    ) {
-      const played = uciToArrow(
-        currentReview.playedUci,
-        currentReview.kind === "inaccuracy" ? 0 : 1,
-      );
-      const best = uciToArrow(currentReview.bestUci, 2);
-      if (played) arrows.push(played);
-      if (best) arrows.push(best);
-    } else if (pgnEvals[pgnPly]?.lines?.[0]?.bestMoveUci) {
-      const nextBest = uciToArrow(pgnEvals[pgnPly].lines[0].bestMoveUci, 2);
-      if (nextBest) arrows.push(nextBest);
-    }
-    return arrows;
-  }, [tab, fenResult, activeFen, altLine, altResult, altFen, pgnDeepResult, parsedGame, pgnPly, currentReview, pgnEvals]);
+  const boardMarks = useMemo(
+    () =>
+      buildAnalysisArrows({
+        tab,
+        fenResult,
+        activeFen,
+        altLine,
+        altResult,
+        altFen,
+        pgnDeepResult,
+        parsedGame,
+        pgnPly,
+        currentReview,
+        pgnEvals,
+      }),
+    [
+      tab,
+      fenResult,
+      activeFen,
+      altLine,
+      altResult,
+      altFen,
+      pgnDeepResult,
+      parsedGame,
+      pgnPly,
+      currentReview,
+      pgnEvals,
+    ],
+  );
 
   const applyFenInput = (raw) => {
     const trimmed = String(raw || "").trim() || STARTING_FEN;
@@ -659,29 +421,9 @@ export default function AnalyzeView({
     setSel(null);
     if (!from || from === to) return;
 
-    if (tab === "fen") {
-      if (
-        !promoPiece &&
-        fenChess
-          .moves({ square: from, verbose: true })
-          .some((x) => x.to === to && x.promotion)
-      ) {
-        setPromo({ from, to, color: fenChess.turn() });
-        return;
-      }
-      const copy = makeBoard(fenBase === STARTING_FEN ? "" : fenBase);
-      for (let i = 0; i < fenPly; i++) copy.move(fenMoves[i]);
-      const mv = copy.move({ from, to, promotion: promoPiece || "q" });
-      if (!mv) return;
-      const nextMoves = fenMoves.slice(0, fenPly).concat(mv.san);
-      setFenMoves(nextMoves);
-      setFenPly(nextMoves.length);
-      return;
-    }
+    const activeBoard = tab === "fen" ? fenChess : altChess || currentChess;
+    if (tab === "pgn" && (!parsedGame || pgnAnalyzing)) return;
 
-    if (!parsedGame || pgnAnalyzing) return;
-    setAutoPlaying(false);
-    const activeBoard = altChess || currentChess;
     if (
       !promoPiece &&
       activeBoard
@@ -692,10 +434,21 @@ export default function AnalyzeView({
       return;
     }
 
-    const copy = new Chess(activeBoard.fen());
-    const mv = copy.move({ from, to, promotion: promoPiece || "q" });
+    const mv = new Chess(activeBoard.fen()).move({
+      from,
+      to,
+      promotion: promoPiece || "q",
+    });
     if (!mv) return;
 
+    if (tab === "fen") {
+      const next = fenMoves.slice(0, fenPly).concat(mv.san);
+      setFenMoves(next);
+      setFenPly(next.length);
+      return;
+    }
+
+    setAutoPlaying(false);
     if (!altLine) {
       if (parsedGame.moves[pgnPly] === mv.san) {
         setPgnPly(pgnPly + 1);
@@ -710,33 +463,24 @@ export default function AnalyzeView({
       setAltResult(null);
       return;
     }
-
-    const nextMoves = altLine.moves.slice(0, altPly).concat(mv.san);
-    setAltLine({ ...altLine, moves: nextMoves });
-    setAltPly(nextMoves.length);
+    const next = altLine.moves.slice(0, altPly).concat(mv.san);
+    setAltLine({ ...altLine, moves: next });
+    setAltPly(next.length);
   };
 
   const playSuggestedSan = (san) => {
-    if (!san) return;
-    if (tab === "fen") {
-      const mv = new Chess(fenChess.fen()).move(san);
-      if (!mv) return;
-      tryBoardMove(mv.from, mv.to, mv.promotion);
-      return;
-    }
-    if (!parsedGame || pgnAnalyzing) return;
-    const activeBoard = altChess || currentChess;
-    const mv = new Chess(activeBoard.fen()).move(san);
-    if (!mv) return;
-    tryBoardMove(mv.from, mv.to, mv.promotion);
+    if (!san || (tab === "pgn" && (!parsedGame || pgnAnalyzing))) return;
+    const mv = new Chess((tab === "fen" ? fenChess : altChess || currentChess).fen()).move(san);
+    if (mv) tryBoardMove(mv.from, mv.to, mv.promotion);
   };
 
   const playSuggestedUci = (uci) => {
     if (!uci || uci.length < 4) return;
-    const from = uci.slice(0, 2);
-    const to = uci.slice(2, 4);
-    const promotion = uci.length > 4 ? uci[4].toLowerCase() : undefined;
-    tryBoardMove(from, to, promotion);
+    tryBoardMove(
+      uci.slice(0, 2),
+      uci.slice(2, 4),
+      uci.length > 4 ? uci[4].toLowerCase() : undefined,
+    );
   };
 
   const go = useCallback(
@@ -757,11 +501,8 @@ export default function AnalyzeView({
     (n) => {
       if (!altLine) return;
       setSel(null);
-      if (n <= 0) {
-        exitAltLine();
-        return;
-      }
-      setAltPly(Math.min(n, altLine.moves.length));
+      if (n <= 0) exitAltLine();
+      else setAltPly(Math.min(n, altLine.moves.length));
     },
     [altLine, exitAltLine],
   );
@@ -770,55 +511,30 @@ export default function AnalyzeView({
     (dir) => {
       const list = reviewSummary.badPlies;
       if (!list.length) return;
-      if (dir > 0) go(list.find((p) => p > pgnPly) ?? list[0]);
-      else go([...list].reverse().find((p) => p < pgnPly) ?? list[list.length - 1]);
+      go(
+        dir > 0
+          ? (list.find((p) => p > pgnPly) ?? list[0])
+          : ([...list].reverse().find((p) => p < pgnPly) ?? list[list.length - 1]),
+      );
     },
     [go, pgnPly, reviewSummary.badPlies],
   );
 
   const copyFen = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(currentChess.fen());
-      onNotify?.("Current FEN copied.");
-    } catch {
-      onNotify?.("Could not copy FEN.");
-    }
+    const ok = await copyText(currentChess.fen());
+    onNotify?.(ok ? "Current FEN copied." : "Could not copy FEN.");
   }, [currentChess, onNotify]);
 
   const copyShareLink = useCallback(async () => {
-    try {
-      const url = `${window.location.origin}${window.location.pathname}#fen=${encodeURIComponent(currentChess.fen())}`;
-      await navigator.clipboard.writeText(url);
-      onNotify?.("Shareable position link copied.");
-    } catch {
-      onNotify?.("Could not copy link.");
-    }
+    const url = `${window.location.origin}${window.location.pathname}#fen=${encodeURIComponent(currentChess.fen())}`;
+    const ok = await copyText(url);
+    onNotify?.(ok ? "Shareable position link copied." : "Could not copy link.");
   }, [currentChess, onNotify]);
 
   const handleSaveSinglePuzzle = (rv) => {
     if (!onSaveGame || !rv?.bestPvSan?.length) return;
-    const gameLabel = parsedGame?.game?.name || "Reviewed Game";
-    const moveNum = Math.ceil(rv.ply / 2);
-    const ok = onSaveGame({
-      id: uid(),
-      name: `Mistakes: ${gameLabel}`,
-      vari: `Move ${moveNum}${rv.color === "b" ? "..." : "."} ${rv.bestSan} (was ${rv.san})`,
-      kind: "Puzzle",
-      side: rv.color,
-      fen: rv.fenBefore,
-      moves: rv.bestPvSan.slice(0, 6).join(" "),
-      notes: `From your game review.\nPlayed: ${rv.san} (${rv.kind})\nBest: ${rv.bestSan}`,
-      white: "",
-      black: "",
-      whiteFlag: "",
-      blackFlag: "",
-      place: "",
-      year: String(new Date().getFullYear()),
-      branches: [],
-      marks: {},
-      comments: {},
-    });
-    if (ok) onNotify?.(`Saved move ${moveNum} puzzle to Puzzles.`);
+    const ok = onSaveGame(buildPuzzleFromReview(rv, parsedGame?.game?.name));
+    if (ok) onNotify?.(`Saved move ${Math.ceil(rv.ply / 2)} puzzle to Puzzles.`);
   };
 
   const handleSaveMistakePuzzles = () => {
@@ -833,49 +549,25 @@ export default function AnalyzeView({
       onNotify?.("No mistakes or blunders to save.");
       return;
     }
+    const label = parsedGame?.game?.name;
     let count = 0;
-    const gameLabel = parsedGame?.game?.name || "Reviewed Game";
     for (const rv of bad) {
-      const moveNum = Math.ceil(rv.ply / 2);
-      const ok = onSaveGame({
-        id: uid(),
-        name: `Mistakes: ${gameLabel}`,
-        vari: `Move ${moveNum}${rv.color === "b" ? "..." : "."} ${rv.bestSan} (was ${rv.san})`,
-        kind: "Puzzle",
-        side: rv.color,
-        fen: rv.fenBefore,
-        moves: rv.bestPvSan.slice(0, 6).join(" "),
-        notes: `From your game review.\nPlayed: ${rv.san} (${rv.kind})\nBest: ${rv.bestSan}`,
-        white: "",
-        black: "",
-        whiteFlag: "",
-        blackFlag: "",
-        place: "",
-        year: String(new Date().getFullYear()),
-        branches: [],
-        marks: {},
-        comments: {},
-      });
-      if (ok) count++;
+      if (onSaveGame(buildPuzzleFromReview(rv, label))) count++;
     }
     onNotify?.(`Saved ${count} mistake puzzle(s) to Puzzles.`);
   };
 
   const handleExportAnnotatedPgn = () => {
     if (!parsedGame) return;
-    try {
-      const text = buildAnnotatedPgn(parsedGame, moveReviews);
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([text], { type: "application/x-chess-pgn" }),
-      );
-      a.download = `annotated-${(parsedGame.game?.name || "game").replace(/[^\w-]+/g, "-")}.pgn`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      onNotify?.("Exported annotated PGN.");
-    } catch {
-      onNotify?.("Could not export annotated PGN.");
-    }
+    const filename = `annotated-${(parsedGame.game?.name || "game").replace(/[^\w-]+/g, "-")}.pgn`;
+    const ok = downloadFile(
+      buildAnnotatedPgn(parsedGame, moveReviews),
+      filename,
+      "application/x-chess-pgn",
+    );
+    onNotify?.(
+      ok ? "Exported annotated PGN." : "Could not export annotated PGN.",
+    );
   };
 
   useEffect(() => {
@@ -918,7 +610,11 @@ export default function AnalyzeView({
         jumpMistake(1);
       } else if (e.key === "a" && tab === "pgn" && parsedGame) {
         setAutoPlaying((v) => !v);
-      } else if (e.key === "Enter" && tab === "fen" && fenResult?.lines?.[0]?.bestMoveUci) {
+      } else if (
+        e.key === "Enter" &&
+        tab === "fen" &&
+        fenResult?.lines?.[0]?.bestMoveUci
+      ) {
         e.preventDefault();
         playSuggestedUci(fenResult.lines[0].bestMoveUci);
       } else if (e.key === "f") {
@@ -959,14 +655,12 @@ export default function AnalyzeView({
             onBack();
           }}
         />
-
         <div className="flex items-stretch gap-2">
           <div className="flex flex-col pb-[22px] pt-[38px]">
             <div className="flex flex-1 items-stretch">
               <EvalBar score={currentEval} flipped={flipped} />
             </div>
           </div>
-
           <div className="min-w-0">
             <PlayerBar
               chess={currentChess}
@@ -1061,7 +755,8 @@ export default function AnalyzeView({
             className="w-full rounded-md border px-3 py-2 text-[13px]"
             style={{
               color: "var(--blunder)",
-              borderColor: "color-mix(in srgb, var(--blunder) 55%, transparent)",
+              borderColor:
+                "color-mix(in srgb, var(--blunder) 55%, transparent)",
               background: "color-mix(in srgb, var(--blunder) 12%, transparent)",
             }}
           >
@@ -1070,7 +765,12 @@ export default function AnalyzeView({
         )}
 
         <div className="flex w-full flex-wrap gap-1.5">
-          <button type="button" className="btn flex-1" aria-label="First move" onClick={() => go(0)}>
+          <button
+            type="button"
+            className="btn flex-1"
+            aria-label="First move"
+            onClick={() => go(0)}
+          >
             ⏮
           </button>
           <button
@@ -1089,13 +789,26 @@ export default function AnalyzeView({
           >
             ▶
           </button>
-          <button type="button" className="btn flex-1" aria-label="Latest move" onClick={() => go(1e4)}>
+          <button
+            type="button"
+            className="btn flex-1"
+            aria-label="Latest move"
+            onClick={() => go(1e4)}
+          >
             ⏭
           </button>
-          <button type="button" className="btn text-[12.5px]" onClick={() => setFlipped((v) => !v)}>
+          <button
+            type="button"
+            className="btn text-[12.5px]"
+            onClick={() => setFlipped((v) => !v)}
+          >
             Flip
           </button>
-          <button type="button" className="btn text-[12.5px]" onClick={copyFen}>
+          <button
+            type="button"
+            className="btn text-[12.5px]"
+            onClick={copyFen}
+          >
             FEN
           </button>
           <button
@@ -1215,7 +928,17 @@ export default function AnalyzeView({
             }}
             onGo={go}
             onJumpMistake={jumpMistake}
-            onAnalyzeCurrentPos={analyzeCurrentPgnPos}
+            onAnalyzeCurrentPos={() => {
+              if (!parsedGame) return;
+              const fen = parsedGame.fens[pgnPly];
+              if (!fen) return;
+              stopAllAnalysis();
+              runSingleAnalysis(fen, {
+                depth: Math.max(15, pgnDepth + 3),
+                multiPv: 3,
+                onResult: setPgnDeepResult,
+              });
+            }}
             onExploreFen={(fen) => {
               stopAllAnalysis();
               setAltLine(null);

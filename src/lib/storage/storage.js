@@ -1,3 +1,4 @@
+import { downloadFile } from "../browserUtils.js";
 import { accountStorageKey } from "./auth.js";
 import {
   cleanMarks,
@@ -5,13 +6,13 @@ import {
   isValidFen,
   parseMoves,
   uid,
-} from "./chessUtils.js";
+} from "../chess/chessUtils.js";
 import {
   DEFAULT_SETTINGS,
   INFO_KEYS,
   NUMERIC_SETTING_KEYS,
-} from "./constants.js";
-import { looksLikePgnFile, parsePgn } from "./pgnImport.js";
+} from "../constants.js";
+import { looksLikePgnFile, parsePgn } from "../pgn/pgnImport.js";
 
 export function loadGames(accountId = null) {
   try {
@@ -121,27 +122,22 @@ export function exportGamesToFile(items, target, accountId = null) {
       : "chess-notebook";
   const filename = `${base}-${stamp}.txt`;
 
-  try {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
-    a.download = filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    if (!target) {
-      setStoredTime("backupAt", Date.now(), accountId);
-      setStoredTime("exportedAt", Date.now(), accountId);
-    }
-    return {
-      ok: true,
-      fullExport: !target,
-      message: `Exported ${list.length} variation(s).`,
-    };
-  } catch {
+  const ok = downloadFile(data, filename, "text/plain");
+  if (!ok) {
     return {
       ok: false,
       message: "The file wasn’t saved. Try exporting again.",
     };
   }
+  if (!target) {
+    setStoredTime("backupAt", Date.now(), accountId);
+    setStoredTime("exportedAt", Date.now(), accountId);
+  }
+  return {
+    ok: true,
+    fullExport: !target,
+    message: `Exported ${list.length} variation(s).`,
+  };
 }
 
 export function mergeGamesWithDedup(incoming, existingItems) {

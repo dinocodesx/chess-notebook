@@ -1,8 +1,10 @@
-import { isUnderLine } from "../../lib/chessUtils.js";
+import { isUnderLine } from "../../lib/chess/chessUtils.js";
 import { MARK_COLOR_LABELS, MARK_COLORS } from "../../lib/constants.js";
-import { gameToPgn } from "../../lib/pgnExport.js";
-import { openPrintableStudySheet } from "../../lib/printSheet.js";
+import { gameToPgn } from "../../lib/pgn/pgnExport.js";
+import { openPrintableStudySheet } from "../../lib/pgn/printSheet.js";
+import BlindfoldSelect from "../chess/BlindfoldSelect.jsx";
 import MoveList from "../chess/MoveList.jsx";
+import OpeningBadge from "../chess/OpeningBadge.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
 import GameEditForm from "./GameEditForm.jsx";
@@ -69,14 +71,7 @@ export default function PlayControls({
         )}
       </div>
 
-      {opening && (
-        <div className="flex w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px]">
-          <span className="rounded bg-elevated px-1.5 py-0.5 font-mono font-semibold text-ink">
-            {opening.eco}
-          </span>
-          <span className="truncate text-muted">{opening.name}</span>
-        </div>
-      )}
+      <OpeningBadge opening={opening} className="w-full" />
 
       {!drill && (
         <div role="group" aria-label="Mode" className="tab-bar">
@@ -165,27 +160,36 @@ export default function PlayControls({
         </button>
       </div>
 
-      <div className="flex w-full flex-wrap gap-1.5">
+      {/* Balanced action buttons grid */}
+      <div className="grid w-full grid-cols-3 gap-1.5">
         {mode === "practice" && (
           <button
             type="button"
-            className="btn text-[13px]"
+            className="btn whitespace-nowrap px-2 text-[13px]"
             onClick={() => onResetMode("practice")}
           >
             Restart
           </button>
         )}
         {mode === "practice" && !!settings.hints && (
-          <button type="button" className="btn text-[13px]" onClick={onSetHint}>
+          <button
+            type="button"
+            className="btn whitespace-nowrap px-2 text-[13px]"
+            onClick={onSetHint}
+          >
             Show hint
           </button>
         )}
-        <button type="button" className="btn text-[13px]" onClick={onFlip}>
+        <button
+          type="button"
+          className="btn whitespace-nowrap px-2 text-[13px]"
+          onClick={onFlip}
+        >
           Flip board
         </button>
         <button
           type="button"
-          className="btn text-[13px]"
+          className="btn whitespace-nowrap px-2 text-[13px]"
           title="Copy current position FEN (c)"
           onClick={onCopyFen}
         >
@@ -194,7 +198,7 @@ export default function PlayControls({
         {gameId && mode !== "practice" && (
           <button
             type="button"
-            className="btn text-[13px]"
+            className="btn whitespace-nowrap px-2 text-[13px]"
             onClick={() => onExportPgn?.([gameId])}
           >
             Export PGN
@@ -203,7 +207,7 @@ export default function PlayControls({
         {mode !== "practice" && onAnalyze && (
           <button
             type="button"
-            className="btn text-[13px]"
+            className="btn whitespace-nowrap px-2 text-[13px]"
             title="Analyze with Stockfish"
             onClick={() => {
               const activeMoves = tree[0]?.length ? tree[0] : line;
@@ -234,7 +238,7 @@ export default function PlayControls({
         {onPlayFromPosition && (
           <button
             type="button"
-            className="btn text-[13px]"
+            className="btn whitespace-nowrap px-2 text-[13px]"
             title="Play vs Bot from this position"
             onClick={() =>
               onPlayFromPosition({
@@ -249,7 +253,7 @@ export default function PlayControls({
         {mode !== "practice" && (
           <button
             type="button"
-            className="btn text-[13px]"
+            className="btn whitespace-nowrap px-2 text-[13px]"
             title="Open printable study sheet / PDF"
             onClick={() =>
               openPrintableStudySheet({
@@ -258,7 +262,14 @@ export default function PlayControls({
                 moves: tree[0]?.length ? tree[0] : line,
                 notes: form.notes,
                 flipped: side === "b",
-                meta: [form.kind, form.white && form.black ? `${form.white} vs ${form.black}` : "", form.place, form.year]
+                meta: [
+                  form.kind,
+                  form.white && form.black
+                    ? `${form.white} vs ${form.black}`
+                    : "",
+                  form.place,
+                  form.year,
+                ]
                   .filter(Boolean)
                   .join(" · "),
               })
@@ -267,62 +278,84 @@ export default function PlayControls({
             Print PDF
           </button>
         )}
-        {onBlindfoldChange && (
-          <select
-            className="field-select h-[34px] text-[12.5px]"
-            aria-label="Blindfold mode"
-            value={blindfold}
-            onChange={(e) => onBlindfoldChange(e.target.value)}
-          >
-            <option value="off">Pieces: Normal</option>
-            <option value="fade">Pieces: Faded</option>
-            <option value="hidden">Pieces: Blindfold</option>
-          </select>
-        )}
       </div>
 
-      {(branchChoices.length > 1 || (mode === "record" && view > 0)) && (
+      {/* Piece display mode + Edit branch/delete row (aligned edge-to-edge) */}
+      {(onBlindfoldChange || (mode === "record" && view > 0)) && (() => {
+        const showEditActions = mode === "record" && view > 0;
+        const canMakeMain =
+          showEditActions && line !== tree[0] && tree.includes(line);
+        return (
+          <div className="grid w-full gap-1.5">
+            {showEditActions && !canMakeMain && onBlindfoldChange ? (
+              <div className="grid grid-cols-2 gap-1.5">
+                <BlindfoldSelect
+                  value={blindfold}
+                  onChange={onBlindfoldChange}
+                  className="w-full"
+                />
+                <DangerButton
+                  label={`Delete from ${line[view - 1]}`}
+                  className="btn w-full whitespace-nowrap px-2 text-[13px]"
+                  onConfirm={onDeleteFromHere}
+                />
+              </div>
+            ) : (
+              <>
+                {onBlindfoldChange && (
+                  <BlindfoldSelect
+                    value={blindfold}
+                    onChange={onBlindfoldChange}
+                    className="w-full"
+                  />
+                )}
+                {showEditActions && (
+                  <div
+                    className={`grid gap-1.5 ${canMakeMain ? "grid-cols-2" : "grid-cols-1"}`}
+                  >
+                    {canMakeMain && (
+                      <button
+                        type="button"
+                        className="btn w-full whitespace-nowrap px-2 text-[13px]"
+                        onClick={onMakeMainLine}
+                      >
+                        Make main line
+                      </button>
+                    )}
+                    <DangerButton
+                      label={`Delete from ${line[view - 1]}`}
+                      className="btn w-full whitespace-nowrap px-2 text-[13px]"
+                      onConfirm={onDeleteFromHere}
+                    />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        );
+      })()}
+
+      {branchChoices.length > 1 && (
         <div className="flex w-full flex-wrap items-center gap-1.5">
-          {branchChoices.length > 1 && (
-            <>
-              <span className="text-[13px] text-muted">Choose a line:</span>
-              {branchChoices.map((san) => (
-                <button
-                  key={san}
-                  type="button"
-                  className={`btn text-[13px]${line[view] === san ? " btn-primary" : ""}`}
-                  onClick={() => {
-                    const nextL = tree.find(
-                      (l) =>
-                        l.length > view &&
-                        isUnderLine(l, line, view) &&
-                        l[view] === san,
-                    );
-                    if (nextL) onChooseBranch(nextL);
-                  }}
-                >
-                  {san}
-                </button>
-              ))}
-            </>
-          )}
-          {mode === "record" && view > 0 && (
-            <>
-              {line !== tree[0] && tree.includes(line) && (
-                <button
-                  type="button"
-                  className="btn text-[13px]"
-                  onClick={onMakeMainLine}
-                >
-                  Make main line
-                </button>
-              )}
-              <DangerButton
-                label={`Delete from ${line[view - 1]}`}
-                onConfirm={onDeleteFromHere}
-              />
-            </>
-          )}
+          <span className="text-[13px] text-muted">Choose a line:</span>
+          {branchChoices.map((san) => (
+            <button
+              key={san}
+              type="button"
+              className={`btn min-h-[34px] px-2.5 py-1 text-[13px]${line[view] === san ? " btn-primary" : ""}`}
+              onClick={() => {
+                const nextL = tree.find(
+                  (l) =>
+                    l.length > view &&
+                    isUnderLine(l, line, view) &&
+                    l[view] === san,
+                );
+                if (nextL) onChooseBranch(nextL);
+              }}
+            >
+              {san}
+            </button>
+          ))}
         </div>
       )}
 

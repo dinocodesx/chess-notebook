@@ -6,47 +6,47 @@ import PlayView from "./components/play/PlayView.jsx";
 import CoordinateTrainerView from "./components/training/CoordinateTrainerView.jsx";
 import EndgameArenaView from "./components/training/EndgameArenaView.jsx";
 import GuessTheMoveView from "./components/training/GuessTheMoveView.jsx";
+import PuzzleRushView from "./components/training/PuzzleRushView.jsx";
 import Toasts from "./components/ui/Toasts.jsx";
 import AuthView from "./components/views/AuthView.jsx";
 import FenBuilderView from "./components/views/FenBuilderView.jsx";
 import HomeView from "./components/views/HomeView.jsx";
 import LibraryView from "./components/views/LibraryView.jsx";
 import PgnImportView from "./components/views/PgnImportView.jsx";
-import PuzzleRushView from "./components/views/PuzzleRushView.jsx";
 import SettingsView from "./components/views/SettingsView.jsx";
 import StatsView from "./components/views/StatsView.jsx";
+import {
+  clearActivity,
+  loadActivity,
+  recordActivity,
+} from "./lib/storage/activity.js";
 import {
   accountStorageKey,
   deleteAccountRecord,
   getActiveAccount,
   signOutAccount,
-} from "./lib/auth.js";
-import {
-  clearActivity,
-  loadActivity,
-  recordActivity,
-} from "./lib/activity.js";
+} from "./lib/storage/auth.js";
 import {
   appendBotGame,
   clearBotArchive,
   deleteBotGame,
   loadBotArchive,
-} from "./lib/botArchive.js";
+} from "./lib/bots/botArchive.js";
 import {
   clearNemesisElo,
   loadNemesisElo,
   updateNemesisElo,
-} from "./lib/nemesis.js";
-import { setSoundPack } from "./lib/sound.js";
-import { makeBoard } from "./lib/chessUtils.js";
+} from "./lib/bots/nemesis.js";
+import { makeBoard } from "./lib/chess/chessUtils.js";
 import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
   idbDeleteAccountGames,
   idbLoadGames,
   idbSaveGames,
-} from "./lib/db.js";
-import { exportGamesToPgnFile } from "./lib/pgnExport.js";
-import { getDueGames, recordReviewResult, sortForReview } from "./lib/review.js";
+} from "./lib/storage/db.js";
+import { exportGamesToPgnFile } from "./lib/pgn/pgnExport.js";
+import { getDueGames, recordReviewResult, sortForReview } from "./lib/storage/review.js";
+import { setSoundPack } from "./lib/sound.js";
 import {
   clearAccountLocalStorage,
   exportGamesToFile,
@@ -58,7 +58,7 @@ import {
   saveGames,
   saveSettings,
   setStoredTime,
-} from "./lib/storage.js";
+} from "./lib/storage/storage.js";
 
 function loadDesktopSidebarPref() {
   try {
@@ -97,7 +97,6 @@ export default function App() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [session, setSession] = useState(null);
   const [sessionKey, setSessionKey] = useState(0);
-  const [expanded, setExpanded] = useState(() => new Set());
   const [statusMsg, setStatusMsg] = useState("");
   const [trash, setTrash] = useState([]);
   const [exportStamp, setExportStamp] = useState(() =>
@@ -178,7 +177,6 @@ export default function App() {
     setExportStamp(getStoredTime("exportedAt", accountId));
     setBackupAt(getStoredTime("backupAt", accountId));
     setTrash([]);
-    setExpanded(new Set());
     setBotArchive(loadBotArchive(accountId));
     setNemesisElo(loadNemesisElo(accountId));
     setActivityMap(loadActivity(accountId));
@@ -387,11 +385,6 @@ export default function App() {
 
   const handleRenameGroup = useCallback(
     (oldName, newName) => {
-      setExpanded((prev) => {
-        const next = new Set(prev);
-        if (next.delete(oldName)) next.add(newName);
-        return next;
-      });
       commitItems(
         itemsRef.current.map((x) =>
           x.name === oldName ? { ...x, name: newName } : x,
@@ -723,7 +716,6 @@ export default function App() {
     setActivityMap({});
     setNemesisElo(1400);
     setTrash([]);
-    setExpanded(new Set());
     setExportStamp(0);
     setBackupAt(0);
     setSettings(loadSettings(accountId));
@@ -820,7 +812,6 @@ export default function App() {
         {screen === "home" && (
           <HomeView
             items={items}
-            expanded={expanded}
             homeFilter={homeFilter}
             phaseFilter={phaseFilter}
             searchQuery={searchQuery}
@@ -828,17 +819,8 @@ export default function App() {
             reviewShowBadge={!!+settings.reviewShowBadge}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
-            onToggleExpand={(name) =>
-              setExpanded((prev) => {
-                const next = new Set(prev);
-                if (next.has(name)) next.delete(name);
-                else next.add(name);
-                return next;
-              })
-            }
             onOpenGame={(g, mode) => openPlay(g, mode)}
             onAddVariation={(name, sample) => {
-              setExpanded((prev) => new Set(prev).add(name));
               openPlay({ name, kind: sample.kind, fen: sample.fen }, "record");
             }}
             onPractiseAll={handlePractiseAll}
@@ -936,6 +918,7 @@ export default function App() {
 
         {screen === "endgames" && (
           <EndgameArenaView
+            items={items}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
             onStartEndgame={(endgame) => {

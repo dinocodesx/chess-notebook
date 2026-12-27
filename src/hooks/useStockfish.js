@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StockfishEngine } from "../lib/engine.js";
+import { StockfishEngine } from "../lib/engine/engine.js";
 
 /**
  * Manages a lazily instantiated Stockfish WASM worker tied to component lifecycle.

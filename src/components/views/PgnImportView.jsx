@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import BackButton from "../ui/BackButton.jsx";
 import { PHASES } from "../../lib/constants.js";
-import { parsePgn } from "../../lib/pgnImport.js";
+import { parsePgn } from "../../lib/pgn/pgnImport.js";
 
 export default function PgnImportView({
   defaultSide,

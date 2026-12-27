@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { INFO_KEYS } from "../../lib/constants.js";
-import { countryCodeToFlag } from "../../lib/countries.js";
-import { isDueForReview } from "../../lib/review.js";
+import { countryCodeToFlag } from "../../lib/data/countries.js";
+import { isDueForReview } from "../../lib/storage/review.js";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
@@ -17,7 +17,6 @@ function loadViewMode() {
 
 export default function HomeView({
   items,
-  expanded,
   homeFilter,
   phaseFilter,
   searchQuery,
@@ -25,7 +24,6 @@ export default function HomeView({
   reviewShowBadge,
   sidebarDesktopOpen,
   onToggleSidebar,
-  onToggleExpand,
   onOpenGame,
   onAddVariation,
   onPractiseAll,

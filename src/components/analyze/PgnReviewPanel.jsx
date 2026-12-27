@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useRef } from "react";
-import { buildMoveRows, makeBoard } from "../../lib/chessUtils.js";
-import { formatEval, formatPvLine, MOVE_BADGES } from "../../lib/engine.js";
-import { STARTING_FEN } from "../../lib/fenUtils.js";
-import { EvalGraph } from "../chess/EvalBar.jsx";
+import { buildMoveRows } from "../../lib/chess/chessUtils.js";
+import { STARTING_FEN } from "../../lib/chess/fenUtils.js";
+import {
+  formatEval,
+  formatPvLine,
+  MOVE_BADGES,
+} from "../../lib/engine/evaluation.js";
+import OpeningBadge from "../chess/OpeningBadge.jsx";
+import AltLineCard from "./AltLineCard.jsx";
+import { moveLabelAt } from "./analyzeUtils.js";
 import OnlineImportDrawer from "./OnlineImportDrawer.jsx";
-
-function moveLabelAt(baseFen, moves, ply) {
-  if (ply <= 0 || !moves[ply - 1]) return "Starting position";
-  const b = makeBoard(baseFen === STARTING_FEN ? "" : baseFen);
-  for (let i = 0; i < ply - 1; i++) b.move(moves[i]);
-  const num = b.fen().split(" ")[5];
-  const isBlack = b.turn() === "b";
-  return `${num}${isBlack ? "..." : "."} ${moves[ply - 1]}`;
-}
+import ReviewSummaryCard from "./ReviewSummaryCard.jsx";
 
 export default function PgnReviewPanel({
   pgnInput,
@@ -92,11 +90,11 @@ export default function PgnReviewPanel({
     return map;
   }, [moveReviews]);
 
-  const handleFileChange = async (e) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (file) onLoadFile(file);
-  };
+  const isNegativeReview =
+    currentReview &&
+    (currentReview.kind === "inaccuracy" ||
+      currentReview.kind === "mistake" ||
+      currentReview.kind === "blunder");
 
   return (
     <div className="grid w-full gap-2.5">
@@ -105,7 +103,11 @@ export default function PgnReviewPanel({
         type="file"
         accept=".pgn,.txt,application/x-chess-pgn,text/plain"
         hidden
-        onChange={handleFileChange}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) onLoadFile(file);
+        }}
       />
 
       <OnlineImportDrawer onSelectPgn={onLoadOnlinePgn} />
@@ -183,14 +185,7 @@ export default function PgnReviewPanel({
         )}
       </div>
 
-      {currentOpening && (
-        <div className="flex items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px]">
-          <span className="rounded bg-elevated px-1.5 py-0.5 font-mono font-semibold text-ink">
-            {currentOpening.eco}
-          </span>
-          <span className="truncate text-muted">{currentOpening.name}</span>
-        </div>
-      )}
+      <OpeningBadge opening={currentOpening} />
 
       {pgnProgress && (
         <div className="w-full text-[12.5px] text-muted">
@@ -212,219 +207,35 @@ export default function PgnReviewPanel({
       )}
 
       {parsedGame && reviewSummary.hasAny && (
-        <>
-          <EvalGraph evals={pgnEvals} currentPly={pgnPly} onSelectPly={onGo} />
-
-          {/* Summary card with Chess.com-style badges */}
-          <div className="grid grid-cols-2 gap-2 rounded-lg border border-line bg-bg p-2.5 text-[12px]">
-            {[
-              ["w", reviewSummary.white, reviewSummary.whiteAcc],
-              ["b", reviewSummary.black, reviewSummary.blackAcc],
-            ].map(([side, stats, acc], idx) => (
-              <div
-                key={side}
-                className={idx === 1 ? "border-l border-line pl-2.5" : ""}
-              >
-                <div className="mb-1 flex items-baseline justify-between font-semibold">
-                  <span className="truncate">{playerName(side)}</span>
-                  <span className="font-mono text-[13px]">
-                    {acc !== null ? `${acc}%` : "—"}
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-x-2 gap-y-0.5 font-medium">
-                  <span style={{ color: MOVE_BADGES.brilliant.color }}>
-                    !! {stats.brilliant}
-                  </span>
-                  <span style={{ color: MOVE_BADGES.incredible.color }}>
-                    ✦ {stats.incredible}
-                  </span>
-                  <span style={{ color: MOVE_BADGES.great.color }}>
-                    ! {stats.great}
-                  </span>
-                  <span style={{ color: MOVE_BADGES.inaccuracy.color }}>
-                    ?! {stats.inaccuracy}
-                  </span>
-                  <span style={{ color: MOVE_BADGES.mistake.color }}>
-                    ? {stats.mistake}
-                  </span>
-                  <span style={{ color: MOVE_BADGES.blunder.color }}>
-                    ?? {stats.blunder}
-                  </span>
-                </div>
-                {(stats.openingAcc !== null ||
-                  stats.middlegameAcc !== null ||
-                  stats.endgameAcc !== null) && (
-                  <div className="mt-1.5 flex flex-wrap gap-x-2 text-[10.5px] text-muted">
-                    {stats.openingAcc !== null && (
-                      <span>O {stats.openingAcc}%</span>
-                    )}
-                    {stats.middlegameAcc !== null && (
-                      <span>M {stats.middlegameAcc}%</span>
-                    )}
-                    {stats.endgameAcc !== null && (
-                      <span>E {stats.endgameAcc}%</span>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Turning points (top 3 biggest swings) */}
-          {reviewSummary.turningPoints.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-              <span className="text-muted">Key moments:</span>
-              {reviewSummary.turningPoints.map((tp) => (
-                <button
-                  key={tp.ply}
-                  type="button"
-                  className="cursor-pointer rounded border border-line bg-bg px-2 py-0.5 font-mono text-ink transition-colors hover:border-line-strong hover:bg-hover"
-                  onClick={() => onGo(tp.ply)}
-                >
-                  {moveLabelAt(parsedGame.baseFen, parsedGame.moves, tp.ply)}
-                  <span
-                    className="ml-1 font-bold"
-                    style={{ color: MOVE_BADGES[tp.kind]?.color }}
-                  >
-                    {MOVE_BADGES[tp.kind]?.symbol}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Review tools */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {reviewSummary.badPlies.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  className="btn min-h-[32px] flex-1 px-2 py-1 text-[12px]"
-                  onClick={() => onJumpMistake(-1)}
-                >
-                  ← Prev issue
-                </button>
-                <button
-                  type="button"
-                  className="btn min-h-[32px] flex-1 px-2 py-1 text-[12px]"
-                  onClick={() => onJumpMistake(1)}
-                >
-                  Next issue →
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={pgnFilterBadOnly}
-                  className={`btn min-h-[32px] px-2 py-1 text-[12px]${pgnFilterBadOnly ? " btn-primary" : ""}`}
-                  onClick={onToggleFilterBadOnly}
-                >
-                  Issues
-                </button>
-              </>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              className="btn min-h-[32px] flex-1 px-2 py-1 text-[12px]"
-              onClick={onExportAnnotatedPgn}
-            >
-              Export annotated PGN
-            </button>
-            {canSave && reviewSummary.badPlies.length > 0 && (
-              <button
-                type="button"
-                className="btn min-h-[32px] flex-1 px-2 py-1 text-[12px]"
-                onClick={onSaveMistakePuzzles}
-              >
-                Mistakes → Puzzles
-              </button>
-            )}
-          </div>
-        </>
+        <ReviewSummaryCard
+          parsedGame={parsedGame}
+          pgnEvals={pgnEvals}
+          pgnPly={pgnPly}
+          reviewSummary={reviewSummary}
+          playerName={playerName}
+          pgnFilterBadOnly={pgnFilterBadOnly}
+          canSave={canSave}
+          onGo={onGo}
+          onJumpMistake={onJumpMistake}
+          onToggleFilterBadOnly={onToggleFilterBadOnly}
+          onExportAnnotatedPgn={onExportAnnotatedPgn}
+          onSaveMistakePuzzles={onSaveMistakePuzzles}
+        />
       )}
 
-      {/* Alternate line exploration card */}
       {parsedGame && altLine && (
-        <div
-          className="rounded-lg border p-3 text-[13px]"
-          style={{
-            borderColor: "var(--accent)",
-            background: "color-mix(in srgb, var(--accent) 8%, var(--bg))",
-          }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <strong className="text-[13.5px]">Exploring alternate line</strong>
-              <span className="ml-2 font-mono text-[12px] text-muted">
-                {altSearching
-                  ? `Depth ${altResult?.depth || 0}…`
-                  : altResult?.fen === altFen && altResult?.score
-                    ? formatEval(altResult.score)
-                    : ""}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                className="btn min-h-[28px] px-2 py-0.5 text-[12px]"
-                onClick={() => onStepAlt(altPly - 1)}
-              >
-                ← Undo
-              </button>
-              <button
-                type="button"
-                className="btn min-h-[28px] px-2 py-0.5 text-[12px]"
-                onClick={onExitAlt}
-              >
-                Return to game
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-center gap-1 font-mono text-[12.5px]">
-            <span className="mr-1 font-sans text-[11px] uppercase tracking-wide text-muted">
-              Line:
-            </span>
-            {altLine.moves.map((san, i) => (
-              <button
-                key={`${i}-${san}`}
-                type="button"
-                className={`cursor-pointer rounded border-0 px-1.5 py-0.5 transition-colors ${
-                  altPly === i + 1
-                    ? "mv-on"
-                    : "bg-transparent text-ink hover:bg-hover"
-                }`}
-                onClick={() => onStepAlt(i + 1)}
-              >
-                {san}
-              </button>
-            ))}
-          </div>
-
-          {altResult?.fen === altFen && altResult.lines?.length > 0 && (
-            <div className="mt-2 grid gap-1 border-t border-line pt-2 text-[12.5px]">
-              {altResult.lines.map((ln) => (
-                <button
-                  key={ln.rank}
-                  type="button"
-                  className="flex w-full cursor-pointer items-baseline gap-2 rounded border-0 bg-elevated px-2 py-1.5 text-left text-ink transition-colors hover:bg-hover"
-                  onClick={() => onPlaySuggestedUci(ln.bestMoveUci)}
-                >
-                  <span className="w-[48px] flex-none font-mono font-bold">
-                    {ln.scoreLabel}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-muted">
-                    {formatPvLine(altFen, ln.pvSan, 7)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <AltLineCard
+          altLine={altLine}
+          altPly={altPly}
+          altFen={altFen}
+          altResult={altResult}
+          altSearching={altSearching}
+          onStepAlt={onStepAlt}
+          onExitAlt={onExitAlt}
+          onPlaySuggestedUci={onPlaySuggestedUci}
+        />
       )}
 
-      {/* Verdict card */}
       {parsedGame && !altLine && (
         <div className="rounded-lg border border-line bg-bg p-3 text-[13.5px]">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -462,9 +273,7 @@ export default function PgnReviewPanel({
                 )}
               </div>
 
-              {(currentReview.kind === "inaccuracy" ||
-                currentReview.kind === "mistake" ||
-                currentReview.kind === "blunder") &&
+              {isNegativeReview &&
                 currentReview.bestSan &&
                 currentReview.bestSan !== currentReview.san && (
                   <div className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-elevated px-2.5 py-1.5 text-[12.5px]">
@@ -545,7 +354,6 @@ export default function PgnReviewPanel({
         </div>
       )}
 
-      {/* Offline Notebook Opening Explorer */}
       {notebookMoves?.length > 0 && (
         <div className="rounded-lg border border-line bg-bg px-2.5 py-2 text-[12px]">
           <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted">

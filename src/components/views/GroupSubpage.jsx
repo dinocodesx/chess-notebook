@@ -1,5 +1,5 @@
-import { countryCodeToFlag } from "../../lib/countries.js";
-import { isDueForReview } from "../../lib/review.js";
+import { countryCodeToFlag } from "../../lib/data/countries.js";
+import { isDueForReview } from "../../lib/storage/review.js";
 import BackButton from "../ui/BackButton.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";

@@ -1,4 +1,4 @@
-import { evalToBarPct, formatEval } from "../../lib/engine.js";
+import { evalToBarPct, formatEval } from "../../lib/engine/evaluation.js";
 
 /**
  * Slim vertical evaluation bar showing White vs Black advantage.

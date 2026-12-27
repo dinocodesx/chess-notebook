@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { makeBoard } from "../../lib/chessUtils.js";
-import { explainMove } from "../../lib/coachNotes.js";
+import { makeBoard } from "../../lib/chess/chessUtils.js";
+import { explainMove } from "../../lib/chess/coachNotes.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";

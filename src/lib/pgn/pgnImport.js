@@ -1,6 +1,6 @@
-import Chess from "./chess.js";
-import { cleanMarks, isValidFen, uid } from "./chessUtils.js";
-import { STARTING_FEN } from "./fenUtils.js";
+import Chess from "../chess/chess.js";
+import { cleanMarks, isValidFen, uid } from "../chess/chessUtils.js";
+import { STARTING_FEN } from "../chess/fenUtils.js";
 
 const COLOR_MAP = {
   G: 2, // green

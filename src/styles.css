@@ -231,12 +231,6 @@
         background: var(--accent-hover) !important;
     }
 
-    .panel-card {
-        @apply rounded-lg border;
-        border-color: var(--line);
-        background: var(--surface);
-    }
-
     .field {
         @apply h-[42px] rounded-md border px-[12px] transition-colors duration-150;
         border-color: var(--line);
@@ -508,15 +502,7 @@ body[data-pieces="minimal"] svg.piece-b .x {
     visibility: hidden;
 }
 
-details.more summary {
-    list-style: none;
-}
-
-details.more summary::-webkit-details-marker {
-    display: none;
-}
-
-.item-row:not(.is-sub):hover .item-title {
+.item-row:hover .item-title {
     text-decoration: underline;
     text-underline-offset: 4px;
 }

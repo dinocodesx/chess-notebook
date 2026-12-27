@@ -1,5 +1,5 @@
-import { formatPvLine } from "../../lib/engine.js";
-import { STARTING_FEN } from "../../lib/fenUtils.js";
+import { formatPvLine } from "../../lib/engine/evaluation.js";
+import { STARTING_FEN } from "../../lib/chess/fenUtils.js";
 
 export default function FenAnalyzePanel({
   fenInput,

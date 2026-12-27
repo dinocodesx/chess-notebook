@@ -5,7 +5,7 @@ import {
   MIDDLEGAME_PACKS,
   OPENING_PACKS,
   PUZZLE_PACKS,
-} from "../../lib/libraryCatalog.js";
+} from "../../lib/data/libraryCatalog.js";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 const CATEGORIES = [

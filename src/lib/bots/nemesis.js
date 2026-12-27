@@ -1,4 +1,4 @@
-import { accountStorageKey } from "./auth.js";
+import { accountStorageKey } from "../storage/auth.js";
 
 const DEFAULT_NEMESIS_ELO = 1400;
 

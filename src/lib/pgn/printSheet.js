@@ -1,4 +1,4 @@
-import Chess from "./chess.js";
+import Chess from "../chess/chess.js";
 
 const PIECE_UNICODE = {
   wp: "♙", wn: "♘", wb: "♗", wr: "♖", wq: "♕", wk: "♔",

@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStockfish } from "../../hooks/useStockfish.js";
-import { pickBookMove } from "../../lib/bots.js";
-import Chess from "../../lib/chess.js";
-import { buildMoveRows, makeBoard, uid } from "../../lib/chessUtils.js";
-import { explainMove } from "../../lib/coachNotes.js";
-import { detectOpening } from "../../lib/openingDetector.js";
-import { gameToPgn } from "../../lib/pgnExport.js";
+import { buildBotNotebookGame } from "../../lib/bots/botArchive.js";
+import { pickBookMove } from "../../lib/bots/bots.js";
+import Chess from "../../lib/chess/chess.js";
+import { buildMoveRows, makeBoard, uid } from "../../lib/chess/chessUtils.js";
+import { explainMove } from "../../lib/chess/coachNotes.js";
+import { detectOpening } from "../../lib/chess/openingDetector.js";
+import { gameToPgn } from "../../lib/pgn/pgnExport.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
+import BlindfoldSelect from "../chess/BlindfoldSelect.jsx";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import MoveList from "../chess/MoveList.jsx";
+import OpeningBadge from "../chess/OpeningBadge.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
 import BackButton from "../ui/BackButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
@@ -415,31 +418,18 @@ export default function BotGameView({
 
   const handleSaveToNotebook = () => {
     if (!onSaveGame || !moves.length) return;
-    const whiteName =
-      playerColor === "w" ? "You" : `${bot.name} (${bot.elo})`;
-    const blackName =
-      playerColor === "b" ? "You" : `${bot.name} (${bot.elo})`;
-    const ok = onSaveGame({
-      id: uid(),
-      name: `${whiteName} vs ${blackName}`,
-      vari: `${timeControl.label}${gameOver ? ` · ${gameOver.reason}` : ""}`,
-      kind: "Games",
-      side: playerColor,
-      fen: "",
-      moves: moves.join(" "),
-      notes: gameOver
-        ? `Result: ${gameOver.result.toUpperCase()} by ${gameOver.reason}`
-        : "",
-      white: whiteName,
-      black: blackName,
-      whiteFlag: "",
-      blackFlag: "",
-      place: "Bot Match",
-      year: String(new Date().getFullYear()),
-      branches: [],
-      marks: {},
-      comments: {},
-    });
+    const ok = onSaveGame(
+      buildBotNotebookGame({
+        botName: bot.name,
+        botElo: bot.elo,
+        playerColor,
+        timeControlLabel: isChess960 ? "Chess960" : timeControl.label,
+        moves,
+        result: gameOver?.result,
+        reason: gameOver?.reason,
+        fen: initialFen,
+      }),
+    );
     if (ok) {
       setSavedToNotebook(true);
       onNotify?.("Saved bot game to your notebook.");
@@ -579,14 +569,7 @@ export default function BotGameView({
 
         <p className="m-0 w-full text-[13px] text-muted">{bot.style}</p>
 
-        {opening && (
-          <div className="flex w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px]">
-            <span className="rounded bg-elevated px-1.5 py-0.5 font-mono font-semibold text-ink">
-              {opening.eco}
-            </span>
-            <span className="truncate text-muted">{opening.name}</span>
-          </div>
-        )}
+        <OpeningBadge opening={opening} className="w-full" />
 
         {engine.error && (
           <div
@@ -776,16 +759,7 @@ export default function BotGameView({
             />
             <span>Coach notes</span>
           </label>
-          <select
-            className="field-select h-[30px] text-[12px]"
-            aria-label="Blindfold mode"
-            value={blindfold}
-            onChange={(e) => setBlindfold(e.target.value)}
-          >
-            <option value="off">Pieces: Normal</option>
-            <option value="fade">Pieces: Faded</option>
-            <option value="hidden">Pieces: Blindfold</option>
-          </select>
+          <BlindfoldSelect value={blindfold} onChange={setBlindfold} />
         </div>
 
         <div className="w-full rounded-lg border border-line bg-bg p-1.5">

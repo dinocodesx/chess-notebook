@@ -10,7 +10,7 @@ import {
   STARTING_FEN,
   stateToFen,
   validatePositionFen,
-} from "../../lib/fenUtils.js";
+} from "../../lib/chess/fenUtils.js";
 import BackButton from "../ui/BackButton.jsx";
 import PieceIcon from "../chess/PieceIcon.jsx";
 

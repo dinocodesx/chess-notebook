@@ -1,6 +1,6 @@
-import { computeCaptured } from "../../lib/chessUtils.js";
+import { computeCaptured } from "../../lib/chess/chessUtils.js";
 import { PIECE_ORDER } from "../../lib/constants.js";
-import { countryCodeToFlag, getCountryName } from "../../lib/countries.js";
+import { countryCodeToFlag, getCountryName } from "../../lib/data/countries.js";
 import PieceIcon from "./PieceIcon.jsx";
 
 export function PlayerBar({ chess, side, name, flag, className = "" }) {

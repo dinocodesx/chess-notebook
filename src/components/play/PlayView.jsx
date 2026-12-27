@@ -9,9 +9,10 @@ import {
   makeBoard,
   parseMoves,
   uid,
-} from "../../lib/chessUtils.js";
+} from "../../lib/chess/chessUtils.js";
+import { copyText } from "../../lib/browserUtils.js";
+import { detectOpening } from "../../lib/chess/openingDetector.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
-import { detectOpening } from "../../lib/openingDetector.js";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
@@ -166,10 +167,14 @@ export default function PlayView({
       ? currentChess.moves({ square: sel, verbose: true }).map((m) => m.to)
       : [];
 
-  const hintMove =
-    mode === "practice" && view === done && done < line.length
-      ? doneChess.move(line[done])
-      : null;
+  // Compute hint move on a fresh board copy so memoized `doneChess` is never mutated
+  const hintMove = useMemo(
+    () =>
+      mode === "practice" && view === done && done < line.length
+        ? getBoardAt(form.fen, line, done).move(line[done])
+        : null,
+    [mode, view, done, form.fen, line],
+  );
 
   const playSoundIfEnabled = useCallback(
     (kind) => {
@@ -212,13 +217,8 @@ export default function PlayView({
   );
 
   const copyCurrentFen = useCallback(async () => {
-    const fen = currentChess.fen();
-    try {
-      await navigator.clipboard.writeText(fen);
-      onNotify?.("Current FEN copied.");
-    } catch {
-      onNotify?.("Could not copy FEN.");
-    }
+    const ok = await copyText(currentChess.fen());
+    onNotify?.(ok ? "Current FEN copied." : "Could not copy FEN.");
   }, [currentChess, onNotify]);
 
   const scheduleAuto = useCallback(
@@ -354,7 +354,14 @@ export default function PlayView({
     setMode(nextMode);
     setSide(nextSide);
     setLine(activeLine);
-    const startPos = nextMode === "record" ? activeLine.length : 0;
+    // Preserve current position when switching into Edit from Study/Practise so users
+    // can branch a variation right where they are instead of jumping to the final move
+    const startPos =
+      nextMode === "record"
+        ? mode === "study" || (mode === "practice" && view > 0)
+          ? Math.min(view, activeLine.length)
+          : activeLine.length
+        : 0;
     setDone(startPos);
     setView(startPos);
     if (nextMode === "practice") {
@@ -373,13 +380,20 @@ export default function PlayView({
         "Tap two squares for an arrow, or one square twice to highlight it.",
       );
     } else {
+      const boardAtStart = getBoardAt(form.fen, activeLine, startPos);
+      const isTerminal =
+        boardAtStart.in_checkmate() ||
+        boardAtStart.in_stalemate() ||
+        boardAtStart.in_draw();
       const s = computeSnap(form, comments, nextTree);
       setMsg(
-        s !== baseSnap
-          ? "Changes not saved"
-          : wasSaved
-            ? "Changes saved"
-            : "No changes",
+        isTerminal
+          ? "Game over at this move — press ◀ to step back and branch a variation."
+          : s !== baseSnap
+            ? "Changes not saved"
+            : wasSaved
+              ? "Changes saved"
+              : "Tap or drag a piece to record moves or branch a variation.",
       );
     }
   }
@@ -492,13 +506,18 @@ export default function PlayView({
       let found = nextTree.find(
         (l) => l.slice(0, nextSeq.length).join() === nextSeq.join(),
       );
+      let createdBranch = false;
       if (!found) {
         found = nextSeq;
-        const idx = nextTree.indexOf(activeLine);
+        // Match by content as well as reference so branching still works after Save
+        const idx = nextTree.findIndex(
+          (l) => l === activeLine || l.join() === activeLine.join(),
+        );
         if (view === activeLine.length && idx !== -1) {
           nextTree[idx] = nextSeq;
         } else {
           nextTree.push(nextSeq);
+          createdBranch = true;
         }
       }
       const nextForm = { ...form, pgn: nextTree[0].join(" ") };
@@ -507,12 +526,15 @@ export default function PlayView({
       setDone(nextSeq.length);
       setView(nextSeq.length);
       setForm(nextForm);
+      const changed = computeSnap(nextForm, comments, nextTree) !== baseSnap;
       setMsg(
-        computeSnap(nextForm, comments, nextTree) !== baseSnap
-          ? "Changes not saved"
-          : wasSaved
-            ? "Changes saved"
-            : "No changes",
+        createdBranch
+          ? `Added variation move ${mv.san} (not saved)`
+          : changed
+            ? "Changes not saved"
+            : wasSaved
+              ? "Changes saved"
+              : "No changes",
       );
       return;
     }
@@ -543,7 +565,7 @@ export default function PlayView({
   }
 
   function handleSquareClick(sq, pieceOnSq) {
-    if (mode === "study" || drawing) {
+    if (mode === "study" || (mode === "practice" && drawing)) {
       tapMark(sq);
       return;
     }
@@ -693,12 +715,18 @@ export default function PlayView({
     };
     const ok = onSaveGame(g);
     setGameId(g.id);
-    const savedLine = g.moves ? g.moves.split(" ") : [];
-    const savedForm = { ...form, name: g.name, vari: g.vari, fen: g.fen };
+    const savedMain = g.moves ? g.moves.split(" ") : [];
+    const savedBranches = (g.branches || []).map((b) => b.split(" ").filter(Boolean));
+    const savedTree = [savedMain, ...savedBranches];
+    const lineKey = line.join();
+    const matchedLine =
+      savedTree.find((l) => l.join() === lineKey) || savedMain;
+    const savedForm = { ...form, name: g.name, vari: g.vari, pgn: g.moves, fen: g.fen };
     setForm(savedForm);
-    setLine(savedLine);
+    setTree(savedTree);
+    setLine(matchedLine);
     if (ok) {
-      setBaseSnap(computeSnap(savedForm, comments, tree));
+      setBaseSnap(computeSnap(savedForm, comments, savedTree));
       setWasSaved(true);
       setMsg("Changes saved");
     } else {

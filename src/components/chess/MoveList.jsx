@@ -1,4 +1,4 @@
-import { getBranchChoices } from "../../lib/chessUtils.js";
+import { getBranchChoices } from "../../lib/chess/chessUtils.js";
 
 export default function MoveList({
   moveRows,
