@@ -184,3 +184,71 @@ export const BOTS = [
 export function getBotById(id) {
   return BOTS.find((b) => b.id === id) || BOTS[0];
 }
+
+// Compact personality opening books so bots vary their early moves naturally
+const PERSONALITY_BOOKS = {
+  beginner: [
+    ["e4", "e5", "Nf3", "Nc6"],
+    ["e4", "e5", "Bc4", "Bc5"],
+    ["d4", "d5", "Nc3", "Nf6"],
+    ["e4", "c5", "Nf3", "d6"],
+  ],
+  gambit: [
+    ["e4", "e5", "f4", "exf4"],
+    ["e4", "e5", "d4", "exd4", "c3"],
+    ["e4", "c5", "d4", "cxd4", "c3"],
+    ["d4", "Nf6", "c4", "e5"],
+  ],
+  classical: [
+    ["e4", "e5", "Nf3", "Nc6", "Bb5"],
+    ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"],
+    ["d4", "d5", "c4", "e6", "Nc3", "Nf6"],
+    ["d4", "d5", "c4", "c6", "Nf3", "Nf6"],
+  ],
+  sharp: [
+    ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6"],
+    ["e4", "e6", "d4", "d5", "Nc3", "Bb4"],
+    ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7"],
+    ["d4", "Nf6", "c4", "e6", "Nc3", "Bb4"],
+  ],
+  solid: [
+    ["d4", "d5", "Bf4", "Nf6"],
+    ["e4", "c6", "d4", "d5"],
+    ["c4", "e5", "Nc3", "Nf6"],
+    ["Nf3", "d5", "g3", "Nf6"],
+  ],
+};
+
+const BOT_BOOK_MAP = {
+  "pawn-pip": "beginner",
+  "pawn-milo": "beginner",
+  "knight-clara": "gambit",
+  "knight-leo": "classical",
+  "bishop-nina": "solid",
+  "bishop-omar": "sharp",
+  "rook-vera": "solid",
+  "rook-henrik": "classical",
+  "queen-sara": "sharp",
+  "queen-viktor": "classical",
+};
+
+/**
+ * Picks a personality-appropriate opening book move (moves 1–4) if matching.
+ */
+export function pickBookMove(botId, playedMoves) {
+  if (!playedMoves || playedMoves.length >= 6) return null;
+  const bookKey = BOT_BOOK_MAP[botId];
+  if (!bookKey) return null;
+  const lines = PERSONALITY_BOOKS[bookKey] || [];
+  const matches = lines
+    .filter(
+      (line) =>
+        line.length > playedMoves.length &&
+        playedMoves.every((m, idx) => line[idx] === m),
+    )
+    .map((line) => line[playedMoves.length]);
+  if (!matches.length) return null;
+  // ~70% book frequency so games remain varied
+  if (Math.random() > 0.7) return null;
+  return matches[Math.floor(Math.random() * matches.length)];
+}

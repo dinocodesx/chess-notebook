@@ -62,6 +62,20 @@ function NavIcon({ name }) {
           <polyline points="12 7 12 12 15 15" />
         </svg>
       );
+    case "rush":
+      return (
+        <svg {...common}>
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+      );
+    case "stats":
+      return (
+        <svg {...common}>
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      );
     case "bots":
       return (
         <svg {...common}>
@@ -318,6 +332,26 @@ export default function Sidebar({
             <span className="flex items-center gap-2">
               <NavIcon name="bots" />
               <span>Play vs Bots</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "rush")}
+            onClick={() => go("rush")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="rush" />
+              <span>Puzzle Rush</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            className={itemClass(activeScreen === "stats")}
+            onClick={() => go("stats")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="stats" />
+              <span>Stats</span>
             </span>
           </button>
           <button

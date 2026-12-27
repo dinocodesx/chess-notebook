@@ -3,6 +3,7 @@ import { MARK_COLOR_LABELS, MARK_COLORS } from "../../lib/constants.js";
 import { gameToPgn } from "../../lib/pgnExport.js";
 import MoveList from "../chess/MoveList.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
+import SoundToggleButton from "../ui/SoundToggleButton.jsx";
 import GameEditForm from "./GameEditForm.jsx";
 
 const TABS = [
@@ -24,6 +25,8 @@ export default function PlayControls({
   ink,
   drawing,
   settings,
+  onToggleSound,
+  opening,
   gameId,
   form,
   currentChess,
@@ -53,9 +56,23 @@ export default function PlayControls({
 }) {
   return (
     <aside className="play-aside flex w-[min(92vw,340px)] flex-wrap content-start gap-2.5">
-      <h2 className="m-0 w-full text-[1.1rem] font-bold leading-snug md:text-[1.28rem]">
-        {title}
-      </h2>
+      <div className="flex w-full items-start justify-between gap-2">
+        <h2 className="m-0 min-w-0 flex-1 text-[1.1rem] font-bold leading-snug md:text-[1.28rem]">
+          {title}
+        </h2>
+        {onToggleSound && (
+          <SoundToggleButton soundOn={+settings.sound} onToggle={onToggleSound} />
+        )}
+      </div>
+
+      {opening && (
+        <div className="flex w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px]">
+          <span className="rounded bg-elevated px-1.5 py-0.5 font-mono font-semibold text-ink">
+            {opening.eco}
+          </span>
+          <span className="truncate text-muted">{opening.name}</span>
+        </div>
+      )}
 
       {!drill && (
         <div role="group" aria-label="Mode" className="tab-bar">

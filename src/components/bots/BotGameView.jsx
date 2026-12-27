@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStockfish } from "../../hooks/useStockfish.js";
+import { pickBookMove } from "../../lib/bots.js";
 import Chess from "../../lib/chess.js";
 import { buildMoveRows, uid } from "../../lib/chessUtils.js";
+import { detectOpening } from "../../lib/openingDetector.js";
 import { gameToPgn } from "../../lib/pgnExport.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
 import Board from "../chess/Board.jsx";
@@ -9,6 +11,7 @@ import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import MoveList from "../chess/MoveList.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
 import BackButton from "../ui/BackButton.jsx";
+import SoundToggleButton from "../ui/SoundToggleButton.jsx";
 
 function formatClock(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -44,6 +47,7 @@ export default function BotGameView({
   playerColor,
   timeControl,
   settings,
+  onToggleSound,
   onGameFinished,
   onAnalyze,
   onSaveGame,
@@ -222,26 +226,34 @@ export default function BotGameView({
     const run = async () => {
       const start = Date.now();
       try {
-        const res = await engine.getEngine().pickBotMove(fen, bot.engine);
-        if (!active || !engine.isCurrentRun(myRun) || res?.cancelled) return;
+        // Use personality opening book for early moves (1–3) if matched
+        const bookSan = pickBookMove(bot.id, moves);
+        let mv = null;
+        const nextChess = new Chess(fen);
+        if (bookSan) {
+          mv = nextChess.move(bookSan);
+        }
 
-        // Slight natural delay so instant low-depth moves feel human-paced
+        if (!mv) {
+          const res = await engine.getEngine().pickBotMove(fen, bot.engine);
+          if (!active || !engine.isCurrentRun(myRun) || res?.cancelled) return;
+          const uci = res?.uci;
+          if (!uci || uci.length < 4) return;
+          mv = nextChess.move({
+            from: uci.slice(0, 2),
+            to: uci.slice(2, 4),
+            promotion: uci.length > 4 ? uci[4].toLowerCase() : undefined,
+          });
+          if (!mv) return;
+        }
+
+        // Slight natural delay so instant low-depth/book moves feel human-paced
         const elapsed = Date.now() - start;
         const minWait = 320;
         if (elapsed < minWait) {
           await new Promise((r) => setTimeout(r, minWait - elapsed));
           if (!active || !engine.isCurrentRun(myRun)) return;
         }
-
-        const uci = res?.uci;
-        if (!uci || uci.length < 4) return;
-        const nextChess = new Chess(fen);
-        const mv = nextChess.move({
-          from: uci.slice(0, 2),
-          to: uci.slice(2, 4),
-          promotion: uci.length > 4 ? uci[4].toLowerCase() : undefined,
-        });
-        if (!mv) return;
 
         const nextMoves = moves.concat(mv.san);
         playSound(getMoveSoundKind(mv, nextChess));
@@ -423,6 +435,10 @@ export default function BotGameView({
   };
 
   const moveRows = useMemo(() => buildMoveRows(moves, ""), [moves]);
+  const opening = useMemo(
+    () => detectOpening(moves.slice(0, view)),
+    [moves, view],
+  );
   const topSide = flipped ? "w" : "b";
   const bottomSide = flipped ? "b" : "w";
   const sideLabel = (s) =>
@@ -523,19 +539,29 @@ export default function BotGameView({
       </div>
 
       <aside className="play-aside flex w-[min(92vw,340px)] flex-wrap content-start gap-2.5">
-        <div className="flex w-full items-baseline justify-between gap-2">
-          <h2 className="m-0 text-[1.15rem] font-bold md:text-[1.3rem]">
-            {bot.name}{" "}
-            <span className="font-mono text-[0.95rem] font-medium text-muted">
-              ({bot.elo})
-            </span>
-          </h2>
-          <span className="rounded border border-line bg-bg px-2 py-0.5 text-[11.5px] text-muted">
-            {bot.tier}
-          </span>
+        <div className="flex w-full items-center justify-between gap-2">
+          <div>
+            <h2 className="m-0 text-[1.15rem] font-bold md:text-[1.3rem]">
+              {bot.name}{" "}
+              <span className="font-mono text-[0.95rem] font-medium text-muted">
+                ({bot.elo})
+              </span>
+            </h2>
+            <span className="text-[11.5px] text-muted">{bot.tier}</span>
+          </div>
+          <SoundToggleButton soundOn={+settings.sound} onToggle={onToggleSound} />
         </div>
 
         <p className="m-0 w-full text-[13px] text-muted">{bot.style}</p>
+
+        {opening && (
+          <div className="flex w-full items-center gap-2 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[12px]">
+            <span className="rounded bg-elevated px-1.5 py-0.5 font-mono font-semibold text-ink">
+              {opening.eco}
+            </span>
+            <span className="truncate text-muted">{opening.name}</span>
+          </div>
+        )}
 
         {engine.error && (
           <div

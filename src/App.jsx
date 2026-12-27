@@ -9,7 +9,9 @@ import FenBuilderView from "./components/views/FenBuilderView.jsx";
 import HomeView from "./components/views/HomeView.jsx";
 import LibraryView from "./components/views/LibraryView.jsx";
 import PgnImportView from "./components/views/PgnImportView.jsx";
+import PuzzleRushView from "./components/views/PuzzleRushView.jsx";
 import SettingsView from "./components/views/SettingsView.jsx";
+import StatsView from "./components/views/StatsView.jsx";
 import {
   accountStorageKey,
   deleteAccountRecord,
@@ -67,6 +69,7 @@ export default function App() {
   const [analyzeInitial, setAnalyzeInitial] = useState(null);
   const [botArchive, setBotArchive] = useState(() => loadBotArchive(accountId));
   const [playingBot, setPlayingBot] = useState(false);
+  const [playingRush, setPlayingRush] = useState(false);
   const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
   const [phaseFilter, setPhaseFilter] = useState(""); // '' | 'Games' | 'Opening' | ...
   const [searchQuery, setSearchQuery] = useState("");
@@ -123,7 +126,14 @@ export default function App() {
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (screen === "play" || screen === "analyze" || (screen === "bots" && playingBot)) return;
+      if (
+        screen === "play" ||
+        screen === "analyze" ||
+        (screen === "rush" && playingRush) ||
+        (screen === "bots" && playingBot)
+      ) {
+        return;
+      }
       if (e.key === "[") {
         e.preventDefault();
         toggleSidebar();
@@ -139,7 +149,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen, playingBot, toggleSidebar]);
+  }, [screen, playingBot, playingRush, toggleSidebar]);
 
   // Load account data from IndexedDB (and migrate legacy localStorage notebook if needed)
   useEffect(() => {
@@ -221,6 +231,22 @@ export default function App() {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, [accountId]);
+
+  // Check URL hash for shareable #fen=... link on startup
+  useEffect(() => {
+    const hash = window.location.hash || "";
+    if (!hash.startsWith("#fen=")) return;
+    try {
+      const fen = decodeURIComponent(hash.slice(5)).trim();
+      if (fen) {
+        setAnalyzeInitial({ tab: "fen", fen });
+        setReturnScreen("home");
+        setScreen("analyze");
+      }
+    } catch {
+      // ignore invalid hash
+    }
+  }, []);
 
   // Warn before unloading with unsaved changes
   useEffect(() => {
@@ -669,9 +695,14 @@ export default function App() {
     showStatus("All notebook data and bot game history cleared.");
   }, [accountId, showStatus]);
 
+  const handleToggleSound = useCallback(() => {
+    handleChangeSetting("sound", +settings.sound ? 0 : 1);
+  }, [handleChangeSetting, settings.sound]);
+
   const showSidebar =
     screen !== "play" &&
     screen !== "analyze" &&
+    !(screen === "rush" && playingRush) &&
     !(screen === "bots" && playingBot);
 
   if (!activeUser) {
@@ -829,6 +860,7 @@ export default function App() {
           <BotsView
             archive={botArchive}
             settings={settings}
+            onToggleSound={handleToggleSound}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
             onArchiveGame={handleArchiveBotGame}
@@ -880,14 +912,43 @@ export default function App() {
           />
         )}
 
+        {screen === "rush" && (
+          <PuzzleRushView
+            items={items}
+            accountId={accountId}
+            settings={settings}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onToggleSound={handleToggleSound}
+            onOpenLibrary={() => setScreen("library")}
+            onPlayingChange={setPlayingRush}
+          />
+        )}
+
+        {screen === "stats" && (
+          <StatsView
+            items={items}
+            botArchive={botArchive}
+            accountId={accountId}
+            reviewEnabled={reviewEnabled}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+          />
+        )}
+
         {screen === "analyze" && (
           <AnalyzeView
             key={analyzeInitial ? `${analyzeInitial.tab}-${(analyzeInitial.pgn || analyzeInitial.fen || "").slice(0, 32)}` : "analyze"}
             initialData={analyzeInitial}
+            items={items}
             settings={settings}
+            onToggleSound={handleToggleSound}
             onSaveGame={handleSaveGame}
             onBack={() => {
               setAnalyzeInitial(null);
+              if (window.location.hash.startsWith("#fen=")) {
+                window.history.replaceState(null, "", window.location.pathname);
+              }
               setScreen(returnScreen === "analyze" ? "home" : returnScreen);
             }}
             onNotify={showStatus}
@@ -904,6 +965,7 @@ export default function App() {
             onUpdateMarks={handleUpdateMarks}
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
+            onToggleSound={handleToggleSound}
             onAnalyze={(data) => {
               setReturnScreen("play");
               setAnalyzeInitial(data);

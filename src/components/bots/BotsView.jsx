@@ -9,6 +9,7 @@ import BotGameView from "./BotGameView.jsx";
 export default function BotsView({
   archive,
   settings,
+  onToggleSound,
   sidebarDesktopOpen,
   onToggleSidebar,
   onArchiveGame,
@@ -45,6 +46,7 @@ export default function BotsView({
         playerColor={activeMatch.playerColor}
         timeControl={activeMatch.timeControl}
         settings={settings}
+        onToggleSound={onToggleSound}
         onGameFinished={onArchiveGame}
         onAnalyze={(data) => {
           exitMatch();

@@ -5,12 +5,136 @@ import Chess from "./chess.js";
 export const STOCKFISH_WORKER_URL = "/stockfish/stockfish-19-lite-single.js";
 
 export const MOVE_BADGES = {
-  blunder: { symbol: "??", label: "Blunder", color: "#e0524d" },
-  mistake: { symbol: "?", label: "Mistake", color: "#e67e22" },
-  inaccuracy: { symbol: "?!", label: "Inaccuracy", color: "#f2a81d" },
-  good: { symbol: "", label: "Good", color: "#3f9b4a" },
-  best: { symbol: "★", label: "Best", color: "#3f9b4a" },
+  brilliant: { symbol: "!!", label: "Brilliant", color: "#1baca6", nag: "$3" },
+  incredible: { symbol: "✦", label: "Incredible", color: "#2c98f0", nag: "$1" },
+  great: { symbol: "!", label: "Great", color: "#5c8bb0", nag: "$1" },
+  best: { symbol: "★", label: "Best", color: "#81b64c", nag: "" },
+  good: { symbol: "", label: "Good", color: "#81b64c", nag: "" },
+  inaccuracy: { symbol: "?!", label: "Inaccuracy", color: "#e5a93c", nag: "$6" },
+  mistake: { symbol: "?", label: "Mistake", color: "#e07b39", nag: "$2" },
+  blunder: { symbol: "??", label: "Blunder", color: "#e0524d", nag: "$4" },
 };
+
+const MATERIAL_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+function countSideMaterial(chess, color) {
+  let total = 0;
+  for (const row of chess.board()) {
+    for (const cell of row) {
+      if (cell && cell.color === color && cell.type !== "k") {
+        total += MATERIAL_VAL[cell.type] || 0;
+      }
+    }
+  }
+  return total;
+}
+
+/**
+ * Classifies game phase using material remaining + ply count.
+ */
+export function getGamePhase(fen, ply) {
+  if (ply <= 18) return "opening";
+  try {
+    const c = new Chess(fen);
+    const totalMat = countSideMaterial(c, "w") + countSideMaterial(c, "b");
+    if (totalMat <= 26 || ply > 60) return "endgame";
+  } catch {
+    if (ply > 60) return "endgame";
+  }
+  return "middlegame";
+}
+
+/**
+ * Detects whether a move offered a real non-pawn piece sacrifice.
+ */
+function detectsPieceSacrifice(fenBefore, fenAfter, movedColor, movedPiece) {
+  if (!fenBefore || !fenAfter || movedPiece === "p" || movedPiece === "k") {
+    return false;
+  }
+  try {
+    const before = new Chess(fenBefore);
+    const after = new Chess(fenAfter);
+    const moverMatBefore = countSideMaterial(before, movedColor);
+    const moverMatAfter = countSideMaterial(after, movedColor);
+    const oppColor = movedColor === "w" ? "b" : "w";
+    const oppMatBefore = countSideMaterial(before, oppColor);
+    const oppMatAfter = countSideMaterial(after, oppColor);
+
+    // Did the opponent just capture nothing bigger, AND can they now capture a piece worth >= 3?
+    const netDelta = (moverMatAfter - oppMatAfter) - (moverMatBefore - oppMatBefore);
+    if (netDelta > 0) return false;
+
+    const oppMoves = after.moves({ verbose: true });
+    const hangingHigh = oppMoves.some(
+      (m) => m.captured && (MATERIAL_VAL[m.captured] || 0) >= 3 && (MATERIAL_VAL[m.piece] || 0) < (MATERIAL_VAL[m.captured] || 0),
+    );
+    const gaveUpMaterial = oppMoves.some(
+      (m) => m.captured && m.captured === movedPiece && (MATERIAL_VAL[m.captured] || 0) >= 3,
+    );
+    return hangingHigh || (gaveUpMaterial && netDelta <= 0);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Builds an annotated PGN string containing NAGs, comments, and `%cal` arrows.
+ */
+export function buildAnnotatedPgn(parsedGame, moveReviews) {
+  const g = parsedGame?.game || {};
+  const headers = [
+    `[Event "${(g.vari || "Reviewed Game").replace(/"/g, '\\"')}"]`,
+    `[White "${(g.white || "White").replace(/"/g, '\\"')}"]`,
+    `[Black "${(g.black || "Black").replace(/"/g, '\\"')}"]`,
+  ];
+  if (g.year) headers.push(`[Date "${g.year}.??.??"]`);
+  if (g.fen) {
+    headers.push(`[SetUp "1"]`);
+    headers.push(`[FEN "${g.fen}"]`);
+  }
+
+  const parts = [];
+  const startTurn = (parsedGame?.baseFen || "").split(" ")[1] === "b" ? "b" : "w";
+  let moveNum = parseInt((parsedGame?.baseFen || "").split(" ")[5] || "1", 10) || 1;
+  let turn = startTurn;
+
+  for (let i = 0; i < (parsedGame?.moves?.length || 0); i++) {
+    const san = parsedGame.moves[i];
+    const rv = moveReviews[i];
+    if (turn === "w") {
+      parts.push(`${moveNum}. ${san}`);
+    } else {
+      parts.push(i === 0 ? `${moveNum}... ${san}` : san);
+    }
+
+    if (rv) {
+      const badge = MOVE_BADGES[rv.kind];
+      if (badge?.nag) parts.push(badge.nag);
+      const commentParts = [];
+      if (rv.bestUci && rv.kind !== "best" && rv.kind !== "brilliant" && rv.kind !== "incredible" && rv.kind !== "great" && rv.kind !== "good") {
+        commentParts.push(`[%cal G${rv.bestUci.slice(0, 4)}]`);
+      }
+      if (rv.kind === "brilliant" || rv.kind === "incredible" || rv.kind === "great") {
+        commentParts.push(`${badge.label} move (${formatEval(rv.nextEval)})`);
+      } else if (rv.kind === "inaccuracy" || rv.kind === "mistake" || rv.kind === "blunder") {
+        const bestNote = rv.bestSan ? ` Best was ${rv.bestSan}.` : "";
+        commentParts.push(
+          `${badge.label} (${formatEval(rv.prevEval)} -> ${formatEval(rv.nextEval)}).${bestNote}`,
+        );
+      }
+      if (commentParts.length) parts.push(`{ ${commentParts.join(" ")} }`);
+    }
+
+    if (turn === "b") {
+      moveNum++;
+      turn = "w";
+    } else {
+      turn = "b";
+    }
+  }
+  parts.push("*");
+  return `${headers.join("\n")}\n\n${parts.join(" ")}`;
+}
 
 /**
  * Converts a normalized (White-perspective) engine score into a compact string.
@@ -94,18 +218,26 @@ export function formatPvLine(fen, sanMoves, maxPlies = 8) {
  * Classifies a played move by comparing the position evaluation before and after.
  * Both scores must be normalized to White's perspective.
  */
-export function classifyMove(prevEval, nextEval, movedColor, playedUci, bestUci) {
+export function classifyMove(
+  prevEval,
+  nextEval,
+  movedColor,
+  playedUci,
+  bestUci,
+  ctx = {},
+) {
   if (!prevEval || !nextEval) {
-    return { kind: "good", cpLoss: 0, winDrop: 0 };
-  }
-  if (playedUci && bestUci && playedUci === bestUci) {
-    return { kind: "best", cpLoss: 0, winDrop: 0 };
+    return { kind: "good", cpLoss: 0, winDrop: 0, winGain: 0 };
   }
 
   const prevWin = evalToWhiteWinPct(prevEval);
   const nextWin = evalToWhiteWinPct(nextEval);
   const sign = movedColor === "w" ? 1 : -1;
   const winDrop = Math.max(0, sign * (prevWin - nextWin));
+  const winGain = Math.max(0, sign * (nextWin - prevWin));
+  const moverWinAfter = movedColor === "w" ? nextWin : 100 - nextWin;
+  const moverWinBefore = movedColor === "w" ? prevWin : 100 - prevWin;
+  const isTopMove = Boolean(playedUci && bestUci && playedUci === bestUci);
 
   const toClampedCp = (s) => {
     if (s.mate !== null && s.mate !== undefined) {
@@ -113,30 +245,82 @@ export function classifyMove(prevEval, nextEval, movedColor, playedUci, bestUci)
     }
     return Math.max(-1000, Math.min(1000, s.cp || 0));
   };
-  const cpLoss = Math.max(0, sign * (toClampedCp(prevEval) - toClampedCp(nextEval)));
+  const cpLoss = isTopMove
+    ? 0
+    : Math.max(0, sign * (toClampedCp(prevEval) - toClampedCp(nextEval)));
 
-  // Detect blunder into forced mate or missing a forced mate
+  // Detect blunder into forced mate
   const prevMateForMover =
     prevEval.mate !== null &&
     prevEval.mate !== undefined &&
     Math.sign(prevEval.mate) === sign;
+  const nextMateForMover =
+    nextEval.mate !== null &&
+    nextEval.mate !== undefined &&
+    Math.sign(nextEval.mate) === sign;
   const nextMateAgainstMover =
     nextEval.mate !== null &&
     nextEval.mate !== undefined &&
     Math.sign(nextEval.mate) === -sign;
 
-  let kind = "good";
-  if (nextMateAgainstMover && !prevMateForMover && winDrop >= 15) {
-    kind = "blunder";
-  } else if (winDrop >= 22) {
-    kind = "blunder";
-  } else if (winDrop >= 12) {
-    kind = "mistake";
-  } else if (winDrop >= 5) {
-    kind = "inaccuracy";
+  // Negative labels take priority when a move clearly lost advantage
+  if (!isTopMove) {
+    if (nextMateAgainstMover && !prevMateForMover && winDrop >= 15) {
+      return { kind: "blunder", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+    if (winDrop >= 22) {
+      return { kind: "blunder", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+    if (winDrop >= 12) {
+      return { kind: "mistake", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+    if (winDrop >= 5) {
+      return { kind: "inaccuracy", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
   }
 
-  return { kind, cpLoss: Math.round(cpLoss), winDrop };
+  // Positive Chess.com-style highlights for top / near-top moves
+  const isNearBest = isTopMove || winDrop < 2;
+  const ply = ctx.ply ?? 99;
+  const secondBestGapWin = ctx.secondBestGapWin ?? 0;
+
+  if (isNearBest && ply > 6) {
+    const isSac =
+      ctx.fenBefore &&
+      ctx.fenAfter &&
+      detectsPieceSacrifice(ctx.fenBefore, ctx.fenAfter, movedColor, ctx.movedPiece);
+
+    // Brilliant (!!): sound piece sacrifice keeping a competitive or winning position
+    if (isSac && moverWinAfter >= 45) {
+      return { kind: "brilliant", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+
+    // Incredible (✦): extraordinary forcing shot (found forced mate from non-mate,
+    // dramatic comeback >= 18% win swing, or huge gap over 2nd best >= 20% win)
+    if (
+      (nextMateForMover && !prevMateForMover) ||
+      (winGain >= 18 && moverWinAfter >= 50) ||
+      (secondBestGapWin >= 20 && moverWinAfter >= 45)
+    ) {
+      return { kind: "incredible", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+
+    // Great (!): sole strong move or sharp turning-point move
+    if (
+      (secondBestGapWin >= 10 && moverWinAfter >= 45) ||
+      (moverWinBefore < 40 && moverWinAfter >= 52) ||
+      (winGain >= 9 && moverWinAfter >= 55)
+    ) {
+      return { kind: "great", cpLoss: Math.round(cpLoss), winDrop, winGain };
+    }
+  }
+
+  return {
+    kind: isTopMove ? "best" : "good",
+    cpLoss: Math.round(cpLoss),
+    winDrop,
+    winGain,
+  };
 }
 
 /**

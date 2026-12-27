@@ -11,6 +11,7 @@ import {
   uid,
 } from "../../lib/chessUtils.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
+import { detectOpening } from "../../lib/openingDetector.js";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
@@ -47,6 +48,7 @@ export default function PlayView({
   onRecordReview,
   onExportPgn,
   onAnalyze,
+  onToggleSound,
   onBack,
   onDirtyChange,
   onNotify,
@@ -856,6 +858,8 @@ export default function PlayView({
         ink={ink}
         drawing={drawing}
         settings={settings}
+        onToggleSound={onToggleSound}
+        opening={!form.fen ? detectOpening(line.slice(0, view)) : null}
         gameId={gameId}
         form={form}
         currentChess={currentChess}

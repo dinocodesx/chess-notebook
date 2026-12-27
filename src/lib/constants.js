@@ -79,8 +79,11 @@ export const SETTINGS_SCHEMA = [
       ["last", "Highlight last move", ON_OFF],
       ["dots", "Move dots", ON_OFF],
       ["slide", "Piece sliding", ON_OFF],
-      ["sound", "Move sounds", ON_OFF],
     ],
+  ],
+  [
+    "Sound",
+    [["sound", "Game sounds", ON_OFF]],
   ],
   [
     "Practice",
