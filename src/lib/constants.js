@@ -28,6 +28,8 @@ export const DEFAULT_SETTINGS = {
   theme: "auto",
   accentColor: DEFAULT_ACCENT_COLOR,
   plugins: DEFAULT_ENABLED_PLUGINS,
+  chessComUsername: "",
+  lichessUsername: "",
   board: "brown",
   pieceStyle: "classic",
   coords: 1,

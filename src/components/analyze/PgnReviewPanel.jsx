@@ -37,6 +37,8 @@ export default function PgnReviewPanel({
   autoPlaying,
   onToggleAutoPlay,
   playerName,
+  lichessUsername = "",
+  chessComUsername = "",
   canSave,
   onLoadFile,
   onLoadOnlinePgn,
@@ -110,7 +112,11 @@ export default function PgnReviewPanel({
         }}
       />
 
-      <OnlineImportDrawer onSelectPgn={onLoadOnlinePgn} />
+      <OnlineImportDrawer
+        onSelectPgn={onLoadOnlinePgn}
+        lichessUsername={lichessUsername}
+        chessComUsername={chessComUsername}
+      />
 
       <textarea
         className="field-area w-full font-mono text-[12.5px]"

@@ -1,13 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchOnlineGames } from "../../lib/pgn/onlineGames.js";
 
-export default function OnlineImportDrawer({ onSelectPgn }) {
+export default function OnlineImportDrawer({
+  onSelectPgn,
+  lichessUsername = "",
+  chessComUsername = "",
+}) {
   const [open, setOpen] = useState(false);
-  const [platform, setPlatform] = useState("lichess");
-  const [username, setUsername] = useState("");
+  const [platform, setPlatform] = useState(() =>
+    lichessUsername ? "lichess" : chessComUsername ? "chess.com" : "lichess",
+  );
+  const [usernames, setUsernames] = useState(() => ({
+    lichess: lichessUsername,
+    "chess.com": chessComUsername,
+  }));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [games, setGames] = useState([]);
+
+  useEffect(() => {
+    setUsernames({
+      lichess: lichessUsername,
+      "chess.com": chessComUsername,
+    });
+  }, [lichessUsername, chessComUsername]);
+
+  const username = usernames[platform] || "";
 
   const handleFetch = async () => {
     setError("");
@@ -53,7 +71,12 @@ export default function OnlineImportDrawer({ onSelectPgn }) {
               placeholder="Username"
               aria-label="Username"
               value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              onChange={(e) =>
+                setUsernames((prev) => ({
+                  ...prev,
+                  [platform]: e.target.value,
+                }))
+              }
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleFetch();
               }}
@@ -78,7 +101,7 @@ export default function OnlineImportDrawer({ onSelectPgn }) {
                   type="button"
                   className="flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent px-2.5 py-1.5 text-left text-[12px] text-ink hover:bg-hover"
                   onClick={() => {
-                    onSelectPgn(g.pgn);
+                    onSelectPgn(g.pgn, { source: g.source || platform });
                     setOpen(false);
                   }}
                 >

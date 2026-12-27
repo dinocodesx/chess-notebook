@@ -16,6 +16,31 @@ export function uciToArrow(uci, colorIdx) {
   return [a, b, colorIdx];
 }
 
+export function shouldFlipForUser(
+  game,
+  { lichessUsername = "", chessComUsername = "", source = "" } = {},
+) {
+  if (!game) return null;
+  const white = String(game.white || "").trim().toLowerCase();
+  const black = String(game.black || "").trim().toLowerCase();
+  if (!white && !black) return null;
+
+  const candidates =
+    source === "chess.com"
+      ? [chessComUsername]
+      : source === "lichess"
+        ? [lichessUsername]
+        : [chessComUsername, lichessUsername];
+
+  for (const raw of candidates) {
+    const target = String(raw || "").trim().toLowerCase();
+    if (!target) continue;
+    if (black === target && white !== target) return true;
+    if (white === target) return false;
+  }
+  return null;
+}
+
 export function moveLabelAt(baseFen, moves, ply) {
   if (ply <= 0 || !moves[ply - 1]) return "Starting position";
   const b = makeBoard(baseFen === STARTING_FEN ? "" : baseFen);

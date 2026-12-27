@@ -193,6 +193,69 @@ export default function SettingsView({
         </div>
       </section>
 
+      <section className="border-b border-line py-4">
+        <h2 className="mb-1 text-[1.1rem] font-bold">Online accounts</h2>
+        <p className="mb-3 text-[13px] opacity-70">
+          Saved permanently on this device for your account and pre-filled when
+          importing games from Chess.com or Lichess.
+        </p>
+        <div className="grid gap-2.5">
+          {[
+            {
+              key: "chessComUsername",
+              id: "chesscom-username",
+              label: "Chess.com username",
+              placeholder: "e.g. hikaru",
+            },
+            {
+              key: "lichessUsername",
+              id: "lichess-username",
+              label: "Lichess username",
+              placeholder: "e.g. DrNykterstein",
+            },
+          ].map(({ key, id, label, placeholder }) => {
+            const val = settings[key] || "";
+            return (
+              <div
+                key={key}
+                className="flex flex-wrap items-center justify-between gap-3 py-1"
+              >
+                <div>
+                  <label htmlFor={id}>{label}</label>
+                  <div className="text-[12px] text-muted">
+                    {val ? `Saved: ${val}` : "Not set"}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    id={id}
+                    type="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    placeholder={placeholder}
+                    aria-label={label}
+                    className="h-[40px] w-[190px] rounded-md border border-line bg-bg px-3 text-[13.5px] text-ink placeholder:text-muted focus:border-line-strong"
+                    value={val}
+                    onChange={(e) =>
+                      onChangeSetting(key, e.target.value.trim())
+                    }
+                  />
+                  <button
+                    type="button"
+                    className="btn min-h-[40px] px-3 text-[13px]"
+                    disabled={!val}
+                    onClick={() => onChangeSetting(key, "")}
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {SETTINGS_SCHEMA.map(([title, rows], idx) => (
         <section
           key={title}

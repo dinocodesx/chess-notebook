@@ -55,6 +55,14 @@ export function loadSettings(accountId = null) {
   merged.accentColor =
     normalizeHexColor(merged.accentColor) || DEFAULT_ACCENT_COLOR;
   merged.plugins = normalizePlugins(merged.plugins);
+  merged.chessComUsername =
+    typeof merged.chessComUsername === "string"
+      ? merged.chessComUsername.trim()
+      : "";
+  merged.lichessUsername =
+    typeof merged.lichessUsername === "string"
+      ? merged.lichessUsername.trim()
+      : "";
   return merged;
 }
 

@@ -24,6 +24,7 @@ import {
   buildMoveReviews,
   buildPuzzleFromReview,
   parseGameForReview,
+  shouldFlipForUser,
   summarizeReviews,
 } from "./analyzeUtils.js";
 import FenAnalyzePanel from "./FenAnalyzePanel.jsx";
@@ -102,21 +103,32 @@ export default function AnalyzeView({
     setAutoPlaying(false);
   }, [engine]);
 
-  const loadPgnText = useCallback((text) => {
-    setPgnSaved(false);
-    setPgnDeepResult(null);
-    setAutoPlaying(false);
-    setAltLine(null);
-    setAltPly(0);
-    setAltResult(null);
-    setSel(null);
-    const { data, error } = parseGameForReview(text);
-    setPgnError(error);
-    setParsedGame(data);
-    setPgnEvals(data ? new Array(data.fens.length).fill(null) : []);
-    setPgnPly(0);
-    return data;
-  }, []);
+  const loadPgnText = useCallback(
+    (text, { autoFlip = false, source = "" } = {}) => {
+      setPgnSaved(false);
+      setPgnDeepResult(null);
+      setAutoPlaying(false);
+      setAltLine(null);
+      setAltPly(0);
+      setAltResult(null);
+      setSel(null);
+      const { data, error } = parseGameForReview(text);
+      setPgnError(error);
+      setParsedGame(data);
+      setPgnEvals(data ? new Array(data.fens.length).fill(null) : []);
+      setPgnPly(0);
+      if (autoFlip && data?.game) {
+        const flip = shouldFlipForUser(data.game, {
+          lichessUsername: settings?.lichessUsername,
+          chessComUsername: settings?.chessComUsername,
+          source,
+        });
+        setFlipped(flip === true);
+      }
+      return data;
+    },
+    [settings?.chessComUsername, settings?.lichessUsername],
+  );
 
   const runPgnReview = useCallback(async () => {
     const data = loadPgnText(pgnInput);
@@ -226,7 +238,7 @@ export default function AnalyzeView({
 
   useEffect(() => {
     if (initialData?.tab === "pgn" && initialData?.pgn) {
-      loadPgnText(initialData.pgn);
+      loadPgnText(initialData.pgn, { autoFlip: true });
     } else if (initialData?.tab === "fen" && initialData?.fen) {
       setFenInput(initialData.fen);
       if (isValidFen(initialData.fen)) {
@@ -885,19 +897,21 @@ export default function AnalyzeView({
             autoPlaying={autoPlaying}
             onToggleAutoPlay={() => setAutoPlaying((v) => !v)}
             playerName={playerName}
+            lichessUsername={settings?.lichessUsername || ""}
+            chessComUsername={settings?.chessComUsername || ""}
             canSave={!!onSaveGame}
             onLoadFile={async (file) => {
               try {
                 const text = await file.text();
                 setPgnInput(text);
-                loadPgnText(text);
+                loadPgnText(text, { autoFlip: true });
               } catch {
                 setPgnError("Could not read that file.");
               }
             }}
-            onLoadOnlinePgn={(pgn) => {
+            onLoadOnlinePgn={(pgn, meta) => {
               setPgnInput(pgn);
-              loadPgnText(pgn);
+              loadPgnText(pgn, { autoFlip: true, source: meta?.source || "" });
             }}
             onAnalyzeGame={runPgnReview}
             onStop={stopAllAnalysis}
