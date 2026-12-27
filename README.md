@@ -1,4 +1,4 @@
-# Chess Notebook
+# Chesstard
 
 Offline-first chess study, analysis, repertoire training, and Stockfish bot app built with **React**, **Vite**, **Tailwind CSS**, and **Stockfish 19 WASM**.
 

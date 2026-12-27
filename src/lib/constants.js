@@ -137,6 +137,7 @@ export const SETTINGS_SCHEMA = [
   [
     "Practice",
     [
+      ["hints", "Hints", ON_OFF],
       [
         "speed",
         "Opponent reply",
@@ -146,7 +147,6 @@ export const SETTINGS_SCHEMA = [
           [1200, "Slow"],
         ],
       ],
-      ["hints", "Hints", ON_OFF],
       [
         "wrong",
         "After a wrong move",
@@ -188,6 +188,7 @@ export const SETTINGS_SCHEMA = [
 ];
 
 export const REVIEW_SETTINGS_ROWS = [
+  ["reviewShowBadge", "Show due badge on rows", ON_OFF],
   [
     "reviewInterval",
     "Starting interval",
@@ -215,7 +216,6 @@ export const REVIEW_SETTINGS_ROWS = [
       ["random", "Random"],
     ],
   ],
-  ["reviewShowBadge", "Show due badge on rows", ON_OFF],
 ];
 
 export const NUMERIC_SETTING_KEYS = [

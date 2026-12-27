@@ -239,7 +239,7 @@ export default function HomeView({
 
   return (
     <div
-      id="home"
+      id="notebook"
       className={`mx-auto px-4 ${
         !activeGroupExists && viewMode === "grid"
           ? "max-w-[1040px]"

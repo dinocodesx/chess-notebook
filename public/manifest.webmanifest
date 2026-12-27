@@ -1,6 +1,6 @@
 {
-  "name": "Chess Notebook",
-  "short_name": "Chess Notes",
+  "name": "Chesstard",
+  "short_name": "Chesstard",
   "description": "Record, study, and drill chess openings, games, endgames, and puzzles offline.",
   "start_url": "/",
   "scope": "/",

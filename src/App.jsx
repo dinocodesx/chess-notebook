@@ -9,6 +9,7 @@ import GuessTheMoveView from "./components/training/GuessTheMoveView.jsx";
 import PuzzleRushView from "./components/training/PuzzleRushView.jsx";
 import Toasts from "./components/ui/Toasts.jsx";
 import AuthView from "./components/views/AuthView.jsx";
+import DashboardView from "./components/views/DashboardView.jsx";
 import FenBuilderView from "./components/views/FenBuilderView.jsx";
 import HomeView from "./components/views/HomeView.jsx";
 import LibraryView from "./components/views/LibraryView.jsx";
@@ -88,7 +89,8 @@ export default function App() {
 
   const [items, setItems] = useState(() => loadGames(accountId));
   const [settings, setSettings] = useState(() => loadSettings(accountId));
-  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'bots' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [screen, setScreen] = useState("home"); // 'home' | 'notebook' | 'play' | 'bots' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [playReturnScreen, setPlayReturnScreen] = useState("notebook");
   const [analyzeInitial, setAnalyzeInitial] = useState(null);
   const [botArchive, setBotArchive] = useState(() => loadBotArchive(accountId));
   const [nemesisElo, setNemesisElo] = useState(() => loadNemesisElo(accountId));
@@ -563,12 +565,13 @@ export default function App() {
   const openPlay = useCallback(
     (game, mode, drill = null) => {
       if (!requireAuth("open or create games")) return;
+      setPlayReturnScreen(screen === "home" ? "home" : "notebook");
       setSession({ game, mode, drill });
       setSessionKey((k) => k + 1);
       setIsDirty(false);
       setScreen("play");
     },
-    [requireAuth],
+    [requireAuth, screen],
   );
 
   const handlePractiseAll = useCallback(
@@ -636,7 +639,7 @@ export default function App() {
               ) || games[0];
         openPlay(target, "study");
       } else {
-        setScreen("home");
+        setScreen("notebook");
       }
     },
     [commitItems, openPlay, requireAuth, showStatus],
@@ -665,7 +668,7 @@ export default function App() {
       if (target === "analyze") {
         setAnalyzeInitial(opts.analyzeInitial || null);
       }
-      if (target === "home") {
+      if (target === "notebook") {
         if (opts.filter !== undefined) setHomeFilter(opts.filter);
         if (opts.phase !== undefined) setPhaseFilter(opts.phase);
       }
@@ -913,7 +916,7 @@ export default function App() {
           mobileOpen={mobileSidebarOpen}
           onSearchChange={(val) => {
             setSearchQuery(val);
-            if (screen !== "home" && val.trim()) setScreen("home");
+            if (screen !== "notebook" && val.trim()) setScreen("notebook");
           }}
           onToggleDesktop={toggleSidebar}
           onCloseMobile={() => setMobileSidebarOpen(false)}
@@ -926,6 +929,29 @@ export default function App() {
 
       <div className={showSidebar ? "min-w-0 flex-1" : ""}>
         {screen === "home" && (
+          <DashboardView
+            activeUser={activeUser}
+            items={items}
+            phaseCounts={phaseCounts}
+            botArchive={botArchive}
+            activityMap={activityMap}
+            nemesisElo={nemesisElo}
+            dailyGoal={settings.dailyGoal || 10}
+            accountId={accountId}
+            reviewEnabled={reviewEnabled}
+            plugins={settings.plugins}
+            showReminder={showReminder}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onNewGame={() =>
+              openPlay({ kind: settings.kind, side: settings.side }, "record")
+            }
+            onNavigate={handleNavigate}
+            onExport={handleExport}
+          />
+        )}
+
+        {screen === "notebook" && (
           <HomeView
             items={items}
             homeFilter={homeFilter}
@@ -978,15 +1004,6 @@ export default function App() {
             onExportAll={() => handleExport()}
             onExportAllPgn={() => handleExportPgn()}
             onImportTrigger={() => fileInputRef.current?.click()}
-            onOpenPgnImport={() => {
-              setReturnScreen("settings");
-              setScreen("pgn");
-            }}
-            onOpenFenBuilder={() => {
-              setReturnScreen("settings");
-              setScreen("fen");
-            }}
-            onOpenLibrary={() => setScreen("library")}
             onDeleteAll={() => {
               if (!itemsRef.current.length) {
                 showStatus("There are no games to delete.");
@@ -1185,7 +1202,7 @@ export default function App() {
             }
             onBack={() => {
               setIsDirty(false);
-              setScreen("home");
+              setScreen(playReturnScreen);
             }}
             onDirtyChange={setIsDirty}
             onNotify={showStatus}

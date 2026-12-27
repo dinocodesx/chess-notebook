@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { APP_VERSION, PHASES } from "../../lib/constants.js";
+import { PHASES } from "../../lib/constants.js";
 import { isPluginEnabled, TOOL_PLUGIN_GROUPS } from "../../lib/plugins.js";
+import BrandLogo from "../ui/BrandLogo.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 function NavIcon({ name }) {
@@ -18,6 +19,14 @@ function NavIcon({ name }) {
   };
 
   switch (name) {
+    case "home":
+      return (
+        <svg {...common}>
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+          <path d="M9.5 20v-6h5v6" />
+        </svg>
+      );
     case "all":
       return (
         <svg {...common}>
@@ -193,10 +202,18 @@ export default function Sidebar({
 
   const renderContent = (isMobileDrawer) => (
     <div className="flex h-full flex-col gap-4 px-3 py-4">
-      <div className="flex items-center justify-between gap-2 px-1">
-        <span className="truncate text-[1.05rem] font-bold tracking-[-0.01em]">
-          Chess Notebook
-        </span>
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-1 py-1 text-left text-ink"
+          aria-label="Chesstard home"
+          onClick={() => go("home")}
+        >
+          <BrandLogo size={26} className="flex-none" />
+          <span className="truncate text-[1.08rem] font-bold tracking-[-0.015em]">
+            Chesstard
+          </span>
+        </button>
         {isMobileDrawer ? (
           <button
             type="button"
@@ -269,6 +286,16 @@ export default function Sidebar({
         <div className="grid gap-0.5">
           <button
             type="button"
+            className={itemClass(activeScreen === "home")}
+            onClick={() => go("home")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="home" />
+              <span>Home</span>
+            </span>
+          </button>
+          <button
+            type="button"
             className={itemClass(activeScreen === "library")}
             onClick={() => go("library")}
           >
@@ -277,14 +304,20 @@ export default function Sidebar({
               <span>Library packs</span>
             </span>
           </button>
+        </div>
+
+        <div className="grid gap-0.5">
+          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
+            Practice
+          </div>
           <button
             type="button"
             className={itemClass(
-              activeScreen === "home" &&
+              activeScreen === "notebook" &&
                 homeFilter === "all" &&
                 phaseFilter === "",
             )}
-            onClick={() => go("home", { filter: "all", phase: "" })}
+            onClick={() => go("notebook", { filter: "all", phase: "" })}
           >
             <span className="flex items-center gap-2">
               <NavIcon name="all" />
@@ -298,7 +331,7 @@ export default function Sidebar({
           {PHASES.map((phase) => {
             const count = phaseCounts[phase] || 0;
             const active =
-              activeScreen === "home" &&
+              activeScreen === "notebook" &&
               homeFilter === "all" &&
               phaseFilter === phase;
             return (
@@ -306,7 +339,7 @@ export default function Sidebar({
                 key={phase}
                 type="button"
                 className={itemClass(active)}
-                onClick={() => go("home", { filter: "all", phase })}
+                onClick={() => go("notebook", { filter: "all", phase })}
               >
                 <span className="flex items-center gap-2">
                   <NavIcon name={phase} />
@@ -323,9 +356,9 @@ export default function Sidebar({
             <button
               type="button"
               className={itemClass(
-                activeScreen === "home" && homeFilter === "due",
+                activeScreen === "notebook" && homeFilter === "due",
               )}
-              onClick={() => go("home", { filter: "due", phase: "" })}
+              onClick={() => go("notebook", { filter: "due", phase: "" })}
             >
               <span className="flex items-center gap-2">
                 <NavIcon name="due" />
@@ -386,9 +419,6 @@ export default function Sidebar({
               </span>
             </span>
           </button>
-          <div className="px-2.5 pt-1 text-[11px] font-medium text-muted">
-            v{APP_VERSION}
-          </div>
         </div>
       </nav>
     </div>

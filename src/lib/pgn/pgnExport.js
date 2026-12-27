@@ -115,14 +115,14 @@ function serializeNode(node, chess, comments, marks, forceMoveNum = false) {
 }
 
 /**
- * Serializes a single Chess Notebook game (including branches, comments, and
+ * Serializes a single Chesstard game (including branches, comments, and
  * board arrows/highlights) into standard PGN text.
  */
 export function gameToPgn(game) {
   const fen = (game.fen || "").trim();
   const hasCustomFen = !!fen && fen !== STARTING_FEN;
   const headers = [
-    ["Event", game.name || "Chess Notebook"],
+    ["Event", game.name || "Chesstard"],
     ["Site", game.place || "?"],
     ["Date", game.year ? `${game.year}.??.??` : "????.??.??"],
     ["White", game.white || "?"],
@@ -184,10 +184,10 @@ export function exportGamesToPgnFile(items, target) {
   const pgn = list.map(gameToPgn).join("\n\n\n") + "\n";
   const stamp = new Date().toISOString().slice(0, 10);
   const base = Array.isArray(target)
-    ? "chess-notebook-selected"
+    ? "chesstard-selected"
     : target
       ? String(target).replace(/[^\w-]+/g, "-")
-      : "chess-notebook";
+      : "chesstard";
   const filename = `${base}-${stamp}.pgn`;
 
   const ok = downloadFile(pgn, filename, "application/x-chess-pgn");

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { APP_VERSION } from "../../lib/constants.js";
 import {
   accountHasRecoveryKey,
   changeAccountPassword,
@@ -10,6 +9,7 @@ import {
   signInAccount,
 } from "../../lib/storage/auth.js";
 import BackButton from "../ui/BackButton.jsx";
+import BrandLogo from "../ui/BrandLogo.jsx";
 
 export default function AuthView({
   activeUser,
@@ -229,7 +229,7 @@ export default function AuthView({
             Save your recovery key
           </h1>
           <p className="mb-4 text-[13.5px] leading-relaxed opacity-80">
-            Because Chess Notebook works offline with no email server, this key
+            Because Chesstard works offline with no email server, this key
             is the only way to reset your password if you forget it. Store it
             somewhere safe.
           </p>
@@ -280,7 +280,14 @@ export default function AuthView({
       <div className="mb-4 flex items-center gap-3">
         {!isGate && <BackButton onClick={onClose} />}
         <h1 className="m-0 flex-1 text-[1.5rem] font-bold">
-          {isGate ? "Chess Notebook" : "Accounts"}
+          {isGate ? (
+            <span className="inline-flex items-center gap-2.5">
+              <BrandLogo size={32} className="flex-none" />
+              <span>Chesstard</span>
+            </span>
+          ) : (
+            "Accounts"
+          )}
         </h1>
       </div>
 
@@ -698,7 +705,7 @@ export default function AuthView({
       {isGate && (
         <p className="mt-5 text-center text-[12px] opacity-55">
           Passwords &amp; recovery keys are salted &amp; hashed with
-          PBKDF2-SHA256 locally in this browser. · v{APP_VERSION}
+          PBKDF2-SHA256 locally in this browser.
         </p>
       )}
     </div>

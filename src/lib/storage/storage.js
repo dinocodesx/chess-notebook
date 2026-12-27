@@ -131,10 +131,10 @@ export function exportGamesToFile(items, target, accountId = null) {
   const data = JSON.stringify({ app: "chess-notebook", games: list }, null, 2);
   const stamp = new Date().toISOString().slice(0, 10);
   const base = Array.isArray(target)
-    ? "chess-notebook-selected"
+    ? "chesstard-selected"
     : target
       ? target.replace(/[^\w-]+/g, "-")
-      : "chess-notebook";
+      : "chesstard";
   const filename = `${base}-${stamp}.txt`;
 
   const ok = downloadFile(data, filename, "text/plain");
@@ -258,7 +258,7 @@ export async function parseImportFiles(files, existingItems, options = {}) {
     return {
       added: 0,
       next: existingItems,
-      message: "That isn’t a Chess Notebook export or PGN file.",
+      message: "That isn’t a Chesstard export or PGN file.",
     };
   }
 
