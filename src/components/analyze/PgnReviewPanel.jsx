@@ -140,6 +140,9 @@ export default function PgnReviewPanel({
           <option value={10}>Fast (depth 10)</option>
           <option value={12}>Balanced (depth 12)</option>
           <option value={14}>Deep (depth 14)</option>
+          <option value={16}>Deeper (depth 16)</option>
+          <option value={18}>Very deep (depth 18)</option>
+          <option value={20}>Max (depth 20)</option>
         </select>
         <button
           type="button"

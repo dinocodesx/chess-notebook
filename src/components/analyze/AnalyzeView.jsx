@@ -58,7 +58,7 @@ export default function AnalyzeView({
 
   // PGN Review state
   const [pgnInput, setPgnInput] = useState(initialData?.pgn || "");
-  const [pgnDepth, setPgnDepth] = useState(10);
+  const [pgnDepth, setPgnDepth] = useState(16);
   const [pgnError, setPgnError] = useState("");
   const [parsedGame, setParsedGame] = useState(null);
   const [pgnPly, setPgnPly] = useState(0);
