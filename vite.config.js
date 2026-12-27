@@ -28,6 +28,9 @@ function offlineServiceWorkerPlugin() {
 
       addFileIfPresent('index.html');
       addFileIfPresent('manifest.webmanifest');
+      addFileIfPresent('favicon.ico');
+      addFileIfPresent('favicon-16x16.png');
+      addFileIfPresent('favicon-32x32.png');
       addFileIfPresent('icon.svg');
       addFileIfPresent('icon-192.png');
       addFileIfPresent('icon-512.png');
