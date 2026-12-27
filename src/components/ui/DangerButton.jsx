@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function DangerButton({ label, onConfirm, className = "btn" }) {
+export default function DangerButton({
+  label,
+  confirmLabel = "Press again to delete",
+  onConfirm,
+  className = "btn",
+}) {
   const [armed, setArmed] = useState(false);
   const timerRef = useRef(null);
 
@@ -18,8 +23,12 @@ export default function DangerButton({ label, onConfirm, className = "btn" }) {
   }
 
   return (
-    <button type="button" className={className} onClick={handleClick}>
-      {armed ? "Press again to delete" : label}
+    <button
+      type="button"
+      className={`${className} btn-danger${armed ? " btn-danger-armed" : ""}`}
+      onClick={handleClick}
+    >
+      {armed ? confirmLabel : label}
     </button>
   );
 }

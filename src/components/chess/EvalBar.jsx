@@ -1,8 +1,8 @@
-import { evalToBarPct, formatEval } from "../lib/engine.js";
+import { evalToBarPct, formatEval } from "../../lib/engine.js";
 
 /**
  * Slim vertical evaluation bar showing White vs Black advantage.
- * When `flipped` is true, White is at the top and Black at the bottom.
+ * Uses #eeeeee (White) and #111111/#1c1c1c (Black) polarity tokens.
  */
 export function EvalBar({ score, flipped = false }) {
   const whitePct = score ? evalToBarPct(score) : 50;
@@ -11,35 +11,35 @@ export function EvalBar({ score, flipped = false }) {
 
   return (
     <div
-      className="relative flex w-[22px] flex-none flex-col overflow-hidden rounded border border-line bg-[#262626]"
+      className="relative flex w-[24px] flex-none flex-col overflow-hidden rounded border border-line bg-[var(--eval-black)] shadow-sm"
       aria-label={`Evaluation ${label}`}
       title={`Evaluation: ${label}`}
     >
       <div
-        className="w-full bg-[#f5f5f5] transition-[height] duration-300"
+        className="w-full bg-[var(--eval-white)] transition-[height] duration-300"
         style={{
           height: `${whitePct}%`,
           order: flipped ? 1 : 2,
         }}
       />
       <div
-        className="w-full flex-1 bg-[#262626]"
+        className="w-full flex-1 bg-[var(--eval-black)]"
         style={{
           order: flipped ? 2 : 1,
         }}
       />
       <span
         className={`pointer-events-none absolute left-0 right-0 z-10 text-center text-[9.5px] font-bold leading-none ${
-          whiteWinning ? "text-[#111]" : "text-[#fff]"
+          whiteWinning ? "text-[#111111]" : "text-[#eeeeee]"
         }`}
         style={
           whiteWinning
             ? flipped
-              ? { top: 4 }
-              : { bottom: 4 }
+              ? { top: 5 }
+              : { bottom: 5 }
             : flipped
-              ? { bottom: 4 }
-              : { top: 4 }
+              ? { bottom: 5 }
+              : { top: 5 }
         }
       >
         {label.replace(/^\+/, "")}
@@ -49,14 +49,14 @@ export function EvalBar({ score, flipped = false }) {
 }
 
 /**
- * Compact clickable SVG sparkline showing evaluation across all plies of a game.
+ * Clickable SVG sparkline showing evaluation across all plies of a game.
  */
 export function EvalGraph({ evals, currentPly, onSelectPly }) {
   const count = evals.length;
   if (count < 2) return null;
 
   const width = 400;
-  const height = 72;
+  const height = 74;
   const toX = (i) => (i / (count - 1)) * width;
   const toY = (score) => height - (evalToBarPct(score) / 100) * height;
 
@@ -69,10 +69,10 @@ export function EvalGraph({ evals, currentPly, onSelectPly }) {
   const curY = toY(curScore);
 
   return (
-    <div className="w-full overflow-hidden rounded-md border border-line bg-[#1e1e1e]">
+    <div className="w-full overflow-hidden rounded-md border border-line bg-[var(--eval-black)]">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="block h-[68px] w-full cursor-pointer"
+        className="block h-[70px] w-full cursor-pointer"
         preserveAspectRatio="none"
         role="img"
         aria-label="Evaluation graph across the game"
@@ -91,15 +91,15 @@ export function EvalGraph({ evals, currentPly, onSelectPly }) {
           y1={height / 2}
           x2={width}
           y2={height / 2}
-          stroke="rgba(255,255,255,0.22)"
+          stroke="rgba(238,238,238,0.22)"
           strokeDasharray="4 4"
           strokeWidth="1"
         />
-        <polygon points={areaPoints} fill="rgba(245,245,245,0.88)" />
+        <polygon points={areaPoints} fill="rgba(238,238,238,0.9)" />
         <polyline
           points={points}
           fill="none"
-          stroke="#888"
+          stroke="#999999"
           strokeWidth="1.2"
         />
         <line
@@ -107,16 +107,16 @@ export function EvalGraph({ evals, currentPly, onSelectPly }) {
           y1="0"
           x2={curX}
           y2={height}
-          stroke="#f2a81d"
-          strokeWidth="2"
+          stroke="#81b64c"
+          strokeWidth="2.2"
         />
         <circle
           cx={curX}
           cy={curY}
-          r="3.5"
-          fill="#f2a81d"
-          stroke="#000"
-          strokeWidth="1"
+          r="3.8"
+          fill="#81b64c"
+          stroke="#111111"
+          strokeWidth="1.2"
         />
       </svg>
     </div>

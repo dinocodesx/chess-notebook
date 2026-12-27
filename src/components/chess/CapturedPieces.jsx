@@ -1,6 +1,6 @@
-import { computeCaptured } from "../lib/chessUtils.js";
-import { PIECE_ORDER } from "../lib/constants.js";
-import { countryCodeToFlag, getCountryName } from "../lib/countries.js";
+import { computeCaptured } from "../../lib/chessUtils.js";
+import { PIECE_ORDER } from "../../lib/constants.js";
+import { countryCodeToFlag, getCountryName } from "../../lib/countries.js";
 import PieceIcon from "./PieceIcon.jsx";
 
 export function PlayerBar({ chess, side, name, flag, className = "" }) {
@@ -19,8 +19,8 @@ export function PlayerBar({ chess, side, name, flag, className = "" }) {
         <span
           className={`inline-block h-[13px] w-[13px] flex-none rounded-full ${
             side === "w"
-              ? "border border-black/35 bg-white shadow-[inset_0_-1.5px_2px_rgba(0,0,0,0.18)]"
-              : "border border-[#8c8c8c] bg-[#2a2a2a] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.18)]"
+              ? "border border-black/35 bg-[#eeeeee] shadow-[inset_0_-1.5px_2px_rgba(0,0,0,0.18)]"
+              : "border border-[#666] bg-[#111111] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.14)]"
           }`}
           title={side === "w" ? "White" : "Black"}
           aria-hidden="true"

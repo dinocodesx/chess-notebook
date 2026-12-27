@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
-import BackButton from "./BackButton.jsx";
-import { PHASES } from "../lib/constants.js";
-import { parsePgn } from "../lib/pgnImport.js";
+import BackButton from "../ui/BackButton.jsx";
+import { PHASES } from "../../lib/constants.js";
+import { parsePgn } from "../../lib/pgnImport.js";
 
 export default function PgnImportView({
   defaultSide,
@@ -66,7 +66,7 @@ export default function PgnImportView({
   const totalMarks = preview?.stats.reduce((n, s) => n + s.markCount, 0) || 0;
 
   return (
-    <div id="pgn-import" className="mx-auto max-w-[760px] px-4 py-8">
+    <div id="pgn-import" className="mx-auto max-w-[760px] px-4 pb-10 pt-8 min-[900px]:pt-12">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <BackButton onClick={onClose} />
         <h1 className="m-0 flex-1 text-[1.6rem] font-bold">Import PGN</h1>

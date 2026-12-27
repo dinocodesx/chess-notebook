@@ -1,5 +1,5 @@
-import { PHASES } from "../lib/constants.js";
-import FlagPicker from "./FlagPicker.jsx";
+import { PHASES } from "../../lib/constants.js";
+import FlagPicker from "../chess/FlagPicker.jsx";
 
 export default function GameEditForm({
   form,

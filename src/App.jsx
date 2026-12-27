@@ -1,20 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import AnalyzeView from "./components/AnalyzeView.jsx";
-import AuthView from "./components/AuthView.jsx";
-import FenBuilderView from "./components/FenBuilderView.jsx";
-import HomeView from "./components/HomeView.jsx";
-import LibraryView from "./components/LibraryView.jsx";
-import PgnImportView from "./components/PgnImportView.jsx";
-import PlayView from "./components/PlayView.jsx";
-import SettingsView from "./components/SettingsView.jsx";
-import Sidebar from "./components/Sidebar.jsx";
-import Toasts from "./components/Toasts.jsx";
+import AnalyzeView from "./components/analyze/AnalyzeView.jsx";
+import BotsView from "./components/bots/BotsView.jsx";
+import Sidebar from "./components/layout/Sidebar.jsx";
+import PlayView from "./components/play/PlayView.jsx";
+import Toasts from "./components/ui/Toasts.jsx";
+import AuthView from "./components/views/AuthView.jsx";
+import FenBuilderView from "./components/views/FenBuilderView.jsx";
+import HomeView from "./components/views/HomeView.jsx";
+import LibraryView from "./components/views/LibraryView.jsx";
+import PgnImportView from "./components/views/PgnImportView.jsx";
+import SettingsView from "./components/views/SettingsView.jsx";
 import {
   accountStorageKey,
   deleteAccountRecord,
   getActiveAccount,
   signOutAccount,
 } from "./lib/auth.js";
+import {
+  appendBotGame,
+  clearBotArchive,
+  deleteBotGame,
+  loadBotArchive,
+} from "./lib/botArchive.js";
 import { makeBoard } from "./lib/chessUtils.js";
 import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
@@ -56,8 +63,10 @@ export default function App() {
 
   const [items, setItems] = useState(() => loadGames(accountId));
   const [settings, setSettings] = useState(() => loadSettings(accountId));
-  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
+  const [screen, setScreen] = useState("home"); // 'home' | 'play' | 'bots' | 'analyze' | 'settings' | 'pgn' | 'fen' | 'library' | 'auth'
   const [analyzeInitial, setAnalyzeInitial] = useState(null);
+  const [botArchive, setBotArchive] = useState(() => loadBotArchive(accountId));
+  const [playingBot, setPlayingBot] = useState(false);
   const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
   const [phaseFilter, setPhaseFilter] = useState(""); // '' | 'Games' | 'Opening' | ...
   const [searchQuery, setSearchQuery] = useState("");
@@ -114,7 +123,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (screen === "play" || screen === "analyze") return;
+      if (screen === "play" || screen === "analyze" || (screen === "bots" && playingBot)) return;
       if (e.key === "[") {
         e.preventDefault();
         toggleSidebar();
@@ -130,7 +139,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen, toggleSidebar]);
+  }, [screen, playingBot, toggleSidebar]);
 
   // Load account data from IndexedDB (and migrate legacy localStorage notebook if needed)
   useEffect(() => {
@@ -143,6 +152,8 @@ export default function App() {
     setBackupAt(getStoredTime("backupAt", accountId));
     setTrash([]);
     setExpanded(new Set());
+    setBotArchive(loadBotArchive(accountId));
+    setPlayingBot(false);
 
     idbLoadGames(accountId).then((idbGames) => {
       if (!active) return;
@@ -513,8 +524,16 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (target, opts = {}) => {
-      if (target === "pgn" || target === "fen" || target === "auth" || target === "analyze") {
-        setReturnScreen(screen === "play" || screen === "analyze" ? "home" : screen);
+      if (target !== "bots") setPlayingBot(false);
+      if (
+        target === "pgn" ||
+        target === "fen" ||
+        target === "auth" ||
+        target === "analyze"
+      ) {
+        setReturnScreen(
+          screen === "play" || screen === "analyze" ? "home" : screen,
+        );
       }
       if (target === "analyze") {
         setAnalyzeInitial(opts.analyzeInitial || null);
@@ -608,7 +627,52 @@ export default function App() {
     settings.remind > 0 &&
     Date.now() - backupAt > settings.remind * 864e5;
 
-  const showSidebar = screen !== "play" && screen !== "analyze";
+  const handleArchiveBotGame = useCallback(
+    (entry) => {
+      const next = appendBotGame(entry, accountId);
+      setBotArchive(next);
+    },
+    [accountId],
+  );
+
+  const handleDeleteBotGame = useCallback(
+    (id) => {
+      const next = deleteBotGame(id, accountId);
+      setBotArchive(next);
+      showStatus("Deleted archived bot game.");
+    },
+    [accountId, showStatus],
+  );
+
+  const handleClearBotArchive = useCallback(() => {
+    clearBotArchive(accountId);
+    setBotArchive([]);
+    showStatus("Cleared bot game archive.");
+  }, [accountId, showStatus]);
+
+  const handleClearAllData = useCallback(() => {
+    if (!accountId) return;
+    idbDeleteAccountGames(accountId);
+    clearAccountLocalStorage(accountId);
+    clearBotArchive(accountId);
+    setItems([]);
+    itemsRef.current = [];
+    setBotArchive([]);
+    setTrash([]);
+    setExpanded(new Set());
+    setExportStamp(0);
+    setBackupAt(0);
+    setSettings(loadSettings(accountId));
+    setHomeFilter("all");
+    setPhaseFilter("");
+    setSearchQuery("");
+    showStatus("All notebook data and bot game history cleared.");
+  }, [accountId, showStatus]);
+
+  const showSidebar =
+    screen !== "play" &&
+    screen !== "analyze" &&
+    !(screen === "bots" && playingBot);
 
   if (!activeUser) {
     return (
@@ -756,6 +820,28 @@ export default function App() {
               }
               handleDeleteIds(itemsRef.current.map((g) => g.id));
             }}
+            onClearAllData={handleClearAllData}
+            botArchiveCount={botArchive.length}
+          />
+        )}
+
+        {screen === "bots" && (
+          <BotsView
+            archive={botArchive}
+            settings={settings}
+            sidebarDesktopOpen={desktopSidebarOpen}
+            onToggleSidebar={toggleSidebar}
+            onArchiveGame={handleArchiveBotGame}
+            onDeleteArchivedGame={handleDeleteBotGame}
+            onClearArchive={handleClearBotArchive}
+            onAnalyze={(data) => {
+              setReturnScreen("bots");
+              setAnalyzeInitial(data);
+              setScreen("analyze");
+            }}
+            onSaveGame={handleSaveGame}
+            onNotify={showStatus}
+            onPlayingChange={setPlayingBot}
           />
         )}
 

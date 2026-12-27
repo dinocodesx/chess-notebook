@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { COUNTRIES, countryCodeToFlag, getCountryName } from "../lib/countries.js";
+import { COUNTRIES, countryCodeToFlag, getCountryName } from "../../lib/countries.js";
 
 export default function FlagPicker({ value, onChange, ariaLabel }) {
   const [open, setOpen] = useState(false);

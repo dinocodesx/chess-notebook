@@ -7,8 +7,8 @@ import {
   regenerateRecoveryKey,
   resetPasswordWithRecoveryKey,
   signInAccount,
-} from "../lib/auth.js";
-import BackButton from "./BackButton.jsx";
+} from "../../lib/auth.js";
+import BackButton from "../ui/BackButton.jsx";
 
 export default function AuthView({
   activeUser,

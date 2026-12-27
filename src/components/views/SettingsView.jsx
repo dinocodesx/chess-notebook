@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { REVIEW_SETTINGS_ROWS, SETTINGS_SCHEMA } from "../lib/constants.js";
-import { estimateStorageUsage, formatBytes } from "../lib/db.js";
-import { getStoredTime } from "../lib/storage.js";
-import DangerButton from "./DangerButton.jsx";
-import SidebarToggleButton from "./SidebarToggleButton.jsx";
+import { REVIEW_SETTINGS_ROWS, SETTINGS_SCHEMA } from "../../lib/constants.js";
+import { estimateStorageUsage, formatBytes } from "../../lib/db.js";
+import { getStoredTime } from "../../lib/storage.js";
+import DangerButton from "../ui/DangerButton.jsx";
+import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 export default function SettingsView({
   items,
@@ -22,6 +22,8 @@ export default function SettingsView({
   onOpenFenBuilder,
   onOpenLibrary,
   onDeleteAll,
+  onClearAllData,
+  botArchiveCount = 0,
   exportStamp,
 }) {
   const [online, setOnline] = useState(() =>
@@ -76,7 +78,7 @@ export default function SettingsView({
 
   return (
     <div id="settings" className="mx-auto max-w-[760px] px-4 pb-10">
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-line bg-bg pb-3 pt-6 min-[900px]:pt-8">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-line bg-bg pb-3.5 pt-6 min-[900px]:pt-12">
         <SidebarToggleButton
           open={false}
           className={`btn flex w-[38px] items-center justify-center px-0 ${
@@ -274,11 +276,25 @@ export default function SettingsView({
 
       <section className="border-t border-line py-4">
         <h2 className="mb-2 text-[1.1rem] font-bold">Danger zone</h2>
-        <p className="mb-3">
-          Export a backup before deleting. This removes every game in this
-          browser.
+        <p className="mb-3 text-[14px] text-muted">
+          Export a backup before deleting.{" "}
+          {items.length} notebook variation{items.length === 1 ? "" : "s"}
+          {botArchiveCount > 0
+            ? ` and ${botArchiveCount} archived bot game${botArchiveCount === 1 ? "" : "s"}`
+            : ""}{" "}
+          stored in this browser.
         </p>
-        <DangerButton label="Delete all games" onConfirm={onDeleteAll} />
+        <div className="flex flex-wrap gap-2">
+          <DangerButton
+            label="Delete all games"
+            onConfirm={onDeleteAll}
+          />
+          <DangerButton
+            label="Clear all data"
+            confirmLabel="Press again to clear all data"
+            onConfirm={onClearAllData}
+          />
+        </div>
       </section>
     </div>
   );

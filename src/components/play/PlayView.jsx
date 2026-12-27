@@ -9,24 +9,14 @@ import {
   makeBoard,
   parseMoves,
   uid,
-} from "../lib/chessUtils.js";
-import { MARK_COLOR_LABELS, MARK_COLORS } from "../lib/constants.js";
-import { gameToPgn } from "../lib/pgnExport.js";
-import { getMoveSoundKind, playChessSound } from "../lib/sound.js";
-import BackButton from "./BackButton.jsx";
-import Board from "./Board.jsx";
-import { PlayerBar } from "./CapturedPieces.jsx";
-import DangerButton from "./DangerButton.jsx";
-import FenBuilderView from "./FenBuilderView.jsx";
-import GameEditForm from "./GameEditForm.jsx";
-import MoveList from "./MoveList.jsx";
-import PromotionDialog from "./PromotionDialog.jsx";
-
-const TABS = [
-  ["practice", "Practise"],
-  ["study", "Study"],
-  ["record", "Edit"],
-];
+} from "../../lib/chessUtils.js";
+import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
+import Board from "../chess/Board.jsx";
+import { PlayerBar } from "../chess/CapturedPieces.jsx";
+import PromotionDialog from "../chess/PromotionDialog.jsx";
+import BackButton from "../ui/BackButton.jsx";
+import FenBuilderView from "../views/FenBuilderView.jsx";
+import PlayControls from "./PlayControls.jsx";
 
 function computeSnap(form, comments, tree) {
   return JSON.stringify([
@@ -853,315 +843,63 @@ export default function PlayView({
         )}
       </div>
 
-      <aside className="play-aside flex w-[min(92vw,320px)] flex-wrap content-start gap-2">
-        <h2 className="m-0 w-full text-[1.1rem] font-bold md:text-[1.35rem]">
-          {title}
-        </h2>
-
-        {!drill && (
-          <div
-            role="group"
-            aria-label="Mode"
-            className="flex w-full gap-1 rounded-[10px] border border-line p-1"
-          >
-            {TABS.map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={mode === m}
-                className={`flex-1 cursor-pointer rounded-[7px] border-0 p-2 ${
-                  mode === m ? "bg-ink text-bg" : "bg-transparent text-inherit"
-                }`}
-                onClick={() => {
-                  if (mode !== m) resetMode(m);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {mode === "practice" && (
-          <select
-            className="field-select w-full"
-            aria-label="Your side"
-            value={side}
-            onChange={(e) => resetMode("practice", e.target.value)}
-          >
-            <option value="w">I play White</option>
-            <option value="b">I play Black</option>
-            <option value="both">I play both sides</option>
-          </select>
-        )}
-
-        {mode !== "record" && line.length > 0 && (
-          <div className="w-full text-[13px] opacity-80">
-            <span>
-              Move {step} of {line.length}
-            </span>
-            <div className="mt-1 h-1 rounded-sm bg-line">
-              <i
-                className="block h-full rounded-sm bg-ink transition-[width] duration-200"
-                style={{ width: `${(step / line.length) * 100}%` }}
-              />
-            </div>
-          </div>
-        )}
-
-        <div
-          aria-live="polite"
-          className="min-h-[46px] w-full border-y border-line py-[10px]"
-        >
-          {msg}
-        </div>
-
-        <button
-          type="button"
-          className="btn flex-1"
-          aria-label="First move"
-          onClick={() => go(0)}
-        >
-          ⏮
-        </button>
-        <button
-          type="button"
-          className="btn flex-1"
-          aria-label="Previous move"
-          onClick={() => go(view - 1)}
-        >
-          ◀
-        </button>
-        <button
-          type="button"
-          className="btn flex-1"
-          aria-label="Next move"
-          onClick={() => go(view + 1)}
-        >
-          ▶
-        </button>
-        <button
-          type="button"
-          className="btn flex-1"
-          aria-label="Latest move"
-          onClick={() => go(1e4)}
-        >
-          ⏭
-        </button>
-
-        {mode === "practice" && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => resetMode("practice")}
-          >
-            Restart
-          </button>
-        )}
-        {mode === "practice" && !!settings.hints && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setHint((h) => Math.min(h + 1, 2))}
-          >
-            Show hint
-          </button>
-        )}
-        <button
-          type="button"
-          className="btn"
-          onClick={() => setFlipped((v) => !v)}
-        >
-          Flip board
-        </button>
-        <button
-          type="button"
-          className="btn"
-          title="Copy current position FEN (c)"
-          onClick={copyCurrentFen}
-        >
-          Copy FEN
-        </button>
-        {gameId && mode !== "practice" && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => onExportPgn?.([gameId])}
-          >
-            Export PGN
-          </button>
-        )}
-        {mode !== "practice" && onAnalyze && (
-          <button
-            type="button"
-            className="btn"
-            title="Analyze with Stockfish"
-            onClick={() => {
-              const activeMoves = tree[0]?.length ? tree[0] : line;
-              if (activeMoves.length) {
-                const pgn = gameToPgn({
-                  name: form.name || "Game",
-                  vari: form.vari || "",
-                  kind: form.kind,
-                  fen: form.fen,
-                  moves: activeMoves.join(" "),
-                  white: form.white,
-                  black: form.black,
-                  place: form.place,
-                  year: form.year,
-                  branches: [],
-                  comments: {},
-                  marks: {},
-                });
-                onAnalyze({ tab: "pgn", pgn });
-              } else {
-                onAnalyze({ tab: "fen", fen: currentChess.fen() });
-              }
-            }}
-          >
-            Analyze
-          </button>
-        )}
-
-        {(branchChoices.length > 1 || (mode === "record" && view > 0)) && (
-          <div className="flex w-full flex-wrap items-center gap-1.5">
-            {branchChoices.length > 1 && (
-              <>
-                <span>Choose a line:</span>
-                {branchChoices.map((san) => (
-                  <button
-                    key={san}
-                    type="button"
-                    className={`btn${line[view] === san ? " btn-primary" : ""}`}
-                    onClick={() => {
-                      const nextL = tree.find(
-                        (l) =>
-                          l.length > view &&
-                          isUnderLine(l, line, view) &&
-                          l[view] === san,
-                      );
-                      if (nextL) {
-                        setLine(nextL);
-                        setView(view + 1);
-                        setSel(null);
-                        setBad(null);
-                        setPen(null);
-                      }
-                    }}
-                  >
-                    {san}
-                  </button>
-                ))}
-              </>
-            )}
-            {mode === "record" && view > 0 && (
-              <>
-                {line !== tree[0] && tree.includes(line) && (
-                  <button type="button" className="btn" onClick={makeMainLine}>
-                    Make main line
-                  </button>
-                )}
-                <DangerButton
-                  label={`Delete from ${line[view - 1]}`}
-                  onConfirm={deleteFromHere}
-                />
-              </>
-            )}
-          </div>
-        )}
-
-        <MoveList
-          moveRows={moveRows}
-          movesRef={movesRef}
-          view={view}
-          mode={mode}
-          tree={tree}
-          line={line}
-          onGo={go}
-        />
-
-        {mode !== "record" && (
-          <div className="flex w-full items-center gap-2 border-t border-line pt-3">
-            {MARK_COLORS.map((color, idx) => (
-              <button
-                key={color}
-                type="button"
-                aria-label={MARK_COLOR_LABELS[idx]}
-                className={`h-[30px] w-[30px] cursor-pointer rounded-full border-2 ${
-                  ink === idx
-                    ? "border-ink shadow-[inset_0_0_0_3px_var(--bg)]"
-                    : "border-transparent"
-                }`}
-                style={{ background: color }}
-                onClick={() => setInk(idx)}
-              />
-            ))}
-            {mode === "practice" && (
-              <button
-                type="button"
-                aria-pressed={drawing}
-                className={`btn ml-auto${drawing ? " btn-primary" : ""}`}
-                onClick={() => {
-                  setDrawing((v) => !v);
-                  setPen(null);
-                  setSel(null);
-                }}
-              >
-                Draw
-              </button>
-            )}
-            <button
-              type="button"
-              className={`btn${mode !== "practice" ? " ml-auto" : ""}`}
-              onClick={() => {
-                setPen(null);
-                setMarks([]);
-              }}
-            >
-              Clear marks
-            </button>
-          </div>
-        )}
-
-        {mode === "record" ? (
-          <GameEditForm
-            form={form}
-            onUpdateForm={updateForm}
-            onChangeSide={(s) => {
-              setSide(s);
-              setFlipped(s === "b");
-              updateForm({ side: s });
-            }}
-            onApplyPgnOrFen={applyPgnOrFen}
-            onOpenFenBuilder={() => setFenEditorOpen(true)}
-            onSave={handleSave}
-          />
-        ) : (
-          form.notes.trim() && (
-            <div className="w-full border-t border-line pt-3">
-              <button
-                type="button"
-                aria-expanded={notesOpen}
-                className="flex w-full cursor-pointer items-center justify-between rounded-md border border-line bg-bg px-3 py-2 text-left text-ink transition-colors hover:border-ink"
-                onClick={() => setNotesOpen((v) => !v)}
-              >
-                <span className="flex items-center gap-2 font-medium">
-                  <span>{notesOpen ? "▾" : "▸"}</span>
-                  <span>Notes</span>
-                </span>
-                <span className="text-[13px] opacity-60">
-                  {notesOpen ? "Hide" : "Show"}
-                </span>
-              </button>
-              {notesOpen && (
-                <p className="m-0 mt-3 w-full whitespace-pre-wrap text-[0.95em] leading-relaxed">
-                  {form.notes}
-                </p>
-              )}
-            </div>
-          )
-        )}
-      </aside>
+      <PlayControls
+        title={title}
+        drill={drill}
+        mode={mode}
+        side={side}
+        line={line}
+        tree={tree}
+        step={step}
+        view={view}
+        msg={msg}
+        ink={ink}
+        drawing={drawing}
+        settings={settings}
+        gameId={gameId}
+        form={form}
+        currentChess={currentChess}
+        branchChoices={branchChoices}
+        moveRows={moveRows}
+        movesRef={movesRef}
+        notesOpen={notesOpen}
+        onToggleNotes={() => setNotesOpen((v) => !v)}
+        onResetMode={resetMode}
+        onGo={go}
+        onSetHint={() => setHint((h) => Math.min(h + 1, 2))}
+        onFlip={() => setFlipped((v) => !v)}
+        onCopyFen={copyCurrentFen}
+        onExportPgn={onExportPgn}
+        onAnalyze={onAnalyze}
+        onChooseBranch={(nextL) => {
+          setLine(nextL);
+          setView(view + 1);
+          setSel(null);
+          setBad(null);
+          setPen(null);
+        }}
+        onMakeMainLine={makeMainLine}
+        onDeleteFromHere={deleteFromHere}
+        onSetInk={setInk}
+        onToggleDrawing={() => {
+          setDrawing((v) => !v);
+          setPen(null);
+          setSel(null);
+        }}
+        onClearMarks={() => {
+          setPen(null);
+          setMarks([]);
+        }}
+        onUpdateForm={updateForm}
+        onChangeSide={(s) => {
+          setSide(s);
+          setFlipped(s === "b");
+          updateForm({ side: s });
+        }}
+        onApplyPgnOrFen={applyPgnOrFen}
+        onOpenFenBuilder={() => setFenEditorOpen(true)}
+        onSave={handleSave}
+      />
 
       <PromotionDialog
         promo={promo}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { PHASES } from "../lib/constants.js";
-import SidebarToggleButton from "./SidebarToggleButton.jsx";
+import { PHASES } from "../../lib/constants.js";
+import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 function NavIcon({ name }) {
   const common = {
@@ -60,6 +60,13 @@ function NavIcon({ name }) {
         <svg {...common}>
           <circle cx="12" cy="12" r="9" />
           <polyline points="12 7 12 12 15 15" />
+        </svg>
+      );
+    case "bots":
+      return (
+        <svg {...common}>
+          <rect x="4" y="8" width="16" height="12" rx="2" />
+          <path d="M12 4v4M9 13h.01M15 13h.01M9 17h6" />
         </svg>
       );
     case "analyze":
@@ -150,10 +157,10 @@ export default function Sidebar({
   }, [mobileOpen, onCloseMobile]);
 
   const itemClass = (isActive) =>
-    `flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border-0 px-2.5 py-1.5 text-left text-[13.5px] transition-colors ${
+    `flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.5 text-left text-[13.5px] font-medium transition-colors ${
       isActive
-        ? "bg-ink font-medium text-bg"
-        : "bg-transparent text-ink hover:bg-line/70"
+        ? "bg-elevated text-ink shadow-[inset_3px_0_0_var(--accent)]"
+        : "bg-transparent text-muted hover:bg-hover hover:text-ink"
     }`;
 
   const go = (target, opts = {}) => {
@@ -202,7 +209,7 @@ export default function Sidebar({
         </svg>
         <input
           ref={isMobileDrawer ? undefined : searchInputRef}
-          className="h-[38px] w-full rounded-md border border-line bg-bg pl-8 pr-7 text-[13.5px] text-ink"
+          className="h-[38px] w-full rounded-md border border-line bg-bg pl-8 pr-7 text-[13.5px] text-ink placeholder:text-muted focus:border-line-strong"
           placeholder="Search..."
           aria-label="Search games, variations or notes"
           value={searchQuery}
@@ -305,6 +312,16 @@ export default function Sidebar({
           </div>
           <button
             type="button"
+            className={itemClass(activeScreen === "bots")}
+            onClick={() => go("bots")}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="bots" />
+              <span>Play vs Bots</span>
+            </span>
+          </button>
+          <button
+            type="button"
             className={itemClass(activeScreen === "analyze")}
             onClick={() => go("analyze")}
           >
@@ -385,7 +402,7 @@ export default function Sidebar({
   return (
     <>
       {desktopOpen && (
-        <aside className="sticky top-0 hidden h-screen w-[240px] flex-none border-r border-line bg-bg min-[900px]:block">
+        <aside className="sticky top-0 hidden h-screen w-[248px] flex-none border-r border-line bg-surface min-[900px]:block">
           {renderContent(false)}
         </aside>
       )}
@@ -397,7 +414,7 @@ export default function Sidebar({
             aria-hidden="true"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 h-full w-[260px] max-w-[82vw] border-r border-line bg-bg shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
+          <aside className="relative z-10 h-full w-[264px] max-w-[82vw] border-r border-line bg-surface shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
             {renderContent(true)}
           </aside>
         </div>

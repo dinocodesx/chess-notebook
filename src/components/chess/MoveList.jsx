@@ -1,4 +1,4 @@
-import { getBranchChoices } from "../lib/chessUtils.js";
+import { getBranchChoices } from "../../lib/chessUtils.js";
 
 export default function MoveList({
   moveRows,
@@ -16,8 +16,17 @@ export default function MoveList({
     >
       {moveRows.map((item) => {
         if (item.type === "num")
-          return <span key={item.key}>{item.label}</span>;
-        if (item.type === "ellipsis") return <span key={item.key}>…</span>;
+          return (
+            <span key={item.key} className="px-1 py-0.5 text-muted">
+              {item.label}
+            </span>
+          );
+        if (item.type === "ellipsis")
+          return (
+            <span key={item.key} className="text-muted">
+              …
+            </span>
+          );
         const isActive = view === item.index + 1;
         const isFork =
           mode !== "practice" &&
@@ -26,8 +35,10 @@ export default function MoveList({
           <button
             key={item.key}
             type="button"
-            className={`cursor-pointer rounded border-0 px-1.5 py-0.5 text-left ${
-              isActive ? "mv-on bg-ink text-bg" : "bg-transparent text-inherit"
+            className={`cursor-pointer rounded border-0 px-1.5 py-0.5 text-left transition-colors ${
+              isActive
+                ? "mv-on bg-accent font-semibold text-accent-ink"
+                : "bg-transparent text-inherit hover:bg-hover"
             }${isFork ? " underline decoration-dotted underline-offset-4" : ""}`}
             onClick={() => onGo(item.index + 1)}
           >

@@ -5,8 +5,8 @@ import {
   MIDDLEGAME_PACKS,
   OPENING_PACKS,
   PUZZLE_PACKS,
-} from "../lib/libraryCatalog.js";
-import SidebarToggleButton from "./SidebarToggleButton.jsx";
+} from "../../lib/libraryCatalog.js";
+import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 const CATEGORIES = [
   ["all", "All packs", null],
@@ -159,7 +159,7 @@ export default function LibraryView({
 
   return (
     <div id="library" className="mx-auto max-w-[760px] px-4 pb-10">
-      <div className="sticky top-0 z-10 border-b border-line bg-bg pb-3 pt-6 min-[900px]:pt-8">
+      <div className="sticky top-0 z-10 border-b border-line bg-bg pb-3.5 pt-6 min-[900px]:pt-12">
         <div className="mb-3 flex items-center gap-2">
           <SidebarToggleButton
             open={false}

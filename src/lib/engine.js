@@ -336,7 +336,9 @@ export class StockfishEngine {
         }
       }
     } else if (line.startsWith("bestmove")) {
-      const result = this._buildResult(s);
+      const m = line.match(/^bestmove\s+(\S+)/);
+      const bestMove = m && m[1] !== "(none)" ? m[1] : null;
+      const result = { ...this._buildResult(s), bestMove };
       this.activeSearch = null;
       s.resolve(result);
     }
@@ -415,6 +417,8 @@ export class StockfishEngine {
         resolve,
         reject,
       };
+      this.worker.postMessage("setoption name UCI_LimitStrength value false");
+      this.worker.postMessage("setoption name Skill Level value 20");
       this.worker.postMessage(`setoption name MultiPV value ${clampedMultiPv}`);
       this.worker.postMessage(`position fen ${fen}`);
       if (movetime) {
@@ -423,6 +427,118 @@ export class StockfishEngine {
         this.worker.postMessage(`go depth ${Math.round(depth)}`);
       }
     });
+  }
+
+  /**
+   * Computes a bot move for `fen` using strength settings from `bots.js`.
+   * Returns `{ uci, cancelled }` (or `null` for terminal positions).
+   */
+  async pickBotMove(fen, botConfig = {}) {
+    const term = getTerminalEval(fen);
+    if (term) return null;
+
+    const {
+      limitStrength = false,
+      uciElo = 1500,
+      skillLevel = 20,
+      depth = null,
+      movetime = 400,
+      multiPv = 1,
+      inaccuracyChance = 0,
+      blunderChance = 0,
+      randomMoveChance = 0,
+    } = botConfig;
+
+    // For beginner bots (1000–1200), occasionally pick a genuinely human-like random legal move
+    if (randomMoveChance > 0 && Math.random() < randomMoveChance) {
+      const chess = new Chess(fen);
+      const legal = chess.moves({ verbose: true });
+      if (legal.length > 0) {
+        const pick = legal[Math.floor(Math.random() * legal.length)];
+        const uci = `${pick.from}${pick.to}${pick.promotion || ""}`;
+        return { uci, cancelled: false };
+      }
+    }
+
+    const token = ++this.searchSeq;
+    await this.init();
+    if (this.disposed || token !== this.searchSeq) {
+      return { uci: null, cancelled: true };
+    }
+    this._stopActive();
+    await this._waitReady();
+    if (this.disposed || token !== this.searchSeq) {
+      return { uci: null, cancelled: true };
+    }
+
+    // IMPORTANT: when using Stockfish's native calibrated UCI_LimitStrength / UCI_Elo,
+    // keep MultiPV = 1 and always return `result.bestMove` so Stockfish's internal
+    // Elo weakening model is NOT bypassed by reading `info multipv 1`.
+    const useCustomSampling =
+      !limitStrength &&
+      (inaccuracyChance > 0 || blunderChance > 0) &&
+      multiPv > 1;
+    const effectiveMultiPv = useCustomSampling
+      ? Math.max(1, Math.min(5, multiPv))
+      : 1;
+
+    const result = await new Promise((resolve, reject) => {
+      this.activeSearch = {
+        token,
+        fen,
+        multiPv: effectiveMultiPv,
+        currentDepth: 0,
+        linesByRank: new Map(),
+        onUpdate: null,
+        stopped: false,
+        resolve,
+        reject,
+      };
+
+      if (limitStrength) {
+        this.worker.postMessage("setoption name UCI_LimitStrength value true");
+        this.worker.postMessage(`setoption name UCI_Elo value ${Math.round(uciElo)}`);
+      } else {
+        this.worker.postMessage("setoption name UCI_LimitStrength value false");
+        this.worker.postMessage(`setoption name Skill Level value ${Math.round(skillLevel)}`);
+      }
+      this.worker.postMessage(`setoption name MultiPV value ${effectiveMultiPv}`);
+      this.worker.postMessage(`position fen ${fen}`);
+
+      if (depth) {
+        this.worker.postMessage(`go depth ${Math.round(depth)} movetime ${Math.round(movetime)}`);
+      } else {
+        this.worker.postMessage(`go movetime ${Math.round(movetime)}`);
+      }
+    });
+
+    if (result?.cancelled || token !== this.searchSeq) {
+      return { uci: null, cancelled: true };
+    }
+
+    const lines = (result?.lines || []).filter((l) => l.bestMoveUci);
+
+    if (useCustomSampling && lines.length > 1) {
+      const roll = Math.random();
+      if (roll < blunderChance) {
+        // Pick among the weaker candidate lines (ranks 3..N, or last available)
+        const weak = lines.slice(Math.min(2, lines.length - 1));
+        const pick = weak[Math.floor(Math.random() * weak.length)];
+        return { uci: pick.bestMoveUci, cancelled: false };
+      }
+      if (roll < blunderChance + inaccuracyChance) {
+        // Pick a slightly suboptimal line (rank 2 or 3)
+        const mid = lines.slice(1, Math.min(3, lines.length));
+        const pick = mid[Math.floor(Math.random() * mid.length)];
+        return { uci: pick.bestMoveUci, cancelled: false };
+      }
+    }
+
+    // Always prefer Stockfish's own `bestmove` (respects UCI_Elo / Skill Level!)
+    return {
+      uci: result?.bestMove || lines[0]?.bestMoveUci || null,
+      cancelled: false,
+    };
   }
 
   dispose() {

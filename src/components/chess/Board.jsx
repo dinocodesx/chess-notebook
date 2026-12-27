@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MARK_COLORS } from "../lib/constants.js";
+import { MARK_COLORS } from "../../lib/constants.js";
 import PieceIcon from "./PieceIcon.jsx";
 
 const FILES = "abcdefgh";

@@ -10,9 +10,9 @@ import {
   STARTING_FEN,
   stateToFen,
   validatePositionFen,
-} from "../lib/fenUtils.js";
-import BackButton from "./BackButton.jsx";
-import PieceIcon from "./PieceIcon.jsx";
+} from "../../lib/fenUtils.js";
+import BackButton from "../ui/BackButton.jsx";
+import PieceIcon from "../chess/PieceIcon.jsx";
 
 const PIECE_TYPES = ["k", "q", "r", "b", "n", "p"];
 const CASTLING_LABELS = [
@@ -178,7 +178,7 @@ export default function FenBuilderView({
   };
 
   return (
-    <main className="mx-auto flex max-w-[1020px] flex-wrap items-start justify-center gap-6 px-4 py-6">
+    <main className="mx-auto flex max-w-[1020px] flex-wrap items-start justify-center gap-6 px-4 pb-10 pt-8 min-[900px]:pt-12">
       <div className="flex flex-col items-center gap-3">
         <div className="flex w-full items-center gap-2">
           <BackButton
