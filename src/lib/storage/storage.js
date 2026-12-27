@@ -63,6 +63,8 @@ export function loadSettings(accountId = null) {
     typeof merged.lichessUsername === "string"
       ? merged.lichessUsername.trim()
       : "";
+  merged.defaultOnlinePlatform =
+    merged.defaultOnlinePlatform === "lichess" ? "lichess" : "chess.com";
   return merged;
 }
 

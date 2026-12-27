@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { PHASES } from "../../lib/constants.js";
+import { APP_VERSION, PHASES } from "../../lib/constants.js";
 import { isPluginEnabled, TOOL_PLUGIN_GROUPS } from "../../lib/plugins.js";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
@@ -386,6 +386,9 @@ export default function Sidebar({
               </span>
             </span>
           </button>
+          <div className="px-2.5 pt-1 text-[11px] font-medium text-muted">
+            v{APP_VERSION}
+          </div>
         </div>
       </nav>
     </div>

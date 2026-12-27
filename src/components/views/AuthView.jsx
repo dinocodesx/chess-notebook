@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { APP_VERSION } from "../../lib/constants.js";
 import {
   accountHasRecoveryKey,
   changeAccountPassword,
@@ -697,7 +698,7 @@ export default function AuthView({
       {isGate && (
         <p className="mt-5 text-center text-[12px] opacity-55">
           Passwords &amp; recovery keys are salted &amp; hashed with
-          PBKDF2-SHA256 locally in this browser.
+          PBKDF2-SHA256 locally in this browser. · v{APP_VERSION}
         </p>
       )}
     </div>

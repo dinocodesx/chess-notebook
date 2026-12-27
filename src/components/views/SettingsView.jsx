@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { REVIEW_SETTINGS_ROWS, SETTINGS_SCHEMA } from "../../lib/constants.js";
+import {
+  APP_VERSION,
+  ON_OFF,
+  REVIEW_SETTINGS_ROWS,
+  SETTINGS_SCHEMA,
+} from "../../lib/constants.js";
 import {
   isPluginEnabled,
   TOOL_PLUGIN_GROUPS,
@@ -13,6 +18,7 @@ import {
 } from "../../lib/themeColor.js";
 import DangerButton from "../ui/DangerButton.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
+import ToggleSwitch from "../ui/ToggleSwitch.jsx";
 
 export default function SettingsView({
   items,
@@ -142,6 +148,47 @@ export default function SettingsView({
       })
     : "never";
 
+  const renderSettingRow = ([key, label, opts]) => {
+    if (opts === ON_OFF) {
+      const id = `setting-${key}`;
+      return (
+        <div
+          key={key}
+          className="flex items-center justify-between gap-3 py-1.5"
+        >
+          <label htmlFor={id} className="cursor-pointer">
+            {label}
+          </label>
+          <ToggleSwitch
+            id={id}
+            checked={!!+settings[key]}
+            label={label}
+            onChange={(next) => onChangeSetting(key, next ? 1 : 0)}
+          />
+        </div>
+      );
+    }
+    return (
+      <label
+        key={key}
+        className="flex items-center justify-between gap-3 py-1.5"
+      >
+        <span>{label}</span>
+        <select
+          className="h-[40px] min-w-[170px] rounded-md border border-line bg-bg px-3 text-ink"
+          value={settings[key]}
+          onChange={(e) => onChangeSetting(key, e.target.value)}
+        >
+          {opts.map(([val, text]) => (
+            <option key={val} value={val}>
+              {text}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  };
+
   return (
     <div id="settings" className="mx-auto max-w-[760px] px-4 pb-10">
       <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-line bg-bg pb-3.5 pt-6 min-[900px]:pt-12">
@@ -253,6 +300,46 @@ export default function SettingsView({
               </div>
             );
           })}
+          <div className="flex flex-wrap items-center justify-between gap-3 py-1">
+            <div>
+              <label htmlFor="default-online-platform">Default platform</label>
+              <div className="text-[12px] text-muted">
+                Selected by default when fetching games in Analyze
+              </div>
+            </div>
+            <select
+              id="default-online-platform"
+              className="h-[40px] min-w-[170px] rounded-md border border-line bg-bg px-3 text-ink"
+              value={settings.defaultOnlinePlatform || "chess.com"}
+              onChange={(e) =>
+                onChangeSetting("defaultOnlinePlatform", e.target.value)
+              }
+            >
+              <option value="chess.com">Chess.com</option>
+              <option value="lichess">Lichess</option>
+            </select>
+          </div>
+          <div className="flex items-center justify-between gap-3 py-1">
+            <div>
+              <label
+                htmlFor="setting-autoFetchOnlineGames"
+                className="cursor-pointer"
+              >
+                Auto-fetch recent games
+              </label>
+              <div className="text-[12px] text-muted">
+                Load games immediately when opening Analyze
+              </div>
+            </div>
+            <ToggleSwitch
+              id="setting-autoFetchOnlineGames"
+              checked={!!+settings.autoFetchOnlineGames}
+              label="Auto-fetch recent games"
+              onChange={(next) =>
+                onChangeSetting("autoFetchOnlineGames", next ? 1 : 0)
+              }
+            />
+          </div>
         </div>
       </section>
 
@@ -262,25 +349,7 @@ export default function SettingsView({
           className={`${idx === 0 ? "" : "border-t border-line"} py-4`}
         >
           <h2 className="mb-2 text-[1.1rem] font-bold">{title}</h2>
-          {rows.map(([key, label, opts]) => (
-            <label
-              key={key}
-              className="flex items-center justify-between gap-3 py-1.5"
-            >
-              <span>{label}</span>
-              <select
-                className="h-[40px] min-w-[170px] rounded-md border border-line bg-bg px-3 text-ink"
-                value={settings[key]}
-                onChange={(e) => onChangeSetting(key, e.target.value)}
-              >
-                {opts.map(([val, text]) => (
-                  <option key={val} value={val}>
-                    {text}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ))}
+          {rows.map(renderSettingRow)}
           {title === "Appearance" && (
             <div className="py-1.5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -365,39 +434,21 @@ export default function SettingsView({
           Optional: turn on review scheduling to track weak lines and surface
           what is due in the sidebar.
         </p>
-        <label className="flex items-center justify-between gap-3 py-1.5">
-          <span>Enable review scheduling</span>
-          <select
-            className="h-[40px] min-w-[170px] rounded-md border border-line bg-bg px-3 text-ink"
-            value={settings.reviewEnabled}
-            onChange={(e) => onChangeSetting("reviewEnabled", e.target.value)}
-          >
-            <option value={0}>Off</option>
-            <option value={1}>On</option>
-          </select>
-        </label>
+        <div className="flex items-center justify-between gap-3 py-1.5">
+          <label htmlFor="setting-reviewEnabled" className="cursor-pointer">
+            Enable review scheduling
+          </label>
+          <ToggleSwitch
+            id="setting-reviewEnabled"
+            checked={!!+settings.reviewEnabled}
+            label="Enable review scheduling"
+            onChange={(next) => onChangeSetting("reviewEnabled", next ? 1 : 0)}
+          />
+        </div>
 
         {!!+settings.reviewEnabled && (
           <div className="mt-1 border-l-2 border-line pl-3">
-            {REVIEW_SETTINGS_ROWS.map(([key, label, opts]) => (
-              <label
-                key={key}
-                className="flex items-center justify-between gap-3 py-1.5"
-              >
-                <span>{label}</span>
-                <select
-                  className="h-[40px] min-w-[170px] rounded-md border border-line bg-bg px-3 text-ink"
-                  value={settings[key]}
-                  onChange={(e) => onChangeSetting(key, e.target.value)}
-                >
-                  {opts.map(([val, text]) => (
-                    <option key={val} value={val}>
-                      {text}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
+            {REVIEW_SETTINGS_ROWS.map(renderSettingRow)}
           </div>
         )}
       </section>
@@ -467,35 +518,11 @@ export default function SettingsView({
                             {plugin.description}
                           </div>
                         </div>
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={enabled}
-                          aria-label={`Toggle ${plugin.name}`}
-                          className="relative inline-flex h-[26px] w-[46px] flex-none cursor-pointer items-center rounded-full border transition-colors duration-150"
-                          style={{
-                            background: enabled
-                              ? "var(--accent)"
-                              : "var(--surface-hover)",
-                            borderColor: enabled
-                              ? "var(--accent)"
-                              : "var(--line-strong)",
-                          }}
-                          onClick={() => onTogglePlugin?.(plugin.id, !enabled)}
-                        >
-                          <span
-                            className={`inline-block h-[18px] w-[18px] rounded-full transition-transform duration-150 ${
-                              enabled
-                                ? "translate-x-[23px]"
-                                : "translate-x-[3px]"
-                            }`}
-                            style={{
-                              background: enabled
-                                ? "var(--accent-ink)"
-                                : "var(--ink-muted)",
-                            }}
-                          />
-                        </button>
+                        <ToggleSwitch
+                          checked={enabled}
+                          label={`Toggle ${plugin.name}`}
+                          onChange={(next) => onTogglePlugin?.(plugin.id, next)}
+                        />
                       </div>
                     );
                   })}
@@ -581,6 +608,13 @@ export default function SettingsView({
           {swReady
             ? "Ready to open without internet."
             : "Offline cache installs automatically on the deployed site."}
+        </p>
+      </section>
+
+      <section className="border-t border-line py-4">
+        <h2 className="mb-2 text-[1.1rem] font-bold">About</h2>
+        <p className="m-0 text-[14px]">
+          Chess Notebook · <strong>v{APP_VERSION}</strong>
         </p>
       </section>
 

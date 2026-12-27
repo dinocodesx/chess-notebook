@@ -4,6 +4,10 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const pkg = JSON.parse(
+  fs.readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
+);
+
 function offlineServiceWorkerPlugin() {
   let outDir = 'dist';
 
@@ -151,5 +155,8 @@ self.addEventListener('fetch', (event) => {
 }
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   plugins: [react(), offlineServiceWorkerPlugin()],
 });

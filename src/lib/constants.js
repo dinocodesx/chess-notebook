@@ -1,6 +1,9 @@
 import { DEFAULT_ENABLED_PLUGINS } from "./plugins.js";
 import { DEFAULT_ACCENT_COLOR } from "./themeColor.js";
 
+export const APP_VERSION =
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "1.0.0";
+
 export const MARK_COLORS = ["#f2a81d", "#e0524d", "#3f9b4a"];
 
 export const MARK_COLOR_LABELS = ["Orange", "Red", "Green"];
@@ -30,6 +33,8 @@ export const DEFAULT_SETTINGS = {
   plugins: DEFAULT_ENABLED_PLUGINS,
   chessComUsername: "",
   lichessUsername: "",
+  defaultOnlinePlatform: "chess.com",
+  autoFetchOnlineGames: 1,
   board: "brown",
   pieceStyle: "classic",
   coords: 1,
@@ -53,7 +58,7 @@ export const DEFAULT_SETTINGS = {
   reviewShowBadge: 1,
 };
 
-const ON_OFF = [
+export const ON_OFF = [
   [1, "On"],
   [0, "Off"],
 ];
@@ -214,6 +219,7 @@ export const REVIEW_SETTINGS_ROWS = [
 ];
 
 export const NUMERIC_SETTING_KEYS = [
+  "autoFetchOnlineGames",
   "coords",
   "last",
   "dots",

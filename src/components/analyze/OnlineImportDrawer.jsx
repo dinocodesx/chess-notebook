@@ -1,14 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchOnlineGames } from "../../lib/pgn/onlineGames.js";
+
+const normalizePlatform = (p) => (p === "lichess" ? "lichess" : "chess.com");
 
 export default function OnlineImportDrawer({
   onSelectPgn,
   lichessUsername = "",
   chessComUsername = "",
+  defaultPlatform = "chess.com",
+  autoFetch = false,
 }) {
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState(() =>
-    lichessUsername ? "lichess" : chessComUsername ? "chess.com" : "lichess",
+    normalizePlatform(defaultPlatform),
   );
   const [usernames, setUsernames] = useState(() => ({
     lichess: lichessUsername,
@@ -17,6 +21,8 @@ export default function OnlineImportDrawer({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [games, setGames] = useState([]);
+  const autoFetchRef = useRef(autoFetch);
+  const requestIdRef = useRef(0);
 
   useEffect(() => {
     setUsernames({
@@ -25,21 +31,52 @@ export default function OnlineImportDrawer({
     });
   }, [lichessUsername, chessComUsername]);
 
-  const username = usernames[platform] || "";
+  useEffect(() => {
+    setPlatform(normalizePlatform(defaultPlatform));
+  }, [defaultPlatform]);
 
-  const handleFetch = async () => {
+  const runFetch = async (targetPlatform, targetUsername) => {
+    const reqId = ++requestIdRef.current;
     setError("");
     setLoading(true);
     try {
-      const list = await fetchOnlineGames(platform, username, 10);
+      const list = await fetchOnlineGames(targetPlatform, targetUsername, 10);
+      if (requestIdRef.current !== reqId) return;
       setGames(list);
       if (!list.length) setError("No recent public games found.");
     } catch (err) {
+      if (requestIdRef.current !== reqId) return;
       setError(err?.message || "Could not load games.");
       setGames([]);
     } finally {
-      setLoading(false);
+      if (requestIdRef.current === reqId) setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    const requests = requestIdRef;
+    if (!autoFetchRef.current) return undefined;
+    if (typeof navigator !== "undefined" && !navigator.onLine) return undefined;
+    const targetPlatform = normalizePlatform(defaultPlatform);
+    const targetUsername = (
+      targetPlatform === "lichess" ? lichessUsername : chessComUsername
+    ).trim();
+    if (!targetUsername) return undefined;
+
+    setOpen(true);
+    runFetch(targetPlatform, targetUsername);
+
+    return () => {
+      requests.current += 1;
+    };
+    // Auto-fetch once on entering the analysis tab (not on every username keystroke)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const username = usernames[platform] || "";
+
+  const handleFetch = () => {
+    runFetch(platform, username);
   };
 
   return (
@@ -50,7 +87,7 @@ export default function OnlineImportDrawer({
         className="flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-3 py-2 text-left text-[12.5px] font-medium text-muted hover:text-ink"
         onClick={() => setOpen((v) => !v)}
       >
-        <span>{open ? "▾" : "▸"} Fetch from Lichess / Chess.com</span>
+        <span>{open ? "▾" : "▸"} Fetch from Chess.com / Lichess</span>
         <span className="text-[11px] opacity-70">online</span>
       </button>
 
@@ -61,10 +98,16 @@ export default function OnlineImportDrawer({
               className="field-select h-[34px] w-[124px] text-[12.5px]"
               aria-label="Platform"
               value={platform}
-              onChange={(e) => setPlatform(e.target.value)}
+              onChange={(e) => {
+                requestIdRef.current += 1;
+                setPlatform(e.target.value);
+                setError("");
+                setGames([]);
+                setLoading(false);
+              }}
             >
-              <option value="lichess">Lichess</option>
               <option value="chess.com">Chess.com</option>
+              <option value="lichess">Lichess</option>
             </select>
             <input
               className="field h-[34px] min-w-0 flex-1 text-[12.5px]"
@@ -78,7 +121,9 @@ export default function OnlineImportDrawer({
                 }))
               }
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleFetch();
+                if (e.key === "Enter" && !loading && username.trim()) {
+                  handleFetch();
+                }
               }}
             />
             <button
@@ -90,6 +135,10 @@ export default function OnlineImportDrawer({
               {loading ? "…" : "Load"}
             </button>
           </div>
+
+          {loading && games.length === 0 && (
+            <p className="m-0 text-[12px] text-muted">Loading recent games…</p>
+          )}
 
           {error && <p className="m-0 text-[12px] text-blunder">{error}</p>}
 

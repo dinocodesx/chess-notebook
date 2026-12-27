@@ -899,6 +899,10 @@ export default function AnalyzeView({
             playerName={playerName}
             lichessUsername={settings?.lichessUsername || ""}
             chessComUsername={settings?.chessComUsername || ""}
+            defaultOnlinePlatform={settings?.defaultOnlinePlatform || "chess.com"}
+            autoFetchOnline={
+              !!+settings?.autoFetchOnlineGames && !pgnInput.trim()
+            }
             canSave={!!onSaveGame}
             onLoadFile={async (file) => {
               try {

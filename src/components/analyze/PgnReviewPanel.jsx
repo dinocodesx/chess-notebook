@@ -39,6 +39,8 @@ export default function PgnReviewPanel({
   playerName,
   lichessUsername = "",
   chessComUsername = "",
+  defaultOnlinePlatform = "chess.com",
+  autoFetchOnline = false,
   canSave,
   onLoadFile,
   onLoadOnlinePgn,
@@ -116,6 +118,8 @@ export default function PgnReviewPanel({
         onSelectPgn={onLoadOnlinePgn}
         lichessUsername={lichessUsername}
         chessComUsername={chessComUsername}
+        defaultPlatform={defaultOnlinePlatform}
+        autoFetch={autoFetchOnline}
       />
 
       <textarea
@@ -493,7 +497,7 @@ export default function PgnReviewPanel({
       ) : (
         <p className="m-0 text-[13px] text-muted">
           Paste a PGN, load a <code>.pgn</code> file, or fetch recent games from
-          Lichess / Chess.com above. Shortcuts: <code>←</code>/<code>→</code>{" "}
+          Chess.com / Lichess above. Shortcuts: <code>←</code>/<code>→</code>{" "}
           step, <code>E</code> next issue, <code>A</code> auto-play,{" "}
           <code>F</code> flip.
         </p>
