@@ -399,6 +399,7 @@ export default function PuzzleRushView({
             tryMove(from, sq);
           }}
           isPlayView
+          showMateOverlay={false}
         />
       </div>
 

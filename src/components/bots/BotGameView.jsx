@@ -529,6 +529,36 @@ export default function BotGameView({
             tryPlayerMove(from, sq);
           }}
           isPlayView
+          mateMeta={{
+            whiteName: sideLabel("w"),
+            blackName: sideLabel("b"),
+            outcome: gameOver?.result || null,
+            subtitle:
+              gameOver?.result === "win"
+                ? `You defeated ${bot.name} by checkmate`
+                : gameOver?.result === "loss"
+                  ? `${bot.name} won by checkmate`
+                  : "by checkmate",
+            actions: gameOver
+              ? [
+                  ...(onAnalyze
+                    ? [
+                        {
+                          label: "Analyze",
+                          primary: true,
+                          onClick: () =>
+                            onAnalyze({ tab: "pgn", pgn: currentPgn }),
+                        },
+                      ]
+                    : []),
+                  {
+                    label: "Rematch",
+                    primary: !onAnalyze,
+                    onClick: handleRematch,
+                  },
+                ]
+              : [],
+          }}
         />
         </div>
 

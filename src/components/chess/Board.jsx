@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MARK_COLORS } from "../../lib/constants.js";
+import CheckmateDialog from "./CheckmateDialog.jsx";
 import PieceIcon from "./PieceIcon.jsx";
 
 const FILES = "abcdefgh";
@@ -80,6 +81,8 @@ export default function Board({
   onDragStartSq,
   onDropSq,
   isPlayView,
+  showMateOverlay = true,
+  mateMeta = null,
 }) {
   const boardRef = useRef(null);
   const rightSqRef = useRef(null);
@@ -225,27 +228,27 @@ export default function Board({
               onClick={() => onSquareClick(sq, p)}
             >
               {p && <PieceIcon type={p.type} color={p.color} />}
+              {isCheck && isMate && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-[4%] top-[4%] z-[2] flex h-[30%] w-[30%] items-center justify-center rounded-full border border-[#111] font-mono text-[3.3cqw] font-black leading-none text-[#eeeeee] shadow-sm"
+                  style={{ background: "var(--blunder)" }}
+                >
+                  #
+                </span>
+              )}
             </button>
           );
         })}
 
         <ArrowOverlay marks={marks} flipped={flipped} />
 
-        {isMate && mateDismissedKey !== fenKey && (
-          <div
-            role="alertdialog"
-            className="absolute left-1/2 top-1/2 z-[5] grid min-w-[60%] -translate-x-1/2 -translate-y-1/2 justify-items-center gap-1.5 rounded-xl border border-line bg-bg p-[18px] text-[16px] text-ink shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
-          >
-            <strong className="text-[1.8rem]">Checkmate</strong>
-            <span>{chess.turn() === "w" ? "Black" : "White"} wins</span>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => setMateDismissedKey(fenKey)}
-            >
-              Close
-            </button>
-          </div>
+        {isMate && showMateOverlay && mateDismissedKey !== fenKey && (
+          <CheckmateDialog
+            chess={chess}
+            mateMeta={mateMeta}
+            onClose={() => setMateDismissedKey(fenKey)}
+          />
         )}
       </div>
 

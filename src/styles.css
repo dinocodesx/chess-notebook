@@ -348,6 +348,7 @@
 }
 
 .sq {
+    position: relative;
     border: 0;
     padding: 0;
     background: var(--sl, #e9d8c0);
@@ -479,6 +480,34 @@ body[data-pieces="minimal"] svg.piece-b .x {
 .board-hidden svg.piece-w,
 .board-hidden svg.piece-b {
     opacity: 0;
+}
+
+.mate-dialog {
+    animation: mate-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.board-fade .mate-dialog svg.piece-w,
+.board-fade .mate-dialog svg.piece-b,
+.board-hidden .mate-dialog svg.piece-w,
+.board-hidden .mate-dialog svg.piece-b {
+    opacity: 1;
+}
+
+@keyframes mate-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mate-dialog {
+        animation: none;
+    }
 }
 
 .taken svg.piece-w,

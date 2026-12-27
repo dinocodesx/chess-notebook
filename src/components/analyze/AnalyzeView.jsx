@@ -716,6 +716,10 @@ export default function AnalyzeView({
                 tryBoardMove(from, sq);
               }}
               isPlayView
+              mateMeta={{
+                whiteName: playerName("w"),
+                blackName: playerName("b"),
+              }}
             />
             <PlayerBar
               chess={currentChess}
