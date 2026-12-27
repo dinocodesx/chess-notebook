@@ -17,7 +17,7 @@ export function PlayerBar({ chess, side, name, flag, className = "" }) {
     >
       <div className="flex min-w-0 items-center gap-2">
         <span
-          className={`inline-block h-[13px] w-[13px] flex-none rounded-full ${
+          className={`inline-block h-[13px] w-[13px] flex-none rounded-[3px] ${
             side === "w"
               ? "border border-black/35 bg-[#eeeeee] shadow-[inset_0_-1.5px_2px_rgba(0,0,0,0.18)]"
               : "border border-[#666] bg-[#111111] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.14)]"

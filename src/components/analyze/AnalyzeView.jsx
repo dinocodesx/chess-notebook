@@ -533,10 +533,27 @@ export default function AnalyzeView({
     return null;
   }, [tab, parsedGame, altLine, pgnPly, fenBase, fenMoves, fenPly]);
 
-  const notebookMoves = useMemo(
-    () => lookupNotebookMoves(notebookIndex, currentChess.fen()),
-    [notebookIndex, currentChess],
-  );
+  const notebookMoves = useMemo(() => {
+    if (tab === "pgn" && parsedGame) {
+      if (parsedGame.baseFen === STARTING_FEN) {
+        const prefix = altLine
+          ? parsedGame.moves
+              .slice(0, altLine.anchorPly)
+              .concat(altLine.moves.slice(0, altPly))
+          : parsedGame.moves.slice(0, pgnPly);
+        return lookupNotebookMoves(notebookIndex, currentChess.fen(), prefix);
+      }
+      return lookupNotebookMoves(notebookIndex, currentChess.fen(), null);
+    }
+    if (tab === "fen" && fenBase === STARTING_FEN) {
+      return lookupNotebookMoves(
+        notebookIndex,
+        activeFen,
+        fenMoves.slice(0, fenPly),
+      );
+    }
+    return lookupNotebookMoves(notebookIndex, currentChess.fen(), null);
+  }, [notebookIndex, tab, parsedGame, altLine, altPly, pgnPly, fenBase, fenMoves, fenPly, activeFen, currentChess]);
 
   const currentReview =
     tab === "pgn" && !altLine && pgnPly > 0 ? moveReviews[pgnPly - 1] : null;
@@ -688,6 +705,21 @@ export default function AnalyzeView({
     const nextMoves = altLine.moves.slice(0, altPly).concat(mv.san);
     setAltLine({ ...altLine, moves: nextMoves });
     setAltPly(nextMoves.length);
+  };
+
+  const playSuggestedSan = (san) => {
+    if (!san) return;
+    if (tab === "fen") {
+      const mv = new Chess(fenChess.fen()).move(san);
+      if (!mv) return;
+      tryBoardMove(mv.from, mv.to, mv.promotion);
+      return;
+    }
+    if (!parsedGame || pgnAnalyzing) return;
+    const activeBoard = altChess || currentChess;
+    const mv = new Chess(activeBoard.fen()).move(san);
+    if (!mv) return;
+    tryBoardMove(mv.from, mv.to, mv.promotion);
   };
 
   const playSuggestedUci = (uci) => {
@@ -1149,6 +1181,7 @@ export default function AnalyzeView({
               setFenError("");
             }}
             onPlaySuggestedUci={playSuggestedUci}
+            onPlaySuggestedSan={playSuggestedSan}
             altLine={altLine}
             altPly={altPly}
             altFen={altFen}

@@ -54,6 +54,7 @@ export default function PgnReviewPanel({
   onAnalyzeCurrentPos,
   onExploreFen,
   onPlaySuggestedUci,
+  onPlaySuggestedSan,
   altLine,
   altPly,
   altFen,
@@ -557,7 +558,7 @@ export default function PgnReviewPanel({
                 type="button"
                 className="cursor-pointer rounded border border-line bg-elevated px-2 py-0.5 font-mono text-ink hover:border-line-strong"
                 title={m.names.join(", ")}
-                onClick={() => onPlaySuggestedUci(m.uci)}
+                onClick={() => onPlaySuggestedSan(m.san)}
               >
                 {m.san}{" "}
                 <span className="text-[10.5px] text-muted">×{m.count}</span>
