@@ -3,12 +3,15 @@ import { isDueForReview } from "../../lib/storage/review.js";
 import BackButton from "../ui/BackButton.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
+import PinIcon from "../ui/PinIcon.jsx";
 
 export default function GroupSubpage({
   name,
   all,
   shown,
   isDueView,
+  isPinned = false,
+  onTogglePin,
   reviewEnabled,
   reviewShowBadge,
   activePicked,
@@ -104,6 +107,18 @@ export default function GroupSubpage({
               Add variation
             </button>
           )}
+          <button
+            type="button"
+            aria-pressed={isPinned}
+            title={isPinned ? "Unpin from sidebar" : "Pin to sidebar"}
+            className={`btn flex items-center gap-1.5 whitespace-nowrap text-[13px] ${
+              isPinned ? "border-accent text-accent" : ""
+            }`}
+            onClick={onTogglePin}
+          >
+            <PinIcon filled={isPinned} size={14} />
+            <span>{isPinned ? "Pinned" : "Pin"}</span>
+          </button>
           <MoreMenu label={name}>
             {(close) => (
               <>

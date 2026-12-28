@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   APP_VERSION,
+  MAX_PINNED_GAMES,
   ON_OFF,
   REVIEW_SETTINGS_ROWS,
   SETTINGS_SCHEMA,
@@ -17,6 +18,7 @@ import {
   normalizeHexColor,
 } from "../../lib/themeColor.js";
 import DangerButton from "../ui/DangerButton.jsx";
+import PinIcon from "../ui/PinIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 import ToggleSwitch from "../ui/ToggleSwitch.jsx";
 
@@ -37,6 +39,12 @@ export default function SettingsView({
   items,
   settings,
   activeUser,
+  pinnedGames = [],
+  groupCounts = {},
+  groupKinds = {},
+  onTogglePin,
+  onMovePin,
+  onClearPins,
   sidebarDesktopOpen,
   onChangeSetting,
   onTogglePlugin,
@@ -58,6 +66,23 @@ export default function SettingsView({
   );
   const [swReady, setSwReady] = useState(false);
   const [storageInfo, setStorageInfo] = useState(null);
+  const [selectedPinToAdd, setSelectedPinToAdd] = useState("");
+
+  const availableToPin = useMemo(() => {
+    const pinnedSet = new Set(pinnedGames);
+    return Object.keys(groupCounts)
+      .filter((name) => !pinnedSet.has(name))
+      .sort((a, b) => a.localeCompare(b));
+  }, [groupCounts, pinnedGames]);
+
+  const pinLimitReached = pinnedGames.length >= MAX_PINNED_GAMES;
+
+  const handleAddSelectedPin = () => {
+    const target = selectedPinToAdd || availableToPin[0] || "";
+    if (!target || pinLimitReached) return;
+    onTogglePin?.(target);
+    setSelectedPinToAdd("");
+  };
   const activeAccent =
     normalizeHexColor(settings.accentColor) || DEFAULT_ACCENT_COLOR;
   const [accentDraft, setAccentDraft] = useState(activeAccent);
@@ -531,6 +556,137 @@ export default function SettingsView({
               {!!+settings.reviewEnabled &&
                 REVIEW_SETTINGS_ROWS.map(renderSettingRow)}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pinned sidebar games */}
+      <section className="border-t border-line py-5">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="m-0 text-[1.05rem] font-bold">
+            Pinned games{" "}
+            <span className="ml-1 text-[13px] font-medium tabular-nums text-muted">
+              ({pinnedGames.length}/{MAX_PINNED_GAMES})
+            </span>
+          </h2>
+          {pinnedGames.length > 0 && (
+            <DangerButton
+              label="Unpin all"
+              confirmLabel="Press again to unpin all"
+              className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
+              onConfirm={() => onClearPins?.()}
+            />
+          )}
+        </div>
+        <p className="m-0 mb-3 text-[13px] text-muted">
+          Manage the games pinned below Practice in the sidebar. Reorder them,
+          unpin entries, or pin up to {MAX_PINNED_GAMES} games from your
+          notebook.
+        </p>
+
+        <div className="overflow-hidden rounded-lg border border-line bg-surface">
+          {pinnedGames.length > 0 ? (
+            <div className="divide-y divide-line">
+              {pinnedGames.map((name, idx) => {
+                const count = groupCounts[name] || 0;
+                const kind = groupKinds[name] || "Games";
+                return (
+                  <div
+                    key={name}
+                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
+                  >
+                    <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                      <PinIcon filled size={14} className="text-accent" />
+                      <div className="min-w-0">
+                        <div className="truncate text-[14px] font-semibold text-ink">
+                          {name}
+                        </div>
+                        <div className="text-[12px] text-muted">
+                          {count} {count === 1 ? "variation" : "variations"} ·{" "}
+                          {kind}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-none items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label={`Move ${name} up`}
+                        title="Move up"
+                        disabled={idx === 0}
+                        className="btn flex min-h-[32px] w-[32px] items-center justify-center px-0 text-[13px]"
+                        onClick={() => onMovePin?.(name, -1)}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Move ${name} down`}
+                        title="Move down"
+                        disabled={idx === pinnedGames.length - 1}
+                        className="btn flex min-h-[32px] w-[32px] items-center justify-center px-0 text-[13px]"
+                        onClick={() => onMovePin?.(name, 1)}
+                      >
+                        ↓
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Unpin ${name}`}
+                        className="btn min-h-[32px] px-2.5 py-1 text-[12px]"
+                        onClick={() => onTogglePin?.(name)}
+                      >
+                        Unpin
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="px-4 py-4 text-[13.5px] text-muted">
+              No games pinned yet. Add one below or click the pin icon on any
+              game in Practice.
+            </div>
+          )}
+
+          <div className="border-t border-line bg-elevated px-4 py-3">
+            {pinLimitReached ? (
+              <p className="m-0 text-[12.5px] text-muted">
+                Maximum of {MAX_PINNED_GAMES} pinned games reached. Unpin one to
+                add another.
+              </p>
+            ) : availableToPin.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Choose a game to pin"
+                  className="h-[38px] min-w-[200px] flex-1 rounded-md border border-line bg-bg px-3 text-[13.5px] text-ink"
+                  value={
+                    availableToPin.includes(selectedPinToAdd)
+                      ? selectedPinToAdd
+                      : availableToPin[0]
+                  }
+                  onChange={(e) => setSelectedPinToAdd(e.target.value)}
+                >
+                  {availableToPin.map((name) => (
+                    <option key={name} value={name}>
+                      {name} ({groupCounts[name] || 0})
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn btn-primary min-h-[38px] whitespace-nowrap px-3.5 text-[13px]"
+                  onClick={handleAddSelectedPin}
+                >
+                  Pin game
+                </button>
+              </div>
+            ) : (
+              <p className="m-0 text-[12.5px] text-muted">
+                {items.length > 0
+                  ? "Every game in your notebook is currently pinned."
+                  : "Import a pack or create a game to pin it to the sidebar."}
+              </p>
+            )}
           </div>
         </div>
       </section>

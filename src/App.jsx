@@ -39,7 +39,7 @@ import {
   updateNemesisElo,
 } from "./lib/bots/nemesis.js";
 import { makeBoard } from "./lib/chess/chessUtils.js";
-import { BOARD_COLORS, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
+import { BOARD_COLORS, MAX_PINNED_GAMES, NUMERIC_SETTING_KEYS } from "./lib/constants.js";
 import {
   DEFAULT_ENABLED_PLUGINS,
   getToolPlugin,
@@ -64,6 +64,7 @@ import {
   loadGames,
   loadSettings,
   mergeGamesWithDedup,
+  normalizePinnedGames,
   parseImportFiles,
   saveGames,
   saveSettings,
@@ -100,6 +101,7 @@ export default function App() {
   const [playingRush, setPlayingRush] = useState(false);
   const [homeFilter, setHomeFilter] = useState("all"); // 'all' | 'due'
   const [phaseFilter, setPhaseFilter] = useState(""); // '' | 'Games' | 'Opening' | ...
+  const [activeGroup, setActiveGroup] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [returnScreen, setReturnScreen] = useState("home");
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() =>
@@ -125,6 +127,8 @@ export default function App() {
   const trashTimerRef = useRef(null);
   const itemsRef = useRef(items);
   itemsRef.current = items;
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
 
   const showStatus = useCallback((msg) => {
     setStatusMsg(msg);
@@ -426,9 +430,97 @@ export default function App() {
           x.name === oldName ? { ...x, name: newName } : x,
         ),
       );
+      setActiveGroup((prev) => (prev === oldName ? newName : prev));
+      const curPins = normalizePinnedGames(settingsRef.current.pinnedGames);
+      if (curPins.includes(oldName)) {
+        const nextPins = normalizePinnedGames(
+          curPins.map((n) => (n === oldName ? newName : n)),
+        );
+        const nextSettings = { ...settingsRef.current, pinnedGames: nextPins };
+        setSettings(nextSettings);
+        settingsRef.current = nextSettings;
+        if (!saveSettings(nextSettings, accountId)) {
+          showStatus("This browser can’t save settings.");
+        }
+      }
     },
-    [commitItems],
+    [accountId, commitItems, showStatus],
   );
+
+  const handleTogglePin = useCallback(
+    (name) => {
+      const target = String(name || "").trim();
+      if (!target) return;
+      const cur = settingsRef.current;
+      const curPins = normalizePinnedGames(cur.pinnedGames);
+      if (curPins.includes(target)) {
+        const nextPins = curPins.filter((n) => n !== target);
+        const nextSettings = { ...cur, pinnedGames: nextPins };
+        setSettings(nextSettings);
+        settingsRef.current = nextSettings;
+        if (!saveSettings(nextSettings, accountId)) {
+          showStatus("This browser can’t save settings.");
+          return;
+        }
+        showStatus(`Unpinned "${target}".`);
+        return;
+      }
+
+      const liveNames = new Set(itemsRef.current.map((g) => g.name));
+      const livePins = curPins.filter((n) => liveNames.has(n));
+      if (livePins.length >= MAX_PINNED_GAMES) {
+        showStatus(
+          `You can pin up to ${MAX_PINNED_GAMES} games. Unpin one first.`,
+        );
+        return;
+      }
+      const nextPins = [...livePins, target];
+      const nextSettings = { ...cur, pinnedGames: nextPins };
+      setSettings(nextSettings);
+      settingsRef.current = nextSettings;
+      if (!saveSettings(nextSettings, accountId)) {
+        showStatus("This browser can’t save settings.");
+        return;
+      }
+      showStatus(`Pinned "${target}" to sidebar.`);
+    },
+    [accountId, showStatus],
+  );
+
+  const handleMovePin = useCallback(
+    (name, direction) => {
+      const cur = settingsRef.current;
+      const liveNames = new Set(itemsRef.current.map((g) => g.name));
+      const livePins = normalizePinnedGames(cur.pinnedGames).filter((n) =>
+        liveNames.has(n),
+      );
+      const idx = livePins.indexOf(name);
+      const nextIdx = idx + direction;
+      if (idx === -1 || nextIdx < 0 || nextIdx >= livePins.length) return;
+      const nextPins = livePins.slice();
+      [nextPins[idx], nextPins[nextIdx]] = [nextPins[nextIdx], nextPins[idx]];
+      const nextSettings = { ...cur, pinnedGames: nextPins };
+      setSettings(nextSettings);
+      settingsRef.current = nextSettings;
+      if (!saveSettings(nextSettings, accountId)) {
+        showStatus("This browser can’t save settings.");
+      }
+    },
+    [accountId, showStatus],
+  );
+
+  const handleClearPins = useCallback(() => {
+    const cur = settingsRef.current;
+    if (!normalizePinnedGames(cur.pinnedGames).length) return;
+    const nextSettings = { ...cur, pinnedGames: [] };
+    setSettings(nextSettings);
+    settingsRef.current = nextSettings;
+    if (!saveSettings(nextSettings, accountId)) {
+      showStatus("This browser can’t save settings.");
+      return;
+    }
+    showStatus("Unpinned all games.");
+  }, [accountId, showStatus]);
 
   const handleChangeSetting = useCallback(
     (key, rawValue) => {
@@ -671,6 +763,7 @@ export default function App() {
       if (target === "notebook") {
         if (opts.filter !== undefined) setHomeFilter(opts.filter);
         if (opts.phase !== undefined) setPhaseFilter(opts.phase);
+        setActiveGroup(opts.group !== undefined ? opts.group : null);
       }
       setScreen(target);
     },
@@ -692,6 +785,7 @@ export default function App() {
       setActiveUser(account);
       setHomeFilter("all");
       setPhaseFilter("");
+      setActiveGroup(null);
       setSearchQuery("");
       setSession(null);
       setIsDirty(false);
@@ -711,6 +805,7 @@ export default function App() {
     setAuthNotice("");
     setHomeFilter("all");
     setPhaseFilter("");
+    setActiveGroup(null);
     setSearchQuery("");
     setSession(null);
     setIsDirty(false);
@@ -729,6 +824,7 @@ export default function App() {
     setAuthNotice("");
     setHomeFilter("all");
     setPhaseFilter("");
+    setActiveGroup(null);
     setSearchQuery("");
     setSession(null);
     setIsDirty(false);
@@ -750,6 +846,24 @@ export default function App() {
     }
     return counts;
   }, [items]);
+
+  const { groupCounts, groupKinds } = useMemo(() => {
+    const counts = {};
+    const kinds = {};
+    for (const g of items) {
+      counts[g.name] = (counts[g.name] || 0) + 1;
+      if (!(g.name in kinds)) kinds[g.name] = g.kind || "Games";
+    }
+    return { groupCounts: counts, groupKinds: kinds };
+  }, [items]);
+
+  const pinnedGames = useMemo(
+    () =>
+      normalizePinnedGames(settings.pinnedGames).filter(
+        (name) => groupCounts[name] > 0,
+      ),
+    [settings.pinnedGames, groupCounts],
+  );
 
   const showReminder =
     items.length > 0 &&
@@ -811,6 +925,7 @@ export default function App() {
     setSettings(loadSettings(accountId));
     setHomeFilter("all");
     setPhaseFilter("");
+    setActiveGroup(null);
     setSearchQuery("");
     showStatus("All notebook data and bot game history cleared.");
   }, [accountId, showStatus]);
@@ -904,6 +1019,9 @@ export default function App() {
           activeScreen={screen}
           homeFilter={homeFilter}
           phaseFilter={phaseFilter}
+          activeGroup={activeGroup}
+          pinnedGames={pinnedGames}
+          groupCounts={groupCounts}
           phaseCounts={phaseCounts}
           totalCount={items.length}
           dueCount={dueCount}
@@ -918,6 +1036,7 @@ export default function App() {
             setSearchQuery(val);
             if (screen !== "notebook" && val.trim()) setScreen("notebook");
           }}
+          onTogglePin={handleTogglePin}
           onToggleDesktop={toggleSidebar}
           onCloseMobile={() => setMobileSidebarOpen(false)}
           onNewGame={() =>
@@ -956,6 +1075,10 @@ export default function App() {
             items={items}
             homeFilter={homeFilter}
             phaseFilter={phaseFilter}
+            activeGroup={activeGroup}
+            onActiveGroupChange={setActiveGroup}
+            pinnedGames={pinnedGames}
+            onTogglePin={handleTogglePin}
             searchQuery={searchQuery}
             reviewEnabled={reviewEnabled}
             reviewShowBadge={!!+settings.reviewShowBadge}
@@ -989,6 +1112,12 @@ export default function App() {
             items={items}
             settings={settings}
             activeUser={activeUser}
+            pinnedGames={pinnedGames}
+            groupCounts={groupCounts}
+            groupKinds={groupKinds}
+            onTogglePin={handleTogglePin}
+            onMovePin={handleMovePin}
+            onClearPins={handleClearPins}
             sidebarDesktopOpen={desktopSidebarOpen}
             exportStamp={exportStamp}
             onChangeSetting={handleChangeSetting}

@@ -766,7 +766,8 @@
       "branches": [
         "e4 c6 d4 d5 e5 c5 c4 Nc6 Nf3 cxd4 Nxd4 e6 Nc3 Bc5 Nxc6 bxc6 Qg4 Ne7 Qxg7 Rg8 Qxh7 Rb8",
         "e4 c6 d4 d5 e5 c5 c4 Nc6 dxc5 e6 cxd5 exd5 Nf3 Bxc5 Bb5 Ne7 O-O O-O Nc3 Bg4",
-        "e4 c6 d4 d5 e5 c5 c4 Nc6 cxd5 Qxd5 Nf3 Bg4 Be2 e6 Nc3 Qd8 Be3 cxd4 Nxd4 Bxe2 Ndxe2 Qxd1+ Rxd1 Bb4"
+        "e4 c6 d4 d5 e5 c5 c4 Nc6 cxd5 Qxd5 Nf3 Bg4 Be2 e6 Nc3 Qd8 Be3 cxd4 Nxd4 Bxe2 Ndxe2 Qxd1+ Rxd1 Bb4",
+        "e4 c6 d4 d5 e5 c5 c4 cxd4 Nf3 Nc6 Nxd4 e6 Nc3 Bb4"
       ]
     },
     {
@@ -782,7 +783,8 @@
       "branches": [
         "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Qxd4 Nc6 Bb5 e6 O-O Ne7 Bg5 h6 Bh4 g5 Bg3 a6",
         "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Nxd4 Nc6 Bb5 Bd7 Bxc6 bxc6 O-O e6 c4 Ne7 Nc3 Ng6",
-        "e4 c6 d4 d5 e5 c5 Nf3 Nc6 Bb5 cxd4 Nxd4 Bd7 Nxc6 bxc6 Bd3 e6 O-O Ne7"
+        "e4 c6 d4 d5 e5 c5 Nf3 Nc6 Bb5 cxd4 Nxd4 Bd7 Nxc6 bxc6 Bd3 e6 O-O Ne7",
+        "e4 c6 d4 d5 e5 c5 Nf3 cxd4 Qxd4 Nc6 Bb5 e6 O-O Bd7"
       ]
     },
     {
@@ -849,7 +851,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Bg5 dxc4 Bxc4 e6 Nf3 Be7 O-O O-O",
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Bg7 Bc4 O-O Nge2 Nbd7",
-        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 exd5 Bd3 O-O O-O Bg4 h3 Bh5"
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 exd5 Bd3 O-O O-O Bg4 h3 Bh5",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5"
       ]
     },
     {
@@ -865,7 +868,8 @@
       "branches": [
         "e4 c6 d4 d5 f3 g6 Nc3 Bg7 Be3 Qb6 Qd2 Qxb2 Rb1 Qa3",
         "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Be6 c3 Nd7 Bd3 Ngf6 O-O Bd6",
-        "e4 c6 d4 d5 f3 e6 Nc3 Nf6 Be3 Bb4 e5 Nfd7 f4 c5 Nf3 Nc6 a3 Bxc3+ bxc3 Qa5"
+        "e4 c6 d4 d5 f3 e6 Nc3 Nf6 Be3 Bb4 e5 Nfd7 f4 c5 Nf3 Nc6 a3 Bxc3+ bxc3 Qa5",
+        "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 exd4 Bc4 Bb4+ c3 dxc3"
       ]
     },
     {
@@ -881,7 +885,8 @@
       "branches": [
         "e4 c6 Nf3 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Ne5 Bh7 Qh5 g6 Bc4 e6",
         "e4 c6 Nf3 d5 Nc3 Bg4 Be2 e6 d4 Nf6 e5 Nfd7 O-O c5",
-        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 g3 Nf6 Bg2 Be7 O-O O-O d3 d4"
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 g3 Nf6 Bg2 Be7 O-O O-O d3 d4",
+        "e4 c6 Nf3 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Ne5 Bh7"
       ]
     },
     {
@@ -897,7 +902,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 c3 Bf5 Nf3 e6 g3 Bd6 Bg2 Qc7",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 Qe2 h6 Ne4 Nxe4 Qxe4",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Bc4 Bd6 Qe2+ Be7 Nf3 O-O O-O Re8 Re1 Nd7"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 Bc4 Bd6 Qe2+ Be7 Nf3 O-O O-O Re8 Re1 Nd7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O Qh5 g6"
       ]
     },
     {
@@ -964,7 +970,8 @@
       "branches": [
         "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7 Nxh5 cxd4 Qxd4 Nc6 Bb5 Ne7",
         "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 f6 Nf4 fxe5 Nxg6 hxg6 dxe5 Nd7",
-        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 f4 Nh6 h3 cxd4 Nxd4 Nxd4 Bxd4 Be7"
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3 Nc6 f4 Nh6 h3 cxd4 Nxd4 Nxd4 Bxd4 Be7",
+        "e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 cxd4 Nxd4 h5"
       ]
     },
     {
@@ -980,7 +987,8 @@
       "branches": [
         "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Ne2 c5 c3 Nc6 O-O cxd4 cxd4 Nge7 Nbc3 Nf5",
         "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nd2 c5 c3 Nc6 Ne2 Qb6 O-O cxd4 cxd4 Nh6 Nf3 Nf5",
-        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 c3 c5 Ne2 Qb6 O-O Nc6 a3 cxd4 cxd4 Nge7"
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 c3 c5 Ne2 Qb6 O-O Nc6 a3 cxd4 cxd4 Nge7",
+        "e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Ne2 c5 c3 Nc6 O-O Nge7"
       ]
     },
     {
@@ -1030,7 +1038,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3 Bg4 Bf4 e6 Nbd2 Bd6 Bxd6 Qxd6 O-O O-O",
         "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3 Bg4 h3 Bh5 Bf4 e6 Nbd2 Bd6 Bxd6 Qxd6 Qb3 O-O",
-        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 g6 Bf4 Bg7 Nf3 O-O O-O Bf5 Bxf5 gxf5"
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 g6 Bf4 Bg7 Nf3 O-O O-O Bf5 Bxf5 gxf5",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3 e5 dxe5 Nxe5"
       ]
     },
     {
@@ -1046,7 +1055,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 c3 Nc6 Bf4 Bf5 Qb3 Qd7 Nf3 e6 Nbd2 f6 Be2 Nge7",
         "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bd3 Bg4 Qb3 Qc7 Ne2 Nc6 Bf4 Qd7 Nd2 e6",
-        "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bf4 Qb6 Qb3 Qxb3 axb3 Nc6 Nf3 Bf5 b4 e6"
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bf4 Qb6 Qb3 Qxb3 axb3 Nc6 Nf3 Bf5 b4 e6",
+        "e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bd3 Nc6 Bf4 Bg4 Qb3 Qd7"
       ]
     },
     {
@@ -1062,7 +1072,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Bd3 Nc6 O-O Bg4 c3 e6 Re1 Bd6 Nbd2 Qc7 h3 Bh5",
         "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 c3 Nc6 Bf4 Bg4 Nbd2 e6 Qb3 Qc8 Bd3 Be7 O-O O-O",
-        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nc6 Bb5 Bg4 h3 Bxf3 Qxf3 e6 O-O Nf6 c3 Be7"
+        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nc6 Bb5 Bg4 h3 Bxf3 Qxf3 e6 O-O Nf6 c3 Be7",
+        "e4 c6 d4 d5 exd5 cxd5 Nf3 Nf6 Bd3 Nc6 c3 Bg4 Bf4 e6"
       ]
     },
     {
@@ -1078,7 +1089,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Nf3 Bg7 cxd5 Nxd5 Qb3 Nxc3 bxc3 O-O Be2 Nc6",
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 Bg5 Ne4 cxd5 Nxc3 bxc3 Qxd5 Nf3 Bg7 Be2 Nc6",
-        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Nxd5 Bc4 Nb6 Bb3 Bg7 Nf3 O-O O-O Nc6"
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Nxd5 Bc4 Nb6 Bb3 Bg7 Nf3 O-O O-O Nc6",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 g6 cxd5 Bg7 Qb3 O-O"
       ]
     },
     {
@@ -1111,7 +1123,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 e6 Ne5 Bh7 Qh5 g6 Qf3 Nf6 Qb3 Qb6",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 e6 Ne5 Bh7 Bd3 Bxd3 Qxd3 Nd7 Nxd7 Qxd7",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Ne5 Bh7 Nxd7 Qxd7 Bc4 Nf6 O-O e6"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Ne5 Bh7 Nxd7 Qxd7 Bc4 Nf6 O-O e6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Ne5 Nxe5 dxe5 Qa5+"
       ]
     },
     {
@@ -1127,7 +1140,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 h4 h6 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 e6 h4 h6 Ne5 Bh7 Bd3 Bxd3 Qxd3 Nd7",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 e6 O-O Ngf6 Re1 Bd6 Bxg6 hxg6"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 e6 O-O Ngf6 Re1 Bd6 Bxg6 hxg6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 Bxd3 Qxd3 e6"
       ]
     },
     {
@@ -1143,7 +1157,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nh3 e6 Nf4 Bd6 Bc4 Nf6 O-O Qc7",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Bd3 Qxd4 Nf3 Qd8 Qe2 Bxe4 Qxe4 Nf6 Qe2 e6",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 b6 Nb3 e6 Nf3 Bd6 Bd3 Bxd3 Qxd3 Nf6"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 b6 Nb3 e6 Nf3 Bd6 Bd3 Bxd3 Qxd3 Nf6",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nh3 Nf6 Nf4 e6 h4 Bd6"
       ]
     },
     {
@@ -1159,7 +1174,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bc4 Bf5 O-O e6 c3 Bd6 Re1 O-O",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 Ngf6 Ng5 e6 Qe2 Nb6 Bb3 h6 N5f3 c5",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 Qe2 Bd6 N1f3 h6 Ne4 Nxe4 Qxe4 Nf6 Qe2 c5"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 Qe2 Bd6 N1f3 h6 Ne4 Nxe4 Qxe4 Nf6 Qe2 c5",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 Ngf6 Ng5 e6 Qe2 Nb6 Bb3 h6"
       ]
     },
     {
@@ -1175,7 +1191,8 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Nf3 Bg4 Be2 e6 O-O Bd6 c4 Nd7",
         "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Bc4 Bf5 Ne2 e6 O-O Bd6 Bf4 Qc7",
-        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Ne2 Bg4 h3 Bh5 g4 Bg6 Nf4 Nd7"
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Ne2 Bg4 h3 Bh5 g4 Bg6 Nf4 Nd7",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Nxf6+ gxf6 Be3 Bf5 Qd2 e6 Ne2"
       ]
     },
     {
@@ -1191,7 +1208,8 @@
       "branches": [
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 O-O O-O Nc6 Re1 Bf6",
         "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 Bd3 dxc4 Bxc4 O-O O-O b6 Bg5 Bb7",
-        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 c5 Be7 Nf3 O-O Rb1 b6 b4 a5"
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 c5 Be7 Nf3 O-O Rb1 b6 b4 a5",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 c5 Be7 Nf3 O-O Bd3 b6"
       ]
     },
     {
@@ -1207,7 +1225,8 @@
       "branches": [
         "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 Bb5+ Nc6 g4 Bg6 Ne5 Rc8 d4 e6",
         "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6 Be2 Nf6 O-O Be7 d3 O-O Qg3 Kh8",
-        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 d4 Nc6 Bb5 e6 g4 Bg6 Ne5 Rc8"
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 d4 Nc6 Bb5 e6 g4 Bg6 Ne5 Rc8",
+        "e4 c6 Nf3 d5 Nc3 Bg4 h3 Bh5 exd5 cxd5 g4 Bg6 Ne5 Nc6"
       ]
     },
     {
@@ -1223,7 +1242,178 @@
       "branches": [
         "e4 c6 d4 d5 Nc3 g6 e5 Bg7 f4 h5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Be3 h4",
         "e4 c6 d4 d5 Nc3 g6 h3 Bg7 Nf3 dxe4 Nxe4 Nf6 Nxf6+ Bxf6 c3 O-O Bc4 Nd7",
-        "e4 c6 d4 d5 Nc3 g6 f4 Bg7 Nf3 Bg4 e5 e6 h3 Bxf3 Qxf3 h5 Be3 Nh6"
+        "e4 c6 d4 d5 Nc3 g6 f4 Bg7 Nf3 Bg4 e5 e6 h3 Bxf3 Qxf3 h5 Be3 Nh6",
+        "e4 c6 d4 d5 Nc3 g6 e5 Bg7 f4 h5 Nf3 Bg4 Be2 Nh6"
+      ]
+    },
+    {
+      "id": "ckd-31",
+      "name": "Caro-Kann Defense",
+      "vari": "Hillbilly Attack (2.Bc4 d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nf6 d4 Nc6 Nf3 Bg4 c3 e6 O-O Bd6",
+      "notes": "Approach:\nThe Hillbilly Attack (2.Bc4) is one of the most frequent anti-Caro sidelines on Chess.com and Lichess blitz. Don't panic about f7—punish White's premature bishop immediately with 2...d5! You claim a classic center, chase the bishop around for free tempos, and emerge with effortless Queen's Gambit Declined-style harmony.\n\nWhat to keep in mind:\n• After 2.Bc4 d5 3.exd5 cxd5, whether White drops back to Bb3, Bb5+, or Be2, you enjoy the whole central space duo (...d5 + ...e6) and smooth piece development.\n• If White tries 3.Bb3 instead of taking on d5, simply snatch 3...dxe4! winning a clean central pawn right out of the opening.\n• Against 3.exd5 cxd5 4.Bb5+, block naturally with 4...Nc6 (or 4...Bd7!) followed by ...Nf6, ...Bg4, and ...e6.\n• If White doubles down with 4.Bb5+ Bd7 5.Bxd7+ Qxd7 6.d4 Nc6, you keep great control over the light squares and open c-file.\n• Remember to stay vigilant against Qxf7+ or Bxf7+ tricks only if you neglect ...Nf6 and ...e6—solid development refutes the Hillbilly completely.",
+      "marks": {},
+      "branches": [
+        "e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Nc6 d4 Nf6 Nf3 Bg4 O-O e6",
+        "e4 c6 Bc4 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Qxd7 d4 Nc6 Nf3 e6",
+        "e4 c6 Bc4 d5 Bb3 dxe4 Qh5 e6 Nc3 Nf6 Qe2 Qd4",
+        "e4 c6 Bc4 d5 exd5 cxd5 Be2 Nf6 d4 Nc6 c3 Bf5 Nf3 e6"
+      ]
+    },
+    {
+      "id": "ckd-32",
+      "name": "Caro-Kann Defense",
+      "vari": "Closed / King's Indian Attack (2.d3 d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3 Nf6 Bg2 O-O O-O Re8",
+      "notes": "Approach:\nVery common at club level on Chess.com and Lichess, 2.d3 aims to dodge Caro theory with a slow King's Indian Attack (Nd2, Ngf3, g3, Bg2). Grab the full center immediately with 2...d5!—when White plays passively, happily claim ...e5 space and develop actively without rushing pawn trades.\n\nWhat to keep in mind:\n• Against 2.d3 d5 3.Nd2, occupy the entire center with 3...e5 followed by ...Bd6, ...Nf6, ...O-O, and ...Re8—you get a reversed King's Indian with zero weaknesses.\n• If White strikes back with 3.exd5 cxd5, transition straight into smooth Exchange play with ...Nc6, ...Nf6, and ...Bg4/...Bf5.\n• Against 3.Nd2 dxe4 4.dxe4 Nf6 5.Ngf3 Bc5, aim directly at f2 and enjoy open files and easy equality.\n• Against 3.Nf3 Bg4 (or 3...dxe4 4.Nxe4?), keep things clean by developing the light-squared bishop outside the pawn chain before locking with ...e6.\n• If White plays 3.Qe2 aiming to pin the e-file after ...dxe4, simply answer 3...Bd6 or 3...e5 and develop calmly.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d3 d5 Nd2 dxe4 dxe4 e5 Ngf3 Bd6 Bc4 Nf6 O-O O-O",
+        "e4 c6 d3 d5 Nd2 g6 Ngf3 Bg7 g3 e5 Bg2 Ne7 O-O O-O",
+        "e4 c6 d3 d5 Nf3 dxe4 Ng5 exd3 Bxd3 Nf6 Nxf7 Kxf7 Bg6+ hxg6 Qxd8",
+        "e4 c6 d3 d5 exd5 cxd5 d4 Nc6 c3 Nf6 Bd3 Bg4 Qb3 Qc7"
+      ]
+    },
+    {
+      "id": "ckd-33",
+      "name": "Caro-Kann Defense",
+      "vari": "Accelerated Panov / Steiner Attack (2.c4 d5)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 c4 d5 cxd5 cxd5 exd5 Nf6 Nc3 Nxd5 Nf3 Nc6 d4 e6 Bd3 Be7 O-O O-O",
+      "notes": "Approach:\nWhite's 2.c4 tries to force dynamic IQP or gambit battles immediately on move 2. Stay rock solid with 2...d5! After 3.cxd5 cxd5 4.exd5 Nf6, never chase the d5-pawn frantically with ...Qxd5—recapture cleanly with the knight after ...Nxd5 or meet 5.Qa4+ with ...Bd7 or ...Nbd7 for active piece play.\n\nWhat to keep in mind:\n• Against 3.cxd5 cxd5 4.exd5 Nf6, if White defends d5 with 5.Bb5+, block cleanly with 5...Nbd7 (or 5...Bd7) and pick up the d5-pawn later with ...a6/...Nb6 or ...Nxd5.\n• Against 3.exd5 cxd5 4.d4, you are right back in a classic Panov–Botvinnik Attack; answer with 4...Nf6 5.Nc3 Nc6 (or 5...e6).\n• If White tries 3.cxd5 cxd5 4.exd5 Nf6 5.Nc3 Nxd5 6.Nf3, simply develop ...Nc6, ...e6, and ...Be7 with a healthy blockade square on d5.\n• Against the sneaky 3.exd5 cxd5 4.cxd5 Nf6 5.Qa4+, block with 5...Bd7 or 5...Nbd7; avoid 5...Nc6?? which walks into a pin.\n• If White avoids trading with 3.d3, simply take 3...dxe4 or develop ...e6 and ...Nf6 into comfortable central play.",
+      "marks": {},
+      "branches": [
+        "e4 c6 c4 d5 cxd5 cxd5 exd5 Nf6 Bb5+ Nbd7 Nc3 a6 Bxd7+ Bxd7 Nf3 Bg4",
+        "e4 c6 c4 d5 cxd5 cxd5 exd5 Nf6 Qa4+ Nbd7 Nc3 g6 Nf3 Bg7",
+        "e4 c6 c4 d5 exd5 cxd5 d4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5",
+        "e4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Nc3 Nxd5 Nf3 e6 d4 Be7"
+      ]
+    },
+    {
+      "id": "ckd-34",
+      "name": "Caro-Kann Defense",
+      "vari": "2.Nc3 d5 Sidelines (3.Nf3, 3.f4, 3.e5 & 3.Qf3)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 Nc3 d5 Nf3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Ne5 Bh7",
+      "notes": "Approach:\nVery common in online rapid and blitz pools, 2.Nc3 keeps White's options flexible before committing d4. Always answer straight away with 2...d5!—whether White pivots into 3.Nf3 (Two Knights style), 3.f4 (sharp Vienna-ish gambit), 3.e5, or early 3.Qf3, your central counterplay equalizes effortlessly.\n\nWhat to keep in mind:\n• Against 3.Nf3, notice you can happily take 3...dxe4 4.Nxe4 Bf5 (or 3...Bg4!) transposing straight into comfortable main-line setups.\n• Against 3.f4, strike right at e4 with 3...dxe4 4.Nxe4 Nf6 5.Nxf6+ exf6 or 4...Bf5—White weakened their kingside without a d4-center.\n• Against 3.e5, remember White blocked their own c-pawn—enjoy an upgraded Advance where 3...Bf5 or 3...d4! chases the knight right away.\n• Against the premature 3.Qf3, stay calm with 3...d4 4.Bc4 Nf6 or 3...Nf6 4.e5 Nfd7, gaining free tempos on White's wandering queen.\n• Never let 2.Nc3 scare you out of 2...d5—it's the universal antidote to every non-d4 sideline.",
+      "marks": {},
+      "branches": [
+        "e4 c6 Nc3 d5 f4 dxe4 Nxe4 Nf6 Nf2 Qd5 Nf3 Bg4 Nxg4 Nxg4",
+        "e4 c6 Nc3 d5 e5 d4 Ne4 Qd5 d3 Qxe5 Nf3 Qd5",
+        "e4 c6 Nc3 d5 Qf3 d4 Bc4 e6 Nce2 Nf6 d3 Nbd7",
+        "e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 g3 Nf6 Bg2"
+      ]
+    },
+    {
+      "id": "ckd-35",
+      "name": "Caro-Kann Defense",
+      "vari": "Modern Move Order: 3.Nd2",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 Bxd3 Qxd3 e6 Bf4 Ngf6",
+      "notes": "Approach:\nPlayers who want to keep c3 free or dodge certain early tactics often choose 3.Nd2 against the Caro-Kann. Meet it with the exact same sound Caro-Kann backbone: trade 3...dxe4 4.Nxe4 and choose confidently between the Classical 4...Bf5, Karpov 4...Nd7, or Tartakower 4...Nf6—or surprise them with 3...g6.\n\nWhat to keep in mind:\n• After 2.d4 d5 3.Nd2 dxe4 4.Nxe4, most positions transpose seamlessly into the Classical/Karpov main lines, though White keeps c3 available.\n• Against 3.Nd2 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.Nf3 Nd7, develop smoothly with ...Bxd3, ...e6, and ...Ngf6—no need to fear early h4 pushes.\n• Against 3.Nd2 dxe4 4.Nxe4 Nd7, stay alert for the classic Bc4/Ng5 trap targeting f7 (answer 5.Bc4 Ngf6 6.Ng5 e6 7.Qe2 with 7...Nb6!).\n• Against 3.Nd2 g6 (a sharp Gurgenidze twist), enjoy flexible dark-square counterplay against White's d4-pawn.\n• Notice that unlike 3.Nc3, 3.Nd2 blocks White's dark-squared bishop temporarily—use ...c5 and active development to seize equality quickly.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nd7 Nf3 Ngf6 Nxf6+ Nxf6 Bc4 Bf5 O-O e6",
+        "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nf6 Nxf6+ exf6 c3 Bd6 Bd3 O-O",
+        "e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Bd3 Bxd3 Qxd3 e6",
+        "e4 c6 d4 d5 Nd2 g6 Ngf3 Bg7 c3 Nf6 e5 Nfd7 Bd3 c5"
+      ]
+    },
+    {
+      "id": "ckd-36",
+      "name": "Caro-Kann Defense",
+      "vari": "Advance Variation: Tal vs 4...h6 & 4.Nd2",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 e5 Bf5 h4 h6 g4 Bd7 h5 c5 c3 Nc6",
+      "notes": "Approach:\nOn Chess.com and Lichess, 4...h6! is actually played even more frequently than 4...h5 against the Tal Variation (4.h4). It guarantees a safe retreat square on h7 while letting you stay flexible against 5.g4 (meeting it with 5...Bd7! or 5...Be4!), 5.Bd3, and quieter 4.Nd2 setups.\n\nWhat to keep in mind:\n• After 4.h4 h6, if White throws 5.g4 straight forward, drop smoothly back to 5...Bd7! (or 5...Bh7) and strike the center immediately with ...c5 and ...Nc6.\n• If White plays 5.g4 Be4, check 6.f3 Bh7 7.e6! carefully—if you prefer zero risk, 5...Bd7 keeps your structure completely bullet-proof.\n• Against 5.Bd3 Bxd3 6.Qxd3 e6, expand immediately with ...c5, ...Nc6, and ...Qb6 just like standard Advance structures.\n• Against 4.h4 h6 5.h5 trying to lock out your bishop, smile and seize the center with 5...c5!—White overextended early.\n• Against the quiet 4.Nd2 e6 5.Nb3, develop ...Nd7 and prepare ...c5 while targeting d4 and White's lagging kingside.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 e5 Bf5 h4 h6 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6",
+        "e4 c6 d4 d5 e5 Bf5 h4 h6 g4 Bh7 e6 Qd6 exf7+ Kxf7 Nf3 Nd7",
+        "e4 c6 d4 d5 e5 Bf5 h4 h6 h5 c5 c3 Nc6 Nf3 e6 Bd3 Bxd3 Qxd3",
+        "e4 c6 d4 d5 e5 Bf5 Nd2 e6 Nb3 Nd7 Nf3 Ne7 Be2 h6 O-O"
+      ]
+    },
+    {
+      "id": "ckd-37",
+      "name": "Caro-Kann Defense",
+      "vari": "Fantasy Variation Deep Dive (3.f3 dxe4, 3...e6 & 3...Qb6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 Be6 c3 Nf6 Bd3 Nbd7 O-O Bd6",
+      "notes": "Approach:\nThe Fantasy Variation (3.f3) is a huge favorite on Chess.com and Lichess because it drags solid Caro-Kann players into sharp open games. Hit back right away with 3...dxe4 4.fxe4 e5!—exploit White's gaping light-square weakness along the h4–e1 diagonal and choose between 5...Be6, 5...exd4, or 5...Bg4.\n\nWhat to keep in mind:\n• After 3.f3 dxe4 4.fxe4 e5 5.Nf3, 5...Be6 reinforces the center cleanly and prepares ...Nf6 and ...Nbd7, while 5...Bg4 pins Nf3 and 5...exd4 leads to sharp tactical play after 6.Bc4.\n• Watch the classic tactical trap 3.f3 dxe4 4.fxe4 e5 5.Nf3 exd4 6.Bc4—if White aims Bxf7+, neutralize swiftly with ...Nf6, ...Be6, or ...Bb4+.\n• For a rock-solid alternative to 3...dxe4, play 3...e6! to transition into a cozy French structure where White wasted a move putting the pawn on f3.\n• Against 3...Qb6 intending to hit d4 and b2 early, prepare ...e5 and ...Nf6 once White commits Nc3 or c3.\n• Remember the blunder trap after 3.f3 dxe4 4.fxe4 e5 5.dxe5??: smash White immediately with 5...Qh4+! winning the rook or mate threats.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 f3 dxe4 fxe4 e5 dxe5 Qh4+ Kd2 Qxe4 Nf3 Bg4 Bd3",
+        "e4 c6 d4 d5 f3 dxe4 fxe4 e5 Nf3 exd4 Bc4 Bb4+ c3 dxc3 Bxf7+ Kxf7 Qxd8 cxb2+",
+        "e4 c6 d4 d5 f3 e6 Nc3 Nf6 Be3 Bb4 e5 Nfd7 f4 c5",
+        "e4 c6 d4 d5 f3 Qb6 Nc3 dxe4 fxe4 e5 Nf3 Bg4 Bc4 Nd7"
+      ]
+    },
+    {
+      "id": "ckd-38",
+      "name": "Caro-Kann Defense",
+      "vari": "Panov–Botvinnik: 5...Nc6 Main Line",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 Bg4 cxd5 Nxd5 Qb3 Bxf3 gxf3 e6",
+      "notes": "Approach:\n5...Nc6 is the #1 master and Lichess main line against the Panov–Botvinnik Attack! Immediately pile pressure onto White's d4-pawn, answer 6.Nf3 boldly with 6...Bg4! (or 6...e6), and when White lunges at b7 with 7.Qb3, unleash the razor-sharp 7...Bxf3 8.gxf3 e6! sacrificing b7 for monster activity.\n\nWhat to keep in mind:\n• Against 6.Nf3 Bg4 7.cxd5 Nxd5 8.Qb3, never retreat meekly! Take 8...Bxf3 9.gxf3 e6 10.Qxb7 Nxd4—Black's initiative wrecks White's shattered kingside.\n• If White pins early with 6.Bg5, stay calm with 6...dxc4 7.d5 Ne5! or 6...Be6 to hold your central grip cleanly.\n• Against 6.cxd5 Nxd5 7.Bb5, develop 7...e6 or 7...Rc8 while neutralizing pressure against c6.\n• Against 6.Nf3 Bg4 7.Be3 e6 8.c5 Be7, clamp down on White's queenside expansion with ...O-O and ...b6.\n• Remember the tactical threat on b2/d4 whenever White's bishop leaves c1 for f4 or g5.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Bg5 dxc4 d5 Ne5 Qd4 Nd3+",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 cxd5 Nxd5 Nf3 Bg4 Qb3 Bxf3 gxf3 e6 Qxb7 Nxd4",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 Nf3 e6 cxd5 Nxd5 Bd3 Be7 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 Nc6 cxd5 Nxd5 Bb5 Nxc3 bxc3 Qd5"
+      ]
+    },
+    {
+      "id": "ckd-39",
+      "name": "Caro-Kann Defense",
+      "vari": "Exchange Variation: 4.Bf4 & 5...g6 / 5...Qc7 Sidelines",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 exd5 cxd5 Bf4 Nc6 c3 Nf6 Bd3 Bg4 Qb3 Qd7 Nd2 e6 Ngf3 Bxf3 Nxf3 Bd6 Bxd6 Qxd6",
+      "notes": "Approach:\nVery popular on Chess.com and Lichess among London System fans, 4.Bf4 seeks easy symmetrical development after the Exchange Variation. Stay crisp and active: develop ...Nc6, ...Nf6, and ...Bg4, trade off the light-squared bishops on your terms via ...Bd6, or break the symmetry boldly with ...g6 and ...Bf5.\n\nWhat to keep in mind:\n• Against 4.Bf4 Nc6 5.c3 Nf6 6.Bd3, answer immediately with 6...Bg4! targeting White's knight and queen; after 7.Qb3 Qd7, b7 is guarded solidly.\n• Against 4.Bd3 Nc6 5.c3, the active 5...Nf6 isn't the only choice—5...Qc7 or 5...g6 prevents Bf4 comfortably and keeps White guessing.\n• Watch out for 4.Bd3 Nc6 5.c3 g6 6.Bf4 Bg7 7.Nf3 Nh6 (rerouting to f5 or f7 before castling!).\n• Whenever White rushes 6.Qb3 attacking b7 before Nf6, defend calmly with 6...Qd7 or 6...Qc8—never let ...Qxb7 ruin your queenside.\n• In the Exchange, aim for a favorable Carlsbad minority attack (...b5–b4) once both sides castle kingside.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 g6 Bf4 Bg7 Nf3 Nh6 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Qc7 Ne2 Nf6 Bf4 e5 dxe5 Nxe5",
+        "e4 c6 d4 d5 exd5 cxd5 Bf4 Nf6 Bd3 Nc6 c3 g6 Nf3 Bg7 O-O O-O",
+        "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Qb6 Qb3 Qxb3 axb3"
+      ]
+    },
+    {
+      "id": "ckd-40",
+      "name": "Caro-Kann Defense",
+      "vari": "Classical & Karpov Traps (5.Ng5 & 5.Bc4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 Ngf6 Ng5 e6 Qe2 Nb6 Bb3 h6 N5f3 c5 dxc5 Bxc5",
+      "notes": "Approach:\nIf you play the super-popular Karpov (4...Nd7) or Tartakower (4...Nf6) on Chess.com and Lichess, you WILL face the famous 5.Ng5! / 5.Bc4! attacking trap aiming for a smothered mate or Nxf7 sacrifice! Memorize the exact bulletproof defensive move order so you crush every trap player effortlessly.\n\nWhat to keep in mind:\n• Against 4...Nd7 5.Bc4 Ngf6 6.Ng5 e6 7.Qe2, ALWAYS play 7...Nb6! hitting the bishop—never play 7...h6?? (which gets obliterated by 8.Nxf7! Kxf7 9.Qxe6+!).\n• Similarly, if White opens straight with 5.Ng5 Ngf6 6.Bd3 e6 7.N1f3, continue harmoniously with 7...Bd6 8.Qe2 h6 9.Ne4 Nxe4 10.Qxe4 Nf6.\n• Against the notorious smothered mate trap 4...Nd7 5.Qe2 Ngf6?? (6.Nd6#!), ALWAYS play 5...Ndf6 first or insert ...e6 only after ...Ndf6.\n• Against 4...Nd7 5.Ng5 e6? (no knight on f6), meet 6.Bd3 with ...Ngf6 to dodge early sacrifices.\n• Against 4...Nf6 5.Ng5?! chasing f7 early, simply answer 5...Bf5 or 5...e6—White wasted a tempo moving the knight twice.",
+      "marks": {},
+      "branches": [
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ndf6 Nxf6+ Nxf6 Nf3 Bf5",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 Bd6 O-O h6 Ne4 Nxe4 Bxe4",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Bc4 Ngf6 Ng5 e6 Qe2 Nb6 Bd3 h6 N5f3 c5 dxc5 Bxc5",
+        "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Ng5 Bf5 N1f3 e6 Bd3 Bxd3 Qxd3 Bd6"
       ]
     },
     {
@@ -6734,7 +6924,8 @@
       "branches": [
         "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Nc3 Nc6 Nxc6 dxc6 Qe2 e5",
         "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be2 a6 O-O Nf6 Be3 Bb4 Na4 Be7",
-        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Qc7 a3 b6 Be3 Bb7 f3 d6"
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Qc7 a3 b6 Be3 Bb7 f3 d6",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be2 a6 O-O Nf6 Be3 Bb4"
       ]
     },
     {
@@ -6766,7 +6957,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 a6 O-O-O h6 Be3 Be7 f4 Bd7",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 Be7 O-O-O O-O f4 Nxd4 Qxd4 Qa5 Bc4 Bd7"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 Be7 O-O-O O-O f4 Nxd4 Qxd4 Qa5 Bc4 Bd7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5 e6 Qd2 Be7 O-O-O O-O f4 Nxd4 Qxd4"
       ]
     },
     {
@@ -6782,7 +6974,8 @@
       "branches": [
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 a5 f3 d5",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 O-O Nxd4 Bxd4 Bd7 Qd2 Bc6",
-        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 Ng4 Qxg4 Nxd4 Qd1 e5"
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 Ng4 Qxg4 Nxd4 Qd1 e5",
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 O-O Nxd4 Bxd4"
       ]
     },
     {
@@ -6798,7 +6991,8 @@
       "branches": [
         "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Bd3 Be7 O-O O-O Qe2 Nc6",
         "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Qxd4 e6 Nf3 Nc6 Qe4 f5 exf6 Nxf6",
-        "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 cxd4 d6 Nf3 Nc6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7"
+        "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 cxd4 d6 Nf3 Nc6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7",
+        "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7"
       ]
     },
     {
@@ -6814,7 +7008,8 @@
       "branches": [
         "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bc4 e6 O-O Nge7 d3 O-O Qe1 d5 Bb3 Nd4",
         "e4 c5 f4 d5 exd5 Nf6 Nf3 Nxd5 Bb5+ Bd7 Bxd7+ Qxd7 d3 Nc6",
-        "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 Bc4 e6 d3 Ne7 O-O O-O Nxd4 cxd4 Ne2 d5"
+        "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 Bc4 e6 d3 Ne7 O-O O-O Nxd4 cxd4 Ne2 d5",
+        "e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bc4 e6 O-O Nge7 d3 d5 Bb3 O-O"
       ]
     },
     {
@@ -6830,7 +7025,8 @@
       "branches": [
         "e4 c5 Nc3 Nc6 g3 a6 Bg2 b5 d3 Bb7 f4 e6 Nf3 d6 O-O Nf6",
         "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O Be3 Rb8",
-        "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Nge2 e5 O-O Nge7 Be3 O-O Qd2 Nd4"
+        "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Nge2 e5 O-O Nge7 Be3 O-O Qd2 Nd4",
+        "e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 e6 Nf3 Nge7 O-O O-O"
       ]
     },
     {
@@ -6846,7 +7042,8 @@
       "branches": [
         "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 Re1 e5 c3 Nge7 d4 cxd4 cxd4 exd4",
         "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nf6 Qe2 Nc6 c3 e6 d4 cxd4 cxd4 d5",
-        "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 O-O Be3 b6 Qd2 e5"
+        "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 O-O Be3 b6 Qd2 e5",
+        "e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 c3 a6 Ba4 b5 Bc2 d5 exd5 Nxd5"
       ]
     },
     {
@@ -6877,7 +7074,7 @@
       "notes": "Approach:\nUse the thematic ...h5 pawn block of the Soltis Variation to freeze White's h-file attack in its tracks. By stopping White from crashing open the h-file for free with h4-h5, you buy precious time to plant your knight on c4, open lines down the c- and b-files, and land your queenside counterattack first.\n\nWhat to keep in mind:\n• After 12.h4 h5, White often plays the prophylactic 13.Kb1 or sharp 13.Bg5; either way, planting ...Nc4 forces White to decide whether to trade off the prized Bb3 and hand your rook the c4-outpost.\n• Against an early 10.h4 Rc8 11.Bb3, drop in 11...h5 right away so White never gets h5-hxg6 opening the h-file against your castled king.\n• You can even play 10...h5 immediately after 10.h4, daring White to sacrifice or switch plans; after 11.O-O-O Ne5, you retain full flexibility to swing your rook to c8 or launch queenside play with ...a6-...b5.\n• Watch out for White's g4 lever once pawns lock on h4 and h5—keep your dark-squared bishop on g7 defending the king, meet Bh6 with ...Bxh6 Qxh6, and always calculate ...Rxc3 and ...Qa5 tactics.\n• If White skips Bb3 to push 11.h4 after 10.O-O-O Rc8, respond calmly with 11...h5—White's bishop remains vulnerable to ...Na5 and ...Nc4 tricks.",
       "marks": {},
       "branches": [
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 h4 Rc8 Bb3 h5",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5 Bg5 Nc4 Bxc4 Rxc4",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 h4 h5 O-O-O Ne5",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 h5",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 h4 h5"
@@ -6896,7 +7093,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 h4 b5 h5 Ne5",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 g4 b5 Bb3 Na5",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 Bb3 Na5 Kb1 b5"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 Bb3 Na5 Kb1 b5",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rb8 Kb1 Na5 Bb3 b5"
       ]
     },
     {
@@ -6945,7 +7143,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Qd2 d5 Nxc6 bxc6",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Nb3 Nc6 Bg5 Be6 f4 Rc8",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Bg5 Nc6 Nb3 Be6 f4 a5"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Bg5 Nc6 Nb3 Be6 f4 a5",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Nb3 Nc6 Bg5 Be6 f4"
       ]
     },
     {
@@ -6961,7 +7160,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4 Nc6 Bb5 Bd7 Nxc6 Bxc6 Bxc6+ bxc6 O-O Bg7",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O O-O Nc6 Nde2 Bd7 h3 Rc8",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O O-O Nc6 Nde2 Rb8 a4 a6"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Bg7 Bg2 O-O O-O Nc6 Nde2 Rb8 a4 a6",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Nc6 Bg2 Nxd4 Qxd4 Bg7 O-O O-O"
       ]
     },
     {
@@ -6977,7 +7177,8 @@
       "branches": [
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Nc2 Nf6 Nc3 d6 Be2 O-O O-O Nd7",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 f3 Bd7 Qd2 Nxd4 Bxd4 Bc6",
-        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 Nxd4 Bxd4 d6 O-O a5"
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 Nxd4 Bxd4 d6 O-O a5",
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 f3 Nxd4 Qxd4 Bg7 Be3 O-O"
       ]
     },
     {
@@ -6993,7 +7194,8 @@
       "branches": [
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 a5 a4 Ng4 Qxg4 Nxd4",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Be2 O-O O-O d5 exd5 Nxd5 Nxc6 bxc6",
-        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O f3 Qb6 Bb3 Nxe4"
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O f3 Qb6 Bb3 Nxe4",
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7"
       ]
     },
     {
@@ -7026,7 +7228,8 @@
       "branches": [
         "e4 c5 Nc3 g6 d4 cxd4 Qxd4 Nf6 Nf3 Nc6 Qa4 d6 e5 dxe5 Nxe5 Bd7 Nxd7 Qxd7",
         "e4 c5 Nc3 g6 f4 Bg7 Nf3 Nc6 Bc4 e6 O-O Nge7 d3 d5 Bb3 O-O",
-        "e4 c5 Nc3 d6 f4 g6 Nf3 Bg7 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 d3 O-O"
+        "e4 c5 Nc3 d6 f4 g6 Nf3 Bg7 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 d3 O-O",
+        "e4 c5 Nc3 g6 g3 Bg7 Bg2 Nc6 d3 e6 Be3 Nd4 Qd2 Ne7 Nd1 d5 c3"
       ]
     },
     {
@@ -7076,7 +7279,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e6 O-O Be7 f4 O-O Be3 Qc7",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3 Qc7 Qg3 O-O",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 Nbd7 f4 Nc5 f5 e5 Nde2 Nxb3"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 Nbd7 f4 Nc5 f5 e5 Nde2 Nxb3",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bc4 e6 Bb3 b5 O-O Be7 Qf3 Qc7"
       ]
     },
     {
@@ -7092,7 +7296,8 @@
       "branches": [
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1 d5 exd5 Nxd5 Nxd5 exd5",
         "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 g5 hxg5 Bxg5 Nc6 Qd2 a6 O-O-O Bd7",
-        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 a6 g5 Nfd7 Be3 b5 a3 Bb7"
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 a6 g5 Nfd7 Be3 b5 a3 Bb7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 Rg1 Nc6 h4 d5 exd5 Nxd5"
       ]
     },
     {
@@ -7108,7 +7313,8 @@
       "branches": [
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 f5 exf5 Bxf5",
         "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5 Nge7 c3 Nxd5 exd5 Ne7",
-        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5 Nce7 c4 Nxd5 cxd5 Nf6"
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5 Nce7 c4 Nxd5 cxd5 Nf6",
+        "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 N1c3 a6 Na3 b5 Nd5 Nce7 c4 Nxd5"
       ]
     },
     {
@@ -7124,7 +7330,8 @@
       "branches": [
         "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 a6 O-O b5 Bb3 Nge7 Bg5 h6",
         "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7",
-        "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3 Bb4 O-O Qa5"
+        "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3 Bb4 O-O Qa5",
+        "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 O-O e5"
       ]
     },
     {
@@ -7140,7 +7347,212 @@
       "branches": [
         "e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 c3 Nf6 Re1 O-O d4 d5 e5 Ne4 Nbd2 cxd4 cxd4 Qb6",
         "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 bxc6 O-O Bg7 Re1 Nh6 c3 O-O h3 d6 d4 cxd4 cxd4 f5",
-        "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 Nd7 Be3 e5 Qd2 h6"
+        "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 Nd7 Be3 e5 Qd2 h6",
+        "e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 O-O Be3 b6 Qd2"
+      ]
+    },
+    {
+      "id": "sic-29",
+      "name": "Sicilian Defense",
+      "vari": "Bowdler Attack (2.Bc4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Bc4 e6 Nc3 a6 a4 Nc6 Nf3 Nf6 d3 d5 exd5 exd5 Bb3 Be7 O-O O-O",
+      "notes": "Approach:\nThe Bowdler Attack (2.Bc4) is literally one of the top 3 most played moves against the Sicilian below 2000 on Chess.com and Lichess! Refute White's harmless setup effortlessly by locking the c4-diagonal with 2...e6, then punching straight into the center with ...d5 for free tempos and ideal space.\n\nWhat to keep in mind:\n• After 2.Bc4 e6, prepare ...a6 (stopping Nb5/Bb5+) and ...d5—whenever White plays Nf3 and d3/Nc3, ...d5 kicks the bishop back with effortless initiative.\n• Against 2.Bc4 e6 3.Nf3 d5 4.exd5 exd5, meet 5.Bb5+ cleanly with 5...Bd7 or 5...Nc6, keeping the bishop pair or huge center.\n• If White rushes 2.Bc4 e6 3.d4? cxd4 4.Qxd4 Nc6, you gain huge tempos chasing the queen while dominating the center.\n• Against 2.Bc4 e6 3.Nc3 Nf6 4.e5, jump in with 4...d5! counter-attacking the bishop simultaneously.\n• Remember the Bowdler gives Black an upgraded French/Caro center with the light-squared bishop already outside c5—never fear it!",
+      "marks": {},
+      "branches": [
+        "e4 c5 Bc4 e6 Nf3 d5 exd5 exd5 Bb5+ Nc6 O-O Bd6 d4 Ne7",
+        "e4 c5 Bc4 e6 Nc3 Nf6 e5 d5 exf6 dxc4 fxg7 Bxg7",
+        "e4 c5 Bc4 Nc6 Nf3 e6 Nc3 Nf6 d3 d5 exd5 exd5 Bb3 Be7",
+        "e4 c5 Bc4 e6 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nf3 Be7 O-O O-O"
+      ]
+    },
+    {
+      "id": "sic-30",
+      "name": "Sicilian Defense",
+      "vari": "Sicilian Center: 2.d4 cxd4 3.Qxd4",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 Nf6 Nc3 e5 Nf3 Bb4 Bd2 O-O O-O-O d6",
+      "notes": "Approach:\nVery common in online blitz and rapid on Chess.com and Lichess, 2.d4 cxd4 3.Qxd4 brings White's queen out way too early. Punish it straight away with 3...Nc6!, winning a free developing tempo, and take over the center with ...Nf6, ...e5 (or ...d5!), and ...Bb4 while White's queen shuffles awkwardly.\n\nWhat to keep in mind:\n• After 3...Nc6, White's queen usually retreats to 4.Qe3, 4.Qa4, or 4.Qd1—every single retreat leaves you ahead in development.\n• Against 4.Qe3, develop boldly with 4...Nf6 5.Nc3 e5 (or 5...Bb4 / 5...d5!), fighting actively for central control before White castles.\n• Against 4.Qa4, press rapidly with 4...Nf6 5.Nc3 e6 or 5...d5! breaking open the center right in front of White's queen.\n• Against the retreat 4.Qd1, smile and play 4...Nf6 5.Nc3 e6 (or ...d5)—White handed you a free tempo and traded off their d-pawn.\n• Avoid careless 4...e6 without watching Bg5 or Bb5 pins—stay active and punish White's wasted queen moves.",
+      "marks": {},
+      "branches": [
+        "e4 c5 d4 cxd4 Qxd4 Nc6 Qa4 Nf6 Nc3 d6 Nf3 Bd7 Bb5 a6 Bxc6 Bxc6",
+        "e4 c5 d4 cxd4 Qxd4 Nc6 Qd1 Nf6 Nc3 e6 Nf3 Bb4 Bd3 d5",
+        "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 g6 Nc3 Bg7 Bd2 Nf6 O-O-O O-O",
+        "e4 c5 d4 cxd4 Qxd4 Nc6 Qe3 e6 Nc3 Nf6 Bd2 d5 exd5 Nxd5"
+      ]
+    },
+    {
+      "id": "sic-31",
+      "name": "Sicilian Defense",
+      "vari": "Alapin Variation: 2.c3 d5 Main Line & Delayed Alapin",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4 Be7 Nc3 Qd6",
+      "notes": "Approach:\n2...d5! is the #1 most played response against the Alapin (2.c3) across Chess.com and Lichess! Instead of letting White build an unchallenged e4+d4 duo, strike the center immediately, recapture 3...Qxd5, and sidestep early Nc3 tempos smoothly with ...Qd6 or ...Qd8 while playing classic IQP counterplay.\n\nWhat to keep in mind:\n• After 2.c3 d5 3.exd5 Qxd5 4.d4, develop 4...Nf6 5.Nf3 e6; when White plays 6.cxd4? (after ...cxd4), target the isolated d4-pawn with ...Be7, ...O-O, and ...Nc6.\n• Against 4.d4 Nf6 5.Nf3 Bg4 6.Be2 e6, notice you keep smooth pin pressure without allowing any early tactical disasters.\n• If White pushes 3.e5?! instead of taking on d5, you get a dream French Advance where your light-squared bishop comes freely out to f5 or g4!\n• Against the Delayed Alapin (2.Nf3 Nc6 3.c3), reply with 3...Nf6! (or 3...d5!) hitting e4 right away and forcing e5 or exd5.\n• Remember: on ...Qxd5, when White hits the queen with Nc3, calm retreats to d6 or d8 are completely solid—never blunder the queen on the edge.",
+      "marks": {},
+      "branches": [
+        "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 h3 Bh5 O-O Nc6",
+        "e4 c5 c3 d5 e5 Nc6 d4 Bf5 Nf3 e6 Bd3 Bxd3 Qxd3 cxd4 cxd4 Nge7",
+        "e4 c5 Nf3 Nc6 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Bc4 Nb6 Bb5 dxe5",
+        "e4 c5 Nf3 d6 c3 Nf6 Be2 Nc6 d4 cxd4 cxd4 Nxe4 d5 Qa5+ Nc3 Nxc3"
+      ]
+    },
+    {
+      "id": "sic-32",
+      "name": "Sicilian Defense",
+      "vari": "Moscow Variation (2...d6 3.Bb5+)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 c4 Nc6 Nc3 g6 d4 cxd4 Nxd4 Bg7 Be3 Nf6 f3 O-O O-O",
+      "notes": "Approach:\nThe Moscow Variation (2.Nf3 d6 3.Bb5+) is White's premier modern Anti-Sicilian against Najdorf and Dragon players. Meet it calmly with 3...Bd7! (or the sharp 3...Nd7)—don't fear White clamping with c4 (Maróczy), as trading light-squared bishops leaves your dark squares and ...g6/...Bg7/...f5 counterplay thriving.\n\nWhat to keep in mind:\n• After 3...Bd7 4.Bxd7+ Qxd7, White often sets up a Maróczy Bind with 5.c4; simply fianchetto with ...Nc6, ...g6, ...Bg7, and ...O-O, fighting dynamically with ...f5 or ...a6/...b5.\n• After 3...Bd7, White usually trades 4.Bxd7+ or defends b5 with 4.a4, 4.c4, or 4.Qe2 (leaving b5 hanging to ...Bxb5 after 4.O-O?).\n• Against 3...Nd7 (avoiding bishop trades to keep complexity high), follow with ...a6, ...Ngf6, and ...e6—note how 4.d4 cxd4 5.Qxd4 aims for active play.\n• Against 3...Nc6, White can enter a Rossolimo-style 4.O-O Bd7 5.Re1 Nf6 6.c3 a6 7.Bf1 Bg4.\n• When White avoids 4.Bxd7+ with 4.Bxd7+ Nxd7 (keeping the queen safe), prepare ...g6, ...Bg7, and ...e6 or ...Nc6.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5",
+        "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Nxd7 O-O Ngf6 Qe2 e6 c3 Be7 d4 O-O",
+        "e4 c5 Nf3 d6 Bb5+ Nd7 d4 cxd4 Qxd4 a6 Bxd7+ Bxd7 c4 e5 Qd3 h6",
+        "e4 c5 Nf3 d6 Bb5+ Nc6 O-O Bd7 Re1 Nf6 c3 a6 Bf1 Bg4 h3 Bxf3 Qxf3"
+      ]
+    },
+    {
+      "id": "sic-33",
+      "name": "Sicilian Defense",
+      "vari": "Rossolimo Variation: 3...e6 & 3...d6 Lines",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 c3 a6 Ba4 b5 Bc2 d5 exd5 Nxd5 d4 cxd4 Nxd4 Nxd4 Qxd4 Bb7",
+      "notes": "Approach:\nBesides 3...g6 (covered in sic-10 and sic-28), 3...e6 and 3...d6 are massive Lichess/Chess.com and GM responses to the Rossolimo (3.Bb5). With 3...e6 you smoothly avoid doubled c-pawns by meeting Bxc6 with ...Nge7–c6, while preparing an active ...a6, ...b5, and ...d5 central counterstrike.\n\nWhat to keep in mind:\n• Against 3...e6 4.O-O Nge7, your knight shields c6 nicely—if White plays 5.c3, kick the bishop with 5...a6 6.Ba4 b5 7.Bc2 d5! seizing central space.\n• If White takes 4.Bxc6 bxc6 after 3...e6, don't stress over doubled pawns—use your bishop pair and central ...d5/...f6/...e5 steamroller.\n• Against 3...d6, avoid dropping straight into a passive pin—prepare ...Bd7 (or ...e5!) and contest the center actively.\n• Against 3...e6 4.Re1 Nge7 5.c3 a6 6.Bf1 d5 7.exd5 Nxd5, enjoy harmonious piece play and easy equality.\n• Against 3...Nf6 (another sharp option), counterattack e4 straight away, meeting 4.e5 Nd5 5.Nc3 Nc7.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 Nc6 Bb5 e6 Bxc6 bxc6 O-O Ne7 b3 d6 e5 Ng6 exd6 Bxd6",
+        "e4 c5 Nf3 Nc6 Bb5 d6 O-O Bd7 Re1 Nf6 c3 a6 Bf1 Bg4",
+        "e4 c5 Nf3 Nc6 Bb5 e6 O-O Nge7 Re1 a6 Bf1 d5 exd5 Nxd5 d4",
+        "e4 c5 Nf3 Nc6 Bb5 Nf6 e5 Nd5 Nc3 Nxc3 dxc3 g6 O-O Bg7"
+      ]
+    },
+    {
+      "id": "sic-34",
+      "name": "Sicilian Defense",
+      "vari": "McDonnell Attack / Immediate Grand Prix (2.f4)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 f4 d5 exd5 Nf6 Nf3 Nxd5 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 d3 e6",
+      "notes": "Approach:\nVery popular in online blitz pools on Chess.com and Lichess, the immediate 2.f4 (McDonnell Attack) tries to skip 2.Nc3 and sprint into a Grand Prix kingside storm. Punish it right away with 2...d5!—because Nc3 isn't controlling d5 yet, you rip open the center immediately while White's f-pawn weakens their own king.\n\nWhat to keep in mind:\n• Against 2.f4 d5 3.exd5, answer actively with 3...Nf6! (you don't need to rush ...Qxd5)—regain the pawn cleanly with ...Nxd5 and enjoy fast development.\n• If White guards d5 stubbornly with 3.exd5 Nf6 4.Bb5+, block naturally with 4...Bd7 (or 4...Nbd7) and trade off White's active light-squared bishop.\n• If White pushes past with 3.e5, play an upgraded French/Caro with 3...Nc6 followed by ...Bf5 or ...Nh6–f5 and ...e6.\n• Against 3.Nc3 (trying to transpose back), snatch 3...dxe4 4.Nxe4 e6 and prepare ...Nf6/...Be7/...O-O with a healthier structure.\n• Remember: against 2.f4, immediate 2...d5! is far more punishing than allowing White a dream Grand Prix setup with 2...Nc6.",
+      "marks": {},
+      "branches": [
+        "e4 c5 f4 d5 e5 Nc6 Nf3 Bg4 Be2 e6 O-O Nh6 d3 Nf5 c3 Be7",
+        "e4 c5 f4 d5 Nc3 dxe4 Nxe4 e6 Nf3 Nf6 Bb5+ Bd7 Bxd7+ Nbxd7",
+        "e4 c5 f4 d5 exd5 Nf6 c4 e6 dxe6 Bxe6 Nf3 Nc6 Be2 Bd6",
+        "e4 c5 f4 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 Bc4 e6 O-O Nc6"
+      ]
+    },
+    {
+      "id": "sic-35",
+      "name": "Sicilian Defense",
+      "vari": "Kan Variation (2...e6 4...a6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 Qe2 d6 c4 g6 Nc3 Bg7",
+      "notes": "Approach:\nThe Kan Variation (2...e6 3.d4 cxd4 4.Nxd4 a6) is a bulletproof, ultra-flexible Sicilian weapon beloved on Lichess and Chess.com. By stopping Bb5/Nb5 first, you keep your queenside knights flexible while preparing ...Qc7, ...Nf6, and a choice between a hedgehog (...b6, ...Bb7, ...d6) or ...Bc5 counterplay.\n\nWhat to keep in mind:\n• Against 5.Bd3 (White's most popular reply!), counter flexibly with 5...Nf6 (or 5...Bc5! poking the d4-knight immediately!).\n• Against 5.c4 (setting up a Maróczy Bind), switch calmly into a rock-solid Hedgehog shell with ...Nf6, ...Qc7, ...d6, ...b6, and ...Bb7—waiting for ...b5 or ...d5 breaks.\n• Against 5.Nc3, play 5...Qc7 and keep ...Bb4, ...b5, or ...Nf6 ready depending on White's setup.\n• Against 5.Be2, develop cleanly with 5...Nf6 6.Nc3 Bb4! attacking e4 right away.\n• Always keep an eye on e4 and d4—in the Kan, patience wins while White overextends.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Bc5 Nb3 Ba7 Nc3 Nc6 O-O d6",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Nc3 Qc7 Bd3 Nf6 O-O b5",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Qc7 a3 b6 Be2 Bb7",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Be2 Nf6 Nc3 Bb4 e5 Nd5 Bd2"
+      ]
+    },
+    {
+      "id": "sic-36",
+      "name": "Sicilian Defense",
+      "vari": "Taimanov & Sicilian Four Knights (4...Nc6 / 4...Nf6)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3 Ne7",
+      "notes": "Approach:\nThis dedicated pack sharpens your 2...e6 repertoire beyond the Kan. In the Taimanov (4...Nc6), combine ...Qc7, ...a6, and ...Bb4 to hammer White's c3-knight and e4-pawn; in the Four Knights (4...Nf6 5.Nc3 Bb4), challenge the center immediately and watch for tactical ...Nxe4 / ...Bxc3 shots.\n\nWhat to keep in mind:\n• Against the Taimanov English Attack (5.Nc3 Qc7 6.Be3 a6 7.Qd2 Nf6 8.O-O-O), pin instantly with 8...Bb4! threatening ...Nxe4—7...Ne7 or 8...Ne5 gives huge dynamic counterplay.\n• Against the positional 6.Be2 a6 7.O-O Nf6 8.Be3, swing the bishop out to b4 and target White's center with ...Ne5 or ...d6.\n• Against White's aggressive 6.g4 in the Taimanov, strike directly via 6...h6 or 6...Nxd4 7.Qxd4 Bc5 before White mates on g7.\n• In the Sicilian Four Knights (4...Nf6 5.Nc3 Bb4), remember 6.Nxc6 bxc6 7.e5 Nd5 8.Bd2 Nxc3 9.bxc3 Bf8 or Be7, dismantling White's pawn structure.\n• Don't neglect ...d5 in the Taimanov—once White loses coordination, ...d5 rips the center open in your favor.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O Bb4 f3 Ne7 g4 b5",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 g4 a6 Be3 b5 Nxc6 Qxc6",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Nxc6 bxc6 e5 Nd5 Ne4 Qc7",
+        "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Ndb5 Bb4 a3 Bxc3+ Nxc3 d5"
+      ]
+    },
+    {
+      "id": "sic-37",
+      "name": "Sicilian Defense",
+      "vari": "Najdorf: 6.h3 (Adams Attack), 6.f4 & 6.f3",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 e5 Nde2 h5 g3 Be7 Bg2 Nbd7 O-O b5",
+      "notes": "Approach:\nTop GMs and strong Chess.com/Lichess players increasingly meet the Najdorf with subtle 6th-move weapons like 6.h3 (Bobby Fischer / Mickey Adams Attack preparing g4!), 6.f4, or 6.f3. Stay rock solid: answer 6.h3 with 6...e5 (or 6...e6!), meet 6.f4 actively with ...e5 or ...e6, and strike straight at ...b5 counterplay.\n\nWhat to keep in mind:\n• Against 6.h3, 6...e5 7.Nde2 h5! halts White's g4 kingside clamp directly—a key modern GM resource keeping your position active.\n• Against 6.h3 e6 7.g4, fight back in the center right away with 7...b5 8.Bg2 Bb7 9.g5 Nfd7.\n• Against 6.f4, push 6...e5 (or 6...e6) immediately—after 7.Nf3 Nbd7 8.a4 Be7 9.Bd3 O-O, you reach a rich, balanced battle.\n• Against 6.f3 (often transposing into English Attack), answer sharply with 6...e5 7.Nb3 Be6 8.Be3 h5! slowing down g4.\n• Keep ...Nbd7, ...Be7, ...b5, and ...O-O as your smooth Najdorf compass against every quiet 6th-move sideline.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3 e6 g4 b5 Bg2 Bb7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f4 e5 Nf3 Nbd7 a4 Be7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 f3 e5 Nb3 Be6 Be3 Be7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 a4 e5 Nf3 Be7 Be2 O-O"
+      ]
+    },
+    {
+      "id": "sic-38",
+      "name": "Sicilian Defense",
+      "vari": "Classical Sicilian: 6.Bc4 (Sozin) & 6.Be2 (Boleslavsky)",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 e6 Be3 Be7 Qe2 O-O O-O-O a6 Bb3 Qc7",
+      "notes": "Approach:\nBesides the Richter–Rauzer (6.Bg5, covered in sic-5), White frequently meets the Classical Sicilian (2...d6 5...Nc6) with the aggressive 6.Bc4 (Sozin–Fischer Attack) or positional 6.Be2. Neutralize Bc4 by locking the diagonal with ...e6, and meet Be2 sharply with the thematic Boleslavsky push ...e5!\n\nWhat to keep in mind:\n• Against 6.Bc4, answer solidly with 6...e6!—remember the tricky trap 6...e6 7.Be3 Be7 8.Qe2 O-O 9.O-O-O a6 10.Bb3 Qc7, where ...Na5 targets b3.\n• Also know 6.Bc4 Qb6! challenging d4 immediately (wait: after 6.Bc4 e6, avoid premature ...Ng4?? tricks).\n• Against 6.Be2, unleash 6...e5! (Boleslavsky Variation)—you willingly allow the d5-hole in exchange for active pieces, ...Be7, ...h6, and ...Be6 fighting directly for d5.\n• Against 6.f4 (another sharp Classical weapon), play 6...e5! or 6...e6 to contest the center before White launches f5.\n• Keep an eye on White's Nd5 and Bxe6 sacrifices whenever your king remains uncastled after ...e6.",
+      "marks": {},
+      "branches": [
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 Qb6 Nb3 e6 Be3 Qc7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6 Qd2 d5",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Be2 e5 Nf3 h6 O-O Be7",
+        "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 f4 e5 Nxc6 bxc6 fxe5 dxe5"
+      ]
+    },
+    {
+      "id": "sic-39",
+      "name": "Sicilian Defense",
+      "vari": "Smith–Morra Gambit: Declined & Siberian Trap",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 cxd4 d6 Nf3 Nc6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7 Nxd7 Qxd7 Nc3 e6",
+      "notes": "Approach:\nThe Smith–Morra Gambit (2.d4 cxd4 3.c3) is a massive blitz/rapid favorite on Chess.com and Lichess! You have TWO awesome antidotes: safely decline with 3...Nf6! (transposing straight into an easy Alapin where you keep zero danger!), or accept and unleash the devastating Siberian Trap (...Nd4 / ...e6 ...Qc7 ...Nf6 ...a6 ...Nxd4!) if White gets lazy.\n\nWhat to keep in mind:\n• Declining with 3...Nf6! immediately forces 4.e5 Nd5 (or 4.cxd4 Nxe4)—you completely dodge every single Morra attacking trap!\n• Another clean declined reply is 3...d5 4.exd5 Qxd5 5.cxd4 Nc6, trading comfortably into balanced central play.\n• If you DO accept (3...dxc3 4.Nxc3), memorize the classic Siberian Setup: ...Nc6, ...d6, ...Nf6, ...e6, ...Qc7, ...a6—wait for Bc4 + O-O + Qe2 + Rd1 + Bg5?, then spring ...Ng4! threatening mate on h2!\n• Against 3...dxc3 4.Nxc3 e6, be sure not to play ...d5 carelessly before castling—solid ...a6 + ...Nf6 + ...Be7 neutralizes the Morra's attack.\n• Declining with 3...Nf6 gives zero-stress practicality in tournament and online play alike.",
+      "marks": {},
+      "branches": [
+        "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3 Qd8",
+        "e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 e6 cxd4 d6 Nc3 Nxc3 bxc3 Qc7",
+        "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Nf6 O-O Qc7 Qe2 Ng4",
+        "e4 c5 d4 cxd4 c3 d3 Bxd3 Nc6 Nf3 d6 O-O Nf6 c4 g6 Nc3 Bg7"
+      ]
+    },
+    {
+      "id": "sic-40",
+      "name": "Sicilian Defense",
+      "vari": "Anti-Sicilian Sidelines: Wing Gambit (2.b4), 2.b3 & 2.d3",
+      "kind": "Opening",
+      "side": "b",
+      "fen": "",
+      "moves": "e4 c5 b4 cxb4 a3 d5 exd5 Qxd5 Nf3 e5 axb4 Bxb4 Na3 Nf6 Nb5 O-O",
+      "notes": "Approach:\nOnline blitz pools are full of surprise Anti-Sicilians like the Wing Gambit (2.b4), Larsen-style 2.b3, King's Indian Attack 2.d3, and 2.Nf3 d6 3.c3. Meet gambits actively by returning the pawn for a smashing center (...d5!), and answer slow flank setups with confident central space (...e5 / ...d5 / ...Nc6).\n\nWhat to keep in mind:\n• Against the Wing Gambit (2.b4 cxb4 3.a3), return the extra pawn immediately with 3...d5! (or accept greedily with ...bxa3)—after 4.exd5 Qxd5, your center and lead in development shine.\n• Against 2.b3 trying to clamp e5 with Bb2, seize the center cleanly via 2...Nc6 3.Bb2 e5! (or 2...d6) and develop effortlessly.\n• Against 2.d3 (King's Indian Attack), build a harmonious Botvinnik setup with ...Nc6, ...g6, ...Bg7, and ...d6—or strike immediately with ...d5!\n• Against 2.Nf3 d6 3.c3 (Delayed Alapin vs ...d6), attack e4 immediately with 3...Nf6! forcing White to defend awkwardly.\n• Against 2.g3 trying a slow fianchetto, take full space with 2...d5! 3.exd5 Qxd5 4.Nf3 Bg4 5.Bg2 Qe6+.",
+      "marks": {},
+      "branches": [
+        "e4 c5 b4 cxb4 d4 d5 e5 Nc6 a3 Qb6 Be3 Bf5",
+        "e4 c5 b3 Nc6 Bb2 e5 Nf3 d6 Bb5 Ne7 O-O a6",
+        "e4 c5 d3 Nc6 g3 g6 Bg2 Bg7 f4 d6 Nf3 e6 O-O Nge7",
+        "e4 c5 g3 d5 exd5 Qxd5 Nf3 Bg4 Bg2 Qe6+ Kf1 Nc6"
       ]
     },
     {
@@ -7445,7 +7857,8 @@
       "branches": [
         "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 Nxd2 Qxd2 c5 e3 Nc6 Nf3 f6 Bf4",
         "d4 Nf6 Bg5 Ne4 h4 d5 e3 Nxg5 hxg5 e5 dxe5 Nc6 Nf3 Bg4",
-        "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 c5 Nxe4 dxe4 dxc5 Qa5+ Qd2 Qxc5"
+        "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 c5 Nxe4 dxe4 dxc5 Qa5+ Qd2 Qxc5",
+        "d4 Nf6 Bg5 Ne4 h4 d5 Nd2 Nxg5 hxg5 e6 g6 fxg6 e3 Bd6 Bd3"
       ]
     },
     {
@@ -7461,7 +7874,8 @@
       "branches": [
         "d4 Nf6 Bg5 Ne4 h4 e6 Nd2 Nxg5 hxg5 Qxg5 Ngf3 Qd8 e4 d5",
         "d4 Nf6 Bg5 Ne4 h4 e6 Nd2 d5 Nxe4 dxe4 e3 c5 c3 cxd4",
-        "d4 Nf6 Bg5 Ne4 h4 h6 Bf4 c5 d5 Qb6 Nd2 Nxd2 Bxd2 e5"
+        "d4 Nf6 Bg5 Ne4 h4 h6 Bf4 c5 d5 Qb6 Nd2 Nxd2 Bxd2 e5",
+        "d4 Nf6 Bg5 Ne4 h4 h6 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Bc1"
       ]
     },
     {
@@ -7477,7 +7891,8 @@
       "branches": [
         "d4 Nf6 Bg5 Ne4 h4 g6 Nd2 Nxd2 Qxd2 Bg7 Bh6 Bxh6 Qxh6 c5 e3",
         "d4 Nf6 Bg5 Ne4 h4 c6 Nd2 Nxg5 hxg5 d5 e3 e5 dxe5 Qxg5",
-        "d4 Nf6 Bg5 Ne4 h4 c6 Nd2 Nxd2 Qxd2 d5 e3 Bf5 Bd3 Bxd3 Qxd3"
+        "d4 Nf6 Bg5 Ne4 h4 c6 Nd2 Nxd2 Qxd2 d5 e3 Bf5 Bd3 Bxd3 Qxd3",
+        "d4 Nf6 Bg5 Ne4 h4 g6 Nd2 Nxg5 hxg5 c5 d5 Bg7 c3 d6 e4"
       ]
     },
     {
@@ -7510,7 +7925,8 @@
       "branches": [
         "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nc6 Bxe4 dxe4 d5 e5 Bg3",
         "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Qb6 Qb3 c4 Qxb6 axb6",
-        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 e6 Bd3 Bd6 Ne2 O-O O-O b6 Nd2"
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 e6 Bd3 Bd6 Ne2 O-O O-O b6 Nd2",
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 e3 c5 Bd3 Nf6 c3 Nc6 Nd2 Bg4 Ngf3 e6"
       ]
     },
     {
@@ -7521,12 +7937,13 @@
       "side": "w",
       "fen": "",
       "moves": "d4 Nf6 Bg5 Ne4 Bh4 c5 f3 g5 fxe4 gxh4 e3 Bh6 Kf2 d5 Nf3",
-      "notes": "Approach:\nRetreating 3.Bh4 is a devious psychological alternative to 3.Bf4. You keep the pin-pressure alive along the h4–d8 diagonal and dare Black into the wild 3...g5!—if they oblige, 4.f3! creates outrageous tactical chaos where Black's kingside gets torn apart for the sake of winning your bishop.\n\nWhat to keep in mind:\n• After 3...g5 4.f3, Black has two main choices: 4...gxh4 5.fxe4 leaves you with a gorgeous pawn center and huge targets on h4 and Black's airy king (even Kf2! or Nc3/Nf3 works!).\n• Against 4...Qa5+ 5.c3 gxh4 6.fxe4, recapture cleanly and develop quickly with Nf3/Bc4 while targeting h4 and f7.\n• If Black refuses to chase wildly and plays 3...c5 4.f3 Qa5+ 5.c3 Nf6 6.d5, you reach familiar space-advantage territory with your bishop tucked safely on h4/f2.\n• Never play Bh4 expecting a quiet draw—be ready to calculate concrete tactical complications if Black pushes ...g5!",
+      "notes": "Approach:\nRetreating 3.Bh4 is a devious psychological alternative to 3.Bf4. You keep the pin-pressure alive along the h4–d8 diagonal and dare Black into the wild 3...g5!—if they oblige, 4.f3! creates outrageous tactical chaos where Black's kingside gets torn apart for the sake of winning your bishop.\n\nWhat to keep in mind:\n• After 3...g5 4.f3, Black has two main choices: 4...gxh4 5.fxe4 leaves you with a gorgeous pawn center and huge targets on h4 and Black's airy king (even Kf2! or Nc3/Nf3 works!).\n• Against 4...Nd6 5.e4 gxh4, recapture space immediately with Nc3 and build rapid piece play against Black's ruined kingside.\n• If Black refuses to chase wildly and plays 3...c5 4.f3 Qa5+ 5.c3 Nf6 6.d5, you reach familiar space-advantage territory with your bishop tucked safely on h4/f2.\n• Never play Bh4 expecting a quiet draw—be ready to calculate concrete tactical complications if Black pushes ...g5!",
       "marks": {},
       "branches": [
         "d4 Nf6 Bg5 Ne4 Bh4 g5 f3 gxh4 fxe4 Bh6 Kf2 d6 Nc3",
         "d4 Nf6 Bg5 Ne4 Bh4 c5 d5 Qb6 Nd2 Nxd2 Qxd2 Qxb2 Rd1",
-        "d4 Nf6 Bg5 Ne4 Bh4 d5 f3 Nd6 Nc3 c6 e4 dxe4 fxe4"
+        "d4 Nf6 Bg5 Ne4 Bh4 d5 f3 Nd6 Nc3 c6 e4 dxe4 fxe4",
+        "d4 Nf6 Bg5 Ne4 Bh4 g5 f3 Nd6 e4 gxh4 Nc3 e6"
       ]
     },
     {
@@ -7542,7 +7959,8 @@
       "branches": [
         "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 c6 Bd3 Bd6 Nd2 O-O Ne2 f5",
         "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Be6 Nd2 c6 Bd3 Bd6 Ne2 Nd7",
-        "d4 Nf6 Bg5 d5 Bxf6 exf6 c4 dxc4 e3 Be6 Nd2 Bb4 Nf3"
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 c4 dxc4 e3 Be6 Nd2 Bb4 Nf3",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3 c6 Nf3"
       ]
     },
     {
@@ -7558,7 +7976,8 @@
       "branches": [
         "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 c5 c4 e6 Nc3 Nc6 Nf3 cxd4 exd4",
         "d4 Nf6 Bg5 d5 Bxf6 gxf6 c4 c6 e3 Bf5 Nc3 e6 Nf3 Nd7",
-        "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 Bf5 c4 c6 Nc3 e6 Qb3 Qb6"
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 Bf5 c4 c6 Nc3 e6 Qb3 Qb6",
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 e3 c5 dxc5 e6 c4 dxc4 Qxd8+ Kxd8 Bxc4"
       ]
     },
     {
@@ -7569,7 +7988,7 @@
       "side": "w",
       "fen": "",
       "moves": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 g5 O-O-O Bg7",
-      "notes": "Approach:\nAgainst 2...e6, unleash the ambitious 3.e4! grabbing the whole center immediately. If Black gets greedy or forces the question with 3...h6 4.Bxf6 Qxf6, you enjoy a massive central pawn duo (d4 + e4) and smooth attacking development with Nc3, Qd2, and O-O-O.\n\nWhat to keep in mind:\n• Against 3...h6 4.Bxf6 Qxf6, note that you surrender the bishop pair willingly—in exchange, your unopposed central space and lead in development (Nc3, Qd2, Nf3/f4) give dynamic attacking chances.\n• If Black plays the solid 3...c5 trying to undermine the center, advance 4.d5! (or e5) to push your space advantage even further.\n• Against 3...Be7? 4.e5 Nd5 5.Bxe7 Qxe7 6.c4, you chase Black's knight offside while seizing a dominant space grip.\n• Remember the tactical threat on move 3: 3...d5?? walks straight into 4.e5! pinning the knight against the queen on d8 and winning a piece on the spot!",
+      "notes": "Approach:\nAgainst 2...e6, unleash the ambitious 3.e4! grabbing the whole center immediately. If Black gets greedy or forces the question with 3...h6 4.Bxf6 Qxf6, you enjoy a massive central pawn duo (d4 + e4) and smooth attacking development with Nc3, Qd2, and O-O-O.\n\nWhat to keep in mind:\n• Against 3...h6 4.Bxf6 Qxf6, note that you surrender the bishop pair willingly—in exchange, your unopposed central space and lead in development (Nc3, Qd2, Nf3/f4) give dynamic attacking chances.\n• If Black plays the solid 3...c5 trying to undermine the center, advance 4.d5! (or e5) to push your space advantage even further.\n• Against 3...Be7, grab space with 4.e5 Nd5 5.Bxe7 Nxe7 6.c4, pushing Black's knight back while building a dominant center.\n• Against 3...d5 4.e5, Black escapes the pin using the counter-attack 4...h6!—so be ready to meet 4...h6 with 5.Be3 or 5.Bd2 (see tro-32).",
       "marks": {},
       "branches": [
         "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 d6 Bd3 e5 Ne2",
@@ -7591,7 +8010,8 @@
       "branches": [
         "d4 Nf6 Bg5 e6 Nf3 h6 Bh4 c5 e3 d5 c3 Nc6 Nbd2 Bd6",
         "d4 Nf6 Bg5 e6 Nf3 b6 e4 h6 Bxf6 Qxf6 Bd3 Bb7 O-O",
-        "d4 Nf6 Bg5 e6 Nf3 c5 e3 d5 Nbd2 Be7 c3 O-O Bd3"
+        "d4 Nf6 Bg5 e6 Nf3 c5 e3 d5 Nbd2 Be7 c3 O-O Bd3",
+        "d4 Nf6 Bg5 e6 Nf3 d5 e3 c5 c3 Nc6 Nbd2 Be7 Bd3 O-O"
       ]
     },
     {
@@ -7607,7 +8027,8 @@
       "branches": [
         "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 d6 Rb1 Qd8 f4",
         "d4 Nf6 Bg5 c5 d5 Qb6 Bxf6 Qxf6 Nc3 d6 e4 g6 Nf3 Bg7",
-        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 d6 e4 Qxb2 Bd2 Qb6 f4"
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 d6 e4 Qxb2 Bd2 Qb6 f4",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 e5 dxe6"
       ]
     },
     {
@@ -7623,7 +8044,8 @@
       "branches": [
         "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qb6 Nd2 Qxb2 Nxe4 Qb4+ Bd2 Qxe4 e3",
         "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qa5+ c3 Nf6 Nf3 d6 Nbd2",
-        "d4 Nf6 Bg5 c5 d5 Ne4 h4 Nxg5 hxg5 d6 e4 g6 Nc3"
+        "d4 Nf6 Bg5 c5 d5 Ne4 h4 Nxg5 hxg5 d6 e4 g6 Nc3",
+        "d4 Nf6 Bg5 c5 d5 Ne4 Bf4 Qb6 Nd2 Nxd2 Bxd2 Qxb2 Nf3 d6"
       ]
     },
     {
@@ -7639,7 +8061,8 @@
       "branches": [
         "d4 Nf6 Bg5 c5 d5 d6 Bxf6 exf6 Nc3 g6 e4 Bg7 Bd3 O-O",
         "d4 Nf6 Bg5 c5 d5 d6 Nc3 h6 Bxf6 gxf6 e4 Bg7 f4 O-O",
-        "d4 Nf6 Bg5 c5 d5 d6 Nc3 g6 e4 Bg7 Nf3 O-O a4 e6"
+        "d4 Nf6 Bg5 c5 d5 d6 Nc3 g6 e4 Bg7 Nf3 O-O a4 e6",
+        "d4 Nf6 Bg5 c5 d5 d6 Nc3 g6 Bxf6 exf6 e4 Bg7 Bd3 O-O"
       ]
     },
     {
@@ -7655,7 +8078,8 @@
       "branches": [
         "d4 Nf6 Bg5 g6 Bxf6 exf6 c4 Bg7 Nc3 O-O e3 f5 Nge2 d6 g3 Nd7",
         "d4 Nf6 Bg5 g6 Bxf6 exf6 e4 Bg7 Nc3 O-O Qd2 d6 O-O-O",
-        "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 d5 c4 c6 Nc3 Bg7 cxd5 cxd5"
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 d5 c4 c6 Nc3 Bg7 cxd5 cxd5",
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 Bg7 c4 O-O g3 d5 cxd5 Qxd5 Nf3"
       ]
     },
     {
@@ -7671,7 +8095,8 @@
       "branches": [
         "d4 Nf6 Bg5 b6 Bxf6 gxf6 e4 Bb7 Bd3 e6 Nc3 c5 d5",
         "d4 Nf6 Bg5 c6 Nd2 d5 e3 Bf5 Ngf3 Nbd7 c4 e6 Qb3",
-        "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5 c4 Bd6 cxd5 cxd5 Nc3"
+        "d4 Nf6 Bg5 c6 Bxf6 exf6 e3 d5 c4 Bd6 cxd5 cxd5 Nc3",
+        "d4 Nf6 Bg5 c6 Nd2 Qa5 Nf3 d5 e3 Bf5 c4 e6 Qb3"
       ]
     },
     {
@@ -7687,7 +8112,246 @@
       "branches": [
         "d4 d5 Bg5 h6 Bh4 g5 Bg3 Bg7 e3 c5 c3 Nc6 Nd2",
         "d4 d5 Bg5 Nf6 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3",
-        "d4 d5 Bg5 f6 Bf4 Nc6 Nf3 Bg4 e3 e5 dxe5 fxe5 Bg3"
+        "d4 d5 Bg5 f6 Bf4 Nc6 Nf3 Bg4 e3 e5 dxe5 fxe5 Bg3",
+        "d4 d5 Bg5 c5 dxc5 Nc6 e4 dxe4 Qxd8+ Nxd8 Nc3"
+      ]
+    },
+    {
+      "id": "tro-19",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 d5 5.f4 & 5.g6",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 g6 fxg6 e3 e5 dxe5 Nc6 Nf3 Bg4 Bb5",
+      "notes": "Approach:\nWhen Black swaps on g5 and locks the center with 4...d5, White has two venomous weapons beyond 5.e3: the explosive pawn sacrifice 5.g6! ripping open the dark squares and f7-file immediately, and the stubborn 5.f4 clamping g5 permanently while keeping Rh3/Qd3 mating ideas alive.\n\nWhat to keep in mind:\n• After 4...d5 5.g6! fxg6, your e-file and h-file blast wide open—follow up swiftly with e3, Nf3, Bd3, and Nc3 while threatening Bxg6+.\n• If Black declines with 5...h6, keep the pressure cranked up with 6.e3 followed by Bd3 and Qf3, exploiting the permanently ruined kingside.\n• Playing 5.f4 keeps the g5-wedge anchored safely; answer 5...c5 with 6.e3 Nc6 7.c3 to build a massive fortress with open h-file attack potential.\n• Against 4...e6 5.g6! fxg6 6.e3 Qg5, your attack crashes home via 7.Nf3 Qd8 8.Bd3 threatening Bxg6+!\n• Stay alert for classic Rxh7 or Bxg6+ sacrifices whenever Black castles kingside hastily.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 g6 h6 e3 e6 Bd3 c5 c3",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 f4 c5 e3 Nc6 c3 Qb6 Qb3",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 e6 g6 fxg6 e3 Qg5 Nf3 Qd8 Bd3",
+        "d4 Nf6 Bg5 Ne4 h4 Nxg5 hxg5 d5 f4 e6 e3 c5 c3 Nc6 Bd3"
+      ]
+    },
+    {
+      "id": "tro-20",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...c5 4.dxc5 Lines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 Qa5+ Nd2 Nxg5 hxg5 Qxc5 Ngf3 g6 c3 Bg7 e4",
+      "notes": "Approach:\nCapturing 4.dxc5 against 3...c5 is a clean, practical Raptor alternative to 4.d5! Instead of sacrificing b2 in wild complications, you eliminate Black's c5-pawn immediately, open the h-file if Black swaps on g5, and chase Black's early queen around with smooth piece development.\n\nWhat to keep in mind:\n• Against 4...Qa5+, stay fearless with 5.Nd2!—if 5...Nxg5 6.hxg5 Qxc5, develop effortlessly with Ngf3, c3, e4, and Bd3/Qc2.\n• If Black takes straight away with 4...Nxg5 5.hxg5, meet 5...e6 with 6.g6! or 6.Ne4 threatening Nd6+ while Black lags behind in development.\n• Against 4...g6, simply answer 5.Nd2 Nxg5 6.hxg5 Bg7 7.c3 Qxc5 8.Ngf3, keeping easy control and open h-file ideas.\n• Against 4...e6?!, you can even ignore the c5-pawn's defense temporarily and hit the knight with 5.Nd2 Nxg5 6.hxg5 Bxc5 7.Ngf3 d5 8.e4.\n• Against 4...Na6 trying to round up c5 safely, develop smoothly with 5.Nd2 Naxc5 6.Ngf3 d6 7.e3.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 Nxg5 hxg5 e6 g6 fxg6 e3 Bxc5 Bd3",
+        "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 Qa5+ Nd2 Nxd2 Qxd2 Qxc5 Nf3 Nc6 e4",
+        "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 e6 Nd2 Nxg5 hxg5 Bxc5 Ngf3 d5 e3",
+        "d4 Nf6 Bg5 Ne4 h4 c5 dxc5 Na6 Nd2 Naxc5 Ngf3 d6 e3 g6"
+      ]
+    },
+    {
+      "id": "tro-21",
+      "name": "Trompowsky Attack",
+      "vari": "Raptor Variation: 3...d5 4.f3 & 4.e3 Counterplay",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 h4 d5 f3 Nxg5 hxg5 e5 dxe5 Qxg5 Nc3 Qg3+ Kd2",
+      "notes": "Approach:\nWhen Black anchors e4 with 3...d5 in the Raptor Variation, kicking the knight immediately with 4.f3! sparks sharp, forcing battles over the h-file and center. Contrast it with the quieter 4.e3 (setting up solid development) or 4.Nd2 so you can tailor your risk level to any opponent.\n\nWhat to keep in mind:\n• Against 4.f3 Nxg5 5.hxg5 e5, answer sharply with 6.dxe5 Qxg5 7.Nc3; watch ...Qg3+ and ...d4 carefully before stepping Kd2, keeping your counterplay active against Black's center.\n• If Black refuses to capture and retreats 4...Nd6, seize the entire center with 5.Nc3 c6 6.e4 dxe4 7.fxe4.\n• Against 4...Nf6? losing two tempos, develop cleanly with 5.Nc3 e6 6.e4 Be7 7.Qd2.\n• With the calmer 4.e3 c5 5.Nd2 Nxg5 6.hxg5, prepare c3, Bd3, and Qc2/f4 to attack down the open h-file without weakening e3.\n• Against 4.Nd2 c6, stay patient with 5.Nxe4 dxe4 6.e3 Qa5+ 7.c3 Qxg5? winning nothing if your center and h-file fly open.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 h4 d5 f3 Nxg5 hxg5 Qd6 Nc3 Qg3+ Kd2 c6 e4",
+        "d4 Nf6 Bg5 Ne4 h4 d5 f3 Nd6 Nc3 c6 e4 dxe4 fxe4",
+        "d4 Nf6 Bg5 Ne4 h4 d5 f3 Nf6 Nc3 c5 e4 cxd4 Qxd4 Nc6",
+        "d4 Nf6 Bg5 Ne4 h4 d5 e3 c5 Nd2 Nxg5 hxg5 cxd4 exd4 Nc6 c3"
+      ]
+    },
+    {
+      "id": "tro-22",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5 Qb6 7.Qd2",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Qd2 e6 c4 exd5 cxd5",
+      "notes": "Approach:\nThis is one of the sharpest battlegrounds in modern Trompowsky theory. After 6...Qb6 attacks b2, 7.Qd2 defends cleanly without retreating your active bishop to c1, while preparing c4, e4, and Nc3 to clamp down permanently on the center.\n\nWhat to keep in mind:\n• Against 7...e6, seize space immediately with 8.c4! exd5 9.cxd5, securing a dominant passed-feeling d5-wedge backed up by e4 and Nc3.\n• If Black plays 7...d6 instead, expand smoothly with 8.e4 g6 9.Na3! preparing Nc4 with nasty tempos against Black's queen.\n• Remember the tactical justification against 7...g6 8.e4 d6 9.Na3 Bg7 10.Nc4 attacking both queen and d6!\n• For a pure gambit alternative, 7.e4! leaves b2 en prise—after 7...Qxb2 8.Nd2 Qxc3 9.Ne2 Qa5 10.Nc3, your initiative is ferocious.\n• Against 7.Bc1 (covered in tro-6), Black lacks ...Qxb2 completely, making 7.Qd2 and 7.Bc1 a terrific one-two punch.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Qd2 d6 e4 g6 Na3",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 e4 Qxb2 Nd2 Qxc3 Rc1",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Qd2 e6 e4 exd5 exd5",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 Qd2 c4 e4 e6"
+      ]
+    },
+    {
+      "id": "tro-23",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 c5 4.d5 (Positional d5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 c5 d5 Qb6 Nd2 Nxd2 Bxd2 Qxb2 e4 d6 Nf3 g6",
+      "notes": "Approach:\nSkipping 4.f3 and jumping straight to 4.d5! catches opponents off guard who only prepared 4.f3 Qa5+. You eliminate the weakening f3 move, leave the f-pawn free to march, and offer the b2-pawn immediately via 4...Qb6 5.Nd2! for raging Benko-style development.\n\nWhat to keep in mind:\n• Against 4...Qb6 5.Nd2, if Black takes 5...Nxd2 6.Bxd2 Qxb2 7.e4, mobilize rapidly with Nf3, Rb1, and Bd3/Bc4 while Black's queen scrambles home.\n• If Black plays 5...Qxb2 directly, snatch the knight with 6.Nxe4; after 6...Qb4+ 7.c3 Qxe4 8.e3, regain fast development and target the exposed queen.\n• Against 4...Qb6, if you want zero gambit risk, play 5.Bc1! or 5.Qc1! keeping solid space with e3/f3 coming next.\n• Against 4...d6, develop calmly with 5.Nd2 Nxd2 6.Qxd2 g6 7.e4 Bg7 8.c3, reaching a smooth Old Indian/Benoni structure.\n• Against 4...e6, answer sharply with 5.f3! Nf6 6.e4 exd5 7.exd5 d6 8.Nc3, keeping an iron central grip.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 d5 Qb6 Nd2 Qxb2 Nxe4 Qb4+ c3 Qxe4 e3",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 d5 d6 Nd2 Nxd2 Qxd2 g6 e4 Bg7 c3",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 d5 e6 f3 Nf6 e4 exd5 exd5 d6 Nc3",
+        "d4 Nf6 Bg5 Ne4 Bf4 c5 d5 Qb6 Qc1 e6 c4 exd5 cxd5 Nf6 Nc3"
+      ]
+    },
+    {
+      "id": "tro-24",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 e6, 3...g6 & 3...c6 Sidelines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 g6 f3 Nf6 e4 d6 Nc3 Bg7 Qd2 O-O O-O-O",
+      "notes": "Approach:\nWhen Black retreats from sharp 3...c5 theory after 2...Ne4 3.Bf4 with quiet moves like 3...g6, 3...e6, or 3...c6, punish the passivity smoothly! Kick the knight back with f3 and seize the entire center with e4, building an upgraded King's Indian or Yugoslav-style attacking setup with Qd2 and O-O-O.\n\nWhat to keep in mind:\n• Against 3...g6, smash out 4.f3 Nf6 5.e4!—after 5...d6 6.Nc3 Bg7 7.Qd2, launch Bh6 and O-O-O for a dream attacking game.\n• Against 3...e6, again grab space with 4.f3 Nf6 5.e4 d5 6.Nc3 Bb4 7.Bd3—don't forget e5 kicks the knight again.\n• Against 3...c6 trying to prepare ...Qb6, answer energetically with 4.f3 Nf6 5.e4 d5 6.Nc3, dominating the center.\n• Against 3...d6, claim classical control via 4.f3 Nf6 5.e4 Nbd7 6.Nc3 e5 7.Be3, steering into a pleasant Philidor/Pirc advantage.\n• Notice how leaving g5 for f4 keeps your dark-squared bishop super safe while setting up f3 + e4 tempos effortlessly.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 e6 f3 Nf6 e4 d5 Nc3 Bb4 e5 Nfd7 Bd2",
+        "d4 Nf6 Bg5 Ne4 Bf4 c6 f3 Nf6 e4 d5 Nc3 e6 Qd2 Bb4 e5",
+        "d4 Nf6 Bg5 Ne4 Bf4 d6 f3 Nf6 e4 Nbd7 Nc3 e5 Be3 c6",
+        "d4 Nf6 Bg5 Ne4 Bf4 g6 f3 Nf6 e4 Bg7 Nc3 d6 Qd2 h6"
+      ]
+    },
+    {
+      "id": "tro-25",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bh4 Deep Dive (3...g5 & 3...c5 Traps)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bh4 g5 f3 gxh4 fxe4 e6 Nf3 d5 exd5 exd5 e3",
+      "notes": "Approach:\nRetreating 3.Bh4 is a cult classic weapon for aggressive Trompowsky specialists. Dare Black to chase your bishop with 3...g5!—if they oblige, 4.f3! tears open their kingside forever and hands you a huge central mass plus permanent targets along the h-file and f7.\n\nWhat to keep in mind:\n• After 3...g5 4.f3 gxh4 5.fxe4, don't fret over the missing bishop pair: your pawns dominate the center, Black's king has nowhere safe, and h4 often falls straight away.\n• Against 3...g5 4.f3 Nd6 5.e4 gxh4 6.Nc3, you grab the full center while targeting the exposed kingside and h4-pawn.\n• If Black respects the bishop and plays 3...c5 4.f3 Qa5+ 5.c3 Nf6 6.d5, you stay in prime Benoni space-grabbing territory.\n• Against 3...d5 4.f3 Nd6 5.Nc3 c6 6.e4, build an imposing center while keeping Black's knight stuck on d6.\n• Against 3...b6?! trying to fianchetto calmly, kick the knight out with 4.f3 Nf6 5.e4 and roll forward.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bh4 g5 f3 gxh4 fxe4 Bh6 e3 Bxe3 Nc3 d6 Nf3",
+        "d4 Nf6 Bg5 Ne4 Bh4 c5 f3 Qa5+ c3 Nf6 d5 Qb6 b3 e6 e4",
+        "d4 Nf6 Bg5 Ne4 Bh4 d5 f3 Nd6 Nc3 c6 e4 dxe4 fxe4 Qb6",
+        "d4 Nf6 Bg5 Ne4 Bh4 b6 f3 Nf6 e4 Bb7 Nc3 d6 Qd2"
+      ]
+    },
+    {
+      "id": "tro-26",
+      "name": "Trompowsky Attack",
+      "vari": "2...Ne4 3.Bf4 d5 4.f3 (Tromp Gambit) & 3.Nf3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 Ne4 Bf4 d5 f3 Nf6 e4 dxe4 Nc3 exf3 Nxf3 e6 Bc4",
+      "notes": "Approach:\nWant to punish solid 3...d5 setups with an energetic pawn sacrifice? Try 4.f3 Nf6 5.e4!—turning the Trompowsky into a roaring Blackmar–Diemer style gambit with your dark-squared bishop already outside the pawn chain! Mix it with the ultra-solid 3.Nf3 for maximum unpredictability.\n\nWhat to keep in mind:\n• After 3.Bf4 d5 4.f3 Nf6 5.e4 dxe4 6.Nc3 exf3 7.Nxf3, you unleash massive central development with Bc4, O-O, and Qe2/Ne5.\n• If Black declines 5.e4 with 5...e6, claim rich space via 6.e5 Nfd7 7.Be3 c5 8.c3, entering an upbeat French Advance structure.\n• If Black grabs 5...dxe4 6.Nc3 Bf5, fight back tactically with 7.fxe4 Nxe4 8.Qf3! fork-attacking b7, e4, and f5!\n• Prefer calm positional play on move 3? 3.Nf3! simply dares Black to trade 3...Nxg5 4.Nxg5 d5 5.e3, setting up smooth London/Torre play.\n• Against 3.Nf3 c5, answer boldly with 4.d5 Qb6 5.Nbd2 or 4.c3 to steer back into reliable structure.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 f3 Nf6 e4 e6 Nc3 Bb4 e5 Nfd7 Bd2",
+        "d4 Nf6 Bg5 Ne4 Bf4 d5 f3 Nf6 e4 dxe4 Nc3 Bf5 fxe4 Nxe4 Qf3",
+        "d4 Nf6 Bg5 Ne4 Nf3 Nxg5 Nxg5 d5 e3 e6 Nf3 c5 c3",
+        "d4 Nf6 Bg5 Ne4 Nf3 d5 Bf4 c5 e3 Nc6 Nbd2 Nxd2 Qxd2"
+      ]
+    },
+    {
+      "id": "tro-27",
+      "name": "Trompowsky Attack",
+      "vari": "2...d5 3.Bxf6 exf6 4.e3 c5 & Positional Squeeze",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Bd6 c4 dxc4 Bxc4 O-O Nc3 c5 dxc5 Bxc5 Qxd8 Rxd8",
+      "notes": "Approach:\nMastering the 2...d5 3.Bxf6 exf6 structure wins tons of games purely on pawn quality and planning. Even after queens come off, White's healthier queenside pawn structure (4-vs-3 potential) and active knight outposts give a pleasant, risk-free positional squeeze while Black struggles with doubled f-pawns.\n\nWhat to keep in mind:\n• Against 4.e3 Bd6 5.c4 dxc4 6.Bxc4 O-O 7.Nc3 c5, simplify cleanly with 8.dxc5 Bxc5 9.Qxd8 Rxd8 (or keep queens with Nf3/O-O) for an effortless endgame edge.\n• Against the resilient 4.e3 c6 5.c4 Bd6 6.Nc3 dxc4 7.Bxc4 O-O, expand smoothly with Nf3, O-O, and Qc2/Bd3 while watching ...f5–f4.\n• When Black plays 4.e3 Be6 aiming to block c4, undermine with 5.Nd2 c5 6.dxc5 Bxc5 7.Nb3 Bb6 8.Nf3.\n• Consider the sneaky alternative 4.g3!? fianchettoing your bishop to g2 to target d5 permanently down the long diagonal.\n• Always trade off Black's dark-squared bishop if you get the chance—without it, Black's f6/f7 pawns become helpless targets.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 c6 c4 Bd6 Nc3 dxc4 Bxc4 O-O Nf3",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 Be6 Nd2 c5 dxc5 Bxc5 Nb3 Bb6 Nf3",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 g3 Bd6 Bg2 c6 e3 O-O Ne2 f5",
+        "d4 Nf6 Bg5 d5 Bxf6 exf6 e3 c5 c3 Nc6 Bd3 c4 Bc2"
+      ]
+    },
+    {
+      "id": "tro-28",
+      "name": "Trompowsky Attack",
+      "vari": "2...e6 3.e4 h6 4.Bxf6 Qxf6 (Center vs Bishop Pair)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 d6 Bd3 g6 Ne2 Bg7 O-O O-O f4",
+      "notes": "Approach:\nThis deep dive handles the classic philosophical clash after 2...e6 3.e4 h6 4.Bxf6 Qxf6! You gladly surrender the bishop pair in exchange for a towering d4+e4 pawn center and frictionless kingside attacking setup. Keep your center unshaken with c3, Bd3, Ne2, and f4, daring Black to open lines prematurely.\n\nWhat to keep in mind:\n• Against 4...Qxf6 5.c3 d6 6.Bd3, build smoothly with Ne2, O-O, and f4—avoid rushing e5 before your pieces support the breakthrough.\n• Against Black's immediate counterstrike 5...c5, stabilize your d4-anchor with 6.Nf3 cxd4 7.cxd4 Nc6 8.Nc3 (tactical check: Bd7 or Bb5 keeps d4 rock-solid).\n• When Black fights back centrally with 5...d5, push past with 6.e5! chasing the queen away while seizing massive kingside space.\n• Trying 5.Nc3 d6 6.Qd2 allows faster queenside castling (O-O-O) if you prefer wild opposite-side attacks.\n• Against 5.Nf3 d6 6.Nc3 a6 7.Bd3, keep an eye on Black's ...e5 break and answer calmly with Nd5 or d5.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 c5 Nf3 cxd4 cxd4 Nc6 Nc3",
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 c3 d5 e5 Qd8 Bd3 c5",
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nc3 d6 Qd2 Nc6 O-O-O Bd7 f4",
+        "d4 Nf6 Bg5 e6 e4 h6 Bxf6 Qxf6 Nf3 d6 Nc3 a6 Bd3 Nd7"
+      ]
+    },
+    {
+      "id": "tro-29",
+      "name": "Trompowsky Attack",
+      "vari": "2...c5 3.d5 Qb6 4.Nc3 (Vaganian Gambit Deep Dive)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qb6 e4 d6 f4 g6 Nf3 Bg7 e5",
+      "notes": "Approach:\nThe Vaganian Gambit (2...c5 3.d5 Qb6 4.Nc3!) is peak attacking Trompowsky! Fearlessly hang the b2-pawn to drag Black's queen away from home. After 4...Qxb2 5.Bd2, every move you play—Rb1, e4, f4, Nf3—gains monster tempos against the awkward queen and Black's sleeping kingside.\n\nWhat to keep in mind:\n• After 4...Qxb2 5.Bd2 Qb6 6.e4 d6 7.f4, push 8.e5! as soon as Black fianchettoes (...g6, ...Bg7) to rip straight into their uncastled center.\n• If Black stays greedy with 5...Qa3?!, leap into 6.e4 d6 7.f4 or 6.Nb5! threatening Nc7+ winning the rook outright!\n• Against 4...Qxb2 5.Bd2 d6, prepare 6.Rb1 Qa3 7.Nb5! fork-attacking both c7 and the queen.\n• If Black declines the pawn with 4...d6, simply dominate the center via 5.e4 e6 6.Nf3 exd5 7.exd5 Be7 8.Bd3.\n• Against 4...e6, play boldly with 5.e4 exd5 6.e5! ripping open the e-file while Black's king sits wide open.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 Qa3 e4 d6 f4 a6 Nf3",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 Qxb2 Bd2 d6 Rb1 Qa3 Nb5",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 d6 e4 e6 Nf3 exd5 exd5 Be7",
+        "d4 Nf6 Bg5 c5 d5 Qb6 Nc3 e6 e4 exd5 e5 Ne4 Nxe4 dxe4"
+      ]
+    },
+    {
+      "id": "tro-30",
+      "name": "Trompowsky Attack",
+      "vari": "Rare 2nd-Move Defenses (2...d6, 2...Nc6, 2...h6 & 2...e5)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 d6 Bxf6 exf6 c4 f5 Nc3 g6 g3 Bg7 Bg2 O-O e3",
+      "notes": "Approach:\nSometimes opponents try dodging your Trompowsky preparation on move 2 with 2...d6, 2...Nc6, 2...h6, 2...e5?!, or tricky 2...g6 setups without allowing doubled pawns. Stay sharp and flexible: snap off f6 whenever it wrecks their structure, and grab free central space whenever they neglect d4/e5.\n\nWhat to keep in mind:\n• Against 2...d6, 3.Bxf6 exf6 wrecks their f-pawns just like 2...d5—follow with c4, Nc3, g3, and Bg2 to clamp down permanently on d5.\n• Against 2...Nc6?! blocking their c-pawn, shove 3.d5! (or 3.Bxf6 exf6 4.e3) to chase the knight back while claiming huge central space.\n• Against 2...h6, snap off 3.Bxf6 gxf6 (or 3...exf6), winning the structural battle for free while grabbing the full center with c4 and Nc3.\n• Against the wild gambit 2...e5?!, simply capture 3.dxe5! pinning the knight against d8—after 3...h6 4.Bh4 g5 5.Bg3 Ne4 6.Qd4, you stand a clean pawn ahead.\n• Against 2...g6, if you want a fierce alternative to 3.Bxf6, play 3.Nc3! preparing e4 and Qd2/O-O-O for a violent attacking game.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 Nc6 d5 Ne5 f4 Ng6 f5 Ne5 Qd4 d6 e4",
+        "d4 Nf6 Bg5 h6 Bxf6 exf6 e3 d5 c4 dxc4 Bxc4 Bd6 Nc3",
+        "d4 Nf6 Bg5 e5 dxe5 h6 Bh4 g5 Bg3 Ne4 Qd4 Nxg3 hxg3",
+        "d4 Nf6 Bg5 g6 Nc3 d5 Qd2 Bg7 f3 O-O O-O-O c5"
+      ]
+    },
+    {
+      "id": "tro-31",
+      "name": "Trompowsky Attack",
+      "vari": "2...g6 Deep Dive: Anti-King's Indian (3.Bxf6, 3.Nc3 & 3.Nd2)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 g6 Bxf6 exf6 c4 Bg7 Nc3 O-O e3 f5 g3 d6 Bg2 c6 Nge2",
+      "notes": "Approach:\n2...g6 is one of the most popular replies to the Trompowsky among King's Indian and Grünfeld players on Chess.com and Lichess. Punish their autopilot fianchetto with a crisp strategic choice: snap off 3.Bxf6 exf6 to shatter their pawns permanently, OR throw a raging Yugoslav-style punch with 3.Nc3 / 3.Nd2 preparing e4 and Qd2/O-O-O!\n\nWhat to keep in mind:\n• Against 3.Bxf6 exf6 (the only pawn recapture since g7 already moved to g6), pair c4, Nc3, e3, and a sleek fianchetto (g3, Bg2, Nge2–f4) to dominate the d5-outpost while Black's f-pawns clog their kingside.\n• For an ultra-aggressive club weapon, play 3.Nc3! Bg7 4.e4 d6 5.Qd2 O-O 6.O-O-O—or 3.Nc3 d5 4.Qd2 Bg7 5.Bh6—reaching a dream attacking Pirc/KID hybrid.\n• Similarly, 3.Nd2! Bg7 4.e4 d6 5.c3 keeps d4 ironclad before swinging into f4 or Ngf3.\n• Don't rush trading your remaining dark-squared bishop if your pawns land on light squares—keep firm control over d5 and e4.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 g6 Bxf6 exf6 e3 Bg7 c4 f5 Nc3 O-O g3 d6 Bg2 Nd7 Nge2",
+        "d4 Nf6 Bg5 g6 Nc3 d5 Qd2 Bg7 Bh6 Bxh6 Qxh6 c5 e3 Nc6",
+        "d4 Nf6 Bg5 g6 Nc3 Bg7 e4 d6 Qd2 O-O O-O-O c6 f3 b5",
+        "d4 Nf6 Bg5 g6 Nd2 Bg7 e4 d6 c3 O-O f4 c5 Ngf3"
+      ]
+    },
+    {
+      "id": "tro-32",
+      "name": "Trompowsky Attack",
+      "vari": "2...e6 3.e4 d5 & 2...d5 3.e3 (High-Frequency Club Lines)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "d4 Nf6 Bg5 e6 e4 d5 e5 h6 Be3 Nfd7 f4 c5 c3 Nc6 Nf3",
+      "notes": "Approach:\nOn Chess.com and Lichess, 2...e6 is the single most common club defense to the Trompowsky, and players regularly follow 3.e4 with 3...d5!—entering a sharp French Advance where Black must insert 4...h6! to escape the pin. Also keep 2...d5 3.e3 ready when you want a flexible Torre/London alternative to 3.Bxf6.\n\nWhat to keep in mind:\n• Against 2...e6 3.e4 d5 4.e5 h6, drop back cleanly to 5.Be3! (or 5.Bd2) followed by f4, c3, and Nf3—you get a fantastic French Advance where Black's ...h6 wastes a tempo.\n• Beware: against 4.e5 h6 5.exf6? hxg5 6.fxg7 Bxg7, Black keeps the bishop pair and strong center—stick with 5.Be3 or 5.Bh4 g5 6.Bg3 Ne4.\n• Against 2...e6 3.e4 d5, if you prefer open lines, 4.Nc3 Bb4 5.e5 h6 6.Bd2 Bxc3 7.bxc3 Ne4 enters a dynamic French Winawer battle.\n• Against 2...d5 3.e3 (skipping Bxf6 temporarily), stay ready to answer 3...Ne4 with 4.Bf4 or 3...c5 with 4.c3/4.Bxf6.\n• Against 2...d5 3.Bxf6 gxf6 4.c4 dxc4 5.e3, target the shattered kingside immediately.",
+      "marks": {},
+      "branches": [
+        "d4 Nf6 Bg5 e6 e4 d5 e5 h6 Bh4 g5 Bg3 Ne4 c3 c5 Bd3",
+        "d4 Nf6 Bg5 e6 e4 d5 Nc3 Bb4 e5 h6 Bd2 Bxc3 bxc3 Ne4 Qg4",
+        "d4 Nf6 Bg5 d5 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bd3",
+        "d4 Nf6 Bg5 d5 Bxf6 gxf6 c4 dxc4 e3 c5 Bxc4 cxd4 exd4"
       ]
     },
     {
@@ -7737,7 +8401,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bb4 Nf3 d5 exd5 Nxd5 O-O Nxc3 bxc3 Bxc3",
         "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2 Nxc4 dxc4 Bb4 O-O d6",
-        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 Nf3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8"
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 Nf3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3 Bg4 Na4 Nd4 Nxc5 dxc5 Bxf7+ Kf8"
       ]
     },
     {
@@ -7770,7 +8435,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 g3 Bc5 Bg2 Nc6 Nge2 O-O O-O d6 Na4 Bb6 Nxb6 axb6",
         "e4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O Nge2 c6 O-O d5 exd5 cxd5 d4 e4",
-        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Be6 Nf3 Nc6 O-O Be7 Re1"
+        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Be6 Nf3 Nc6 O-O Be7 Re1",
+        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Nc6 Nf3 Bd6 O-O O-O"
       ]
     },
     {
@@ -7803,7 +8469,8 @@
       "branches": [
         "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nf6 Bc4 Nc6 d3 Bg4 Na4 Bb6 Nxb6 axb6",
         "e4 e5 Nc3 Bc5 Bc4 Nf6 d3 d6 f4 Nc6 Nf3 Bg4 Na4 Bb6 Nxb6 axb6",
-        "e4 e5 Nc3 Bc5 Na4 Be7 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 O-O"
+        "e4 e5 Nc3 Bc5 Na4 Be7 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 O-O",
+        "e4 e5 Nc3 Bc5 Nf3 Nc6 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 Nf6 O-O"
       ]
     },
     {
@@ -7819,7 +8486,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 g3 Bc5 Bg2 Nf6 Nge2 a6 O-O d6 d3 h6 h3 O-O",
         "e4 e5 Nc3 Nc6 g3 d6 Bg2 g6 Nge2 Bg7 O-O Nge7 d3 O-O f4",
-        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nge2 O-O O-O d6 d3 Be6 Nd5"
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nge2 O-O O-O d6 d3 Be6 Nd5",
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 Nge2 d6 d3 a5 h3 O-O O-O Be6"
       ]
     },
     {
@@ -7835,7 +8503,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Nf3 d5 exd5 Nxd5 O-O Nxc3 bxc3",
         "e4 e5 Nc3 Nf6 Bc4 d6 d3 Be6 Bxe6 fxe6 f4 exf4 Bxf4",
-        "e4 e5 Nc3 Nf6 Bc4 Bb4 d3 c6 Nf3 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nbxd7"
+        "e4 e5 Nc3 Nf6 Bc4 Bb4 d3 c6 Nf3 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nbxd7",
+        "e4 e5 Nc3 Nf6 Bc4 Bc5 d3 d6 f4 Nc6 Nf3 Bg4 h3 Bxf3 Qxf3 Nd4"
       ]
     },
     {
@@ -7851,7 +8520,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6 Nd5 Qd8 exd6+ Kd7",
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 Nc6 d4 Nb4 a3",
-        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5"
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 g5 d4 g4 Nd5 gxf3 Qxf3"
       ]
     },
     {
@@ -7867,7 +8537,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d5 exd6 Bxd6 d4 Nf6 Bc4 O-O",
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 g5 d4 g4 Bc4 gxf3 Qxf3",
-        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Nc6 d4 d6 Bb5 Bd7 Bxf4"
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Nc6 d4 d6 Bb5 Bd7 Bxf4",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4 dxe5 Qe2 Bb4 Bxf4 Bxc3+ bxc3"
       ]
     },
     {
@@ -7883,7 +8554,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5 Bd7 O-O Be7 d3 O-O",
         "e4 e5 Nc3 Nf6 f4 d6 Nf3 Nbd7 Bc4 Be7 O-O O-O d3 c6",
-        "e4 e5 Nc3 Nf6 f4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nc6 Bb5"
+        "e4 e5 Nc3 Nf6 f4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nc6 Bb5",
+        "e4 e5 Nc3 Nf6 f4 d6 Nf3 exf4 d4 Be7 Bxf4 O-O Qd2 c6 O-O-O d5"
       ]
     },
     {
@@ -7899,7 +8571,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 f5 d3 Nxc3 bxc3 d4 Qg3 Be6 Be2",
         "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nxc3 bxc3 Be7 d4 O-O Bd3 f6 Qh5",
-        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Qh4+ g3 Qe7 d4 Nxc3 bxc3 c6"
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Qh4+ g3 Qe7 d4 Nxc3 bxc3 c6",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 Bb5 Nxc3 bxc3 Qh4+ g3 Qe4+"
       ]
     },
     {
@@ -7932,7 +8605,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Nc6 e5 Ng8 Nf3 d5 Bb5",
         "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Qe7 Qe2 Ng8 Nf3 d6",
-        "e4 e5 Nc3 Nf6 f4 Nc6 Nf3 exf4 e5 Nh5 d4 d5 Be2 g6"
+        "e4 e5 Nc3 Nf6 f4 Nc6 Nf3 exf4 e5 Nh5 d4 d5 Be2 g6",
+        "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Ng8 Nf3 d6 Bc4 dxe5"
       ]
     },
     {
@@ -7948,7 +8622,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Qe7 Qxe4 Qxe4+ Nxe4",
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+ Qe7 Qxe7+ Bxe7",
-        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qf6 Nxc7+ Kd8 Nxa8"
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qf6 Nxc7+ Kd8 Nxa8",
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 Nf5 Qd5 Nh6 d4 d6 Bxh6"
       ]
     },
     {
@@ -7964,7 +8639,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Qxe5+ Qe7 Qxe7+ Bxe7 Bb3 Nf5 Nf3 O-O",
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Qxe5 O-O Nf3 Nc6 Qf4",
-        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 d3 g6 Qf3 Nd4 Qd5 Nxb3 axb3"
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 d3 g6 Qf3 Nd4 Qd5 Nxb3 axb3",
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Nf3 Nc6 Nxe5 Nxe5 Qxe5 O-O"
       ]
     },
     {
@@ -7997,7 +8673,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 d6 Nf3 Bg4 Bxf4 O-O-O Qd2",
         "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 b6 Nb5 Ba6 a4 Bxb5+ axb5",
-        "e4 e5 Nc3 Nc6 f4 exf4 d4 d6 Bxf4 Nf6 Nf3 Be7 Bb5 O-O"
+        "e4 e5 Nc3 Nc6 f4 exf4 d4 d6 Bxf4 Nf6 Nf3 Be7 Bb5 O-O",
+        "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 d5 exd5 Qe7+ Kf2 Qh4+ g3 fxg3+ Kg2"
       ]
     },
     {
@@ -8013,7 +8690,212 @@
       "branches": [
         "e4 e5 Nc3 Nc6 d4 exd4 Nb5 Bc5 Bf4 d6 Nf3 Nf6 Nbxd4",
         "e4 e5 Nc3 Nc6 d4 Bb4 d5 Nce7 Nf3 d6 Bd3 Nf6 O-O",
-        "e4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nge7 Nf3"
+        "e4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nge7 Nf3",
+        "e4 e5 Nc3 Nc6 d4 exd4 Nd5 Nge7 Nf3 Nxd5 exd5 Nb4 Bc4"
+      ]
+    },
+    {
+      "id": "vie-21",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: 4.e5 Qe7 5.Qe2 Ng8 6.d4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5 Nc6 O-O-O Bd7 Nf3 O-O-O",
+      "notes": "Approach:\nPushing 6.d4 immediately after 5...Ng8 puts maximum pressure on Black's cramped position before they can arrange ...Nc6 or ...g5. Take over the center cleanly, recapture with Bxf4 or dxe5 when Black trades, and line up rapid castling with queenside rook pressure down the d-file.\n\nWhat to keep in mind:\n• Against 6...d6, recapture 7.Bxf4 and open the d-file after ...dxe5 dxe5, leaving your king ready for O-O-O while Black scrambles to untangle.\n• If Black lashes out with 6...Qh4+ to bother your f-pawn and king, simply block with 7.g3!—after 7...fxg3 8.Nd5 Qd8 9.Nf3, your attack explodes.\n• Against 6...g5 trying to protect f4, strike straight into the center and kingside with 7.Nd5 Qd8 8.h4! undermining g5 before Black can castle.\n• Against calm development like 6...Nc6, jump into 7.Nd5 Qd8 8.Nf3 d6 9.exd6+ to keep an iron central grip.\n• If Black tries 6...Nh6 to reroute the knight, meet it with 7.Nd5 Qd8 8.Bxf4 while maintaining constant threats against c7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Qh4+ g3 fxg3 Nd5 Qd8 Nf3",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 g5 Nd5 Qd8 h4 c6 Nc3",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Nc6 Nd5 Qd8 Nf3 d6 exd6+",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Nh6 Nd5 Qd8 Bxf4 c6"
+      ]
+    },
+    {
+      "id": "vie-22",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: 4.Nf3 Main Lines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d5 exd5 Nxd5 Nxd5 Qxd5 d4 Be7 Bxf4 O-O Be2 c5",
+      "notes": "Approach:\nAlthough 4.e5! is the sharpest move in the Vienna Gambit Accepted, 4.Nf3 is a rock-solid weapon that transposes into rich King's Gambit structures with Nc3 already defending e4 and eyeing d5. Keep your development smooth with d4, Bxf4, and Be2/Bc4, and look for fast central initiative.\n\nWhat to keep in mind:\n• Against 4...d5 5.exd5 Nxd5 6.Nxd5 Qxd5 7.d4, follow up with Bxf4 and Be2 (or Bd3) for effortless classical play against Black's exposed queen.\n• If Black gets greedy with 4...g5, blast the center with 5.Bc4 (or 5.h4 g4 6.Ng5) to target f7 immediately before Black castles.\n• Against 4...Bb4, stay active with 5.e5 Nh5 6.d4 d6 7.Bd3—don't fear the f4-pawn while your bishops aim kingside.\n• Against 4...Bc5?!, seize the entire center with tempo via 5.d4 Bb4 6.Bd3, keeping strong central control and quick castling.\n• Against 4...d6, claim space smoothly with 5.d4 Be7 6.Bxf4 O-O 7.Bd3 and O-O, reaching an ideal open position.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ d5 Bxd5+",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 Bb4 e5 Nh5 d4 d6 Bd3 dxe5 dxe5 Nc6",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 Bc5 d4 Bb4 Bd3 d5 exd5 Nxd5 O-O",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d6 d4 Be7 Bxf4 O-O Bd3 Nc6 O-O"
+      ]
+    },
+    {
+      "id": "vie-23",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...d5 4.fxe5 Nxe4 5.Nf3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2 Nxc3 dxc3 Be7 Bf4 O-O O-O-O",
+      "notes": "Approach:\nThis pack deepens your responses after the critical 3...d5 4.fxe5 Nxe4 5.Nf3. Rather than hunting tricks, focus on untangling your knights cleanly, challenging Black's active e4-knight with Qe2 or Bd3, and opening the d- and f-files once your king safely tucks away.\n\nWhat to keep in mind:\n• Against 5...Bg4, break the pin immediately with 6.Qe2! threatening Qb5+ and Nxe4; after 6...Nxc3 7.dxc3, prepare Bf4 and O-O-O for a lively middlegame.\n• When Black pins your other knight with 5...Bb4, stay flexible with 6.Bd3 (or 6.Qe2) Nxc3 7.dxc3 Be7 8.O-O, using your open f-file and smooth development.\n• Against 5...Nxc3, recapture 6.bxc3 to support a massive d4 center, followed by Bd3, O-O, and kingside attacking ideas down the f-file.\n• Against 5...Be7, build smoothly with 6.d4 O-O 7.Bd3 f5 8.exf6 Bxf6 9.O-O, piling pressure onto the central files.\n• Against 5...Bc5, play 6.d4 Bb4 7.Bd2 and avoid allowing ...Qh4+ checks before Nf3 and d4 secure the center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bb4 Bd3 Nxc3 dxc3 Be7 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Nxc3 bxc3 Be7 d4 O-O Bd3 c5",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3 f5 exf6 Bxf6 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 d3 Nxc3 bxc3 d4 Be2 Nc6"
+      ]
+    },
+    {
+      "id": "vie-24",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...d5 4.exd5 (Reversed Falkbeer)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 d5 exd5 Nxd5 Nxd5 Qxd5 fxe5 Nc6 Nf3 Bg4 Be2 O-O-O O-O",
+      "notes": "Approach:\nCapturing 4.exd5 against 3...d5 steers the Vienna Gambit into a sharp reversed Falkbeer Countergambit. When Black accepts with ...exf4 or pushes ...e4, fight actively for the initiative with Nf3, d4, and c4; when Black recaptures ...Nxd5, trade quickly and claim easy central play.\n\nWhat to keep in mind:\n• Against 4...Nxd5, trade knights with 5.Nxd5 Qxd5 and snatch the e5-pawn cleanly with 6.fxe5, then develop Nf3, Be2, and O-O while respecting ...Nc6 and ...Bg4.\n• Against 4...exf4, play 5.Nf3 Nxd5 6.Nxd5 Qxd5 7.d4 Bd6 8.c4 Qe4+ 9.Be2, regaining tempo and preparing O-O while chasing Black's queen.\n• If Black pushes 4...e4 to cramp your knight, counter fast with 5.d3 Bb4 6.Bd2 e3 7.Bxe3 O-O—never hesitate to calculate accurately before grabbing pawns.\n• Against the gambit move 4...c6, stay calm with 5.dxc6 Nxc6 6.fxe5 Bc5 7.Nf3 O-O, keeping your king central development smooth.\n• Against 4...Bd6, simplify or play 5.fxe5 Bxe5 6.Nf3 Bxc3 7.dxc3 Qxd1+ 8.Kxd1, enjoying the bishop pair in the endgame.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 exf4 Nf3 Nxd5 Nxd5 Qxd5 d4 Be7 Bxf4 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 e4 d3 Bb4 Bd2 Bxc3 Bxc3 O-O dxe4 Nxe4",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 c6 dxc6 Nxc6 fxe5 Bc5 Nf3 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 Bd6 fxe5 Bxe5 Nf3 Bxc3 dxc3 O-O"
+      ]
+    },
+    {
+      "id": "vie-25",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: Refuting 4...Nh5, 4...Ng4 & Tricky Jumps",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4 d6 Qxf4 dxe5 Qxe5+ Be7 Nf3",
+      "notes": "Approach:\nOne huge practical bonus of 4.e5! in the Vienna Gambit Accepted is how brutally it punishes unprepared club players who jump their knight anywhere except g8 or insert ...Qe7. Drill these sharp tactical refutations so you instantly collect free material whenever Black misplaces the f6-knight.\n\nWhat to keep in mind:\n• Against 4...Ng4?!, answer cleanly with 5.Qxg4!—even if Black tries 5...d6 6.Qxf4 dxe5 7.Qxe5+, you emerge a clean piece ahead.\n• Against 4...Nh5??, don't blink: because Black's e-pawn moved and f6-knight stepped offside, 5.Qxh5 wins the knight outright on the spot!\n• Against 4...Nd5??, simply capture 5.Nxd5 winning a full piece while guarding everything comfortably.\n• Against 4...Ne4??, recapture 5.Nxe4 winning a clean knight—your c3-knight defends e4 effortlessly.\n• Against 4...Qe7 5.Qe2 Ng4??, punish the greedy knight jump with 6.Nd5! fork-attacking both c7 and the pinned queen on e7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5 Qxh5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Nd5 Nxd5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng4 Nd5 Qxe5 Qxe5+ Nxe5 Nxc7+"
+      ]
+    },
+    {
+      "id": "vie-26",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...Bc5 & 3...exf4 4.Bc4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4 Nf3 d5 exd5 Qxd5 Bd3",
+      "notes": "Approach:\nWhen Black tries to ignore 3.f4 with 3...Bc5 (hoping for a tricky King's Gambit Declined transposition), simply snatch 4.fxe5! Because Nc3 already blocks ...Qh4+ ideas after Nf3 or defends e4, Black's knight on f6 must retreat awkwardly while your central pawns sweep forward.\n\nWhat to keep in mind:\n• Against 3...Bc5 4.fxe5, if Black retreats 4...Ng8, immediately roll out 5.d4 Bb4 6.Nf3 d5 7.exd5 Qxd5 8.Bd3—total central dominance.\n• If Black tries the tactical swindle 4...Bxg1 5.Rxg1 Ng8, grab the full center with 6.d4 and enjoy the bishop pair plus a massive lead in space.\n• If Black defends the knight with 4...d6? hoping for pins, keep it crisp with 5.exf6 Qxf6 6.Nf3, remaining a clean piece ahead.\n• Against 4...Nxe4?, capture 5.Nxe4 winning a piece because ...Qh4+ runs straight into 6.Ng3 or 6.g3.\n• Also note the tricky 3.f4 exf4 4.Bc4 option if you want a King's Bishop's Gambit style attack rather than 4.e5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Bxg1 Rxg1 Ng8 d4 Qh4+ g3 Qxh2 Rg2",
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 d6 exf6 Qxf6 Nf3 Bg4 Nd5 Qd8 d4",
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Nxe4 Nxe4 Qh4+ Ng3 Qd4 Qf3",
+        "e4 e5 Nc3 Nf6 f4 exf4 Bc4 c6 d4 d5 exd5 cxd5 Bb5+ Nc6 Bxf4"
+      ]
+    },
+    {
+      "id": "vie-27",
+      "name": "Vienna Game",
+      "vari": "Max Lange Copycat: 3.Bc4 Bc5 4.Qg4 Attack",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Qf6 Nd5 Qxf2+ Kd1 Kf8 Nh3 Qd4 d3 d6 Qh4",
+      "notes": "Approach:\nAgainst 2...Nc6 3.Bc4 Bc5, unleashing 4.Qg4! immediately turns a quiet-looking position into a tactical minefield targeting g7! Even though Black tries forcing moves like ...Qf6 and ...Qxf2+, you seize raging tempos with Nd5, Nh3, d3, and Rf1 while Black's queen runs out of escape squares.\n\nWhat to keep in mind:\n• Against 4...Qf6, leap straight in with 5.Nd5!—after 5...Qxf2+ 6.Kd1 Kf8 7.Nh3 Qd4 8.d3, threatening c3 traps Black's queen in broad daylight!\n• If Black shields g7 calmly with 4...g6, target the weakened dark squares immediately with 5.Qf3! threatening mate on f7.\n• Against 4...Kf8 preventing Qxg7, develop harmoniously with 5.Qg3 (or Qf3/d3), celebrating that Black has forfeited castling rights permanently.\n• Against 4...d5? aiming to open the c8-bishop onto g4, simply grab 5.Qxg7! attacking the rook on h8 while staying completely sound.\n• If Black retreats 4...Bf8, enjoy a huge lead in development after 5.Qg3 Nf6 6.d3 and Nf3/O-O.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 g6 Qf3 f5 Nge2 d6 d3 Nf6",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Kf8 Qf3 Nf6 Nge2 d6 d3 Bg4 Qg3",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 d5 Qxg7 Qf6 Qxf6 Nxf6 Nxd5",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Bf8 Qg3 Nf6 d3 d6 Nge2"
+      ]
+    },
+    {
+      "id": "vie-28",
+      "name": "Vienna Game",
+      "vari": "Anderssen Defense: 2...Bc5 3.f4 (Delayed King's Gambit)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nf6 Bc4 Nc6 d3 a6 f5 Na5 Bg5 h6 Bxf6 Qxf6",
+      "notes": "Approach:\nMeeting 2...Bc5 with 3.f4 grabs immediate attacking initiative while denying Black the comfort of a symmetrical quiet game. Black must decide whether to accept on f4, fortify the center with ...d6, or try tactical ...Bxg1 sacrifices—and you keep harmonious development with Nf3, Bc4, and d4/f5.\n\nWhat to keep in mind:\n• Against 3...d6 4.Nf3 Nf6 5.Bc4, steer into a strong King's Gambit Declined shell; f5 and Bg5 build lasting kingside space and d5-outpost pressure.\n• If Black accepts with 3...exf4, unleash 4.Nf3! (or 4.d4 Qh4+ 5.Ke2 Bb4) preparing d4 and Bxf4 to seize the entire center.\n• Against 3...Bxg1? trying to steal castling rights, recapture 4.Rxg1 Qh4+ 5.g3 Qxh2 6.Rg2 Qh3 7.d4—your huge central lead and bishop pair shine.\n• Against 3...Nc6, play 4.fxe5 Nxe5 5.d4! winning a fork immediately against Black's bishop and knight!\n• Against 3...Nf6, simply take 4.fxe5 Ng8 5.d4—just like the 3...Bc5 line against the Vienna Gambit, you dominate the center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Bc5 f4 exf4 Nf3 d6 d4 Bb4 Bxf4 Nf6 Bd3 O-O O-O",
+        "e4 e5 Nc3 Bc5 f4 Bxg1 Rxg1 exf4 d4 Qh4+ g3 fxg3 Rxg3",
+        "e4 e5 Nc3 Bc5 f4 Nc6 fxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Nf3",
+        "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nc6 Bb5 Bd7 d3 Nf6 Na4"
+      ]
+    },
+    {
+      "id": "vie-29",
+      "name": "Vienna Game",
+      "vari": "Rare 2nd-Move Defenses (2...d6, 2...d5, 2...f5 & 2...Bb4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 d6 d4 exd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nf3 Nf6 Bg5 Be7 O-O-O",
+      "notes": "Approach:\nNot every opponent answers 2.Nc3 with 2...Nf6, 2...Nc6, or 2...Bc5. Against passive or eccentric replies like 2...d6, 2...d5, 2...f5, 2...Bb4, or 2...c6, stay faithful to classical principles: claim central space immediately with d4 or f4, develop harmoniously, and punish premature weaknesses.\n\nWhat to keep in mind:\n• Against 2...d6, strike centrally right away with 3.d4! (entering an improved Philidor); after ...exd4 Qxd4 Nc6, pin with 5.Bb5 Bd7 6.Bxc6 and aim for O-O-O.\n• Against the aggressive 2...d5?!, simply capture 3.exd5—after 3...Nf6 4.Bc4 or 3...Qxd5?? (losing the queen to Nxd5!), you enjoy a clear opening edge.\n• Against the risky Latvian-style 2...f5?!, counter sharply with 3.exf5 Nf6 4.g4 or 3.Nf3 fxe4 4.Nxe4 to open lines against Black's weak kingside.\n• Against 2...Bb4, challenge immediately with 3.Nd5! or 3.Qg4! targeting g7 and forcing awkward bishop retreats.\n• Against the slow 2...c6, take the center effortlessly with 3.Nf3 d6 4.d4 and dominate the open files.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 d5 exd5 Nf6 Bc4 Nbd7 Nf3 Bd6 O-O O-O d3",
+        "e4 e5 Nc3 f5 exf5 Nf6 g4 h6 d4 exd4 Qxd4 Nc6 Qe3+",
+        "e4 e5 Nc3 Bb4 Qg4 Nf6 Qxg7 Rg8 Qh6 Rg6 Qe3",
+        "e4 e5 Nc3 c6 Nf3 d6 d4 exd4 Qxd4 Nf6 Bf4 Be7 O-O-O"
+      ]
+    },
+    {
+      "id": "vie-30",
+      "name": "Vienna Game",
+      "vari": "Fianchetto Deep Dive (3.g3 Central Breaks)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Bd6 Nf3 O-O O-O Nc6 Rb1 Rb8 d3",
+      "notes": "Approach:\nThe fianchetto Vienna (3.g3) is a favorite of grandmasters who want zero tactical risk and rich positional maneuvering. Pair Bg2 with smooth kingside castling, a semi-open b-file after bxc3, and flexible d3/d4 or f4 breaks depending on whether Black fights with ...d5, ...Bc5, or ...c6.\n\nWhat to keep in mind:\n• Against 2...Nf6 3.g3 d5 4.exd5 Nxd5 5.Bg2 Nxc3 6.bxc3 Bd6, use the open b-file actively with 7.Nf3 O-O 8.O-O Nc6 9.Rb1, keeping pressure on b7.\n• If Black tries 3...c6 preparing a broad ...d5 center, contest the center promptly with 4.Bg2 d5 5.d4! exd4 6.Qxd4 or 4.Nf3 d6 5.d4.\n• Against 2...Nf6 3.g3 Bc5 4.Bg2 Nc6 5.Nge2 d6 6.Na4!, eliminate Black's prized bishop cleanly and follow up with O-O and d4.\n• Against 2...Nc6 3.g3 Bc5 4.Bg2 Nf6 5.d3 a6 6.Nge2 d6 7.O-O, prepare h3, Be3, and f4 with a textbook Closed Sicilian grip.\n• Notice how 3.g3 keeps your f-pawn unblocked when you choose Nge2 instead of Nf3—always weigh Nge2 + f4 against Nf3 + d4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 g3 c6 Nf3 d6 d4 Nbd7 Bg2 Be7 O-O O-O a4",
+        "e4 e5 Nc3 Nf6 g3 Bc5 Bg2 Nc6 Nge2 O-O O-O d6 Na4 Bb6 Nxb6 axb6 d4",
+        "e4 e5 Nc3 Nc6 g3 Bc5 Bg2 d6 d3 a6 Nge2 Nf6 O-O h6 Be3",
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nd5 Nxd5 exd5 Ne7 Ne2 O-O O-O"
+      ]
+    },
+    {
+      "id": "vie-31",
+      "name": "Vienna Game",
+      "vari": "Max Lange Vienna Gambit: Everyday Replies (2...Nc6 3.f4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ Kg7 Bxf4",
+      "notes": "Approach:\nBesides the wild Hamppe–Muzio and Allgaier (covered in vie-6 and vie-18), online Chess.com and Lichess players constantly answer 2...Nc6 3.f4 with practical everyday moves like 3...d6, 3...Bb4, 3...Qh4+?!, or 3...exf4 4.Nf3 d6/Be7. Know how to claim a smooth classical center or punish greedy moves on the spot!\n\nWhat to keep in mind:\n• Against 3...exf4 4.Nf3 d6, take the whole center immediately with 5.d4—if Black pushes 5...g5, rip it open with 6.h4! g4 7.Ng5 h6 8.Nxf7! Kxf7 9.Bc4+.\n• Against 3...d6, develop calmly with 4.Nf3 Nf6 5.Bb5 Bd7 6.d3, steering into an energetic King's Gambit Declined edge.\n• Against 3...Bb4, take cleanly via 4.fxe5 Nxe5 5.d4 Ng6 6.Nf3, seizing the full center immediately.\n• Against 3...exf4 4.Nf3 Be7, calmly push 5.d4! Bh4+ 6.Ke2, claiming central space while Black's bishop drifts offside.\n• Against 3...Qh4+?!, block simply with 4.g3 (4...Qxg3?? loses the queen to hxg3!), then chase the queen for free tempos with Nf3 and d4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 f4 d6 Nf3 Nf6 Bb5 Bd7 d3 Be7 O-O O-O",
+        "e4 e5 Nc3 Nc6 f4 Bb4 fxe5 Nxe5 d4 Ng6 Nf3 d5 exd5 Qxd5",
+        "e4 e5 Nc3 Nc6 f4 exf4 Nf3 Be7 d4 Bh4+ Ke2 d6 Bxf4",
+        "e4 e5 Nc3 Nc6 f4 Qh4+ g3 Qe7 Nf3 exf4 d4 fxg3 hxg3"
+      ]
+    },
+    {
+      "id": "vie-32",
+      "name": "Vienna Game",
+      "vari": "Quiet Vienna: 2...Nc6 3.Bc4 Nf6 4.d3 (4...Na5, 4...Bb4 & 4...Be7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bb4 Ne2 d5 exd5 Nxd5 O-O Be6 Bxd5 Bxd5 f4",
+      "notes": "Approach:\nOn Chess.com and Lichess, many players answer 2...Nc6 3.Bc4 with solid moves like 3...Nf6 4.d3 followed by 4...Bb4, 4...Na5, 4...Be7, or 4...h6. Keep things flexible and principled: tuck the knight to e2 (preserving f4!), meet ...Na5 cleanly without panicking over your bishop, and strike with f4 or Bg5 at the right moment.\n\nWhat to keep in mind:\n• Against 4...Bb4, insert 5.Nge2! instead of pinning yourself—after 5...d5 6.exd5 Nxd5 7.O-O, follow up with f4 for easy kingside initiative.\n• Against 4...Na5 hunting your light-squared bishop immediately, play 5.Bb3 (or 5.Nge2 Nxc4 6.dxc4) and fight down the d-file with smooth castling.\n• Against the cautious 4...Be7, push 5.f4! straight away to grab kingside space before Black castles safely.\n• Against 4...h6 preventing Bg5, build smoothly with 5.f4! Bc5 6.Nf3 d6 7.Na4! swapping off Black's strongest minor piece.\n• Never rush 4.f4? after 3...Nf6 if you're not prepared for 4...Nxe4!—d3 keeps the position completely watertight.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Bb3 Nxb3 axb3 d5 Nf3 dxe4 dxe4 Qxd1+ Kxd1",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Be7 f4 d6 Nf3 O-O O-O Na5 fxe5 dxe5 Nxe5",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 h6 f4 Bc5 Nf3 d6 Na4 Bb6 Nxb6 axb6 O-O",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3 Bg4 Na4 Nd4 Nxc5 Bxf3 gxf3"
       ]
     },
     {

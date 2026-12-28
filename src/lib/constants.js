@@ -16,6 +16,8 @@ export const BOARD_COLORS = {
 
 export const PHASES = ["Games", "Opening", "Middlegame", "Endgame", "Puzzle"];
 
+export const MAX_PINNED_GAMES = 16;
+
 export const INFO_KEYS = [
   "white",
   "black",
@@ -56,6 +58,8 @@ export const DEFAULT_SETTINGS = {
   reviewMaxMistakes: 0,
   reviewOrder: "due",
   reviewShowBadge: 1,
+  // Sidebar pinned games (up to MAX_PINNED_GAMES)
+  pinnedGames: [],
 };
 
 export const ON_OFF = [

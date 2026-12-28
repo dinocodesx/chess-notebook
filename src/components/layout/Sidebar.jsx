@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { PHASES } from "../../lib/constants.js";
+import { MAX_PINNED_GAMES, PHASES } from "../../lib/constants.js";
 import { isPluginEnabled, TOOL_PLUGIN_GROUPS } from "../../lib/plugins.js";
 import BrandLogo from "../ui/BrandLogo.jsx";
+import PinIcon from "../ui/PinIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 function NavIcon({ name }) {
@@ -163,6 +164,9 @@ export default function Sidebar({
   activeScreen,
   homeFilter,
   phaseFilter,
+  activeGroup,
+  pinnedGames = [],
+  groupCounts = {},
   phaseCounts,
   totalCount,
   dueCount,
@@ -174,6 +178,7 @@ export default function Sidebar({
   desktopOpen,
   mobileOpen,
   onSearchChange,
+  onTogglePin,
   onToggleDesktop,
   onCloseMobile,
   onNewGame,
@@ -199,6 +204,11 @@ export default function Sidebar({
     onNavigate(target, opts);
     onCloseMobile();
   };
+
+  const isPinnedActive =
+    activeScreen === "notebook" &&
+    !!activeGroup &&
+    pinnedGames.includes(activeGroup);
 
   const renderContent = (isMobileDrawer) => (
     <div className="flex h-full flex-col gap-4 px-3 py-4">
@@ -281,7 +291,7 @@ export default function Sidebar({
 
       <nav
         aria-label="Main"
-        className="flex flex-1 flex-col gap-4 overflow-y-auto"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
       >
         <div className="grid gap-0.5">
           <button
@@ -310,12 +320,86 @@ export default function Sidebar({
           <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
             Practice
           </div>
+
+          {pinnedGames.length > 0 && (
+            <div className="mb-1 grid gap-0.5 border-b border-line pb-1.5">
+              <div className="flex items-center justify-between px-2.5 pb-0.5 text-[10.5px] font-medium text-muted">
+                <span>Pinned</span>
+                <span className="tabular-nums opacity-80">
+                  {pinnedGames.length}/{MAX_PINNED_GAMES}
+                </span>
+              </div>
+              {pinnedGames.map((name) => {
+                const isActive =
+                  activeScreen === "notebook" && activeGroup === name;
+                const count = groupCounts[name] || 0;
+                return (
+                  <div
+                    key={name}
+                    className={`group relative flex items-center rounded-md transition-colors ${
+                      isActive
+                        ? "bg-elevated text-ink shadow-[inset_3px_0_0_var(--accent)]"
+                        : "text-muted hover:bg-hover hover:text-ink"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      title={name}
+                      className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2.5 py-1.5 text-left text-[13.5px] font-medium text-inherit"
+                      onClick={() =>
+                        go("notebook", {
+                          filter: "all",
+                          phase: "",
+                          group: name,
+                        })
+                      }
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <PinIcon
+                          filled
+                          size={14}
+                          className={
+                            isActive ? "text-accent" : "text-accent opacity-80"
+                          }
+                        />
+                        <span className="truncate">{name}</span>
+                      </span>
+                      <span
+                        className={`flex-none text-[11.5px] tabular-nums opacity-65 transition-opacity ${
+                          isMobileDrawer
+                            ? "hidden"
+                            : "group-hover:opacity-0 group-focus-within:opacity-0"
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Unpin ${name}`}
+                      title={`Unpin ${name}`}
+                      className={`absolute right-1.5 top-1/2 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-[11px] text-muted transition-opacity hover:bg-line hover:text-ink focus-visible:opacity-100 ${
+                        isMobileDrawer
+                          ? "opacity-75"
+                          : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+                      }`}
+                      onClick={() => onTogglePin(name)}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
           <button
             type="button"
             className={itemClass(
               activeScreen === "notebook" &&
                 homeFilter === "all" &&
-                phaseFilter === "",
+                phaseFilter === "" &&
+                !isPinnedActive,
             )}
             onClick={() => go("notebook", { filter: "all", phase: "" })}
           >
@@ -333,7 +417,8 @@ export default function Sidebar({
             const active =
               activeScreen === "notebook" &&
               homeFilter === "all" &&
-              phaseFilter === phase;
+              phaseFilter === phase &&
+              !isPinnedActive;
             return (
               <button
                 key={phase}
@@ -396,31 +481,32 @@ export default function Sidebar({
           );
         })}
 
-        <div className="mt-auto grid gap-1 border-t border-line pt-3">
-          <button
-            type="button"
-            className={itemClass(activeScreen === "settings")}
-            onClick={() => go("settings")}
-          >
-            <span className="flex items-center gap-2">
-              <NavIcon name="settings" />
-              <span>Settings</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            className={itemClass(activeScreen === "auth")}
-            onClick={() => go("auth")}
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <NavIcon name="user" />
-              <span className="truncate">
-                {activeUser ? activeUser.username : "Sign in / Accounts"}
-              </span>
-            </span>
-          </button>
-        </div>
       </nav>
+
+      <div className="grid flex-none gap-1 border-t border-line pt-3">
+        <button
+          type="button"
+          className={itemClass(activeScreen === "settings")}
+          onClick={() => go("settings")}
+        >
+          <span className="flex items-center gap-2">
+            <NavIcon name="settings" />
+            <span>Settings</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={itemClass(activeScreen === "auth")}
+          onClick={() => go("auth")}
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <NavIcon name="user" />
+            <span className="truncate">
+              {activeUser ? activeUser.username : "Sign in / Accounts"}
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   );
 

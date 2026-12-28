@@ -4,6 +4,7 @@ import { countryCodeToFlag } from "../../lib/data/countries.js";
 import { isDueForReview } from "../../lib/storage/review.js";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
+import PinIcon from "../ui/PinIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 import GroupSubpage from "./GroupSubpage.jsx";
 
@@ -19,6 +20,10 @@ export default function HomeView({
   items,
   homeFilter,
   phaseFilter,
+  activeGroup,
+  onActiveGroupChange,
+  pinnedGames = [],
+  onTogglePin,
   searchQuery,
   reviewEnabled,
   reviewShowBadge,
@@ -38,9 +43,11 @@ export default function HomeView({
   const [renaming, setRenaming] = useState(null);
   const [renameVal, setRenameVal] = useState("");
   const [viewMode, setViewMode] = useState(loadViewMode);
-  const [activeGroup, setActiveGroup] = useState(null);
   const lastPickedRef = useRef(null);
   const shiftHeldRef = useRef(false);
+  const pinnedSet = useMemo(() => new Set(pinnedGames), [pinnedGames]);
+
+  const setActiveGroup = onActiveGroupChange;
 
   const changeViewMode = (mode) => {
     setViewMode(mode);
@@ -50,10 +57,6 @@ export default function HomeView({
       // ignore storage errors
     }
   };
-
-  useEffect(() => {
-    setActiveGroup(null);
-  }, [phaseFilter, homeFilter]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -69,7 +72,7 @@ export default function HomeView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [picked.size, activeGroup]);
+  }, [picked.size, activeGroup, setActiveGroup]);
 
   const q = searchQuery.trim().toLowerCase();
   const isDueView = reviewEnabled && homeFilter === "due";
@@ -344,6 +347,8 @@ export default function HomeView({
           all={allByName.get(activeGroup) || []}
           shown={groups[activeGroup] || allByName.get(activeGroup) || []}
           isDueView={isDueView}
+          isPinned={pinnedSet.has(activeGroup)}
+          onTogglePin={() => onTogglePin(activeGroup)}
           reviewEnabled={reviewEnabled}
           reviewShowBadge={reviewShowBadge}
           activePicked={activePicked}
@@ -395,11 +400,38 @@ export default function HomeView({
                     <h3 className="m-0 line-clamp-2 text-[15px] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">
                       {name}
                     </h3>
-                    {groupDueCount > 0 && (
-                      <span className="flex-none rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                        {groupDueCount} due
-                      </span>
-                    )}
+                    <div className="flex flex-none items-center gap-1.5">
+                      {groupDueCount > 0 && (
+                        <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
+                          {groupDueCount} due
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        aria-label={
+                          pinnedSet.has(name)
+                            ? `Unpin ${name} from sidebar`
+                            : `Pin ${name} to sidebar`
+                        }
+                        aria-pressed={pinnedSet.has(name)}
+                        title={
+                          pinnedSet.has(name)
+                            ? "Unpin from sidebar"
+                            : "Pin to sidebar"
+                        }
+                        className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent transition-colors ${
+                          pinnedSet.has(name)
+                            ? "text-accent hover:bg-line"
+                            : "text-muted opacity-60 hover:bg-line hover:text-ink hover:opacity-100"
+                        }`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onTogglePin(name);
+                        }}
+                      >
+                        <PinIcon filled={pinnedSet.has(name)} size={14} />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
@@ -549,6 +581,28 @@ export default function HomeView({
                     {isDueView ? "Practise due" : "Practise all"}
                   </button>
                 )}
+                <button
+                  type="button"
+                  aria-label={
+                    pinnedSet.has(name)
+                      ? `Unpin ${name} from sidebar`
+                      : `Pin ${name} to sidebar`
+                  }
+                  aria-pressed={pinnedSet.has(name)}
+                  title={
+                    pinnedSet.has(name)
+                      ? "Unpin from sidebar"
+                      : "Pin to sidebar"
+                  }
+                  className={`flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent transition-colors ${
+                    pinnedSet.has(name)
+                      ? "text-accent hover:bg-line"
+                      : "text-muted opacity-55 hover:bg-line hover:text-ink hover:opacity-100"
+                  }`}
+                  onClick={() => onTogglePin(name)}
+                >
+                  <PinIcon filled={pinnedSet.has(name)} size={15} />
+                </button>
                 <MoreMenu label={name}>
                   {(close) => (
                     <>

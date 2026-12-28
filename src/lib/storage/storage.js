@@ -10,6 +10,7 @@ import {
 import {
   DEFAULT_SETTINGS,
   INFO_KEYS,
+  MAX_PINNED_GAMES,
   NUMERIC_SETTING_KEYS,
 } from "../constants.js";
 import { looksLikePgnFile, parsePgn } from "../pgn/pgnImport.js";
@@ -39,6 +40,21 @@ export function saveGames(items, accountId = null) {
   }
 }
 
+export function normalizePinnedGames(raw) {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const name = item.trim();
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    out.push(name);
+    if (out.length >= MAX_PINNED_GAMES) break;
+  }
+  return out;
+}
+
 export function loadSettings(accountId = null) {
   const merged = { ...DEFAULT_SETTINGS };
   try {
@@ -55,6 +71,7 @@ export function loadSettings(accountId = null) {
   merged.accentColor =
     normalizeHexColor(merged.accentColor) || DEFAULT_ACCENT_COLOR;
   merged.plugins = normalizePlugins(merged.plugins);
+  merged.pinnedGames = normalizePinnedGames(merged.pinnedGames);
   merged.chessComUsername =
     typeof merged.chessComUsername === "string"
       ? merged.chessComUsername.trim()

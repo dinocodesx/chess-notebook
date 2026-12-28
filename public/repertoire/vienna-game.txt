@@ -48,7 +48,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bb4 Nf3 d5 exd5 Nxd5 O-O Nxc3 bxc3 Bxc3",
         "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Nge2 Nxc4 dxc4 Bb4 O-O d6",
-        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 Nf3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8"
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 Nf3 d6 Bg5 h6 Bxf6 Qxf6 Nd5 Qd8",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3 Bg4 Na4 Nd4 Nxc5 dxc5 Bxf7+ Kf8"
       ]
     },
     {
@@ -81,7 +82,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 g3 Bc5 Bg2 Nc6 Nge2 O-O O-O d6 Na4 Bb6 Nxb6 axb6",
         "e4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O Nge2 c6 O-O d5 exd5 cxd5 d4 e4",
-        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Be6 Nf3 Nc6 O-O Be7 Re1"
+        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Be6 Nf3 Nc6 O-O Be7 Re1",
+        "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Nc6 Nf3 Bd6 O-O O-O"
       ]
     },
     {
@@ -114,7 +116,8 @@
       "branches": [
         "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nf6 Bc4 Nc6 d3 Bg4 Na4 Bb6 Nxb6 axb6",
         "e4 e5 Nc3 Bc5 Bc4 Nf6 d3 d6 f4 Nc6 Nf3 Bg4 Na4 Bb6 Nxb6 axb6",
-        "e4 e5 Nc3 Bc5 Na4 Be7 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 O-O"
+        "e4 e5 Nc3 Bc5 Na4 Be7 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 O-O",
+        "e4 e5 Nc3 Bc5 Nf3 Nc6 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Bd3 Nf6 O-O"
       ]
     },
     {
@@ -130,7 +133,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 g3 Bc5 Bg2 Nf6 Nge2 a6 O-O d6 d3 h6 h3 O-O",
         "e4 e5 Nc3 Nc6 g3 d6 Bg2 g6 Nge2 Bg7 O-O Nge7 d3 O-O f4",
-        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nge2 O-O O-O d6 d3 Be6 Nd5"
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nge2 O-O O-O d6 d3 Be6 Nd5",
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bc5 Nge2 d6 d3 a5 h3 O-O O-O Be6"
       ]
     },
     {
@@ -146,7 +150,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Nf3 d5 exd5 Nxd5 O-O Nxc3 bxc3",
         "e4 e5 Nc3 Nf6 Bc4 d6 d3 Be6 Bxe6 fxe6 f4 exf4 Bxf4",
-        "e4 e5 Nc3 Nf6 Bc4 Bb4 d3 c6 Nf3 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nbxd7"
+        "e4 e5 Nc3 Nf6 Bc4 Bb4 d3 c6 Nf3 d5 exd5 cxd5 Bb5+ Bd7 Bxd7+ Nbxd7",
+        "e4 e5 Nc3 Nf6 Bc4 Bc5 d3 d6 f4 Nc6 Nf3 Bg4 h3 Bxf3 Qxf3 Nd4"
       ]
     },
     {
@@ -162,7 +167,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6 Nd5 Qd8 exd6+ Kd7",
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 Nc6 d4 Nb4 a3",
-        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5"
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 g5 d4 g4 Nd5 gxf3 Qxf3"
       ]
     },
     {
@@ -178,7 +184,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d5 exd6 Bxd6 d4 Nf6 Bc4 O-O",
         "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 g5 d4 g4 Bc4 gxf3 Qxf3",
-        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Nc6 d4 d6 Bb5 Bd7 Bxf4"
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 Nc6 d4 d6 Bb5 Bd7 Bxf4",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d6 d4 dxe5 Qe2 Bb4 Bxf4 Bxc3+ bxc3"
       ]
     },
     {
@@ -194,7 +201,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5 Bd7 O-O Be7 d3 O-O",
         "e4 e5 Nc3 Nf6 f4 d6 Nf3 Nbd7 Bc4 Be7 O-O O-O d3 c6",
-        "e4 e5 Nc3 Nf6 f4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nc6 Bb5"
+        "e4 e5 Nc3 Nf6 f4 d6 Nf3 Bg4 h3 Bxf3 Qxf3 Nc6 Bb5",
+        "e4 e5 Nc3 Nf6 f4 d6 Nf3 exf4 d4 Be7 Bxf4 O-O Qd2 c6 O-O-O d5"
       ]
     },
     {
@@ -210,7 +218,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 f5 d3 Nxc3 bxc3 d4 Qg3 Be6 Be2",
         "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nxc3 bxc3 Be7 d4 O-O Bd3 f6 Qh5",
-        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Qh4+ g3 Qe7 d4 Nxc3 bxc3 c6"
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Qh4+ g3 Qe7 d4 Nxc3 bxc3 c6",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Qf3 Nc6 Bb5 Nxc3 bxc3 Qh4+ g3 Qe4+"
       ]
     },
     {
@@ -243,7 +252,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Nc6 e5 Ng8 Nf3 d5 Bb5",
         "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Qe7 Qe2 Ng8 Nf3 d6",
-        "e4 e5 Nc3 Nf6 f4 Nc6 Nf3 exf4 e5 Nh5 d4 d5 Be2 g6"
+        "e4 e5 Nc3 Nf6 f4 Nc6 Nf3 exf4 e5 Nh5 d4 d5 Be2 g6",
+        "e4 e5 Nc3 Nf6 f4 Nc6 fxe5 Nxe5 d4 Ng6 e5 Ng8 Nf3 d6 Bc4 dxe5"
       ]
     },
     {
@@ -259,7 +269,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 g6 Qxe5+ Qe7 Qxe4 Qxe4+ Nxe4",
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 g6 Qxe5+ Qe7 Qxe7+ Bxe7",
-        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qf6 Nxc7+ Kd8 Nxa8"
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 Qd5 Qf6 Nxc7+ Kd8 Nxa8",
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 Nf5 Qd5 Nh6 d4 d6 Bxh6"
       ]
     },
     {
@@ -275,7 +286,8 @@
       "branches": [
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Qxe5+ Qe7 Qxe7+ Bxe7 Bb3 Nf5 Nf3 O-O",
         "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Qxe5 O-O Nf3 Nc6 Qf4",
-        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 d3 g6 Qf3 Nd4 Qd5 Nxb3 axb3"
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 d3 g6 Qf3 Nd4 Qd5 Nxb3 axb3",
+        "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Be7 Nf3 Nc6 Nxe5 Nxe5 Qxe5 O-O"
       ]
     },
     {
@@ -308,7 +320,8 @@
       "branches": [
         "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 d6 Nf3 Bg4 Bxf4 O-O-O Qd2",
         "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 b6 Nb5 Ba6 a4 Bxb5+ axb5",
-        "e4 e5 Nc3 Nc6 f4 exf4 d4 d6 Bxf4 Nf6 Nf3 Be7 Bb5 O-O"
+        "e4 e5 Nc3 Nc6 f4 exf4 d4 d6 Bxf4 Nf6 Nf3 Be7 Bb5 O-O",
+        "e4 e5 Nc3 Nc6 f4 exf4 d4 Qh4+ Ke2 d5 exd5 Qe7+ Kf2 Qh4+ g3 fxg3+ Kg2"
       ]
     },
     {
@@ -324,7 +337,212 @@
       "branches": [
         "e4 e5 Nc3 Nc6 d4 exd4 Nb5 Bc5 Bf4 d6 Nf3 Nf6 Nbxd4",
         "e4 e5 Nc3 Nc6 d4 Bb4 d5 Nce7 Nf3 d6 Bd3 Nf6 O-O",
-        "e4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nge7 Nf3"
+        "e4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 f4 Nge7 Nf3",
+        "e4 e5 Nc3 Nc6 d4 exd4 Nd5 Nge7 Nf3 Nxd5 exd5 Nb4 Bc4"
+      ]
+    },
+    {
+      "id": "vie-21",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: 4.e5 Qe7 5.Qe2 Ng8 6.d4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 d6 Bxf4 dxe5 dxe5 Nc6 O-O-O Bd7 Nf3 O-O-O",
+      "notes": "Approach:\nPushing 6.d4 immediately after 5...Ng8 puts maximum pressure on Black's cramped position before they can arrange ...Nc6 or ...g5. Take over the center cleanly, recapture with Bxf4 or dxe5 when Black trades, and line up rapid castling with queenside rook pressure down the d-file.\n\nWhat to keep in mind:\n• Against 6...d6, recapture 7.Bxf4 and open the d-file after ...dxe5 dxe5, leaving your king ready for O-O-O while Black scrambles to untangle.\n• If Black lashes out with 6...Qh4+ to bother your f-pawn and king, simply block with 7.g3!—after 7...fxg3 8.Nd5 Qd8 9.Nf3, your attack explodes.\n• Against 6...g5 trying to protect f4, strike straight into the center and kingside with 7.Nd5 Qd8 8.h4! undermining g5 before Black can castle.\n• Against calm development like 6...Nc6, jump into 7.Nd5 Qd8 8.Nf3 d6 9.exd6+ to keep an iron central grip.\n• If Black tries 6...Nh6 to reroute the knight, meet it with 7.Nd5 Qd8 8.Bxf4 while maintaining constant threats against c7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Qh4+ g3 fxg3 Nd5 Qd8 Nf3",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 g5 Nd5 Qd8 h4 c6 Nc3",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Nc6 Nd5 Qd8 Nf3 d6 exd6+",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 d4 Nh6 Nd5 Qd8 Bxf4 c6"
+      ]
+    },
+    {
+      "id": "vie-22",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: 4.Nf3 Main Lines",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d5 exd5 Nxd5 Nxd5 Qxd5 d4 Be7 Bxf4 O-O Be2 c5",
+      "notes": "Approach:\nAlthough 4.e5! is the sharpest move in the Vienna Gambit Accepted, 4.Nf3 is a rock-solid weapon that transposes into rich King's Gambit structures with Nc3 already defending e4 and eyeing d5. Keep your development smooth with d4, Bxf4, and Be2/Bc4, and look for fast central initiative.\n\nWhat to keep in mind:\n• Against 4...d5 5.exd5 Nxd5 6.Nxd5 Qxd5 7.d4, follow up with Bxf4 and Be2 (or Bd3) for effortless classical play against Black's exposed queen.\n• If Black gets greedy with 4...g5, blast the center with 5.Bc4 (or 5.h4 g4 6.Ng5) to target f7 immediately before Black castles.\n• Against 4...Bb4, stay active with 5.e5 Nh5 6.d4 d6 7.Bd3—don't fear the f4-pawn while your bishops aim kingside.\n• Against 4...Bc5?!, seize the entire center with tempo via 5.d4 Bb4 6.Bd3, keeping strong central control and quick castling.\n• Against 4...d6, claim space smoothly with 5.d4 Be7 6.Bxf4 O-O 7.Bd3 and O-O, reaching an ideal open position.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ d5 Bxd5+",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 Bb4 e5 Nh5 d4 d6 Bd3 dxe5 dxe5 Nc6",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 Bc5 d4 Bb4 Bd3 d5 exd5 Nxd5 O-O",
+        "e4 e5 Nc3 Nf6 f4 exf4 Nf3 d6 d4 Be7 Bxf4 O-O Bd3 Nc6 O-O"
+      ]
+    },
+    {
+      "id": "vie-23",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...d5 4.fxe5 Nxe4 5.Nf3",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 Qe2 Nxc3 dxc3 Be7 Bf4 O-O O-O-O",
+      "notes": "Approach:\nThis pack deepens your responses after the critical 3...d5 4.fxe5 Nxe4 5.Nf3. Rather than hunting tricks, focus on untangling your knights cleanly, challenging Black's active e4-knight with Qe2 or Bd3, and opening the d- and f-files once your king safely tucks away.\n\nWhat to keep in mind:\n• Against 5...Bg4, break the pin immediately with 6.Qe2! threatening Qb5+ and Nxe4; after 6...Nxc3 7.dxc3, prepare Bf4 and O-O-O for a lively middlegame.\n• When Black pins your other knight with 5...Bb4, stay flexible with 6.Bd3 (or 6.Qe2) Nxc3 7.dxc3 Be7 8.O-O, using your open f-file and smooth development.\n• Against 5...Nxc3, recapture 6.bxc3 to support a massive d4 center, followed by Bd3, O-O, and kingside attacking ideas down the f-file.\n• Against 5...Be7, build smoothly with 6.d4 O-O 7.Bd3 f5 8.exf6 Bxf6 9.O-O, piling pressure onto the central files.\n• Against 5...Bc5, play 6.d4 Bb4 7.Bd2 and avoid allowing ...Qh4+ checks before Nf3 and d4 secure the center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bb4 Bd3 Nxc3 dxc3 Be7 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Nxc3 bxc3 Be7 d4 O-O Bd3 c5",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3 f5 exf6 Bxf6 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bg4 d3 Nxc3 bxc3 d4 Be2 Nc6"
+      ]
+    },
+    {
+      "id": "vie-24",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...d5 4.exd5 (Reversed Falkbeer)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 d5 exd5 Nxd5 Nxd5 Qxd5 fxe5 Nc6 Nf3 Bg4 Be2 O-O-O O-O",
+      "notes": "Approach:\nCapturing 4.exd5 against 3...d5 steers the Vienna Gambit into a sharp reversed Falkbeer Countergambit. When Black accepts with ...exf4 or pushes ...e4, fight actively for the initiative with Nf3, d4, and c4; when Black recaptures ...Nxd5, trade quickly and claim easy central play.\n\nWhat to keep in mind:\n• Against 4...Nxd5, trade knights with 5.Nxd5 Qxd5 and snatch the e5-pawn cleanly with 6.fxe5, then develop Nf3, Be2, and O-O while respecting ...Nc6 and ...Bg4.\n• Against 4...exf4, play 5.Nf3 Nxd5 6.Nxd5 Qxd5 7.d4 Bd6 8.c4 Qe4+ 9.Be2, regaining tempo and preparing O-O while chasing Black's queen.\n• If Black pushes 4...e4 to cramp your knight, counter fast with 5.d3 Bb4 6.Bd2 e3 7.Bxe3 O-O—never hesitate to calculate accurately before grabbing pawns.\n• Against the gambit move 4...c6, stay calm with 5.dxc6 Nxc6 6.fxe5 Bc5 7.Nf3 O-O, keeping your king central development smooth.\n• Against 4...Bd6, simplify or play 5.fxe5 Bxe5 6.Nf3 Bxc3 7.dxc3 Qxd1+ 8.Kxd1, enjoying the bishop pair in the endgame.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 exf4 Nf3 Nxd5 Nxd5 Qxd5 d4 Be7 Bxf4 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 e4 d3 Bb4 Bd2 Bxc3 Bxc3 O-O dxe4 Nxe4",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 c6 dxc6 Nxc6 fxe5 Bc5 Nf3 O-O",
+        "e4 e5 Nc3 Nf6 f4 d5 exd5 Bd6 fxe5 Bxe5 Nf3 Bxc3 dxc3 O-O"
+      ]
+    },
+    {
+      "id": "vie-25",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Accepted: Refuting 4...Nh5, 4...Ng4 & Tricky Jumps",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng4 Qxg4 d6 Qxf4 dxe5 Qxe5+ Be7 Nf3",
+      "notes": "Approach:\nOne huge practical bonus of 4.e5! in the Vienna Gambit Accepted is how brutally it punishes unprepared club players who jump their knight anywhere except g8 or insert ...Qe7. Drill these sharp tactical refutations so you instantly collect free material whenever Black misplaces the f6-knight.\n\nWhat to keep in mind:\n• Against 4...Ng4?!, answer cleanly with 5.Qxg4!—even if Black tries 5...d6 6.Qxf4 dxe5 7.Qxe5+, you emerge a clean piece ahead.\n• Against 4...Nh5??, don't blink: because Black's e-pawn moved and f6-knight stepped offside, 5.Qxh5 wins the knight outright on the spot!\n• Against 4...Nd5??, simply capture 5.Nxd5 winning a full piece while guarding everything comfortably.\n• Against 4...Ne4??, recapture 5.Nxe4 winning a clean knight—your c3-knight defends e4 effortlessly.\n• Against 4...Qe7 5.Qe2 Ng4??, punish the greedy knight jump with 6.Nd5! fork-attacking both c7 and the pinned queen on e7.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Nh5 Qxh5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Nd5 Nxd5",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Ne4 Nxe4",
+        "e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng4 Nd5 Qxe5 Qxe5+ Nxe5 Nxc7+"
+      ]
+    },
+    {
+      "id": "vie-26",
+      "name": "Vienna Game",
+      "vari": "Vienna Gambit Declined: 3...Bc5 & 3...exf4 4.Bc4",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Ng8 d4 Bb4 Nf3 d5 exd5 Qxd5 Bd3",
+      "notes": "Approach:\nWhen Black tries to ignore 3.f4 with 3...Bc5 (hoping for a tricky King's Gambit Declined transposition), simply snatch 4.fxe5! Because Nc3 already blocks ...Qh4+ ideas after Nf3 or defends e4, Black's knight on f6 must retreat awkwardly while your central pawns sweep forward.\n\nWhat to keep in mind:\n• Against 3...Bc5 4.fxe5, if Black retreats 4...Ng8, immediately roll out 5.d4 Bb4 6.Nf3 d5 7.exd5 Qxd5 8.Bd3—total central dominance.\n• If Black tries the tactical swindle 4...Bxg1 5.Rxg1 Ng8, grab the full center with 6.d4 and enjoy the bishop pair plus a massive lead in space.\n• If Black defends the knight with 4...d6? hoping for pins, keep it crisp with 5.exf6 Qxf6 6.Nf3, remaining a clean piece ahead.\n• Against 4...Nxe4?, capture 5.Nxe4 winning a piece because ...Qh4+ runs straight into 6.Ng3 or 6.g3.\n• Also note the tricky 3.f4 exf4 4.Bc4 option if you want a King's Bishop's Gambit style attack rather than 4.e5.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Bxg1 Rxg1 Ng8 d4 Qh4+ g3 Qxh2 Rg2",
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 d6 exf6 Qxf6 Nf3 Bg4 Nd5 Qd8 d4",
+        "e4 e5 Nc3 Nf6 f4 Bc5 fxe5 Nxe4 Nxe4 Qh4+ Ng3 Qd4 Qf3",
+        "e4 e5 Nc3 Nf6 f4 exf4 Bc4 c6 d4 d5 exd5 cxd5 Bb5+ Nc6 Bxf4"
+      ]
+    },
+    {
+      "id": "vie-27",
+      "name": "Vienna Game",
+      "vari": "Max Lange Copycat: 3.Bc4 Bc5 4.Qg4 Attack",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Qf6 Nd5 Qxf2+ Kd1 Kf8 Nh3 Qd4 d3 d6 Qh4",
+      "notes": "Approach:\nAgainst 2...Nc6 3.Bc4 Bc5, unleashing 4.Qg4! immediately turns a quiet-looking position into a tactical minefield targeting g7! Even though Black tries forcing moves like ...Qf6 and ...Qxf2+, you seize raging tempos with Nd5, Nh3, d3, and Rf1 while Black's queen runs out of escape squares.\n\nWhat to keep in mind:\n• Against 4...Qf6, leap straight in with 5.Nd5!—after 5...Qxf2+ 6.Kd1 Kf8 7.Nh3 Qd4 8.d3, threatening c3 traps Black's queen in broad daylight!\n• If Black shields g7 calmly with 4...g6, target the weakened dark squares immediately with 5.Qf3! threatening mate on f7.\n• Against 4...Kf8 preventing Qxg7, develop harmoniously with 5.Qg3 (or Qf3/d3), celebrating that Black has forfeited castling rights permanently.\n• Against 4...d5? aiming to open the c8-bishop onto g4, simply grab 5.Qxg7! attacking the rook on h8 while staying completely sound.\n• If Black retreats 4...Bf8, enjoy a huge lead in development after 5.Qg3 Nf6 6.d3 and Nf3/O-O.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 g6 Qf3 f5 Nge2 d6 d3 Nf6",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Kf8 Qf3 Nf6 Nge2 d6 d3 Bg4 Qg3",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 d5 Qxg7 Qf6 Qxf6 Nxf6 Nxd5",
+        "e4 e5 Nc3 Nc6 Bc4 Bc5 Qg4 Bf8 Qg3 Nf6 d3 d6 Nge2"
+      ]
+    },
+    {
+      "id": "vie-28",
+      "name": "Vienna Game",
+      "vari": "Anderssen Defense: 2...Bc5 3.f4 (Delayed King's Gambit)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nf6 Bc4 Nc6 d3 a6 f5 Na5 Bg5 h6 Bxf6 Qxf6",
+      "notes": "Approach:\nMeeting 2...Bc5 with 3.f4 grabs immediate attacking initiative while denying Black the comfort of a symmetrical quiet game. Black must decide whether to accept on f4, fortify the center with ...d6, or try tactical ...Bxg1 sacrifices—and you keep harmonious development with Nf3, Bc4, and d4/f5.\n\nWhat to keep in mind:\n• Against 3...d6 4.Nf3 Nf6 5.Bc4, steer into a strong King's Gambit Declined shell; f5 and Bg5 build lasting kingside space and d5-outpost pressure.\n• If Black accepts with 3...exf4, unleash 4.Nf3! (or 4.d4 Qh4+ 5.Ke2 Bb4) preparing d4 and Bxf4 to seize the entire center.\n• Against 3...Bxg1? trying to steal castling rights, recapture 4.Rxg1 Qh4+ 5.g3 Qxh2 6.Rg2 Qh3 7.d4—your huge central lead and bishop pair shine.\n• Against 3...Nc6, play 4.fxe5 Nxe5 5.d4! winning a fork immediately against Black's bishop and knight!\n• Against 3...Nf6, simply take 4.fxe5 Ng8 5.d4—just like the 3...Bc5 line against the Vienna Gambit, you dominate the center.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Bc5 f4 exf4 Nf3 d6 d4 Bb4 Bxf4 Nf6 Bd3 O-O O-O",
+        "e4 e5 Nc3 Bc5 f4 Bxg1 Rxg1 exf4 d4 Qh4+ g3 fxg3 Rxg3",
+        "e4 e5 Nc3 Bc5 f4 Nc6 fxe5 Nxe5 d4 Bd6 dxe5 Bxe5 Nf3",
+        "e4 e5 Nc3 Bc5 f4 d6 Nf3 Nc6 Bb5 Bd7 d3 Nf6 Na4"
+      ]
+    },
+    {
+      "id": "vie-29",
+      "name": "Vienna Game",
+      "vari": "Rare 2nd-Move Defenses (2...d6, 2...d5, 2...f5 & 2...Bb4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 d6 d4 exd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nf3 Nf6 Bg5 Be7 O-O-O",
+      "notes": "Approach:\nNot every opponent answers 2.Nc3 with 2...Nf6, 2...Nc6, or 2...Bc5. Against passive or eccentric replies like 2...d6, 2...d5, 2...f5, 2...Bb4, or 2...c6, stay faithful to classical principles: claim central space immediately with d4 or f4, develop harmoniously, and punish premature weaknesses.\n\nWhat to keep in mind:\n• Against 2...d6, strike centrally right away with 3.d4! (entering an improved Philidor); after ...exd4 Qxd4 Nc6, pin with 5.Bb5 Bd7 6.Bxc6 and aim for O-O-O.\n• Against the aggressive 2...d5?!, simply capture 3.exd5—after 3...Nf6 4.Bc4 or 3...Qxd5?? (losing the queen to Nxd5!), you enjoy a clear opening edge.\n• Against the risky Latvian-style 2...f5?!, counter sharply with 3.exf5 Nf6 4.g4 or 3.Nf3 fxe4 4.Nxe4 to open lines against Black's weak kingside.\n• Against 2...Bb4, challenge immediately with 3.Nd5! or 3.Qg4! targeting g7 and forcing awkward bishop retreats.\n• Against the slow 2...c6, take the center effortlessly with 3.Nf3 d6 4.d4 and dominate the open files.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 d5 exd5 Nf6 Bc4 Nbd7 Nf3 Bd6 O-O O-O d3",
+        "e4 e5 Nc3 f5 exf5 Nf6 g4 h6 d4 exd4 Qxd4 Nc6 Qe3+",
+        "e4 e5 Nc3 Bb4 Qg4 Nf6 Qxg7 Rg8 Qh6 Rg6 Qe3",
+        "e4 e5 Nc3 c6 Nf3 d6 d4 exd4 Qxd4 Nf6 Bf4 Be7 O-O-O"
+      ]
+    },
+    {
+      "id": "vie-30",
+      "name": "Vienna Game",
+      "vari": "Fianchetto Deep Dive (3.g3 Central Breaks)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Bd6 Nf3 O-O O-O Nc6 Rb1 Rb8 d3",
+      "notes": "Approach:\nThe fianchetto Vienna (3.g3) is a favorite of grandmasters who want zero tactical risk and rich positional maneuvering. Pair Bg2 with smooth kingside castling, a semi-open b-file after bxc3, and flexible d3/d4 or f4 breaks depending on whether Black fights with ...d5, ...Bc5, or ...c6.\n\nWhat to keep in mind:\n• Against 2...Nf6 3.g3 d5 4.exd5 Nxd5 5.Bg2 Nxc3 6.bxc3 Bd6, use the open b-file actively with 7.Nf3 O-O 8.O-O Nc6 9.Rb1, keeping pressure on b7.\n• If Black tries 3...c6 preparing a broad ...d5 center, contest the center promptly with 4.Bg2 d5 5.d4! exd4 6.Qxd4 or 4.Nf3 d6 5.d4.\n• Against 2...Nf6 3.g3 Bc5 4.Bg2 Nc6 5.Nge2 d6 6.Na4!, eliminate Black's prized bishop cleanly and follow up with O-O and d4.\n• Against 2...Nc6 3.g3 Bc5 4.Bg2 Nf6 5.d3 a6 6.Nge2 d6 7.O-O, prepare h3, Be3, and f4 with a textbook Closed Sicilian grip.\n• Notice how 3.g3 keeps your f-pawn unblocked when you choose Nge2 instead of Nf3—always weigh Nge2 + f4 against Nf3 + d4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nf6 g3 c6 Nf3 d6 d4 Nbd7 Bg2 Be7 O-O O-O a4",
+        "e4 e5 Nc3 Nf6 g3 Bc5 Bg2 Nc6 Nge2 O-O O-O d6 Na4 Bb6 Nxb6 axb6 d4",
+        "e4 e5 Nc3 Nc6 g3 Bc5 Bg2 d6 d3 a6 Nge2 Nf6 O-O h6 Be3",
+        "e4 e5 Nc3 Nc6 g3 Nf6 Bg2 Bb4 Nd5 Nxd5 exd5 Ne7 Ne2 O-O O-O"
+      ]
+    },
+    {
+      "id": "vie-31",
+      "name": "Vienna Game",
+      "vari": "Max Lange Vienna Gambit: Everyday Replies (2...Nc6 3.f4)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ Kg7 Bxf4",
+      "notes": "Approach:\nBesides the wild Hamppe–Muzio and Allgaier (covered in vie-6 and vie-18), online Chess.com and Lichess players constantly answer 2...Nc6 3.f4 with practical everyday moves like 3...d6, 3...Bb4, 3...Qh4+?!, or 3...exf4 4.Nf3 d6/Be7. Know how to claim a smooth classical center or punish greedy moves on the spot!\n\nWhat to keep in mind:\n• Against 3...exf4 4.Nf3 d6, take the whole center immediately with 5.d4—if Black pushes 5...g5, rip it open with 6.h4! g4 7.Ng5 h6 8.Nxf7! Kxf7 9.Bc4+.\n• Against 3...d6, develop calmly with 4.Nf3 Nf6 5.Bb5 Bd7 6.d3, steering into an energetic King's Gambit Declined edge.\n• Against 3...Bb4, take cleanly via 4.fxe5 Nxe5 5.d4 Ng6 6.Nf3, seizing the full center immediately.\n• Against 3...exf4 4.Nf3 Be7, calmly push 5.d4! Bh4+ 6.Ke2, claiming central space while Black's bishop drifts offside.\n• Against 3...Qh4+?!, block simply with 4.g3 (4...Qxg3?? loses the queen to hxg3!), then chase the queen for free tempos with Nf3 and d4.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 f4 d6 Nf3 Nf6 Bb5 Bd7 d3 Be7 O-O O-O",
+        "e4 e5 Nc3 Nc6 f4 Bb4 fxe5 Nxe5 d4 Ng6 Nf3 d5 exd5 Qxd5",
+        "e4 e5 Nc3 Nc6 f4 exf4 Nf3 Be7 d4 Bh4+ Ke2 d6 Bxf4",
+        "e4 e5 Nc3 Nc6 f4 Qh4+ g3 Qe7 Nf3 exf4 d4 fxg3 hxg3"
+      ]
+    },
+    {
+      "id": "vie-32",
+      "name": "Vienna Game",
+      "vari": "Quiet Vienna: 2...Nc6 3.Bc4 Nf6 4.d3 (4...Na5, 4...Bb4 & 4...Be7)",
+      "kind": "Opening",
+      "side": "w",
+      "fen": "",
+      "moves": "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bb4 Ne2 d5 exd5 Nxd5 O-O Be6 Bxd5 Bxd5 f4",
+      "notes": "Approach:\nOn Chess.com and Lichess, many players answer 2...Nc6 3.Bc4 with solid moves like 3...Nf6 4.d3 followed by 4...Bb4, 4...Na5, 4...Be7, or 4...h6. Keep things flexible and principled: tuck the knight to e2 (preserving f4!), meet ...Na5 cleanly without panicking over your bishop, and strike with f4 or Bg5 at the right moment.\n\nWhat to keep in mind:\n• Against 4...Bb4, insert 5.Nge2! instead of pinning yourself—after 5...d5 6.exd5 Nxd5 7.O-O, follow up with f4 for easy kingside initiative.\n• Against 4...Na5 hunting your light-squared bishop immediately, play 5.Bb3 (or 5.Nge2 Nxc4 6.dxc4) and fight down the d-file with smooth castling.\n• Against the cautious 4...Be7, push 5.f4! straight away to grab kingside space before Black castles safely.\n• Against 4...h6 preventing Bg5, build smoothly with 5.f4! Bc5 6.Nf3 d6 7.Na4! swapping off Black's strongest minor piece.\n• Never rush 4.f4? after 3...Nf6 if you're not prepared for 4...Nxe4!—d3 keeps the position completely watertight.",
+      "marks": {},
+      "branches": [
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Na5 Bb3 Nxb3 axb3 d5 Nf3 dxe4 dxe4 Qxd1+ Kxd1",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Be7 f4 d6 Nf3 O-O O-O Na5 fxe5 dxe5 Nxe5",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 h6 f4 Bc5 Nf3 d6 Na4 Bb6 Nxb6 axb6 O-O",
+        "e4 e5 Nc3 Nc6 Bc4 Nf6 d3 Bc5 f4 d6 Nf3 Bg4 Na4 Nd4 Nxc5 Bxf3 gxf3"
       ]
     }
   ]
