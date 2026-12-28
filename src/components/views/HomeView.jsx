@@ -176,7 +176,7 @@ export default function HomeView({
     const indeterminate = n > 0 && !checked;
     return (
       <label
-        className="row-check relative mr-1 flex h-[22px] w-[22px] flex-none cursor-pointer items-center justify-center rounded-[5px] min-[1060px]:absolute min-[1060px]:-left-7 min-[1060px]:top-1/2 min-[1060px]:mr-0 min-[1060px]:-translate-y-1/2"
+        className="row-check relative mr-1 flex h-[22px] w-[22px] flex-none cursor-pointer items-center justify-center rounded-[5px] max-sm:mr-0 min-[1060px]:absolute min-[1060px]:-left-7 min-[1060px]:top-1/2 min-[1060px]:mr-0 min-[1060px]:-translate-y-1/2"
         data-checked={checked || indeterminate ? "true" : "false"}
         title={checked ? `Deselect ${label}` : `Select ${label}`}
       >
@@ -250,7 +250,7 @@ export default function HomeView({
       } ${hasSelection ? "has-selection pb-24" : "pb-8"}`}
     >
       {!activeGroupExists && (
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-line bg-bg pb-3.5 pt-6 min-[900px]:pt-12">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-line bg-bg pb-3.5 pt-6 max-sm:pb-3 max-sm:pt-4 min-[900px]:pt-12">
           <div className="flex min-w-0 items-center gap-2">
             <SidebarToggleButton
               open={false}
@@ -498,54 +498,56 @@ export default function HomeView({
             return (
               <div
                 key={name}
-                className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors sm:flex-nowrap sm:justify-start ${
+                className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 sm:flex-nowrap sm:justify-start ${
                   rowSelected ? "bg-elevated" : "hover:bg-hover"
                 }`}
               >
-                {renderCheckbox(
-                  all.map((x) => x.id),
-                  name,
-                )}
-                <span className="min-w-0 flex-1 basis-full overflow-hidden text-ellipsis whitespace-nowrap sm:basis-auto">
-                  {renaming === name ? (
-                    <input
-                      className="field w-full"
-                      aria-label="New game name"
-                      autoFocus
-                      value={renameVal}
-                      onChange={(e) => setRenameVal(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") commitRename(name);
-                        if (e.key === "Escape") setRenaming(null);
-                      }}
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      className="flex w-full cursor-pointer items-center border-0 bg-transparent p-0 text-left text-inherit"
-                      onClick={() => setActiveGroup(name)}
-                    >
-                      <strong className="item-title truncate text-[14.5px]">
-                        {name}
-                      </strong>
-                      {!isSingle && (
-                        <small className="ml-2 flex-none text-[12.5px] text-muted">
-                          {all.length} variations
-                        </small>
-                      )}
-                      {groupDueCount > 0 && (
-                        <span className="ml-2 flex-none rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                          {isSingle ? "Due" : `${groupDueCount} due`}
-                        </span>
-                      )}
-                      {singleMeta && (
-                        <small className="ml-2 truncate text-[12px] text-muted">
-                          {singleMeta}
-                        </small>
-                      )}
-                    </button>
+                <div className="flex w-full min-w-0 items-center gap-2 sm:contents">
+                  {renderCheckbox(
+                    all.map((x) => x.id),
+                    name,
                   )}
-                </span>
+                  <span className="min-w-0 flex-1 basis-full overflow-hidden text-ellipsis whitespace-nowrap max-sm:basis-auto sm:basis-auto">
+                    {renaming === name ? (
+                      <input
+                        className="field w-full"
+                        aria-label="New game name"
+                        autoFocus
+                        value={renameVal}
+                        onChange={(e) => setRenameVal(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") commitRename(name);
+                          if (e.key === "Escape") setRenaming(null);
+                        }}
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        className="flex w-full cursor-pointer items-center border-0 bg-transparent p-0 text-left text-inherit"
+                        onClick={() => setActiveGroup(name)}
+                      >
+                        <strong className="item-title truncate text-[14.5px]">
+                          {name}
+                        </strong>
+                        {!isSingle && (
+                          <small className="ml-2 flex-none text-[12.5px] text-muted">
+                            {all.length} variations
+                          </small>
+                        )}
+                        {groupDueCount > 0 && (
+                          <span className="ml-2 flex-none rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
+                            {isSingle ? "Due" : `${groupDueCount} due`}
+                          </span>
+                        )}
+                        {singleMeta && (
+                          <small className="ml-2 truncate text-[12px] text-muted">
+                            {singleMeta}
+                          </small>
+                        )}
+                      </button>
+                    )}
+                  </span>
+                </div>
                 {renaming === name && (
                   <button
                     type="button"

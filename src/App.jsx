@@ -1052,6 +1052,9 @@ export default function App() {
             activeUser={activeUser}
             items={items}
             phaseCounts={phaseCounts}
+            pinnedGames={pinnedGames}
+            groupCounts={groupCounts}
+            groupKinds={groupKinds}
             botArchive={botArchive}
             activityMap={activityMap}
             nemesisElo={nemesisElo}

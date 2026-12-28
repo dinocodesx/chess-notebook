@@ -347,6 +347,36 @@
     }
 }
 
+@media (max-width: 899px) {
+    .play-root {
+        gap: 14px;
+        padding: 12px 10px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .board-wrap {
+        grid-template-columns: 18px auto;
+        gap: 3px;
+        font-size: 12px;
+    }
+
+    .board-grid {
+        width: min(calc(100vw - 56px), 62vh, 504px);
+    }
+
+    .play-root .board-grid {
+        width: min(calc(100vw - 44px), 62vh, 504px);
+    }
+
+    .play-aside {
+        width: min(calc(100vw - 20px), 480px);
+        gap: 8px;
+    }
+
+    .play-moves {
+        max-height: 220px;
+    }
+}
+
 .sq {
     position: relative;
     border: 0;

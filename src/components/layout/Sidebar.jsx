@@ -193,8 +193,10 @@ export default function Sidebar({
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen, onCloseMobile]);
 
-  const itemClass = (isActive) =>
-    `flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-2.5 py-1.5 text-left text-[13.5px] font-medium transition-colors ${
+  const itemClass = (isActive, isMobileDrawer = false) =>
+    `flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border-0 px-2.5 text-left font-medium transition-colors ${
+      isMobileDrawer ? "py-1 text-[13px]" : "py-1.5 text-[13.5px]"
+    } ${
       isActive
         ? "bg-elevated text-ink shadow-[inset_3px_0_0_var(--accent)]"
         : "bg-transparent text-muted hover:bg-hover hover:text-ink"
@@ -211,7 +213,13 @@ export default function Sidebar({
     pinnedGames.includes(activeGroup);
 
   const renderContent = (isMobileDrawer) => (
-    <div className="flex h-full flex-col gap-4 px-3 py-4">
+    <div
+      className={`flex h-full flex-col px-3 ${
+        isMobileDrawer
+          ? "gap-2.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-3"
+          : "gap-4 py-4"
+      }`}
+    >
       <div className="flex items-center justify-between gap-2 px-0.5">
         <button
           type="button"
@@ -259,7 +267,9 @@ export default function Sidebar({
         </svg>
         <input
           ref={isMobileDrawer ? undefined : searchInputRef}
-          className="h-[38px] w-full rounded-md border border-line bg-bg pl-8 pr-7 text-[13.5px] text-ink placeholder:text-muted focus:border-line-strong"
+          className={`w-full rounded-md border border-line bg-bg pl-8 pr-7 text-[13.5px] text-ink placeholder:text-muted focus:border-line-strong ${
+            isMobileDrawer ? "h-[36px]" : "h-[38px]"
+          }`}
           placeholder="Search..."
           aria-label="Search games, variations or notes"
           value={searchQuery}
@@ -279,7 +289,9 @@ export default function Sidebar({
 
       <button
         type="button"
-        className="btn btn-primary flex w-full items-center justify-center gap-1.5 text-[13.5px]"
+        className={`btn btn-primary flex w-full items-center justify-center gap-1.5 text-[13.5px] ${
+          isMobileDrawer ? "min-h-[36px] py-1.5" : ""
+        }`}
         onClick={() => {
           onNewGame();
           onCloseMobile();
@@ -291,12 +303,14 @@ export default function Sidebar({
 
       <nav
         aria-label="Main"
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
+        className={`flex min-h-0 flex-1 flex-col overflow-y-auto ${
+          isMobileDrawer ? "gap-2.5" : "gap-4"
+        }`}
       >
         <div className="grid gap-0.5">
           <button
             type="button"
-            className={itemClass(activeScreen === "home")}
+            className={itemClass(activeScreen === "home", isMobileDrawer)}
             onClick={() => go("home")}
           >
             <span className="flex items-center gap-2">
@@ -306,7 +320,7 @@ export default function Sidebar({
           </button>
           <button
             type="button"
-            className={itemClass(activeScreen === "library")}
+            className={itemClass(activeScreen === "library", isMobileDrawer)}
             onClick={() => go("library")}
           >
             <span className="flex items-center gap-2">
@@ -317,7 +331,11 @@ export default function Sidebar({
         </div>
 
         <div className="grid gap-0.5">
-          <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
+          <div
+            className={`px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50 ${
+              isMobileDrawer ? "pb-0.5" : "pb-1"
+            }`}
+          >
             Practice
           </div>
 
@@ -345,7 +363,11 @@ export default function Sidebar({
                     <button
                       type="button"
                       title={name}
-                      className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2.5 py-1.5 text-left text-[13.5px] font-medium text-inherit"
+                      className={`flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-md border-0 bg-transparent px-2.5 text-left font-medium text-inherit ${
+                        isMobileDrawer
+                          ? "py-1 text-[13px]"
+                          : "py-1.5 text-[13.5px]"
+                      }`}
                       onClick={() =>
                         go("notebook", {
                           filter: "all",
@@ -400,6 +422,7 @@ export default function Sidebar({
                 homeFilter === "all" &&
                 phaseFilter === "" &&
                 !isPinnedActive,
+              isMobileDrawer,
             )}
             onClick={() => go("notebook", { filter: "all", phase: "" })}
           >
@@ -423,7 +446,7 @@ export default function Sidebar({
               <button
                 key={phase}
                 type="button"
-                className={itemClass(active)}
+                className={itemClass(active, isMobileDrawer)}
                 onClick={() => go("notebook", { filter: "all", phase })}
               >
                 <span className="flex items-center gap-2">
@@ -442,6 +465,7 @@ export default function Sidebar({
               type="button"
               className={itemClass(
                 activeScreen === "notebook" && homeFilter === "due",
+                isMobileDrawer,
               )}
               onClick={() => go("notebook", { filter: "due", phase: "" })}
             >
@@ -461,14 +485,18 @@ export default function Sidebar({
           if (!visible.length) return null;
           return (
             <div key={group.id} className="grid gap-0.5">
-              <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50">
+              <div
+                className={`px-2.5 text-[11px] font-semibold uppercase tracking-[0.06em] opacity-50 ${
+                  isMobileDrawer ? "pb-0.5" : "pb-1"
+                }`}
+              >
                 {group.label}
               </div>
               {visible.map((plugin) => (
                 <button
                   key={plugin.id}
                   type="button"
-                  className={itemClass(activeScreen === plugin.id)}
+                  className={itemClass(activeScreen === plugin.id, isMobileDrawer)}
                   onClick={() => go(plugin.id)}
                 >
                   <span className="flex items-center gap-2">
@@ -483,10 +511,14 @@ export default function Sidebar({
 
       </nav>
 
-      <div className="grid flex-none gap-1 border-t border-line pt-3">
+      <div
+        className={`grid flex-none border-t border-line ${
+          isMobileDrawer ? "gap-0.5 pt-2" : "gap-1 pt-3"
+        }`}
+      >
         <button
           type="button"
-          className={itemClass(activeScreen === "settings")}
+          className={itemClass(activeScreen === "settings", isMobileDrawer)}
           onClick={() => go("settings")}
         >
           <span className="flex items-center gap-2">
@@ -496,7 +528,7 @@ export default function Sidebar({
         </button>
         <button
           type="button"
-          className={itemClass(activeScreen === "auth")}
+          className={itemClass(activeScreen === "auth", isMobileDrawer)}
           onClick={() => go("auth")}
         >
           <span className="flex min-w-0 items-center gap-2">

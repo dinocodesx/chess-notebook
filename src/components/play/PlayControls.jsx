@@ -161,7 +161,7 @@ export default function PlayControls({
       </div>
 
       {/* Balanced action buttons grid */}
-      <div className="grid w-full grid-cols-3 gap-1.5">
+      <div className="grid w-full grid-cols-3 gap-1.5 max-[360px]:gap-1 [&_button]:max-[360px]:px-1 [&_button]:max-[360px]:text-[11.5px]">
         {mode === "practice" && (
           <button
             type="button"

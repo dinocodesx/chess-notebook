@@ -37,9 +37,9 @@ export default function GroupSubpage({
       : 0;
 
   return (
-    <div className="pt-8 min-[900px]:pt-12">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+    <div className="pt-8 max-sm:pt-5 min-[900px]:pt-12">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-2.5 max-sm:pb-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3 max-sm:w-full max-sm:flex-none max-sm:gap-2.5">
           <BackButton onClick={onBack} />
           <div className="min-w-0 flex-1">
             {renaming === name ? (
@@ -65,10 +65,10 @@ export default function GroupSubpage({
               </div>
             ) : (
               <>
-                <h1 className="m-0 truncate text-[1.25rem] font-bold leading-tight md:text-[1.45rem]">
+                <h1 className="m-0 truncate text-[1.25rem] font-bold leading-tight max-sm:text-[1.15rem] md:text-[1.45rem]">
                   {name}
                 </h1>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-[12.5px] text-muted max-sm:mt-0.5 max-sm:gap-1.5 max-sm:text-[12px]">
                   <span>
                     {all.length} {all.length === 1 ? "variation" : "variations"}
                   </span>
@@ -88,11 +88,11 @@ export default function GroupSubpage({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:gap-1.5">
           {all.length > 1 && (
             <button
               type="button"
-              className="btn btn-primary whitespace-nowrap text-[13px]"
+              className="btn btn-primary whitespace-nowrap text-[13px] max-sm:min-h-[34px] max-sm:px-2.5 max-sm:py-1 max-sm:text-[12.5px]"
               onClick={() => onPractiseAll(isDueView ? shown : all)}
             >
               {isDueView ? "Practise due" : "Practise all"}
@@ -101,7 +101,7 @@ export default function GroupSubpage({
           {sample && (
             <button
               type="button"
-              className="btn whitespace-nowrap text-[13px]"
+              className="btn whitespace-nowrap text-[13px] max-sm:min-h-[34px] max-sm:px-2.5 max-sm:py-1 max-sm:text-[12.5px]"
               onClick={() => onAddVariation(name, sample)}
             >
               Add variation
@@ -111,7 +111,7 @@ export default function GroupSubpage({
             type="button"
             aria-pressed={isPinned}
             title={isPinned ? "Unpin from sidebar" : "Pin to sidebar"}
-            className={`btn flex items-center gap-1.5 whitespace-nowrap text-[13px] ${
+            className={`btn flex items-center gap-1.5 whitespace-nowrap text-[13px] max-sm:min-h-[34px] max-sm:px-2.5 max-sm:py-1 max-sm:text-[12.5px] ${
               isPinned ? "border-accent text-accent" : ""
             }`}
             onClick={onTogglePin}
@@ -185,32 +185,34 @@ export default function GroupSubpage({
           return (
             <div
               key={g.id}
-              className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors sm:flex-nowrap sm:justify-start ${
+              className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 sm:flex-nowrap sm:justify-start ${
                 isSelected ? "bg-elevated" : "hover:bg-hover"
               }`}
             >
-              {renderCheckbox([g.id], `${name}, ${g.vari}`)}
-              <button
-                type="button"
-                className="min-w-0 flex-1 basis-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink sm:basis-auto"
-                onClick={() => onOpenGame(g, "study")}
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <strong className="item-title truncate text-[14.5px]">
-                    {g.vari || "Main line"}
-                  </strong>
-                  {showDue && (
-                    <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                      Due
-                    </span>
-                  )}
-                </div>
-                {meta && (
-                  <div className="mt-0.5 truncate text-[12px] text-muted">
-                    {meta}
+              <div className="flex w-full min-w-0 items-center gap-2 sm:contents">
+                {renderCheckbox([g.id], `${name}, ${g.vari}`)}
+                <button
+                  type="button"
+                  className="min-w-0 flex-1 basis-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink max-sm:basis-auto sm:basis-auto"
+                  onClick={() => onOpenGame(g, "study")}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <strong className="item-title truncate text-[14.5px] max-sm:whitespace-normal">
+                      {g.vari || "Main line"}
+                    </strong>
+                    {showDue && (
+                      <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
+                        Due
+                      </span>
+                    )}
                   </div>
-                )}
-              </button>
+                  {meta && (
+                    <div className="mt-0.5 truncate text-[12px] text-muted">
+                      {meta}
+                    </div>
+                  )}
+                </button>
+              </div>
               <button
                 type="button"
                 className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"

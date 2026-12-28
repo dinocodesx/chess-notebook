@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import { computeArchiveStats } from "../../lib/bots/botArchive.js";
 import { loadAccountNumber } from "../../lib/browserUtils.js";
-import { PHASES } from "../../lib/constants.js";
+import { MAX_PINNED_GAMES, PHASES } from "../../lib/constants.js";
 import { isPluginEnabled } from "../../lib/plugins.js";
 import { computeStreak } from "../../lib/storage/activity.js";
-import { getDueGames } from "../../lib/storage/review.js";
+import { getDueGames, isDueForReview } from "../../lib/storage/review.js";
+import PinIcon from "../ui/PinIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
 
 function ActionIcon({ name }) {
@@ -93,6 +94,9 @@ export default function DashboardView({
   activeUser,
   items,
   phaseCounts,
+  pinnedGames = [],
+  groupCounts = {},
+  groupKinds = {},
   botArchive,
   activityMap = {},
   nemesisElo = 1400,
@@ -117,6 +121,14 @@ export default function DashboardView({
     () => (reviewEnabled ? getDueGames(items).length : 0),
     [items, reviewEnabled],
   );
+  const dueByGroup = useMemo(() => {
+    if (!reviewEnabled || !pinnedGames.length) return {};
+    const counts = {};
+    for (const g of items) {
+      if (isDueForReview(g)) counts[g.name] = (counts[g.name] || 0) + 1;
+    }
+    return counts;
+  }, [items, reviewEnabled, pinnedGames.length]);
 
   const goalPct = Math.min(
     100,
@@ -303,6 +315,68 @@ export default function DashboardView({
           </div>
         </div>
       </div>
+
+      {/* Pinned games */}
+      {pinnedGames.length > 0 && (
+        <section className="mt-6">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <h2 className="m-0 flex items-center gap-2 text-[1.05rem] font-bold">
+              <span>Pinned games</span>
+              <span className="text-[12.5px] font-medium tabular-nums text-muted">
+                {pinnedGames.length}/{MAX_PINNED_GAMES}
+              </span>
+            </h2>
+            <button
+              type="button"
+              className="cursor-pointer border-0 bg-transparent p-0 text-[12.5px] font-medium text-muted hover:text-ink"
+              onClick={() => onNavigate("settings")}
+            >
+              Manage →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {pinnedGames.map((name) => {
+              const count = groupCounts[name] || 0;
+              const kind = groupKinds[name] || "Games";
+              const groupDue = dueByGroup[name] || 0;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  title={name}
+                  className="group flex cursor-pointer flex-col items-start gap-2 rounded-lg border border-line bg-surface p-3.5 text-left transition-colors hover:border-line-strong hover:bg-elevated"
+                  onClick={() =>
+                    onNavigate("notebook", {
+                      filter: "all",
+                      phase: "",
+                      group: name,
+                    })
+                  }
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <PinIcon filled size={14} className="text-accent" />
+                    {groupDue > 0 && (
+                      <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
+                        {groupDue} due
+                      </span>
+                    )}
+                  </div>
+                  <div className="w-full min-w-0">
+                    <div className="truncate text-[14px] font-bold text-ink group-hover:underline group-hover:underline-offset-4">
+                      {name}
+                    </div>
+                    <div className="mt-0.5 truncate text-[12px] text-muted">
+                      {count} {count === 1 ? "variation" : "variations"} ·{" "}
+                      {kind}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Quick actions */}
       <section className="mt-6">

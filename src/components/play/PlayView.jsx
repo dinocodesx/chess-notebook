@@ -817,7 +817,7 @@ export default function PlayView({
     <main className="play-root flex flex-wrap items-start justify-center gap-8 px-4 py-8">
       <div className="play-board-col min-w-0 max-w-full">
         <BackButton
-          className="btn mb-4 inline-flex items-center gap-1.5 whitespace-nowrap"
+          className="btn mb-4 inline-flex items-center gap-1.5 whitespace-nowrap max-[899px]:mb-2 max-[899px]:min-h-[34px] max-[899px]:px-2.5 max-[899px]:py-1 max-[899px]:text-[13px]"
           label={leaveArmed ? "Unsaved changes. Press again to leave" : "Back"}
           onClick={handleBackClick}
         />
@@ -827,7 +827,7 @@ export default function PlayView({
           side={topSide}
           name={playerName(topSide)}
           flag={playerFlag(topSide)}
-          className="mb-2"
+          className="mb-2 max-[899px]:mb-1"
         />
 
         <div
@@ -876,11 +876,11 @@ export default function PlayView({
           side={bottomSide}
           name={playerName(bottomSide)}
           flag={playerFlag(bottomSide)}
-          className="mt-2"
+          className="mt-2 max-[899px]:mt-1"
         />
 
         {eventMeta && (
-          <div className="ml-[28px] mt-1.5 text-[0.85em] opacity-65">
+          <div className="ml-[28px] mt-1.5 text-[0.85em] opacity-65 max-[899px]:ml-[21px]">
             {eventMeta}
           </div>
         )}

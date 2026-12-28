@@ -13,7 +13,7 @@ export function PlayerBar({ chess, side, name, flag, className = "" }) {
 
   return (
     <div
-      className={`ml-[28px] flex min-h-[30px] items-center justify-between gap-3 ${className}`}
+      className={`ml-[28px] flex min-h-[30px] items-center justify-between gap-3 max-[899px]:ml-[21px] ${className}`}
     >
       <div className="flex min-w-0 items-center gap-2">
         <span

@@ -291,7 +291,7 @@ export default function LibraryView({
 
       <p className="mt-3 text-[13px] opacity-70">
         One-click import of built-in opening repertoires, middlegame &amp;
-        endgame problem-solving sets, puzzles, and 541 classic &amp; modern
+        endgame problem-solving sets, puzzles, and 500+ classic &amp; modern
         GM/World Champion games (1844–2026). Duplicates are skipped
         automatically.
       </p>
