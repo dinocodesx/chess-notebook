@@ -64,7 +64,7 @@
     {
       "id": "bud-5",
       "name": "Budapest Gambit",
-      "vari": "Fajarowicz Variation: 4.a3 System",
+      "vari": "Fajarowicz Variation: Kicking the Bishop (4.a3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -79,7 +79,7 @@
     {
       "id": "bud-6",
       "name": "Budapest Gambit",
-      "vari": "Declined: 3.e3 Variation",
+      "vari": "Declined: Solid Pawn Support (3.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -94,7 +94,7 @@
     {
       "id": "bud-7",
       "name": "Budapest Gambit",
-      "vari": "Declined: 3.d5 Variation",
+      "vari": "Declined: Grabbing Space (3.d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

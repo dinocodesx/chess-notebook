@@ -167,7 +167,7 @@
     {
       "id": "qga-11",
       "name": "Queen's Gambit",
-      "vari": "Declined: Exchange Variation (5.Nge2)",
+      "vari": "Declined: Exchange — Knight to e2 Plan (5.Nge2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -183,7 +183,7 @@
     {
       "id": "qga-12",
       "name": "Queen's Gambit",
-      "vari": "Declined: Exchange Variation (5.Nf3 Minority Attack)",
+      "vari": "Declined: Exchange — Minority Attack (5.Nf3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -248,7 +248,7 @@
     {
       "id": "qga-16",
       "name": "Queen's Gambit",
-      "vari": "Declined: Anti-Tartakower (7.cxd5 Nxd5 8.Bxe7)",
+      "vari": "Declined: Anti-Tartakower (Early cxd5 Trade)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -264,7 +264,7 @@
     {
       "id": "qga-17",
       "name": "Queen's Gambit",
-      "vari": "Accepted: Classical (4...e6 5.Bxc4 c5)",
+      "vari": "Accepted: Classical Central Break (4...e6 5.Bxc4 c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -280,7 +280,7 @@
     {
       "id": "qga-18",
       "name": "Queen's Gambit",
-      "vari": "Accepted: Mannheim Variation (3.Nf3 Nf6 4.e3 e6 5.Bxc4)",
+      "vari": "Accepted: Mannheim Variation (Quiet e3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

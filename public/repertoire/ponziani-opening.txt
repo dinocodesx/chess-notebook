@@ -68,7 +68,7 @@
     {
       "id": "pon-5",
       "name": "Ponziani Opening",
-      "vari": "3...Bc5 Variation",
+      "vari": "Classical Reply: Bishop to c5 (3...Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -84,7 +84,7 @@
     {
       "id": "pon-6",
       "name": "Ponziani Opening",
-      "vari": "3...d6 Variation",
+      "vari": "Solid Reply: Pawn to d6 (3...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

@@ -43,7 +43,13 @@ export function getGamePhase(fen, ply) {
 /**
  * Detects whether a move offered a real non-pawn piece sacrifice.
  */
-function detectsPieceSacrifice(fenBefore, fenAfter, movedColor, movedPiece) {
+function detectsPieceSacrifice(
+  fenBefore,
+  fenAfter,
+  movedColor,
+  movedPiece,
+  movedTo,
+) {
   if (!fenBefore || !fenAfter || movedPiece === "p" || movedPiece === "k") {
     return false;
   }
@@ -71,6 +77,7 @@ function detectsPieceSacrifice(fenBefore, fenAfter, movedColor, movedPiece) {
       (m) =>
         m.captured &&
         m.captured === movedPiece &&
+        (!movedTo || m.to === movedTo) &&
         (MATERIAL_VAL[m.captured] || 0) >= 3,
     );
     return hangingHigh || (gaveUpMaterial && netDelta <= 0);
@@ -235,6 +242,7 @@ export function classifyMove(
         ctx.fenAfter,
         movedColor,
         ctx.movedPiece,
+        ctx.movedTo,
       );
 
     if (isSac && moverWinAfter >= 45) {

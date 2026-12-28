@@ -116,7 +116,7 @@
     {
       "id": "fkn-8",
       "name": "Four Knights Game",
-      "vari": "Spanish Four Knights: Metger–Tarrasch (7.Ne2)",
+      "vari": "Spanish Four Knights: Metger–Tarrasch (Knight to e2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

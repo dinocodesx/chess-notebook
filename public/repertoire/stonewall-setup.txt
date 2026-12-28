@@ -34,7 +34,7 @@
     {
       "id": "stw-3",
       "name": "Stonewall Attack",
-      "vari": "Anti-Bf5 Exchange Line (Bxd3)",
+      "vari": "Anti-Bishop Exchange Line (Capturing ...Bf5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -79,7 +79,7 @@
     {
       "id": "stw-6",
       "name": "Stonewall Attack",
-      "vari": "Early ...Bg4 Pin Line",
+      "vari": "Countering Early ...Bg4 Pin",
       "kind": "Opening",
       "side": "w",
       "fen": "",

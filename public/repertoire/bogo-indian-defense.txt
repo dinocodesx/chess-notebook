@@ -4,7 +4,7 @@
     {
       "id": "bog-1",
       "name": "Bogo-Indian Defense",
-      "vari": "Main Line: 4.Bd2 Bxd2+",
+      "vari": "Main Line: Bishop Trade (4.Bd2 Bxd2+)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -34,7 +34,7 @@
     {
       "id": "bog-3",
       "name": "Bogo-Indian Defense",
-      "vari": "Vitolins / 4.Bd2 a5 Variation",
+      "vari": "Vitolins Variation: Queenside Clamp (4.Bd2 a5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -49,7 +49,7 @@
     {
       "id": "bog-4",
       "name": "Bogo-Indian Defense",
-      "vari": "Wade / 4.Bd2 c5 Variation",
+      "vari": "Wade Variation: Central Break (4.Bd2 c5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -79,7 +79,7 @@
     {
       "id": "bog-6",
       "name": "Bogo-Indian Defense",
-      "vari": "4.Nbd2 O-O Variation",
+      "vari": "Knight Block: Quick Castling (4.Nbd2 O-O)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -94,7 +94,7 @@
     {
       "id": "bog-7",
       "name": "Bogo-Indian Defense",
-      "vari": "4.Nbd2 b6 (Bxd2+ Bxd2)",
+      "vari": "Knight Block: Fianchetto & Trade (4.Nbd2 b6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

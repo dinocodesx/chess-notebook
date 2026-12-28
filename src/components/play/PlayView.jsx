@@ -156,10 +156,24 @@ export default function PlayView({
   const myTurn =
     done < line.length && (side === "both" || side === doneChess.turn());
   const posKey = getPositionKey(form.fen, line, view);
-  const marksHere =
-    mode === "record"
-      ? []
-      : (mode === "practice" ? scratch : marksMap)[posKey] || [];
+  const studyNextArrow = useMemo(() => {
+    if (mode !== "study" || view >= line.length) return null;
+    const mv = getBoardAt(form.fen, line, view).move(line[view]);
+    if (!mv || !mv.from || !mv.to || mv.from === mv.to) return null;
+    return [mv.from, mv.to, 2];
+  }, [mode, form.fen, line, view]);
+
+  const marksHere = useMemo(() => {
+    if (mode === "record") return [];
+    return (mode === "practice" ? scratch : marksMap)[posKey] || [];
+  }, [mode, scratch, marksMap, posKey]);
+
+  const boardMarksHere = useMemo(() => {
+    if (!studyNextArrow) return marksHere;
+    const [a, b] = studyNextArrow;
+    if (marksHere.some((m) => m[0] === a && m[1] === b)) return marksHere;
+    return [...marksHere, studyNextArrow];
+  }, [marksHere, studyNextArrow]);
 
   const canMove =
     mode === "record" || (mode === "practice" && view === done && myTurn);
@@ -839,36 +853,36 @@ export default function PlayView({
                 : ""
           }
         >
-        <Board
-          chess={currentChess}
-          flipped={flipped}
-          mode={mode}
-          view={view}
-          sel={sel}
-          pen={pen}
-          bad={bad}
-          hint={hint}
-          hintMove={hintMove}
-          targets={targets}
-          marks={marksHere}
-          drawing={drawing}
-          settings={settings}
-          onSquareClick={handleSquareClick}
-          onRightMark={(a, b) => {
-            setPen(null);
-            addMark(a, b);
-          }}
-          onDragStartSq={(sq) => {
-            dragFromRef.current = sq;
-            setSel(sq);
-          }}
-          onDropSq={(sq) => {
-            const from = dragFromRef.current || sel;
-            dragFromRef.current = null;
-            tryMove(from, sq);
-          }}
-          isPlayView
-        />
+          <Board
+            chess={currentChess}
+            flipped={flipped}
+            mode={mode}
+            view={view}
+            sel={sel}
+            pen={pen}
+            bad={bad}
+            hint={hint}
+            hintMove={hintMove}
+            targets={targets}
+            marks={boardMarksHere}
+            drawing={drawing}
+            settings={settings}
+            onSquareClick={handleSquareClick}
+            onRightMark={(a, b) => {
+              setPen(null);
+              addMark(a, b);
+            }}
+            onDragStartSq={(sq) => {
+              dragFromRef.current = sq;
+              setSel(sq);
+            }}
+            onDropSq={(sq) => {
+              const from = dragFromRef.current || sel;
+              dragFromRef.current = null;
+              tryMove(from, sq);
+            }}
+            isPlayView
+          />
         </div>
 
         <PlayerBar

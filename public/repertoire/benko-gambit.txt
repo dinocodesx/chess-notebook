@@ -49,7 +49,7 @@
     {
       "id": "bnk-4",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.b6 Variation",
+      "vari": "Half-Accepted: Closing the Queenside (5.b6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -64,7 +64,7 @@
     {
       "id": "bnk-5",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.e3 Variation",
+      "vari": "Half-Accepted: Central Solidity (5.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -79,7 +79,7 @@
     {
       "id": "bnk-6",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.f3 Variation",
+      "vari": "Half-Accepted: Bolstering the Center (5.f3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -94,7 +94,7 @@
     {
       "id": "bnk-7",
       "name": "Benko Gambit",
-      "vari": "Declined: 4.Nf3 Variation",
+      "vari": "Declined: Quiet Development (4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

@@ -21,7 +21,7 @@
     {
       "id": "cat-2",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 Variation",
+      "vari": "Open Catalan: Queenside Expansion (5...a6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -37,7 +37,7 @@
     {
       "id": "cat-3",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ Variation",
+      "vari": "Open Catalan: Bishop Check (5...Bb4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -53,7 +53,7 @@
     {
       "id": "cat-4",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Be7 Variation",
+      "vari": "Open Catalan: Solid Development (5...Be7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -86,7 +86,7 @@
     {
       "id": "cat-6",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...Nbd7 Variation",
+      "vari": "Closed Catalan: Knight to d7 (6...Nbd7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -150,7 +150,7 @@
     {
       "id": "cat-10",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 6.O-O Nc6",
+      "vari": "Open Catalan: Counter-Attacking c4 (5...a6 6.O-O Nc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -166,7 +166,7 @@
     {
       "id": "cat-11",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 6.Ne5",
+      "vari": "Open Catalan: Central Knight Leap (5...a6 6.Ne5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -182,7 +182,7 @@
     {
       "id": "cat-12",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ 6.Bd2",
+      "vari": "Open Catalan: Bishop Check — Bishop Block (6.Bd2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -198,7 +198,7 @@
     {
       "id": "cat-13",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ 6.Nbd2",
+      "vari": "Open Catalan: Bishop Check — Knight Block (6.Nbd2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -214,7 +214,7 @@
     {
       "id": "cat-14",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Be7 6.O-O O-O 7.Qc2 a6 8.Qxc4",
+      "vari": "Open Catalan: Recapturing with the Queen (Qc2 & Qxc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -231,7 +231,7 @@
     {
       "id": "cat-15",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 4...dxc4 5.Qa4+",
+      "vari": "Open Catalan: Early Queen Check (5.Qa4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -247,7 +247,7 @@
     {
       "id": "cat-16",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...Nbd7 7.Qc2",
+      "vari": "Closed Catalan: Queen Support (6...Nbd7 7.Qc2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -263,7 +263,7 @@
     {
       "id": "cat-17",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...b6 / ...Bb7",
+      "vari": "Closed Catalan: Queenside Fianchetto (...b6 & ...Bb7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -279,7 +279,7 @@
     {
       "id": "cat-18",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 7...c6 Triangle",
+      "vari": "Closed Catalan: Solid Triangle (7...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

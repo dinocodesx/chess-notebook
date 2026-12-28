@@ -37,7 +37,7 @@
     {
       "id": "sco-3",
       "name": "Scotch Game",
-      "vari": "Classical Variation: Potter / 5.Nb3",
+      "vari": "Classical: Potter / Knight Retreat (5.Nb3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -70,7 +70,7 @@
     {
       "id": "sco-5",
       "name": "Scotch Game",
-      "vari": "Schmidt Variation: 6.Bd3 Line",
+      "vari": "Schmidt Variation: Central Bishop Setup (6.Bd3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -151,7 +151,7 @@
     {
       "id": "sco-10",
       "name": "Scotch Game",
-      "vari": "Mieses Main Line (6.e5 Qe7 7.Qe2)",
+      "vari": "Mieses: Main Line Queen Maneuver (6.e5 Qe7 7.Qe2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -168,7 +168,7 @@
     {
       "id": "sco-11",
       "name": "Scotch Game",
-      "vari": "Mieses: 7...Nd5 8.c4 Ba6",
+      "vari": "Mieses: Active Bishop Counterplay (8.c4 Ba6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -184,7 +184,7 @@
     {
       "id": "sco-12",
       "name": "Scotch Game",
-      "vari": "Mieses: 7...Nd5 8.c4 & 7...Ng8 Retreat",
+      "vari": "Mieses: Knight Retreat Options (7...Nd5 & 7...Ng8)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -200,7 +200,7 @@
     {
       "id": "sco-13",
       "name": "Scotch Game",
-      "vari": "Schmidt Variation: 5...bxc6 & 4...Nf6",
+      "vari": "Schmidt Variation: Doubled Pawns (4...Nf6 5...bxc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -216,7 +216,7 @@
     {
       "id": "sco-14",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Be3 Qf6 6.c3 Nge7 7.Bc4",
+      "vari": "Classical: Main Line Development (6.c3 & 7.Bc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -232,7 +232,7 @@
     {
       "id": "sco-15",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Nb3 Bb6 6.Nc3",
+      "vari": "Classical: Knight Retreat & Nc3 (5.Nb3 Bb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -248,7 +248,7 @@
     {
       "id": "sco-16",
       "name": "Scotch Game",
-      "vari": "Classical: Potter Variation (5.Nb3 & a4)",
+      "vari": "Classical: Potter Queenside Push (5.Nb3 & a4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -264,7 +264,7 @@
     {
       "id": "sco-17",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Nxc6 bxc6 Exchange",
+      "vari": "Classical: Exchange Trade (5.Nxc6 bxc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -280,7 +280,7 @@
     {
       "id": "sco-18",
       "name": "Scotch Game",
-      "vari": "Malaniuk: 4...Bb4+ 5.c3 Bc5",
+      "vari": "Malaniuk: Bishop Check Retreat (5.c3 Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -296,7 +296,7 @@
     {
       "id": "sco-19",
       "name": "Scotch Game",
-      "vari": "Göring Gambit Accepted (5.Bc4 cxb2 & 4...d5)",
+      "vari": "Göring Gambit Accepted: Pawn Grab & ...d5 Counter",
       "kind": "Opening",
       "side": "w",
       "fen": "",

@@ -150,7 +150,7 @@
     {
       "id": "lon-10",
       "name": "London System",
-      "vari": "Classical Bg3 vs ...Bd6",
+      "vari": "Classical: Tucking the Bishop to g3 (vs ...Bd6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -166,7 +166,7 @@
     {
       "id": "lon-11",
       "name": "London System",
-      "vari": "Ne5 Outpost System (f4, Qf3 / Rf3)",
+      "vari": "Classical: Knight Outpost Attack (Ne5 & Qf3/Rf3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -183,7 +183,7 @@
     {
       "id": "lon-12",
       "name": "London System",
-      "vari": "c4 Pivot vs ...c5",
+      "vari": "Dynamic Break: Pivoting to c4 (vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -199,7 +199,7 @@
     {
       "id": "lon-13",
       "name": "London System",
-      "vari": "Anti-...Qb6: Qb3 c4 Counter-Plan",
+      "vari": "Anti-Queen Raid: Countering ...Qb6 (Qb3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -215,7 +215,7 @@
     {
       "id": "lon-14",
       "name": "London System",
-      "vari": "Bf4 vs King's Indian (h4 Attack)",
+      "vari": "Anti-King's Indian: Early h4 Attack",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -232,7 +232,7 @@
     {
       "id": "lon-15",
       "name": "London System",
-      "vari": "Rapport–Jobava Nb5 Attack",
+      "vari": "Rapport–Jobava: Knight Leap to b5",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -248,7 +248,7 @@
     {
       "id": "lon-16",
       "name": "London System",
-      "vari": "Rapport–Jobava vs ...c5",
+      "vari": "Rapport–Jobava: Challenging the Center (vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -264,7 +264,7 @@
     {
       "id": "lon-17",
       "name": "London System",
-      "vari": "Rapport–Jobava vs ...g6",
+      "vari": "Rapport–Jobava: Facing the Fianchetto (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -280,7 +280,7 @@
     {
       "id": "lon-18",
       "name": "London System",
-      "vari": "Symmetrical ...Bf5 with c4",
+      "vari": "Symmetrical: Queen's Gambit Pivot (c4 vs ...Bf5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

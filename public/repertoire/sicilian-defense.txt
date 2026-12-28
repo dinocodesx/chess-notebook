@@ -4,7 +4,7 @@
     {
       "id": "sic-1",
       "name": "Sicilian Defense",
-      "vari": "Najdorf Variation (5...a6)",
+      "vari": "Najdorf Variation: Main Line Overview (5...a6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -21,7 +21,7 @@
     {
       "id": "sic-2",
       "name": "Sicilian Defense",
-      "vari": "Dragon Variation (5...g6)",
+      "vari": "Dragon Variation: Main Line Overview (5...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -38,7 +38,7 @@
     {
       "id": "sic-3",
       "name": "Sicilian Defense",
-      "vari": "Taimanov & Kan Variations (4...e6)",
+      "vari": "Taimanov & Kan: Flexible Overview (4...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -55,7 +55,7 @@
     {
       "id": "sic-4",
       "name": "Sicilian Defense",
-      "vari": "Sveshnikov Variation (5...e5)",
+      "vari": "Sveshnikov Variation: Active Center (5...e5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -88,7 +88,7 @@
     {
       "id": "sic-6",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon (2...Nc6 4...g6)",
+      "vari": "Accelerated Dragon: Maróczy Overview",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -156,7 +156,7 @@
     {
       "id": "sic-10",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo & Moscow Variations (3.Bb5)",
+      "vari": "Rossolimo & Moscow: Bishop Check Overview (3.Bb5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -173,7 +173,7 @@
     {
       "id": "sic-11",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack 9.Bc4 Main Line",
+      "vari": "Dragon: Yugoslav Attack — Classical (9.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -224,7 +224,7 @@
     {
       "id": "sic-14",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack — 9.O-O-O d5 Main Line",
+      "vari": "Dragon: Yugoslav Attack — Central Break (9.O-O-O d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -241,7 +241,7 @@
     {
       "id": "sic-15",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack — 9.g4 Sharp Line",
+      "vari": "Dragon: Yugoslav Attack — Kingside Storm (9.g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -274,7 +274,7 @@
     {
       "id": "sic-17",
       "name": "Sicilian Defense",
-      "vari": "Levenfish Attack (6.f4) & Fianchetto Dragon (6.g3)",
+      "vari": "Dragon: Levenfish (6.f4) & Fianchetto (6.g3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -291,7 +291,7 @@
     {
       "id": "sic-18",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon: Maróczy Bind (5.c4)",
+      "vari": "Accelerated Dragon: Facing the Maróczy Bind (5.c4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -308,7 +308,7 @@
     {
       "id": "sic-19",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon: Non-Maróczy (5.Nc3)",
+      "vari": "Accelerated Dragon: Open Development (5.Nc3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -342,7 +342,7 @@
     {
       "id": "sic-21",
       "name": "Sicilian Defense",
-      "vari": "Modern Dragon / Pirc-Sicilian Hybrid (2.Nc3 g6)",
+      "vari": "Modern Dragon: Pirc-Style Closed Setup (2.Nc3 g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -376,7 +376,7 @@
     {
       "id": "sic-23",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.Bg5 (Main Line & Poisoned Pawn)",
+      "vari": "Najdorf: Main Line & Poisoned Pawn (6.Bg5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -393,7 +393,7 @@
     {
       "id": "sic-24",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.Be2 (Opocensky) & 6.Bc4 (Sozin–Fischer)",
+      "vari": "Najdorf: Opocensky (6.Be2) & Sozin–Fischer (6.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -461,7 +461,7 @@
     {
       "id": "sic-28",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo Variation: Modern Lines (3.Bb5 g6)",
+      "vari": "Rossolimo: Modern Fianchetto Lines (3...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -495,7 +495,7 @@
     {
       "id": "sic-30",
       "name": "Sicilian Defense",
-      "vari": "Sicilian Center: 2.d4 cxd4 3.Qxd4",
+      "vari": "Early Queen Recapture (2.d4 cxd4 3.Qxd4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -512,7 +512,7 @@
     {
       "id": "sic-31",
       "name": "Sicilian Defense",
-      "vari": "Alapin Variation: 2.c3 d5 Main Line & Delayed Alapin",
+      "vari": "Alapin: Central Strike (2...d5) & Delayed Alapin",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -529,7 +529,7 @@
     {
       "id": "sic-32",
       "name": "Sicilian Defense",
-      "vari": "Moscow Variation (2...d6 3.Bb5+)",
+      "vari": "Moscow Variation: Early Check (2...d6 3.Bb5+)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -546,7 +546,7 @@
     {
       "id": "sic-33",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo Variation: 3...e6 & 3...d6 Lines",
+      "vari": "Rossolimo: Solid Knight & Pawn Replies (3...e6 & 3...d6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -563,7 +563,7 @@
     {
       "id": "sic-34",
       "name": "Sicilian Defense",
-      "vari": "McDonnell Attack / Immediate Grand Prix (2.f4)",
+      "vari": "McDonnell Attack: Immediate Grand Prix (2.f4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -580,7 +580,7 @@
     {
       "id": "sic-35",
       "name": "Sicilian Defense",
-      "vari": "Kan Variation (2...e6 4...a6)",
+      "vari": "Kan Variation: Hedgehog & Flexibility (4...a6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -597,7 +597,7 @@
     {
       "id": "sic-36",
       "name": "Sicilian Defense",
-      "vari": "Taimanov & Sicilian Four Knights (4...Nc6 / 4...Nf6)",
+      "vari": "Taimanov (4...Nc6) & Sicilian Four Knights (4...Nf6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -614,7 +614,7 @@
     {
       "id": "sic-37",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.h3 (Adams Attack), 6.f4 & 6.f3",
+      "vari": "Najdorf: Adams Attack (6.h3), 6.f4 & 6.f3",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -665,7 +665,7 @@
     {
       "id": "sic-40",
       "name": "Sicilian Defense",
-      "vari": "Anti-Sicilian Sidelines: Wing Gambit (2.b4), 2.b3 & 2.d3",
+      "vari": "Anti-Sicilians: Wing Gambit (2.b4), 2.b3 & 2.d3",
       "kind": "Opening",
       "side": "b",
       "fen": "",

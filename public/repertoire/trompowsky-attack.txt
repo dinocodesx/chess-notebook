@@ -4,7 +4,7 @@
     {
       "id": "tro-1",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...c5 Main Line",
+      "vari": "Raptor Attack: Central Counter (3.h4 c5 — 4.d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -21,7 +21,7 @@
     {
       "id": "tro-2",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 (Open h-File Attack)",
+      "vari": "Raptor Attack: Bishop Accepted (3.h4 Nxg5 — Open h-File)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -38,7 +38,7 @@
     {
       "id": "tro-3",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...d5 Counter-Center",
+      "vari": "Raptor Attack: Classical Center (3.h4 d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -55,7 +55,7 @@
     {
       "id": "tro-4",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...e6 & 3...h6 Sidelines",
+      "vari": "Raptor Attack: Cautious Replies (3.h4 h6 & e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -72,7 +72,7 @@
     {
       "id": "tro-5",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...g6 & 3...c6 Setups",
+      "vari": "Raptor Attack: Fianchetto & Solid (3.h4 g6 & c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -89,7 +89,7 @@
     {
       "id": "tro-6",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5",
+      "vari": "Main Line (3.Bf4): Central Wedge (vs ...c5 & ...Qa5+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -106,7 +106,7 @@
     {
       "id": "tro-7",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 d5 4.e3",
+      "vari": "Main Line (3.Bf4): London Setup (vs ...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -123,7 +123,7 @@
     {
       "id": "tro-8",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bh4",
+      "vari": "Edge Retreat (3.Bh4): Baiting ...g5",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -140,7 +140,7 @@
     {
       "id": "tro-9",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 exf6",
+      "vari": "Bishop Capture (3.Bxf6): Doubled f-Pawns (vs ...d5, exf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -157,7 +157,7 @@
     {
       "id": "tro-10",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 gxf6",
+      "vari": "Bishop Capture (3.Bxf6): Open g-File (vs ...d5, gxf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -174,7 +174,7 @@
     {
       "id": "tro-11",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 Gambit",
+      "vari": "Big Center (3.e4): Aggressive Gambit (vs ...e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -191,7 +191,7 @@
     {
       "id": "tro-12",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.Nf3",
+      "vari": "Torre Hybrid (3.Nf3): Solid Development (vs ...e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -208,7 +208,7 @@
     {
       "id": "tro-13",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Qb6",
+      "vari": "Vaganian Gambit: Queen Raid (vs ...c5 & ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -225,7 +225,7 @@
     {
       "id": "tro-14",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Ne4",
+      "vari": "Benoni Counter: Knight Jump (vs ...c5 & ...Ne4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -242,7 +242,7 @@
     {
       "id": "tro-15",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 d6",
+      "vari": "Benoni Structure: Solid Setup (vs ...c5 & ...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -259,7 +259,7 @@
     {
       "id": "tro-16",
       "name": "Trompowsky Attack",
-      "vari": "2...g6 3.Bxf6",
+      "vari": "Anti-Fianchetto (3.Bxf6): Positional Squeeze (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -276,7 +276,7 @@
     {
       "id": "tro-17",
       "name": "Trompowsky Attack",
-      "vari": "2...b6 & 2...c6 Setups",
+      "vari": "Minor Defenses: Queenside & Slav (vs ...b6 & ...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -293,7 +293,7 @@
     {
       "id": "tro-18",
       "name": "Trompowsky Attack",
-      "vari": "Pseudo-Trompowsky (1.d4 d5 2.Bg5)",
+      "vari": "Pseudo-Trompowsky: Queen's Pawn Order (1.d4 d5 2.Bg5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -310,7 +310,7 @@
     {
       "id": "tro-19",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 d5 5.f4 & 5.g6",
+      "vari": "Raptor Attack: g6 Break & f4 Clamp (vs 3...Nxg5 & 4...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -327,7 +327,7 @@
     {
       "id": "tro-20",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...c5 4.dxc5 Lines",
+      "vari": "Raptor Attack: Taking on c5 (3.h4 c5 4.dxc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -344,7 +344,7 @@
     {
       "id": "tro-21",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...d5 4.f3 & 4.e3 Counterplay",
+      "vari": "Raptor Attack: Sharp f3 Push & Quiet e3 (vs 3...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -361,7 +361,7 @@
     {
       "id": "tro-22",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5 Qb6 7.Qd2",
+      "vari": "Main Line (3.Bf4): Queen Defends b2 (7.Qd2 vs ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -378,7 +378,7 @@
     {
       "id": "tro-23",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.d5 (Positional d5)",
+      "vari": "Main Line (3.Bf4): Early Space Grab (4.d5 vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -395,7 +395,7 @@
     {
       "id": "tro-24",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 e6, 3...g6 & 3...c6 Sidelines",
+      "vari": "Main Line (3.Bf4): Quiet Replies (vs ...e6, ...g6 & ...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -412,7 +412,7 @@
     {
       "id": "tro-25",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bh4 Deep Dive (3...g5 & 3...c5 Traps)",
+      "vari": "Edge Retreat (3.Bh4): Handling ...g5 & ...c5 Traps",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -429,7 +429,7 @@
     {
       "id": "tro-26",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 d5 4.f3 (Tromp Gambit) & 3.Nf3",
+      "vari": "Trompowsky Gambit (4.f3 & 5.e4) & Quiet 3.Nf3",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -446,7 +446,7 @@
     {
       "id": "tro-27",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 exf6 4.e3 c5 & Positional Squeeze",
+      "vari": "Bishop Capture (3.Bxf6): Endgame Squeeze (vs ...d5, exf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -463,7 +463,7 @@
     {
       "id": "tro-28",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 h6 4.Bxf6 Qxf6 (Center vs Bishop Pair)",
+      "vari": "Big Center (3.e4): Center vs Bishop Pair (vs ...e6 h6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -480,7 +480,7 @@
     {
       "id": "tro-29",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Qb6 4.Nc3 (Vaganian Gambit Deep Dive)",
+      "vari": "Vaganian Gambit: Accepting b2 (vs ...c5 & ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -497,7 +497,7 @@
     {
       "id": "tro-30",
       "name": "Trompowsky Attack",
-      "vari": "Rare 2nd-Move Defenses (2...d6, 2...Nc6, 2...h6 & 2...e5)",
+      "vari": "Rare 2nd-Move Replies (...d6, ...Nc6, ...h6 & ...e5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -514,7 +514,7 @@
     {
       "id": "tro-31",
       "name": "Trompowsky Attack",
-      "vari": "2...g6 Deep Dive: Anti-King's Indian (3.Bxf6, 3.Nc3 & 3.Nd2)",
+      "vari": "Anti-King's Indian: 3.Bxf6, 3.Nc3 & 3.Nd2 (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -531,7 +531,7 @@
     {
       "id": "tro-32",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 d5 & 2...d5 3.e3 (High-Frequency Club Lines)",
+      "vari": "French Advance (vs ...e6 d5) & Quiet 3.e3 (vs ...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

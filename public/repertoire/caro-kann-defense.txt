@@ -4,7 +4,7 @@
     {
       "id": "ckd-1",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c3)",
+      "vari": "Advance: Botvinnik–Carls — Solid Center (3...c5 4.c3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -21,7 +21,7 @@
     {
       "id": "ckd-2",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c4)",
+      "vari": "Advance: Botvinnik–Carls — Double Break (3...c5 4.c4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -38,7 +38,7 @@
     {
       "id": "ckd-3",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.Nf3)",
+      "vari": "Advance: Botvinnik–Carls — Piece Pressure (3...c5 4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -55,7 +55,7 @@
     {
       "id": "ckd-4",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Short System Overview (3...Bf5)",
+      "vari": "Advance: Short System Overview (3...Bf5 4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -72,7 +72,7 @@
     {
       "id": "ckd-5",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: Main Line (3.Nc3 dxe4)",
+      "vari": "Classical: Main Line Overview (3.Nc3 dxe4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -89,7 +89,7 @@
     {
       "id": "ckd-6",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Overview (3.exd5 cxd5)",
+      "vari": "Exchange: Main Ideas Overview (3.exd5 cxd5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -174,7 +174,7 @@
     {
       "id": "ckd-11",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Short System — 6.Be3 (4.Nf3 e6 5.Be2 c5 6.Be3)",
+      "vari": "Advance: Short System — Early Queenside Play (6.Be3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -208,7 +208,7 @@
     {
       "id": "ckd-13",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Bayonet & Shirov Attack (4.g4 / 4.Nc3 e6 5.g4)",
+      "vari": "Advance: Bayonet & Shirov Attacks (Early g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -225,7 +225,7 @@
     {
       "id": "ckd-14",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Van der Wiel Attack (4.Nc3 e6 5.g4 Bg6 6.Nge2)",
+      "vari": "Advance: Van der Wiel Attack (Early g4 & Nge2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -242,7 +242,7 @@
     {
       "id": "ckd-15",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: 4.Bd3 Exchange Line (3...Bf5 4.Bd3)",
+      "vari": "Advance: Light-Squared Bishop Trade (3...Bf5 4.Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -259,7 +259,7 @@
     {
       "id": "ckd-16",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: 4.c4 & 4.Be3 Lines (3...Bf5)",
+      "vari": "Advance: Early Central Breaks (4.c4 & 4.Be3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -276,7 +276,7 @@
     {
       "id": "ckd-17",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Main Line 7.Qb3 (4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3)",
+      "vari": "Exchange: Pressure on b7 (7.Qb3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -293,7 +293,7 @@
     {
       "id": "ckd-18",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Quiet 6.h3 & 6.Nf3 (4.Bd3 Nc6 5.c3 Nf6)",
+      "vari": "Exchange: Quiet Development (6.h3 & 6.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -310,7 +310,7 @@
     {
       "id": "ckd-19",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Rubinstein Setup (4.c3 Nf6 5.Bd3 Bg4)",
+      "vari": "Exchange: Rubinstein Setup (c3 & Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -327,7 +327,7 @@
     {
       "id": "ckd-20",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: 4.Nf3 Nf6 5.Bd3",
+      "vari": "Exchange: Knight First Setup (4.Nf3 & 5.Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -344,7 +344,7 @@
     {
       "id": "ckd-21",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Exchange Hybrid (4.c4 Nf6 5.Nc3 g6)",
+      "vari": "Panov: Fianchetto Hybrid (5...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -361,7 +361,7 @@
     {
       "id": "ckd-22",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 11.Bf4 & 11.Bd2 Deep Lines (4...Bf5 5.Ng3 Bg6 6.h4 h6)",
+      "vari": "Classical: Endgame Queen Checks (11.Bf4 & 11.Bd2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -378,7 +378,7 @@
     {
       "id": "ckd-23",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 8.Ne5 Attack (4...Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3)",
+      "vari": "Classical: Knight Jump Attack (8.Ne5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -395,7 +395,7 @@
     {
       "id": "ckd-24",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: Delaying h4 (4...Bf5 5.Ng3 Bg6 6.Nf3)",
+      "vari": "Classical: Slow Development (Delaying h4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -412,7 +412,7 @@
     {
       "id": "ckd-25",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 5th & 6th Move Sidelines (6.Bc4, 6.Nh3, 5.Bd3, 5.Nc5)",
+      "vari": "Classical: Early White Sidelines (Bc4, Nh3, Bd3, Nc5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -463,7 +463,7 @@
     {
       "id": "ckd-28",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Botvinnik Attack: 5...e6 Deep Lines (6.Nf3 Bb4 / 6...Be7)",
+      "vari": "Panov–Botvinnik: Solid e6 Setup (5...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -480,7 +480,7 @@
     {
       "id": "ckd-29",
       "name": "Caro-Kann Defense",
-      "vari": "Two Knights Attack: 3...Bg4 Deep Lines (4.h3 Bxf3 / 4...Bh5)",
+      "vari": "Two Knights: Bishop Pin Counter (3...Bg4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -565,7 +565,7 @@
     {
       "id": "ckd-34",
       "name": "Caro-Kann Defense",
-      "vari": "2.Nc3 d5 Sidelines (3.Nf3, 3.f4, 3.e5 & 3.Qf3)",
+      "vari": "Early Knight Sidelines (2.Nc3 d5: Nf3, f4, e5 & Qf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -582,7 +582,7 @@
     {
       "id": "ckd-35",
       "name": "Caro-Kann Defense",
-      "vari": "Modern Move Order: 3.Nd2",
+      "vari": "Modern Move Order: Knight to d2 (3.Nd2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -599,7 +599,7 @@
     {
       "id": "ckd-36",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Tal vs 4...h6 & 4.Nd2",
+      "vari": "Advance: Tal Attack vs ...h6 & Quiet 4.Nd2",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -616,7 +616,7 @@
     {
       "id": "ckd-37",
       "name": "Caro-Kann Defense",
-      "vari": "Fantasy Variation Deep Dive (3.f3 dxe4, 3...e6 & 3...Qb6)",
+      "vari": "Fantasy: Deep Dive (3...dxe4, 3...e6 & 3...Qb6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -633,7 +633,7 @@
     {
       "id": "ckd-38",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Botvinnik: 5...Nc6 Main Line",
+      "vari": "Panov–Botvinnik: Active Knight Main Line (5...Nc6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -650,7 +650,7 @@
     {
       "id": "ckd-39",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: 4.Bf4 & 5...g6 / 5...Qc7 Sidelines",
+      "vari": "Exchange: London Bishop & ...g6 / ...Qc7 Setups",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -667,7 +667,7 @@
     {
       "id": "ckd-40",
       "name": "Caro-Kann Defense",
-      "vari": "Classical & Karpov Traps (5.Ng5 & 5.Bc4)",
+      "vari": "Classical & Karpov Traps: Defending f7 (5.Ng5 & 5.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

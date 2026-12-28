@@ -64,7 +64,7 @@
     {
       "id": "ale-5",
       "name": "Alekhine's Defense",
-      "vari": "Four Pawns Attack: 5...Bf5 Line",
+      "vari": "Four Pawns Attack: Bishop Pin Counter (5...Bf5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -94,7 +94,7 @@
     {
       "id": "ale-7",
       "name": "Alekhine's Defense",
-      "vari": "Exchange Variation: 5...exd6",
+      "vari": "Exchange Variation: Solid Recapture (5...exd6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -184,7 +184,7 @@
     {
       "id": "bnk-4",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.b6 Variation",
+      "vari": "Half-Accepted: Closing the Queenside (5.b6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -199,7 +199,7 @@
     {
       "id": "bnk-5",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.e3 Variation",
+      "vari": "Half-Accepted: Central Solidity (5.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -214,7 +214,7 @@
     {
       "id": "bnk-6",
       "name": "Benko Gambit",
-      "vari": "Half-Accepted: 5.f3 Variation",
+      "vari": "Half-Accepted: Bolstering the Center (5.f3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -229,7 +229,7 @@
     {
       "id": "bnk-7",
       "name": "Benko Gambit",
-      "vari": "Declined: 4.Nf3 Variation",
+      "vari": "Declined: Quiet Development (4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -499,7 +499,7 @@
     {
       "id": "bog-1",
       "name": "Bogo-Indian Defense",
-      "vari": "Main Line: 4.Bd2 Bxd2+",
+      "vari": "Main Line: Bishop Trade (4.Bd2 Bxd2+)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -529,7 +529,7 @@
     {
       "id": "bog-3",
       "name": "Bogo-Indian Defense",
-      "vari": "Vitolins / 4.Bd2 a5 Variation",
+      "vari": "Vitolins Variation: Queenside Clamp (4.Bd2 a5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -544,7 +544,7 @@
     {
       "id": "bog-4",
       "name": "Bogo-Indian Defense",
-      "vari": "Wade / 4.Bd2 c5 Variation",
+      "vari": "Wade Variation: Central Break (4.Bd2 c5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -574,7 +574,7 @@
     {
       "id": "bog-6",
       "name": "Bogo-Indian Defense",
-      "vari": "4.Nbd2 O-O Variation",
+      "vari": "Knight Block: Quick Castling (4.Nbd2 O-O)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -589,7 +589,7 @@
     {
       "id": "bog-7",
       "name": "Bogo-Indian Defense",
-      "vari": "4.Nbd2 b6 (Bxd2+ Bxd2)",
+      "vari": "Knight Block: Fianchetto & Trade (4.Nbd2 b6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -679,7 +679,7 @@
     {
       "id": "bud-5",
       "name": "Budapest Gambit",
-      "vari": "Fajarowicz Variation: 4.a3 System",
+      "vari": "Fajarowicz Variation: Kicking the Bishop (4.a3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -694,7 +694,7 @@
     {
       "id": "bud-6",
       "name": "Budapest Gambit",
-      "vari": "Declined: 3.e3 Variation",
+      "vari": "Declined: Solid Pawn Support (3.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -709,7 +709,7 @@
     {
       "id": "bud-7",
       "name": "Budapest Gambit",
-      "vari": "Declined: 3.d5 Variation",
+      "vari": "Declined: Grabbing Space (3.d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -739,7 +739,7 @@
     {
       "id": "ckd-1",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c3)",
+      "vari": "Advance: Botvinnik–Carls — Solid Center (3...c5 4.c3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -756,7 +756,7 @@
     {
       "id": "ckd-2",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.c4)",
+      "vari": "Advance: Botvinnik–Carls — Double Break (3...c5 4.c4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -773,7 +773,7 @@
     {
       "id": "ckd-3",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Botvinnik–Carls (3...c5 4.Nf3)",
+      "vari": "Advance: Botvinnik–Carls — Piece Pressure (3...c5 4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -790,7 +790,7 @@
     {
       "id": "ckd-4",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Short System Overview (3...Bf5)",
+      "vari": "Advance: Short System Overview (3...Bf5 4.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -807,7 +807,7 @@
     {
       "id": "ckd-5",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: Main Line (3.Nc3 dxe4)",
+      "vari": "Classical: Main Line Overview (3.Nc3 dxe4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -824,7 +824,7 @@
     {
       "id": "ckd-6",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Overview (3.exd5 cxd5)",
+      "vari": "Exchange: Main Ideas Overview (3.exd5 cxd5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -909,7 +909,7 @@
     {
       "id": "ckd-11",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Short System — 6.Be3 (4.Nf3 e6 5.Be2 c5 6.Be3)",
+      "vari": "Advance: Short System — Early Queenside Play (6.Be3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -943,7 +943,7 @@
     {
       "id": "ckd-13",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Bayonet & Shirov Attack (4.g4 / 4.Nc3 e6 5.g4)",
+      "vari": "Advance: Bayonet & Shirov Attacks (Early g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -960,7 +960,7 @@
     {
       "id": "ckd-14",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Van der Wiel Attack (4.Nc3 e6 5.g4 Bg6 6.Nge2)",
+      "vari": "Advance: Van der Wiel Attack (Early g4 & Nge2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -977,7 +977,7 @@
     {
       "id": "ckd-15",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: 4.Bd3 Exchange Line (3...Bf5 4.Bd3)",
+      "vari": "Advance: Light-Squared Bishop Trade (3...Bf5 4.Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -994,7 +994,7 @@
     {
       "id": "ckd-16",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: 4.c4 & 4.Be3 Lines (3...Bf5)",
+      "vari": "Advance: Early Central Breaks (4.c4 & 4.Be3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1011,7 +1011,7 @@
     {
       "id": "ckd-17",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Main Line 7.Qb3 (4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3)",
+      "vari": "Exchange: Pressure on b7 (7.Qb3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1028,7 +1028,7 @@
     {
       "id": "ckd-18",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Quiet 6.h3 & 6.Nf3 (4.Bd3 Nc6 5.c3 Nf6)",
+      "vari": "Exchange: Quiet Development (6.h3 & 6.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1045,7 +1045,7 @@
     {
       "id": "ckd-19",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: Rubinstein Setup (4.c3 Nf6 5.Bd3 Bg4)",
+      "vari": "Exchange: Rubinstein Setup (c3 & Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1062,7 +1062,7 @@
     {
       "id": "ckd-20",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: 4.Nf3 Nf6 5.Bd3",
+      "vari": "Exchange: Knight First Setup (4.Nf3 & 5.Bd3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1079,7 +1079,7 @@
     {
       "id": "ckd-21",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Exchange Hybrid (4.c4 Nf6 5.Nc3 g6)",
+      "vari": "Panov: Fianchetto Hybrid (5...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1096,7 +1096,7 @@
     {
       "id": "ckd-22",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 11.Bf4 & 11.Bd2 Deep Lines (4...Bf5 5.Ng3 Bg6 6.h4 h6)",
+      "vari": "Classical: Endgame Queen Checks (11.Bf4 & 11.Bd2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1113,7 +1113,7 @@
     {
       "id": "ckd-23",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 8.Ne5 Attack (4...Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3)",
+      "vari": "Classical: Knight Jump Attack (8.Ne5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1130,7 +1130,7 @@
     {
       "id": "ckd-24",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: Delaying h4 (4...Bf5 5.Ng3 Bg6 6.Nf3)",
+      "vari": "Classical: Slow Development (Delaying h4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1147,7 +1147,7 @@
     {
       "id": "ckd-25",
       "name": "Caro-Kann Defense",
-      "vari": "Classical Variation: 5th & 6th Move Sidelines (6.Bc4, 6.Nh3, 5.Bd3, 5.Nc5)",
+      "vari": "Classical: Early White Sidelines (Bc4, Nh3, Bd3, Nc5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1198,7 +1198,7 @@
     {
       "id": "ckd-28",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Botvinnik Attack: 5...e6 Deep Lines (6.Nf3 Bb4 / 6...Be7)",
+      "vari": "Panov–Botvinnik: Solid e6 Setup (5...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1215,7 +1215,7 @@
     {
       "id": "ckd-29",
       "name": "Caro-Kann Defense",
-      "vari": "Two Knights Attack: 3...Bg4 Deep Lines (4.h3 Bxf3 / 4...Bh5)",
+      "vari": "Two Knights: Bishop Pin Counter (3...Bg4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1300,7 +1300,7 @@
     {
       "id": "ckd-34",
       "name": "Caro-Kann Defense",
-      "vari": "2.Nc3 d5 Sidelines (3.Nf3, 3.f4, 3.e5 & 3.Qf3)",
+      "vari": "Early Knight Sidelines (2.Nc3 d5: Nf3, f4, e5 & Qf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1317,7 +1317,7 @@
     {
       "id": "ckd-35",
       "name": "Caro-Kann Defense",
-      "vari": "Modern Move Order: 3.Nd2",
+      "vari": "Modern Move Order: Knight to d2 (3.Nd2)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1334,7 +1334,7 @@
     {
       "id": "ckd-36",
       "name": "Caro-Kann Defense",
-      "vari": "Advance Variation: Tal vs 4...h6 & 4.Nd2",
+      "vari": "Advance: Tal Attack vs ...h6 & Quiet 4.Nd2",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1351,7 +1351,7 @@
     {
       "id": "ckd-37",
       "name": "Caro-Kann Defense",
-      "vari": "Fantasy Variation Deep Dive (3.f3 dxe4, 3...e6 & 3...Qb6)",
+      "vari": "Fantasy: Deep Dive (3...dxe4, 3...e6 & 3...Qb6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1368,7 +1368,7 @@
     {
       "id": "ckd-38",
       "name": "Caro-Kann Defense",
-      "vari": "Panov–Botvinnik: 5...Nc6 Main Line",
+      "vari": "Panov–Botvinnik: Active Knight Main Line (5...Nc6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1385,7 +1385,7 @@
     {
       "id": "ckd-39",
       "name": "Caro-Kann Defense",
-      "vari": "Exchange Variation: 4.Bf4 & 5...g6 / 5...Qc7 Sidelines",
+      "vari": "Exchange: London Bishop & ...g6 / ...Qc7 Setups",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1402,7 +1402,7 @@
     {
       "id": "ckd-40",
       "name": "Caro-Kann Defense",
-      "vari": "Classical & Karpov Traps (5.Ng5 & 5.Bc4)",
+      "vari": "Classical & Karpov Traps: Defending f7 (5.Ng5 & 5.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -1436,7 +1436,7 @@
     {
       "id": "cat-2",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 Variation",
+      "vari": "Open Catalan: Queenside Expansion (5...a6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1452,7 +1452,7 @@
     {
       "id": "cat-3",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ Variation",
+      "vari": "Open Catalan: Bishop Check (5...Bb4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1468,7 +1468,7 @@
     {
       "id": "cat-4",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Be7 Variation",
+      "vari": "Open Catalan: Solid Development (5...Be7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1501,7 +1501,7 @@
     {
       "id": "cat-6",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...Nbd7 Variation",
+      "vari": "Closed Catalan: Knight to d7 (6...Nbd7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1565,7 +1565,7 @@
     {
       "id": "cat-10",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 6.O-O Nc6",
+      "vari": "Open Catalan: Counter-Attacking c4 (5...a6 6.O-O Nc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1581,7 +1581,7 @@
     {
       "id": "cat-11",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...a6 6.Ne5",
+      "vari": "Open Catalan: Central Knight Leap (5...a6 6.Ne5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1597,7 +1597,7 @@
     {
       "id": "cat-12",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ 6.Bd2",
+      "vari": "Open Catalan: Bishop Check — Bishop Block (6.Bd2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1613,7 +1613,7 @@
     {
       "id": "cat-13",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Bb4+ 6.Nbd2",
+      "vari": "Open Catalan: Bishop Check — Knight Block (6.Nbd2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1629,7 +1629,7 @@
     {
       "id": "cat-14",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 5...Be7 6.O-O O-O 7.Qc2 a6 8.Qxc4",
+      "vari": "Open Catalan: Recapturing with the Queen (Qc2 & Qxc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1646,7 +1646,7 @@
     {
       "id": "cat-15",
       "name": "Catalan Opening",
-      "vari": "Open Catalan: 4...dxc4 5.Qa4+",
+      "vari": "Open Catalan: Early Queen Check (5.Qa4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1662,7 +1662,7 @@
     {
       "id": "cat-16",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...Nbd7 7.Qc2",
+      "vari": "Closed Catalan: Queen Support (6...Nbd7 7.Qc2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1678,7 +1678,7 @@
     {
       "id": "cat-17",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 6...b6 / ...Bb7",
+      "vari": "Closed Catalan: Queenside Fianchetto (...b6 & ...Bb7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1694,7 +1694,7 @@
     {
       "id": "cat-18",
       "name": "Catalan Opening",
-      "vari": "Closed Catalan: 7...c6 Triangle",
+      "vari": "Closed Catalan: Solid Triangle (7...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1880,7 +1880,7 @@
     {
       "id": "dan-2",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...Nf6 Variation",
+      "vari": "Accepted: Quick Knight Development (5...Nf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1913,7 +1913,7 @@
     {
       "id": "dan-4",
       "name": "Danish Gambit",
-      "vari": "Half-Accepted: 4.Nxc3 Variation",
+      "vari": "Half-Accepted: Single Pawn Gambit (4.Nxc3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1929,7 +1929,7 @@
     {
       "id": "dan-5",
       "name": "Danish Gambit",
-      "vari": "One-Pawn Accepted: 4.Bc4 Nf6",
+      "vari": "Half-Accepted: Bishop Pressure (4.Bc4 Nf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -1977,7 +1977,7 @@
     {
       "id": "dan-8",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...Bb4+ Variation",
+      "vari": "Accepted: Bishop Check Counter (5...Bb4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2010,7 +2010,7 @@
     {
       "id": "dan-10",
       "name": "Danish Gambit",
-      "vari": "Accepted: Schlechter 6.Bxd5 Nf6 7.Bxf7+ Kxf7",
+      "vari": "Accepted: Schlechter Defense — f7 Sacrifice (7.Bxf7+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2026,7 +2026,7 @@
     {
       "id": "dan-11",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...Bb4+ 6.Nc3 Deep Lines",
+      "vari": "Accepted: Bishop Check — Blocking with Nc3 (6.Nc3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2042,7 +2042,7 @@
     {
       "id": "dan-12",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...d6 6.Nf3",
+      "vari": "Accepted: Solid Pawn Shield (5...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2058,7 +2058,7 @@
     {
       "id": "dan-13",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...Nf6 6.e5 & 6.Bxf7+",
+      "vari": "Accepted: Central Push & f7 Sacrifice (vs 5...Nf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2074,7 +2074,7 @@
     {
       "id": "dan-14",
       "name": "Danish Gambit",
-      "vari": "Accepted: 5...Qe7",
+      "vari": "Accepted: Early Queen Defense (5...Qe7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2090,7 +2090,7 @@
     {
       "id": "dan-15",
       "name": "Danish Gambit",
-      "vari": "Accepted: 4...d5 & 4...c2 Sidesteps",
+      "vari": "Accepted: Refusing the Second Pawn (4...d5 & 4...c2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2106,7 +2106,7 @@
     {
       "id": "dan-16",
       "name": "Danish Gambit",
-      "vari": "Half-Accepted: 4.Nxc3 Bb4 & 4...d6",
+      "vari": "Half-Accepted: Pin & Solid Replies (4...Bb4 & 4...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2122,7 +2122,7 @@
     {
       "id": "dan-17",
       "name": "Danish Gambit",
-      "vari": "Declined: Sørensen 6.Nf3 Bg4",
+      "vari": "Declined: Sørensen Defense — Pin Counter (6...Bg4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2138,7 +2138,7 @@
     {
       "id": "dan-18",
       "name": "Danish Gambit",
-      "vari": "Declined: 3...Nf6 4.e5 d5",
+      "vari": "Declined: Central Counterstrike (3...Nf6 4.e5 d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2154,7 +2154,7 @@
     {
       "id": "dan-19",
       "name": "Danish Gambit",
-      "vari": "Declined: 3...Bc5 & 3...Qe7 Sidelines",
+      "vari": "Declined: Bishop & Queen Sidelines (3...Bc5 & 3...Qe7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2298,7 +2298,7 @@
     {
       "id": "dut-9",
       "name": "Dutch Defense",
-      "vari": "Leningrad Variation: 2.Nf3 Order (7...Qe8)",
+      "vari": "Leningrad: Knight-First Move Order (2.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2314,7 +2314,7 @@
     {
       "id": "dut-10",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...Qe8 Main Line",
+      "vari": "Leningrad: Preparing ...e5 (7...Qe8)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2331,7 +2331,7 @@
     {
       "id": "dut-11",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...c6 Solid System",
+      "vari": "Leningrad: Solid Queen Prep (7...c6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2347,7 +2347,7 @@
     {
       "id": "dut-12",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...Nc6 Direct System",
+      "vari": "Leningrad: Direct Knight Play (7...Nc6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2363,7 +2363,7 @@
     {
       "id": "dut-13",
       "name": "Dutch Defense",
-      "vari": "Leningrad: vs 8.d5 Space Grab",
+      "vari": "Leningrad: Fighting White's d5 Push (8.d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2379,7 +2379,7 @@
     {
       "id": "dut-14",
       "name": "Dutch Defense",
-      "vari": "Stonewall: Classical (...Bd6 + ...c6)",
+      "vari": "Stonewall: Classical Setup (Bd6 & c6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2396,7 +2396,7 @@
     {
       "id": "dut-15",
       "name": "Dutch Defense",
-      "vari": "Stonewall: Modern (...b6 + ...Ba6)",
+      "vari": "Stonewall: Modern Fianchetto (b6 & Ba6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2412,7 +2412,7 @@
     {
       "id": "dut-16",
       "name": "Dutch Defense",
-      "vari": "Stonewall: vs Bf4 / Nh3",
+      "vari": "Stonewall: Facing Bf4 & Nh3 Plans",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2477,7 +2477,7 @@
     {
       "id": "dut-20",
       "name": "Dutch Defense",
-      "vari": "Anti-Dutch: 2.h3 / 2.g4 (Korchnoi Attack)",
+      "vari": "Anti-Dutch: Early Flank Thrusts (2.h3 & 2.g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -2645,7 +2645,7 @@
     {
       "id": "eva-2",
       "name": "Evans Gambit",
-      "vari": "Accepted: 5...Ba5 6.d4 exd4 7.O-O",
+      "vari": "Accepted: Quick Castling Attack (6.d4 exd4 7.O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2693,7 +2693,7 @@
     {
       "id": "eva-5",
       "name": "Evans Gambit",
-      "vari": "Accepted: Compromised Defense (7...dxc3)",
+      "vari": "Accepted: Compromised Defense (Pawn Grab)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2869,7 +2869,7 @@
     {
       "id": "fkn-8",
       "name": "Four Knights Game",
-      "vari": "Spanish Four Knights: Metger–Tarrasch (7.Ne2)",
+      "vari": "Spanish Four Knights: Metger–Tarrasch (Knight to e2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -2900,7 +2900,7 @@
     {
       "id": "fre-2",
       "name": "French Defense",
-      "vari": "Advance Variation: Euwe / ...Nh6–f5 Line",
+      "vari": "Advance: Knight Maneuver to f5 (Euwe Line)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -3312,7 +3312,7 @@
     {
       "id": "ita-10",
       "name": "Italian Game",
-      "vari": "Two Knights: Polerio 6.Bb5+ (8.Bd3 / 8.Be2 / 8.Qf3)",
+      "vari": "Two Knights: Polerio — Bishop Check Main Lines (6.Bb5+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3329,7 +3329,7 @@
     {
       "id": "ita-11",
       "name": "Italian Game",
-      "vari": "Two Knights: Polerio (8...h6 9.Nf3 e4)",
+      "vari": "Two Knights: Polerio — Chasing the Knight (8...h6 9.Nf3 e4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3345,7 +3345,7 @@
     {
       "id": "ita-12",
       "name": "Italian Game",
-      "vari": "Two Knights: Ulvestad Variation (5...b5)",
+      "vari": "Two Knights: Ulvestad Counterattack (5...b5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3361,7 +3361,7 @@
     {
       "id": "ita-13",
       "name": "Italian Game",
-      "vari": "Two Knights: Fritz 6.c3 b5 7.Bf1",
+      "vari": "Two Knights: Fritz — Quiet Retreat (6.c3 b5 7.Bf1)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3409,7 +3409,7 @@
     {
       "id": "ita-16",
       "name": "Italian Game",
-      "vari": "Two Knights: Traxler (5.d4 & 5.Nxf7)",
+      "vari": "Two Knights: Traxler — Sharp Replies (5.d4 & 5.Nxf7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3441,7 +3441,7 @@
     {
       "id": "ita-18",
       "name": "Italian Game",
-      "vari": "Two Knights: Modern 4.d4 exd4 5.e5",
+      "vari": "Two Knights: Modern Center — Pawn Push (4.d4 exd4 5.e5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3473,7 +3473,7 @@
     {
       "id": "ita-20",
       "name": "Italian Game",
-      "vari": "Classical Giuoco Pianissimo (c3+d3+Nbd2-f1-g3)",
+      "vari": "Giuoco Pianissimo: Classical Knight Maneuver (Nbd2–f1–g3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3639,7 +3639,7 @@
     {
       "id": "kga-10",
       "name": "King's Gambit",
-      "vari": "Kieseritzky Main Line (5...Nf6 6.d4)",
+      "vari": "Kieseritzky: Central Break Main Line (6.d4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3655,7 +3655,7 @@
     {
       "id": "kga-11",
       "name": "King's Gambit",
-      "vari": "Kieseritzky: Paulsen Defense (5...Bg7)",
+      "vari": "Kieseritzky: Paulsen Defense (Fianchetto)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3671,7 +3671,7 @@
     {
       "id": "kga-12",
       "name": "King's Gambit",
-      "vari": "Muzio Gambit (5.O-O gxf3 6.Qxf3)",
+      "vari": "Muzio Gambit: Piece Sacrifice (5.O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3719,7 +3719,7 @@
     {
       "id": "kga-15",
       "name": "King's Gambit",
-      "vari": "Hanstein Gambit (4.Bc4 Bg7 5.O-O)",
+      "vari": "Hanstein Gambit: Solid Development (Bc4 & O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3735,7 +3735,7 @@
     {
       "id": "kga-16",
       "name": "King's Gambit",
-      "vari": "Fischer Defense: 4.d4 g5 5.h4",
+      "vari": "Fischer Defense: Undermining g5 (4.d4 g5 5.h4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -3751,7 +3751,7 @@
     {
       "id": "kga-17",
       "name": "King's Gambit",
-      "vari": "Modern / Abbazia Defense: 3...d5 4.exd5 Nf6",
+      "vari": "Modern / Abbazia: Reversed Falkbeer (3...d5 4.exd5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4367,7 +4367,7 @@
     {
       "id": "lon-10",
       "name": "London System",
-      "vari": "Classical Bg3 vs ...Bd6",
+      "vari": "Classical: Tucking the Bishop to g3 (vs ...Bd6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4383,7 +4383,7 @@
     {
       "id": "lon-11",
       "name": "London System",
-      "vari": "Ne5 Outpost System (f4, Qf3 / Rf3)",
+      "vari": "Classical: Knight Outpost Attack (Ne5 & Qf3/Rf3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4400,7 +4400,7 @@
     {
       "id": "lon-12",
       "name": "London System",
-      "vari": "c4 Pivot vs ...c5",
+      "vari": "Dynamic Break: Pivoting to c4 (vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4416,7 +4416,7 @@
     {
       "id": "lon-13",
       "name": "London System",
-      "vari": "Anti-...Qb6: Qb3 c4 Counter-Plan",
+      "vari": "Anti-Queen Raid: Countering ...Qb6 (Qb3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4432,7 +4432,7 @@
     {
       "id": "lon-14",
       "name": "London System",
-      "vari": "Bf4 vs King's Indian (h4 Attack)",
+      "vari": "Anti-King's Indian: Early h4 Attack",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4449,7 +4449,7 @@
     {
       "id": "lon-15",
       "name": "London System",
-      "vari": "Rapport–Jobava Nb5 Attack",
+      "vari": "Rapport–Jobava: Knight Leap to b5",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4465,7 +4465,7 @@
     {
       "id": "lon-16",
       "name": "London System",
-      "vari": "Rapport–Jobava vs ...c5",
+      "vari": "Rapport–Jobava: Challenging the Center (vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4481,7 +4481,7 @@
     {
       "id": "lon-17",
       "name": "London System",
-      "vari": "Rapport–Jobava vs ...g6",
+      "vari": "Rapport–Jobava: Facing the Fianchetto (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -4497,7 +4497,7 @@
     {
       "id": "lon-18",
       "name": "London System",
-      "vari": "Symmetrical ...Bf5 with c4",
+      "vari": "Symmetrical: Queen's Gambit Pivot (c4 vs ...Bf5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5346,7 +5346,7 @@
     {
       "id": "pon-5",
       "name": "Ponziani Opening",
-      "vari": "3...Bc5 Variation",
+      "vari": "Classical Reply: Bishop to c5 (3...Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5362,7 +5362,7 @@
     {
       "id": "pon-6",
       "name": "Ponziani Opening",
-      "vari": "3...d6 Variation",
+      "vari": "Solid Reply: Pawn to d6 (3...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5443,7 +5443,7 @@
     {
       "id": "qgd-2",
       "name": "Queen's Gambit Declined",
-      "vari": "Exchange Variation: 5.Nge2 and 5.Nf3",
+      "vari": "Exchange: Knight Development Plans (5.Nge2 & 5.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -5508,7 +5508,7 @@
     {
       "id": "qgd-6",
       "name": "Queen's Gambit Declined",
-      "vari": "Capablanca Variation (7...dxc4)",
+      "vari": "Orthodox: Capablanca Freeing Maneuver (7...dxc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -5637,7 +5637,7 @@
     {
       "id": "qgd-14",
       "name": "Queen's Gambit Declined",
-      "vari": "Main Line: 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6",
+      "vari": "Classical Main Line: Asking the Bishop (6...h6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -5654,7 +5654,7 @@
     {
       "id": "qgd-15",
       "name": "Queen's Gambit Declined",
-      "vari": "4.Nf3 Anti-Ragozin (4...Be7 5.Bf4)",
+      "vari": "Anti-Ragozin: Knight First (4.Nf3 Be7 5.Bf4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -5686,7 +5686,7 @@
     {
       "id": "qgd-17",
       "name": "Queen's Gambit Declined",
-      "vari": "Alatortsev Move Order (3...Be7)",
+      "vari": "Alatortsev Move Order (Avoiding Exchange Traps)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -5881,7 +5881,7 @@
     {
       "id": "qga-11",
       "name": "Queen's Gambit",
-      "vari": "Declined: Exchange Variation (5.Nge2)",
+      "vari": "Declined: Exchange — Knight to e2 Plan (5.Nge2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5897,7 +5897,7 @@
     {
       "id": "qga-12",
       "name": "Queen's Gambit",
-      "vari": "Declined: Exchange Variation (5.Nf3 Minority Attack)",
+      "vari": "Declined: Exchange — Minority Attack (5.Nf3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5962,7 +5962,7 @@
     {
       "id": "qga-16",
       "name": "Queen's Gambit",
-      "vari": "Declined: Anti-Tartakower (7.cxd5 Nxd5 8.Bxe7)",
+      "vari": "Declined: Anti-Tartakower (Early cxd5 Trade)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5978,7 +5978,7 @@
     {
       "id": "qga-17",
       "name": "Queen's Gambit",
-      "vari": "Accepted: Classical (4...e6 5.Bxc4 c5)",
+      "vari": "Accepted: Classical Central Break (4...e6 5.Bxc4 c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -5994,7 +5994,7 @@
     {
       "id": "qga-18",
       "name": "Queen's Gambit",
-      "vari": "Accepted: Mannheim Variation (3.Nf3 Nf6 4.e3 e6 5.Bxc4)",
+      "vari": "Accepted: Mannheim Variation (Quiet e3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6242,7 +6242,7 @@
     {
       "id": "ruy-11",
       "name": "Ruy Lopez",
-      "vari": "Bird Variation: Main Line (4.Nxd4 exd4 5.O-O c6 6.Bc4)",
+      "vari": "Bird Variation: Main Line Attack (6.Bc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6259,7 +6259,7 @@
     {
       "id": "ruy-12",
       "name": "Ruy Lopez",
-      "vari": "Bird Variation: Classical 5.d3 System",
+      "vari": "Bird Variation: Solid Center (5.d3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6276,7 +6276,7 @@
     {
       "id": "ruy-13",
       "name": "Ruy Lopez",
-      "vari": "Bird Variation: Sharp 5.Bc4 Attack",
+      "vari": "Bird Variation: Sharp Bishop Attack (5.Bc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6292,7 +6292,7 @@
     {
       "id": "ruy-14",
       "name": "Ruy Lopez",
-      "vari": "Bird Variation: Bishop Retreat (4.Bc4 & 4.Ba4)",
+      "vari": "Bird Variation: Bishop Retreats (4.Bc4 & 4.Ba4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6308,7 +6308,7 @@
     {
       "id": "ruy-15",
       "name": "Ruy Lopez",
-      "vari": "Bird Variation: Anti-Bird (5.c3? Trap & 4...Nxf3+)",
+      "vari": "Bird Variation: Traps & Counterplay (5.c3? & ...Nxf3+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6324,7 +6324,7 @@
     {
       "id": "ruy-16",
       "name": "Ruy Lopez",
-      "vari": "Closed: Anti-Marshall (8.a4 & 8.h3)",
+      "vari": "Closed: Anti-Marshall Setups (8.a4 & 8.h3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6340,7 +6340,7 @@
     {
       "id": "ruy-17",
       "name": "Ruy Lopez",
-      "vari": "Closed: Flohr–Zaitsev (9...Bb7 10.d4 Re8)",
+      "vari": "Closed: Flohr–Zaitsev (Central Pressure)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6356,7 +6356,7 @@
     {
       "id": "ruy-18",
       "name": "Ruy Lopez",
-      "vari": "Closed: Smyslov Variation (9...h6)",
+      "vari": "Closed: Smyslov Variation (Prophylactic h6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6388,7 +6388,7 @@
     {
       "id": "ruy-20",
       "name": "Ruy Lopez",
-      "vari": "Deferred Steinitz: Exchange (5.Bxc6+)",
+      "vari": "Deferred Steinitz: Exchange Trade (5.Bxc6+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6589,7 +6589,7 @@
     {
       "id": "sco-3",
       "name": "Scotch Game",
-      "vari": "Classical Variation: Potter / 5.Nb3",
+      "vari": "Classical: Potter / Knight Retreat (5.Nb3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6622,7 +6622,7 @@
     {
       "id": "sco-5",
       "name": "Scotch Game",
-      "vari": "Schmidt Variation: 6.Bd3 Line",
+      "vari": "Schmidt Variation: Central Bishop Setup (6.Bd3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6703,7 +6703,7 @@
     {
       "id": "sco-10",
       "name": "Scotch Game",
-      "vari": "Mieses Main Line (6.e5 Qe7 7.Qe2)",
+      "vari": "Mieses: Main Line Queen Maneuver (6.e5 Qe7 7.Qe2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6720,7 +6720,7 @@
     {
       "id": "sco-11",
       "name": "Scotch Game",
-      "vari": "Mieses: 7...Nd5 8.c4 Ba6",
+      "vari": "Mieses: Active Bishop Counterplay (8.c4 Ba6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6736,7 +6736,7 @@
     {
       "id": "sco-12",
       "name": "Scotch Game",
-      "vari": "Mieses: 7...Nd5 8.c4 & 7...Ng8 Retreat",
+      "vari": "Mieses: Knight Retreat Options (7...Nd5 & 7...Ng8)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6752,7 +6752,7 @@
     {
       "id": "sco-13",
       "name": "Scotch Game",
-      "vari": "Schmidt Variation: 5...bxc6 & 4...Nf6",
+      "vari": "Schmidt Variation: Doubled Pawns (4...Nf6 5...bxc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6768,7 +6768,7 @@
     {
       "id": "sco-14",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Be3 Qf6 6.c3 Nge7 7.Bc4",
+      "vari": "Classical: Main Line Development (6.c3 & 7.Bc4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6784,7 +6784,7 @@
     {
       "id": "sco-15",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Nb3 Bb6 6.Nc3",
+      "vari": "Classical: Knight Retreat & Nc3 (5.Nb3 Bb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6800,7 +6800,7 @@
     {
       "id": "sco-16",
       "name": "Scotch Game",
-      "vari": "Classical: Potter Variation (5.Nb3 & a4)",
+      "vari": "Classical: Potter Queenside Push (5.Nb3 & a4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6816,7 +6816,7 @@
     {
       "id": "sco-17",
       "name": "Scotch Game",
-      "vari": "Classical: 5.Nxc6 bxc6 Exchange",
+      "vari": "Classical: Exchange Trade (5.Nxc6 bxc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6832,7 +6832,7 @@
     {
       "id": "sco-18",
       "name": "Scotch Game",
-      "vari": "Malaniuk: 4...Bb4+ 5.c3 Bc5",
+      "vari": "Malaniuk: Bishop Check Retreat (5.c3 Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6848,7 +6848,7 @@
     {
       "id": "sco-19",
       "name": "Scotch Game",
-      "vari": "Göring Gambit Accepted (5.Bc4 cxb2 & 4...d5)",
+      "vari": "Göring Gambit Accepted: Pawn Grab & ...d5 Counter",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -6880,7 +6880,7 @@
     {
       "id": "sic-1",
       "name": "Sicilian Defense",
-      "vari": "Najdorf Variation (5...a6)",
+      "vari": "Najdorf Variation: Main Line Overview (5...a6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -6897,7 +6897,7 @@
     {
       "id": "sic-2",
       "name": "Sicilian Defense",
-      "vari": "Dragon Variation (5...g6)",
+      "vari": "Dragon Variation: Main Line Overview (5...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -6914,7 +6914,7 @@
     {
       "id": "sic-3",
       "name": "Sicilian Defense",
-      "vari": "Taimanov & Kan Variations (4...e6)",
+      "vari": "Taimanov & Kan: Flexible Overview (4...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -6931,7 +6931,7 @@
     {
       "id": "sic-4",
       "name": "Sicilian Defense",
-      "vari": "Sveshnikov Variation (5...e5)",
+      "vari": "Sveshnikov Variation: Active Center (5...e5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -6964,7 +6964,7 @@
     {
       "id": "sic-6",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon (2...Nc6 4...g6)",
+      "vari": "Accelerated Dragon: Maróczy Overview",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7032,7 +7032,7 @@
     {
       "id": "sic-10",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo & Moscow Variations (3.Bb5)",
+      "vari": "Rossolimo & Moscow: Bishop Check Overview (3.Bb5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7049,7 +7049,7 @@
     {
       "id": "sic-11",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack 9.Bc4 Main Line",
+      "vari": "Dragon: Yugoslav Attack — Classical (9.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7100,7 +7100,7 @@
     {
       "id": "sic-14",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack — 9.O-O-O d5 Main Line",
+      "vari": "Dragon: Yugoslav Attack — Central Break (9.O-O-O d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7117,7 +7117,7 @@
     {
       "id": "sic-15",
       "name": "Sicilian Defense",
-      "vari": "Dragon: Yugoslav Attack — 9.g4 Sharp Line",
+      "vari": "Dragon: Yugoslav Attack — Kingside Storm (9.g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7150,7 +7150,7 @@
     {
       "id": "sic-17",
       "name": "Sicilian Defense",
-      "vari": "Levenfish Attack (6.f4) & Fianchetto Dragon (6.g3)",
+      "vari": "Dragon: Levenfish (6.f4) & Fianchetto (6.g3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7167,7 +7167,7 @@
     {
       "id": "sic-18",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon: Maróczy Bind (5.c4)",
+      "vari": "Accelerated Dragon: Facing the Maróczy Bind (5.c4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7184,7 +7184,7 @@
     {
       "id": "sic-19",
       "name": "Sicilian Defense",
-      "vari": "Accelerated Dragon: Non-Maróczy (5.Nc3)",
+      "vari": "Accelerated Dragon: Open Development (5.Nc3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7218,7 +7218,7 @@
     {
       "id": "sic-21",
       "name": "Sicilian Defense",
-      "vari": "Modern Dragon / Pirc-Sicilian Hybrid (2.Nc3 g6)",
+      "vari": "Modern Dragon: Pirc-Style Closed Setup (2.Nc3 g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7252,7 +7252,7 @@
     {
       "id": "sic-23",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.Bg5 (Main Line & Poisoned Pawn)",
+      "vari": "Najdorf: Main Line & Poisoned Pawn (6.Bg5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7269,7 +7269,7 @@
     {
       "id": "sic-24",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.Be2 (Opocensky) & 6.Bc4 (Sozin–Fischer)",
+      "vari": "Najdorf: Opocensky (6.Be2) & Sozin–Fischer (6.Bc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7337,7 +7337,7 @@
     {
       "id": "sic-28",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo Variation: Modern Lines (3.Bb5 g6)",
+      "vari": "Rossolimo: Modern Fianchetto Lines (3...g6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7371,7 +7371,7 @@
     {
       "id": "sic-30",
       "name": "Sicilian Defense",
-      "vari": "Sicilian Center: 2.d4 cxd4 3.Qxd4",
+      "vari": "Early Queen Recapture (2.d4 cxd4 3.Qxd4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7388,7 +7388,7 @@
     {
       "id": "sic-31",
       "name": "Sicilian Defense",
-      "vari": "Alapin Variation: 2.c3 d5 Main Line & Delayed Alapin",
+      "vari": "Alapin: Central Strike (2...d5) & Delayed Alapin",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7405,7 +7405,7 @@
     {
       "id": "sic-32",
       "name": "Sicilian Defense",
-      "vari": "Moscow Variation (2...d6 3.Bb5+)",
+      "vari": "Moscow Variation: Early Check (2...d6 3.Bb5+)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7422,7 +7422,7 @@
     {
       "id": "sic-33",
       "name": "Sicilian Defense",
-      "vari": "Rossolimo Variation: 3...e6 & 3...d6 Lines",
+      "vari": "Rossolimo: Solid Knight & Pawn Replies (3...e6 & 3...d6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7439,7 +7439,7 @@
     {
       "id": "sic-34",
       "name": "Sicilian Defense",
-      "vari": "McDonnell Attack / Immediate Grand Prix (2.f4)",
+      "vari": "McDonnell Attack: Immediate Grand Prix (2.f4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7456,7 +7456,7 @@
     {
       "id": "sic-35",
       "name": "Sicilian Defense",
-      "vari": "Kan Variation (2...e6 4...a6)",
+      "vari": "Kan Variation: Hedgehog & Flexibility (4...a6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7473,7 +7473,7 @@
     {
       "id": "sic-36",
       "name": "Sicilian Defense",
-      "vari": "Taimanov & Sicilian Four Knights (4...Nc6 / 4...Nf6)",
+      "vari": "Taimanov (4...Nc6) & Sicilian Four Knights (4...Nf6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7490,7 +7490,7 @@
     {
       "id": "sic-37",
       "name": "Sicilian Defense",
-      "vari": "Najdorf: 6.h3 (Adams Attack), 6.f4 & 6.f3",
+      "vari": "Najdorf: Adams Attack (6.h3), 6.f4 & 6.f3",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7541,7 +7541,7 @@
     {
       "id": "sic-40",
       "name": "Sicilian Defense",
-      "vari": "Anti-Sicilian Sidelines: Wing Gambit (2.b4), 2.b3 & 2.d3",
+      "vari": "Anti-Sicilians: Wing Gambit (2.b4), 2.b3 & 2.d3",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7588,7 +7588,7 @@
     {
       "id": "sla-3",
       "name": "Slav Defense",
-      "vari": "Dutch Variation (6...e6)",
+      "vari": "Open Slav: Dutch Variation (6...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7603,7 +7603,7 @@
     {
       "id": "sla-4",
       "name": "Slav Defense",
-      "vari": "Quiet / Slow Slav (4.e3)",
+      "vari": "Quiet Slav: Solid Development (4.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -7723,7 +7723,7 @@
     {
       "id": "stw-3",
       "name": "Stonewall Attack",
-      "vari": "Anti-Bf5 Exchange Line (Bxd3)",
+      "vari": "Anti-Bishop Exchange Line (Capturing ...Bf5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7768,7 +7768,7 @@
     {
       "id": "stw-6",
       "name": "Stonewall Attack",
-      "vari": "Early ...Bg4 Pin Line",
+      "vari": "Countering Early ...Bg4 Pin",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7813,7 +7813,7 @@
     {
       "id": "tro-1",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...c5 Main Line",
+      "vari": "Raptor Attack: Central Counter (3.h4 c5 — 4.d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7830,7 +7830,7 @@
     {
       "id": "tro-2",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 (Open h-File Attack)",
+      "vari": "Raptor Attack: Bishop Accepted (3.h4 Nxg5 — Open h-File)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7847,7 +7847,7 @@
     {
       "id": "tro-3",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...d5 Counter-Center",
+      "vari": "Raptor Attack: Classical Center (3.h4 d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7864,7 +7864,7 @@
     {
       "id": "tro-4",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...e6 & 3...h6 Sidelines",
+      "vari": "Raptor Attack: Cautious Replies (3.h4 h6 & e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7881,7 +7881,7 @@
     {
       "id": "tro-5",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...g6 & 3...c6 Setups",
+      "vari": "Raptor Attack: Fianchetto & Solid (3.h4 g6 & c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7898,7 +7898,7 @@
     {
       "id": "tro-6",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5",
+      "vari": "Main Line (3.Bf4): Central Wedge (vs ...c5 & ...Qa5+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7915,7 +7915,7 @@
     {
       "id": "tro-7",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 d5 4.e3",
+      "vari": "Main Line (3.Bf4): London Setup (vs ...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7932,7 +7932,7 @@
     {
       "id": "tro-8",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bh4",
+      "vari": "Edge Retreat (3.Bh4): Baiting ...g5",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7949,7 +7949,7 @@
     {
       "id": "tro-9",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 exf6",
+      "vari": "Bishop Capture (3.Bxf6): Doubled f-Pawns (vs ...d5, exf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7966,7 +7966,7 @@
     {
       "id": "tro-10",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 gxf6",
+      "vari": "Bishop Capture (3.Bxf6): Open g-File (vs ...d5, gxf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -7983,7 +7983,7 @@
     {
       "id": "tro-11",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 Gambit",
+      "vari": "Big Center (3.e4): Aggressive Gambit (vs ...e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8000,7 +8000,7 @@
     {
       "id": "tro-12",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.Nf3",
+      "vari": "Torre Hybrid (3.Nf3): Solid Development (vs ...e6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8017,7 +8017,7 @@
     {
       "id": "tro-13",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Qb6",
+      "vari": "Vaganian Gambit: Queen Raid (vs ...c5 & ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8034,7 +8034,7 @@
     {
       "id": "tro-14",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Ne4",
+      "vari": "Benoni Counter: Knight Jump (vs ...c5 & ...Ne4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8051,7 +8051,7 @@
     {
       "id": "tro-15",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 d6",
+      "vari": "Benoni Structure: Solid Setup (vs ...c5 & ...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8068,7 +8068,7 @@
     {
       "id": "tro-16",
       "name": "Trompowsky Attack",
-      "vari": "2...g6 3.Bxf6",
+      "vari": "Anti-Fianchetto (3.Bxf6): Positional Squeeze (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8085,7 +8085,7 @@
     {
       "id": "tro-17",
       "name": "Trompowsky Attack",
-      "vari": "2...b6 & 2...c6 Setups",
+      "vari": "Minor Defenses: Queenside & Slav (vs ...b6 & ...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8102,7 +8102,7 @@
     {
       "id": "tro-18",
       "name": "Trompowsky Attack",
-      "vari": "Pseudo-Trompowsky (1.d4 d5 2.Bg5)",
+      "vari": "Pseudo-Trompowsky: Queen's Pawn Order (1.d4 d5 2.Bg5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8119,7 +8119,7 @@
     {
       "id": "tro-19",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...Nxg5 4.hxg5 d5 5.f4 & 5.g6",
+      "vari": "Raptor Attack: g6 Break & f4 Clamp (vs 3...Nxg5 & 4...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8136,7 +8136,7 @@
     {
       "id": "tro-20",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...c5 4.dxc5 Lines",
+      "vari": "Raptor Attack: Taking on c5 (3.h4 c5 4.dxc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8153,7 +8153,7 @@
     {
       "id": "tro-21",
       "name": "Trompowsky Attack",
-      "vari": "Raptor Variation: 3...d5 4.f3 & 4.e3 Counterplay",
+      "vari": "Raptor Attack: Sharp f3 Push & Quiet e3 (vs 3...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8170,7 +8170,7 @@
     {
       "id": "tro-22",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.f3 Qa5+ 5.c3 Nf6 6.d5 Qb6 7.Qd2",
+      "vari": "Main Line (3.Bf4): Queen Defends b2 (7.Qd2 vs ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8187,7 +8187,7 @@
     {
       "id": "tro-23",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 c5 4.d5 (Positional d5)",
+      "vari": "Main Line (3.Bf4): Early Space Grab (4.d5 vs ...c5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8204,7 +8204,7 @@
     {
       "id": "tro-24",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 e6, 3...g6 & 3...c6 Sidelines",
+      "vari": "Main Line (3.Bf4): Quiet Replies (vs ...e6, ...g6 & ...c6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8221,7 +8221,7 @@
     {
       "id": "tro-25",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bh4 Deep Dive (3...g5 & 3...c5 Traps)",
+      "vari": "Edge Retreat (3.Bh4): Handling ...g5 & ...c5 Traps",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8238,7 +8238,7 @@
     {
       "id": "tro-26",
       "name": "Trompowsky Attack",
-      "vari": "2...Ne4 3.Bf4 d5 4.f3 (Tromp Gambit) & 3.Nf3",
+      "vari": "Trompowsky Gambit (4.f3 & 5.e4) & Quiet 3.Nf3",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8255,7 +8255,7 @@
     {
       "id": "tro-27",
       "name": "Trompowsky Attack",
-      "vari": "2...d5 3.Bxf6 exf6 4.e3 c5 & Positional Squeeze",
+      "vari": "Bishop Capture (3.Bxf6): Endgame Squeeze (vs ...d5, exf6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8272,7 +8272,7 @@
     {
       "id": "tro-28",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 h6 4.Bxf6 Qxf6 (Center vs Bishop Pair)",
+      "vari": "Big Center (3.e4): Center vs Bishop Pair (vs ...e6 h6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8289,7 +8289,7 @@
     {
       "id": "tro-29",
       "name": "Trompowsky Attack",
-      "vari": "2...c5 3.d5 Qb6 4.Nc3 (Vaganian Gambit Deep Dive)",
+      "vari": "Vaganian Gambit: Accepting b2 (vs ...c5 & ...Qb6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8306,7 +8306,7 @@
     {
       "id": "tro-30",
       "name": "Trompowsky Attack",
-      "vari": "Rare 2nd-Move Defenses (2...d6, 2...Nc6, 2...h6 & 2...e5)",
+      "vari": "Rare 2nd-Move Replies (...d6, ...Nc6, ...h6 & ...e5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8323,7 +8323,7 @@
     {
       "id": "tro-31",
       "name": "Trompowsky Attack",
-      "vari": "2...g6 Deep Dive: Anti-King's Indian (3.Bxf6, 3.Nc3 & 3.Nd2)",
+      "vari": "Anti-King's Indian: 3.Bxf6, 3.Nc3 & 3.Nd2 (vs ...g6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8340,7 +8340,7 @@
     {
       "id": "tro-32",
       "name": "Trompowsky Attack",
-      "vari": "2...e6 3.e4 d5 & 2...d5 3.e3 (High-Frequency Club Lines)",
+      "vari": "French Advance (vs ...e6 d5) & Quiet 3.e3 (vs ...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8357,7 +8357,7 @@
     {
       "id": "vie-1",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted (3...exf4)",
+      "vari": "Vienna Gambit Accepted: Main Trap (3...exf4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8374,7 +8374,7 @@
     {
       "id": "vie-2",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined (3...d5)",
+      "vari": "Vienna Gambit Declined: Central Counter (3...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8391,7 +8391,7 @@
     {
       "id": "vie-3",
       "name": "Vienna Game",
-      "vari": "Quiet Vienna (3.Bc4 & d3)",
+      "vari": "Quiet Vienna: Methodical Attack (Bc4 & d3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8408,7 +8408,7 @@
     {
       "id": "vie-4",
       "name": "Vienna Game",
-      "vari": "Frankenstein–Dracula Variation (3.Bc4 Nxe4)",
+      "vari": "Frankenstein–Dracula: Sharp Main Line (3.Bc4 Nxe4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8425,7 +8425,7 @@
     {
       "id": "vie-5",
       "name": "Vienna Game",
-      "vari": "Falkbeer Variation: Fianchetto (2...Nf6 3.g3)",
+      "vari": "Falkbeer Fianchetto: Kingside Bishop (2...Nf6 3.g3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8442,7 +8442,7 @@
     {
       "id": "vie-6",
       "name": "Vienna Game",
-      "vari": "Max Lange Defense (2...Nc6)",
+      "vari": "Max Lange Defense: Hamppe–Muzio Attack (2...Nc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8459,7 +8459,7 @@
     {
       "id": "vie-7",
       "name": "Vienna Game",
-      "vari": "Anderssen Defense (2...Bc5)",
+      "vari": "Anderssen Defense: Hunting the Bishop (2...Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8476,7 +8476,7 @@
     {
       "id": "vie-8",
       "name": "Vienna Game",
-      "vari": "Mieses Variation (2...Nc6 3.g3)",
+      "vari": "Mieses Variation: Closed Sicilian Style (2...Nc6 3.g3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8493,7 +8493,7 @@
     {
       "id": "vie-9",
       "name": "Vienna Game",
-      "vari": "Stanley / Copycat Variation (3.Bc4 Bc5)",
+      "vari": "Stanley / Copycat: Symmetrical Bishop Line (Bc4 & Bc5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8510,7 +8510,7 @@
     {
       "id": "vie-10",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted: 4.e5 Qe7 5.Qe2",
+      "vari": "Vienna Gambit Accepted: Queen Block (4.e5 Qe7 5.Qe2)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8527,7 +8527,7 @@
     {
       "id": "vie-11",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted: 4.e5 Ng8 5.Nf3",
+      "vari": "Vienna Gambit Accepted: Instant Retreat (4.e5 Ng8)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8544,7 +8544,7 @@
     {
       "id": "vie-12",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit: 3...d6 Setup",
+      "vari": "Vienna Gambit: Solid Philidor Setup (3...d6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8561,7 +8561,7 @@
     {
       "id": "vie-13",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...d5 4.fxe5 Nxe4 5.Qf3",
+      "vari": "Vienna Gambit Declined: Queen Pressure (5.Qf3 vs 3...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8578,7 +8578,7 @@
     {
       "id": "vie-14",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...Bb4",
+      "vari": "Vienna Gambit Declined: Bishop Pin (3...Bb4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8595,7 +8595,7 @@
     {
       "id": "vie-15",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...Nc6",
+      "vari": "Vienna Gambit Declined: Knight Reply (3...Nc6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8612,7 +8612,7 @@
     {
       "id": "vie-16",
       "name": "Vienna Game",
-      "vari": "Frankenstein–Dracula: 4.Qh5 ...g6 & Early Traps",
+      "vari": "Frankenstein–Dracula: Early ...g6 Traps",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8629,7 +8629,7 @@
     {
       "id": "vie-17",
       "name": "Vienna Game",
-      "vari": "Frankenstein–Dracula: 4...Nd6 Alternatives",
+      "vari": "Frankenstein–Dracula: Safe Knight Retreat (4...Nd6)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8646,7 +8646,7 @@
     {
       "id": "vie-18",
       "name": "Vienna Game",
-      "vari": "Hamppe–Allgaier & Pierce Gambits (2...Nc6 3.f4)",
+      "vari": "Hamppe–Allgaier & Pierce Gambits (Sacrifice Lines)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8663,7 +8663,7 @@
     {
       "id": "vie-19",
       "name": "Vienna Game",
-      "vari": "Steinitz Gambit (2...Nc6 3.f4 exf4 4.d4)",
+      "vari": "Steinitz Gambit: King Walk to e2 (4.d4 Qh4+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8697,7 +8697,7 @@
     {
       "id": "vie-21",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted: 4.e5 Qe7 5.Qe2 Ng8 6.d4",
+      "vari": "Vienna Gambit Accepted: Early Center Push (6.d4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8714,7 +8714,7 @@
     {
       "id": "vie-22",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted: 4.Nf3 Main Lines",
+      "vari": "Vienna Gambit Accepted: Solid Knight Order (4.Nf3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8731,7 +8731,7 @@
     {
       "id": "vie-23",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...d5 4.fxe5 Nxe4 5.Nf3",
+      "vari": "Vienna Gambit Declined: Solid Knight Setup (5.Nf3 vs 3...d5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8748,7 +8748,7 @@
     {
       "id": "vie-24",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...d5 4.exd5 (Reversed Falkbeer)",
+      "vari": "Vienna Gambit Declined: Reversed Falkbeer (4.exd5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8765,7 +8765,7 @@
     {
       "id": "vie-25",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Accepted: Refuting 4...Nh5, 4...Ng4 & Tricky Jumps",
+      "vari": "Vienna Gambit Accepted: Punishing Bad Knight Jumps",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8782,7 +8782,7 @@
     {
       "id": "vie-26",
       "name": "Vienna Game",
-      "vari": "Vienna Gambit Declined: 3...Bc5 & 3...exf4 4.Bc4",
+      "vari": "Vienna Gambit Declined: Bishop Counter (3...Bc5) & 4.Bc4",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8799,7 +8799,7 @@
     {
       "id": "vie-27",
       "name": "Vienna Game",
-      "vari": "Max Lange Copycat: 3.Bc4 Bc5 4.Qg4 Attack",
+      "vari": "Max Lange Copycat: Queen Raid on g7 (4.Qg4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8816,7 +8816,7 @@
     {
       "id": "vie-28",
       "name": "Vienna Game",
-      "vari": "Anderssen Defense: 2...Bc5 3.f4 (Delayed King's Gambit)",
+      "vari": "Anderssen Defense: Delayed King's Gambit (3.f4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8833,7 +8833,7 @@
     {
       "id": "vie-29",
       "name": "Vienna Game",
-      "vari": "Rare 2nd-Move Defenses (2...d6, 2...d5, 2...f5 & 2...Bb4)",
+      "vari": "Rare 2nd-Move Replies (...d6, ...d5, ...f5 & ...Bb4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8850,7 +8850,7 @@
     {
       "id": "vie-30",
       "name": "Vienna Game",
-      "vari": "Fianchetto Deep Dive (3.g3 Central Breaks)",
+      "vari": "Fianchetto Deep Dive: Central & b-File Breaks (3.g3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8867,7 +8867,7 @@
     {
       "id": "vie-31",
       "name": "Vienna Game",
-      "vari": "Max Lange Vienna Gambit: Everyday Replies (2...Nc6 3.f4)",
+      "vari": "Max Lange Gambit: Everyday Club Replies (2...Nc6 3.f4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8884,7 +8884,7 @@
     {
       "id": "vie-32",
       "name": "Vienna Game",
-      "vari": "Quiet Vienna: 2...Nc6 3.Bc4 Nf6 4.d3 (4...Na5, 4...Bb4 & 4...Be7)",
+      "vari": "Quiet Vienna: Handling ...Na5, ...Bb4 & ...Be7 (4.d3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -8976,7 +8976,7 @@
     {
       "id": "wad-6",
       "name": "Wade Defense",
-      "vari": "Anti-Wade: 3.h3 Variation",
+      "vari": "Anti-Wade: Challenging the Bishop Early (3.h3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

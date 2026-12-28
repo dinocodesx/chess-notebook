@@ -19,7 +19,7 @@
     {
       "id": "fre-2",
       "name": "French Defense",
-      "vari": "Advance Variation: Euwe / ...Nh6–f5 Line",
+      "vari": "Advance: Knight Maneuver to f5 (Euwe Line)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

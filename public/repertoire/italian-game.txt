@@ -153,7 +153,7 @@
     {
       "id": "ita-10",
       "name": "Italian Game",
-      "vari": "Two Knights: Polerio 6.Bb5+ (8.Bd3 / 8.Be2 / 8.Qf3)",
+      "vari": "Two Knights: Polerio — Bishop Check Main Lines (6.Bb5+)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -170,7 +170,7 @@
     {
       "id": "ita-11",
       "name": "Italian Game",
-      "vari": "Two Knights: Polerio (8...h6 9.Nf3 e4)",
+      "vari": "Two Knights: Polerio — Chasing the Knight (8...h6 9.Nf3 e4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -186,7 +186,7 @@
     {
       "id": "ita-12",
       "name": "Italian Game",
-      "vari": "Two Knights: Ulvestad Variation (5...b5)",
+      "vari": "Two Knights: Ulvestad Counterattack (5...b5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -202,7 +202,7 @@
     {
       "id": "ita-13",
       "name": "Italian Game",
-      "vari": "Two Knights: Fritz 6.c3 b5 7.Bf1",
+      "vari": "Two Knights: Fritz — Quiet Retreat (6.c3 b5 7.Bf1)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -250,7 +250,7 @@
     {
       "id": "ita-16",
       "name": "Italian Game",
-      "vari": "Two Knights: Traxler (5.d4 & 5.Nxf7)",
+      "vari": "Two Knights: Traxler — Sharp Replies (5.d4 & 5.Nxf7)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -282,7 +282,7 @@
     {
       "id": "ita-18",
       "name": "Italian Game",
-      "vari": "Two Knights: Modern 4.d4 exd4 5.e5",
+      "vari": "Two Knights: Modern Center — Pawn Push (4.d4 exd4 5.e5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -314,7 +314,7 @@
     {
       "id": "ita-20",
       "name": "Italian Game",
-      "vari": "Classical Giuoco Pianissimo (c3+d3+Nbd2-f1-g3)",
+      "vari": "Giuoco Pianissimo: Classical Knight Maneuver (Nbd2–f1–g3)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

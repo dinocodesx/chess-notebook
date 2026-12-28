@@ -34,7 +34,7 @@
     {
       "id": "sla-3",
       "name": "Slav Defense",
-      "vari": "Dutch Variation (6...e6)",
+      "vari": "Open Slav: Dutch Variation (6...e6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -49,7 +49,7 @@
     {
       "id": "sla-4",
       "name": "Slav Defense",
-      "vari": "Quiet / Slow Slav (4.e3)",
+      "vari": "Quiet Slav: Solid Development (4.e3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

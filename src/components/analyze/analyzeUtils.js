@@ -132,6 +132,7 @@ export function buildMoveReviews(parsedGame, pgnEvals) {
         {
           ply: i + 1,
           movedPiece: mv.piece,
+          movedTo: mv.to,
           fenBefore,
           fenAfter,
           secondBestGapWin,

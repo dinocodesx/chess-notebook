@@ -154,7 +154,7 @@
     {
       "id": "kga-10",
       "name": "King's Gambit",
-      "vari": "Kieseritzky Main Line (5...Nf6 6.d4)",
+      "vari": "Kieseritzky: Central Break Main Line (6.d4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -170,7 +170,7 @@
     {
       "id": "kga-11",
       "name": "King's Gambit",
-      "vari": "Kieseritzky: Paulsen Defense (5...Bg7)",
+      "vari": "Kieseritzky: Paulsen Defense (Fianchetto)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -186,7 +186,7 @@
     {
       "id": "kga-12",
       "name": "King's Gambit",
-      "vari": "Muzio Gambit (5.O-O gxf3 6.Qxf3)",
+      "vari": "Muzio Gambit: Piece Sacrifice (5.O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -234,7 +234,7 @@
     {
       "id": "kga-15",
       "name": "King's Gambit",
-      "vari": "Hanstein Gambit (4.Bc4 Bg7 5.O-O)",
+      "vari": "Hanstein Gambit: Solid Development (Bc4 & O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -250,7 +250,7 @@
     {
       "id": "kga-16",
       "name": "King's Gambit",
-      "vari": "Fischer Defense: 4.d4 g5 5.h4",
+      "vari": "Fischer Defense: Undermining g5 (4.d4 g5 5.h4)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -266,7 +266,7 @@
     {
       "id": "kga-17",
       "name": "King's Gambit",
-      "vari": "Modern / Abbazia Defense: 3...d5 4.exd5 Nf6",
+      "vari": "Modern / Abbazia: Reversed Falkbeer (3...d5 4.exd5)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

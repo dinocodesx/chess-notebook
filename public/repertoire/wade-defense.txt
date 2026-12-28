@@ -79,7 +79,7 @@
     {
       "id": "wad-6",
       "name": "Wade Defense",
-      "vari": "Anti-Wade: 3.h3 Variation",
+      "vari": "Anti-Wade: Challenging the Bishop Early (3.h3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

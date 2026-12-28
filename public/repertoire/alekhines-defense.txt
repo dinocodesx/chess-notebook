@@ -64,7 +64,7 @@
     {
       "id": "ale-5",
       "name": "Alekhine's Defense",
-      "vari": "Four Pawns Attack: 5...Bf5 Line",
+      "vari": "Four Pawns Attack: Bishop Pin Counter (5...Bf5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -94,7 +94,7 @@
     {
       "id": "ale-7",
       "name": "Alekhine's Defense",
-      "vari": "Exchange Variation: 5...exd6",
+      "vari": "Exchange Variation: Solid Recapture (5...exd6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

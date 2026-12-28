@@ -132,7 +132,7 @@
     {
       "id": "dut-9",
       "name": "Dutch Defense",
-      "vari": "Leningrad Variation: 2.Nf3 Order (7...Qe8)",
+      "vari": "Leningrad: Knight-First Move Order (2.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -148,7 +148,7 @@
     {
       "id": "dut-10",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...Qe8 Main Line",
+      "vari": "Leningrad: Preparing ...e5 (7...Qe8)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -165,7 +165,7 @@
     {
       "id": "dut-11",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...c6 Solid System",
+      "vari": "Leningrad: Solid Queen Prep (7...c6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -181,7 +181,7 @@
     {
       "id": "dut-12",
       "name": "Dutch Defense",
-      "vari": "Leningrad: 7...Nc6 Direct System",
+      "vari": "Leningrad: Direct Knight Play (7...Nc6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -197,7 +197,7 @@
     {
       "id": "dut-13",
       "name": "Dutch Defense",
-      "vari": "Leningrad: vs 8.d5 Space Grab",
+      "vari": "Leningrad: Fighting White's d5 Push (8.d5)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -213,7 +213,7 @@
     {
       "id": "dut-14",
       "name": "Dutch Defense",
-      "vari": "Stonewall: Classical (...Bd6 + ...c6)",
+      "vari": "Stonewall: Classical Setup (Bd6 & c6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -230,7 +230,7 @@
     {
       "id": "dut-15",
       "name": "Dutch Defense",
-      "vari": "Stonewall: Modern (...b6 + ...Ba6)",
+      "vari": "Stonewall: Modern Fianchetto (b6 & Ba6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -246,7 +246,7 @@
     {
       "id": "dut-16",
       "name": "Dutch Defense",
-      "vari": "Stonewall: vs Bf4 / Nh3",
+      "vari": "Stonewall: Facing Bf4 & Nh3 Plans",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -311,7 +311,7 @@
     {
       "id": "dut-20",
       "name": "Dutch Defense",
-      "vari": "Anti-Dutch: 2.h3 / 2.g4 (Korchnoi Attack)",
+      "vari": "Anti-Dutch: Early Flank Thrusts (2.h3 & 2.g4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",

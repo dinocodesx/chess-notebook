@@ -20,7 +20,7 @@
     {
       "id": "eva-2",
       "name": "Evans Gambit",
-      "vari": "Accepted: 5...Ba5 6.d4 exd4 7.O-O",
+      "vari": "Accepted: Quick Castling Attack (6.d4 exd4 7.O-O)",
       "kind": "Opening",
       "side": "w",
       "fen": "",
@@ -68,7 +68,7 @@
     {
       "id": "eva-5",
       "name": "Evans Gambit",
-      "vari": "Accepted: Compromised Defense (7...dxc3)",
+      "vari": "Accepted: Compromised Defense (Pawn Grab)",
       "kind": "Opening",
       "side": "w",
       "fen": "",

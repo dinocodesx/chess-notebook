@@ -21,7 +21,7 @@
     {
       "id": "qgd-2",
       "name": "Queen's Gambit Declined",
-      "vari": "Exchange Variation: 5.Nge2 and 5.Nf3",
+      "vari": "Exchange: Knight Development Plans (5.Nge2 & 5.Nf3)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -86,7 +86,7 @@
     {
       "id": "qgd-6",
       "name": "Queen's Gambit Declined",
-      "vari": "Capablanca Variation (7...dxc4)",
+      "vari": "Orthodox: Capablanca Freeing Maneuver (7...dxc4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -215,7 +215,7 @@
     {
       "id": "qgd-14",
       "name": "Queen's Gambit Declined",
-      "vari": "Main Line: 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6",
+      "vari": "Classical Main Line: Asking the Bishop (6...h6)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -232,7 +232,7 @@
     {
       "id": "qgd-15",
       "name": "Queen's Gambit Declined",
-      "vari": "4.Nf3 Anti-Ragozin (4...Be7 5.Bf4)",
+      "vari": "Anti-Ragozin: Knight First (4.Nf3 Be7 5.Bf4)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
@@ -264,7 +264,7 @@
     {
       "id": "qgd-17",
       "name": "Queen's Gambit Declined",
-      "vari": "Alatortsev Move Order (3...Be7)",
+      "vari": "Alatortsev Move Order (Avoiding Exchange Traps)",
       "kind": "Opening",
       "side": "b",
       "fen": "",
