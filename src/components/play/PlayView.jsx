@@ -11,8 +11,10 @@ import {
   uid,
 } from "../../lib/chess/chessUtils.js";
 import { copyText } from "../../lib/browserUtils.js";
+import { STARTING_FEN } from "../../lib/chess/fenUtils.js";
 import { detectOpening } from "../../lib/chess/openingDetector.js";
 import { getMoveSoundKind, playChessSound } from "../../lib/sound.js";
+import { moveLabelAt } from "../analyze/analyzeUtils.js";
 import Board from "../chess/Board.jsx";
 import { PlayerBar } from "../chess/CapturedPieces.jsx";
 import PromotionDialog from "../chess/PromotionDialog.jsx";
@@ -47,6 +49,7 @@ export default function PlayView({
   fenBuilderEnabled = true,
   onSaveGame,
   onUpdateMarks,
+  onUpdateComments,
   onRecordReview,
   onExportPgn,
   onAnalyze,
@@ -85,7 +88,9 @@ export default function PlayView({
 
   const [gameId, setGameId] = useState(initialGame.id || null);
   const [marksMap, setMarksMap] = useState(initialGame.marks || {});
-  const [comments] = useState(initialGame.comments || {});
+  const [comments, setComments] = useState(initialGame.comments || {});
+  const [editingNotePly, setEditingNotePly] = useState(null);
+  const [noteDraft, setNoteDraft] = useState("");
   const [mode, setMode] = useState(initialMode);
   const [side, setSide] = useState(initYou);
   const [form, setForm] = useState(initForm);
@@ -158,6 +163,31 @@ export default function PlayView({
   const myTurn =
     done < line.length && (side === "both" || side === doneChess.turn());
   const posKey = getPositionKey(form.fen, line, view);
+  const movePosKeys = useMemo(() => {
+    const board = makeBoard(form.fen || "");
+    const keys = [];
+    for (let i = 0; i < line.length; i++) {
+      if (!board.move(line[i])) break;
+      keys.push(board.fen().split(" ").slice(0, 4).join(" "));
+    }
+    return keys;
+  }, [form.fen, line]);
+
+  useEffect(() => {
+    if (editingNotePly !== null && (mode === "record" || view !== editingNotePly)) {
+      setEditingNotePly(null);
+      setNoteDraft("");
+    }
+  }, [editingNotePly, mode, view]);
+
+  const currentMoveComment =
+    mode !== "record" && view > 0 ? String(comments[posKey] || "") : "";
+  const currentMoveLabel =
+    mode !== "record" && view > 0
+      ? moveLabelAt(form.fen || STARTING_FEN, line, view)
+      : "";
+  const canEditMoveNotes = mode !== "record" && !drill;
+
   const studyNextArrow = useMemo(() => {
     if (mode !== "study" || view >= line.length) return null;
     const mv = getBoardAt(form.fen, line, view).move(line[view]);
@@ -443,6 +473,60 @@ export default function PlayView({
     const from = pen;
     setPen(null);
     addMark(from, sq);
+  }
+
+  function saveMoveComment(key, text) {
+    if (!key) return;
+    const trimmed = String(text || "").trim();
+    const nextComments = { ...comments };
+    if (trimmed) nextComments[key] = trimmed;
+    else delete nextComments[key];
+    const wasClean = computeSnap(form, comments, tree) === baseSnap;
+    setComments(nextComments);
+    if (gameId && onUpdateComments) {
+      if (!onUpdateComments(gameId, nextComments)) {
+        setMsg("This browser couldn’t save the note.");
+        return;
+      }
+      if (wasClean) {
+        setBaseSnap(computeSnap(form, nextComments, tree));
+      }
+    }
+  }
+
+  function handleOpenMoveNote(ply) {
+    if (!canEditMoveNotes || ply <= 0) return;
+    const cap = mode === "practice" ? done : line.length;
+    const clamped = Math.max(1, Math.min(ply, cap));
+    const key = movePosKeys[clamped - 1];
+    if (!key) return;
+    setView(clamped);
+    setSel(null);
+    setBad(null);
+    setPen(null);
+    setEditingNotePly(clamped);
+    setNoteDraft(comments[key] || "");
+  }
+
+  function handleSaveMoveNote() {
+    if (editingNotePly === null) return;
+    const key = movePosKeys[editingNotePly - 1];
+    saveMoveComment(key, noteDraft);
+    setEditingNotePly(null);
+    setNoteDraft("");
+  }
+
+  function handleDeleteMoveNote() {
+    if (editingNotePly === null) return;
+    const key = movePosKeys[editingNotePly - 1];
+    saveMoveComment(key, "");
+    setEditingNotePly(null);
+    setNoteDraft("");
+  }
+
+  function handleCancelMoveNote() {
+    setEditingNotePly(null);
+    setNoteDraft("");
   }
 
   function finishLineCheck(nd, chosenLine, curMisses) {
@@ -928,6 +1012,17 @@ export default function PlayView({
         branchChoices={branchChoices}
         moveRows={moveRows}
         movesRef={movesRef}
+        movePosKeys={movePosKeys}
+        comments={comments}
+        currentMoveComment={currentMoveComment}
+        currentMoveLabel={currentMoveLabel}
+        isEditingMoveNote={editingNotePly !== null && editingNotePly === view}
+        moveNoteDraft={noteDraft}
+        onMoveNoteDraftChange={setNoteDraft}
+        onEditMoveNote={canEditMoveNotes ? handleOpenMoveNote : null}
+        onSaveMoveNote={handleSaveMoveNote}
+        onDeleteMoveNote={handleDeleteMoveNote}
+        onCancelMoveNote={handleCancelMoveNote}
         notesOpen={notesOpen}
         onToggleNotes={() => setNotesOpen((v) => !v)}
         onResetMode={resetMode}

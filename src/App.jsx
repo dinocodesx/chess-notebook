@@ -384,6 +384,16 @@ export default function App() {
     [commitItems],
   );
 
+  const handleUpdateComments = useCallback(
+    (gameId, comments) => {
+      const prev = itemsRef.current;
+      if (!prev.some((x) => x.id === gameId)) return true;
+      const next = prev.map((x) => (x.id === gameId ? { ...x, comments } : x));
+      return commitItems(next);
+    },
+    [commitItems],
+  );
+
   const handleRecordReview = useCallback(
     (gameId, misses) => {
       if (!+settings.reviewEnabled) return null;
@@ -1342,6 +1352,7 @@ export default function App() {
             fenBuilderEnabled={fenEnabled}
             onSaveGame={handleSaveGame}
             onUpdateMarks={handleUpdateMarks}
+            onUpdateComments={handleUpdateComments}
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
             onToggleSound={handleToggleSound}

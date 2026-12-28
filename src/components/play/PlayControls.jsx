@@ -42,6 +42,17 @@ export default function PlayControls({
   branchChoices,
   moveRows,
   movesRef,
+  movePosKeys = null,
+  comments = null,
+  currentMoveComment = "",
+  currentMoveLabel = "",
+  isEditingMoveNote = false,
+  moveNoteDraft = "",
+  onMoveNoteDraftChange,
+  onEditMoveNote = null,
+  onSaveMoveNote,
+  onDeleteMoveNote,
+  onCancelMoveNote,
   notesOpen,
   onToggleNotes,
   onResetMode,
@@ -392,8 +403,87 @@ export default function PlayControls({
           tree={tree}
           line={line}
           onGo={onGo}
+          movePosKeys={mode !== "record" ? movePosKeys : null}
+          comments={mode !== "record" ? comments : null}
+          onEditMoveNote={mode !== "record" ? onEditMoveNote : null}
         />
       </div>
+
+      {mode !== "record" &&
+        view > 0 &&
+        (isEditingMoveNote ? (
+          <div className="grid w-full gap-2 rounded-lg border border-line bg-bg p-2.5 text-[13px]">
+            <div className="flex items-center justify-between gap-2">
+              <strong className="text-[12.5px] text-ink">
+                Note for {currentMoveLabel}
+              </strong>
+            </div>
+            <textarea
+              className="field-area w-full resize-y text-[13px]"
+              rows={2}
+              autoFocus
+              aria-label={`Note for ${currentMoveLabel}`}
+              placeholder="Write a note for this move…"
+              value={moveNoteDraft}
+              onChange={(e) => onMoveNoteDraftChange?.(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+                  e.preventDefault();
+                  onSaveMoveNote?.();
+                } else if (e.key === "Escape") {
+                  e.preventDefault();
+                  onCancelMoveNote?.();
+                }
+              }}
+            />
+            <div className="flex flex-wrap items-center justify-end gap-1.5">
+              {currentMoveComment.trim() && (
+                <DangerButton
+                  label="Delete"
+                  className="btn mr-auto min-h-[30px] px-2.5 py-1 text-[12px]"
+                  onConfirm={() => onDeleteMoveNote?.()}
+                />
+              )}
+              <button
+                type="button"
+                className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
+                onClick={() => onCancelMoveNote?.()}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary min-h-[30px] px-3 py-1 text-[12px]"
+                onClick={() => onSaveMoveNote?.()}
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        ) : (
+          currentMoveComment.trim() && (
+            <div className="grid w-full gap-1 rounded-lg border border-line bg-bg px-3 py-2 text-[13px]">
+              <div className="flex items-center justify-between gap-2">
+                <strong className="text-[12px] text-muted">
+                  Note · {currentMoveLabel}
+                </strong>
+                {onEditMoveNote && (
+                  <button
+                    type="button"
+                    aria-label={`Edit note for ${currentMoveLabel}`}
+                    className="cursor-pointer rounded border-0 bg-transparent px-1.5 py-0.5 text-[11.5px] font-medium text-muted hover:bg-hover hover:text-ink"
+                    onClick={() => onEditMoveNote(view)}
+                  >
+                    Edit
+                  </button>
+                )}
+              </div>
+              <p className="m-0 whitespace-pre-wrap leading-snug text-ink">
+                {currentMoveComment}
+              </p>
+            </div>
+          )
+        ))}
 
       {mode !== "record" && (
         <div className="flex w-full items-center gap-2 border-t border-line pt-3">
