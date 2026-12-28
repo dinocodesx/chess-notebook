@@ -35,6 +35,12 @@ function NavIcon({ name }) {
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
         </svg>
       );
+    case "bookmarks":
+      return (
+        <svg {...common}>
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+      );
     case "Games":
       return (
         <svg {...common}>
@@ -169,6 +175,7 @@ export default function Sidebar({
   groupCounts = {},
   phaseCounts,
   totalCount,
+  bookmarkCount = 0,
   dueCount,
   reviewEnabled,
   plugins,
@@ -271,7 +278,8 @@ export default function Sidebar({
             isMobileDrawer ? "h-[36px]" : "h-[38px]"
           }`}
           placeholder="Search..."
-          aria-label="Search games, variations or notes"
+          title="Search by name, notes, or PGN moves (e.g. 1. e4 c6 2. d4)"
+          aria-label="Search games, variations, notes or PGN moves"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
         />
@@ -432,6 +440,25 @@ export default function Sidebar({
             </span>
             {totalCount > 0 && (
               <span className="text-[11.5px] opacity-65">{totalCount}</span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className={itemClass(
+              activeScreen === "notebook" &&
+                homeFilter === "bookmarks" &&
+                !isPinnedActive,
+              isMobileDrawer,
+            )}
+            onClick={() => go("notebook", { filter: "bookmarks", phase: "" })}
+          >
+            <span className="flex items-center gap-2">
+              <NavIcon name="bookmarks" />
+              <span>Bookmarks</span>
+            </span>
+            {bookmarkCount > 0 && (
+              <span className="text-[11.5px] opacity-65">{bookmarkCount}</span>
             )}
           </button>
 

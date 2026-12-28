@@ -83,6 +83,65 @@ export function getBranchChoices(tree, line, n) {
   ];
 }
 
+const SAN_TOKEN_RE =
+  /^(?:[kqrbn][a-h]?[1-8]?x?[a-h][1-8]|[a-h](?:x[a-h])?[1-8])(?:=[qrbn])?$|^o-o(?:-o)?$/;
+
+const SAN_PREFIX_RE =
+  /^(?:[kqrbn][a-h]?[1-8]?x?[a-h]?[1-8]?|[a-h](?:x[a-h]?[1-8]?)?)(?:=[qrbn]?)?$|^o(?:-o(?:-o)?)?$/;
+
+export function normalizeMoveTokens(text) {
+  return String(text || "")
+    .replace(/\{[^}]*\}|\[[^\]]*\]/g, " ")
+    .replace(/\d+\.+/g, " ")
+    .replace(/0-0-0/g, "O-O-O")
+    .replace(/0-0/g, "O-O")
+    .split(/\s+/)
+    .filter((x) => x && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(x))
+    .map((x) => x.replace(/[!?+#]+$/g, "").toLowerCase())
+    .filter(Boolean);
+}
+
+export function parseMoveSearchQuery(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return null;
+  const hasMoveNumber = /\d+\./.test(text);
+  const tokens = normalizeMoveTokens(text);
+  if (!tokens.length) return null;
+  for (let i = 0; i < tokens.length - 1; i++) {
+    if (!SAN_TOKEN_RE.test(tokens[i])) return null;
+  }
+  const last = tokens[tokens.length - 1];
+  const lastIsFull = SAN_TOKEN_RE.test(last);
+  const canPrefix =
+    !lastIsFull && (hasMoveNumber || tokens.length >= 2) && SAN_PREFIX_RE.test(last);
+  if (!lastIsFull && !canPrefix) return null;
+  return { tokens, allowLastPrefix: canPrefix };
+}
+
+export function matchesMoveQuery(parsed, lineTokens) {
+  if (!parsed || !lineTokens?.length) return false;
+  const { tokens, allowLastPrefix } = parsed;
+  const need = tokens.length;
+  if (need > lineTokens.length) return false;
+  const lastIdx = need - 1;
+  const lastTok = tokens[lastIdx];
+  for (let i = 0; i <= lineTokens.length - need; i++) {
+    let ok = true;
+    for (let j = 0; j < lastIdx; j++) {
+      if (lineTokens[i + j] !== tokens[j]) {
+        ok = false;
+        break;
+      }
+    }
+    if (!ok) continue;
+    const candidate = lineTokens[i + lastIdx];
+    if (allowLastPrefix ? candidate.startsWith(lastTok) : candidate === lastTok) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function buildMoveRows(moves, fen) {
   const b0 = makeBoard(fen);
   const off = b0.turn() === "b" ? 1 : 0;

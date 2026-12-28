@@ -1,6 +1,7 @@
 import { countryCodeToFlag } from "../../lib/data/countries.js";
 import { isDueForReview } from "../../lib/storage/review.js";
 import BackButton from "../ui/BackButton.jsx";
+import BookmarkIcon from "../ui/BookmarkIcon.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
 import PinIcon from "../ui/PinIcon.jsx";
@@ -12,6 +13,8 @@ export default function GroupSubpage({
   isDueView,
   isPinned = false,
   onTogglePin,
+  bookmarkedSet = null,
+  onToggleBookmark,
   reviewEnabled,
   reviewShowBadge,
   activePicked,
@@ -227,6 +230,31 @@ export default function GroupSubpage({
               >
                 Study
               </button>
+              {onToggleBookmark && (() => {
+                const isBookmarked = !!bookmarkedSet?.has(g.id);
+                return (
+                  <button
+                    type="button"
+                    aria-label={
+                      isBookmarked
+                        ? `Remove bookmark for ${name}, ${g.vari}`
+                        : `Bookmark ${name}, ${g.vari}`
+                    }
+                    aria-pressed={isBookmarked}
+                    title={
+                      isBookmarked ? "Remove bookmark" : "Bookmark variation"
+                    }
+                    className={`flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent transition-colors ${
+                      isBookmarked
+                        ? "text-accent hover:bg-line"
+                        : "text-muted opacity-55 hover:bg-line hover:text-ink hover:opacity-100"
+                    }`}
+                    onClick={() => onToggleBookmark(g.id)}
+                  >
+                    <BookmarkIcon filled={isBookmarked} size={15} />
+                  </button>
+                );
+              })()}
               <MoreMenu label={`${name}, ${g.vari}`}>
                 {(close) => (
                   <>

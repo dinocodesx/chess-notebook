@@ -64,6 +64,7 @@ import {
   loadGames,
   loadSettings,
   mergeGamesWithDedup,
+  normalizeBookmarkedIds,
   normalizePinnedGames,
   parseImportFiles,
   saveGames,
@@ -522,6 +523,44 @@ export default function App() {
     showStatus("Unpinned all games.");
   }, [accountId, showStatus]);
 
+  const handleToggleBookmark = useCallback(
+    (gameId) => {
+      const target = String(gameId || "").trim();
+      if (!target) return;
+      const cur = settingsRef.current;
+      const curBookmarks = normalizeBookmarkedIds(cur.bookmarkedIds);
+      const item = itemsRef.current.find((g) => g.id === target);
+      const label = item?.vari || item?.name || "variation";
+      if (curBookmarks.includes(target)) {
+        const nextBookmarks = curBookmarks.filter((id) => id !== target);
+        const nextSettings = { ...cur, bookmarkedIds: nextBookmarks };
+        setSettings(nextSettings);
+        settingsRef.current = nextSettings;
+        if (!saveSettings(nextSettings, accountId)) {
+          showStatus("This browser can’t save settings.");
+          return;
+        }
+        showStatus(`Removed bookmark: "${label}".`);
+        return;
+      }
+
+      const liveIds = new Set(itemsRef.current.map((g) => g.id));
+      const nextBookmarks = [
+        ...curBookmarks.filter((id) => liveIds.has(id)),
+        target,
+      ];
+      const nextSettings = { ...cur, bookmarkedIds: nextBookmarks };
+      setSettings(nextSettings);
+      settingsRef.current = nextSettings;
+      if (!saveSettings(nextSettings, accountId)) {
+        showStatus("This browser can’t save settings.");
+        return;
+      }
+      showStatus(`Bookmarked "${label}".`);
+    },
+    [accountId, showStatus],
+  );
+
   const handleChangeSetting = useCallback(
     (key, rawValue) => {
       const value = NUMERIC_SETTING_KEYS.includes(key) ? +rawValue : rawValue;
@@ -865,6 +904,13 @@ export default function App() {
     [settings.pinnedGames, groupCounts],
   );
 
+  const bookmarkedIds = useMemo(() => {
+    const liveIds = new Set(items.map((g) => g.id));
+    return normalizeBookmarkedIds(settings.bookmarkedIds).filter((id) =>
+      liveIds.has(id),
+    );
+  }, [settings.bookmarkedIds, items]);
+
   const showReminder =
     items.length > 0 &&
     backupAt > 0 &&
@@ -1024,6 +1070,7 @@ export default function App() {
           groupCounts={groupCounts}
           phaseCounts={phaseCounts}
           totalCount={items.length}
+          bookmarkCount={bookmarkedIds.length}
           dueCount={dueCount}
           reviewEnabled={reviewEnabled}
           plugins={settings.plugins}
@@ -1082,6 +1129,8 @@ export default function App() {
             onActiveGroupChange={setActiveGroup}
             pinnedGames={pinnedGames}
             onTogglePin={handleTogglePin}
+            bookmarkedIds={bookmarkedIds}
+            onToggleBookmark={handleToggleBookmark}
             searchQuery={searchQuery}
             reviewEnabled={reviewEnabled}
             reviewShowBadge={!!+settings.reviewShowBadge}
@@ -1322,6 +1371,8 @@ export default function App() {
             onRecordReview={handleRecordReview}
             onExportPgn={handleExportPgn}
             onToggleSound={handleToggleSound}
+            bookmarkedIds={bookmarkedIds}
+            onToggleBookmark={handleToggleBookmark}
             onPlayFromPosition={botsEnabled ? handlePlayFromPosition : undefined}
             onAnalyze={
               analyzeEnabled

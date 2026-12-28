@@ -52,6 +52,8 @@ export default function PlayView({
   onAnalyze,
   onPlayFromPosition,
   onToggleSound,
+  bookmarkedIds = [],
+  onToggleBookmark,
   onBack,
   onDirtyChange,
   onNotify,
@@ -914,6 +916,8 @@ export default function PlayView({
         drawing={drawing}
         settings={settings}
         onToggleSound={onToggleSound}
+        isBookmarked={!!gameId && bookmarkedIds.includes(gameId)}
+        onToggleBookmark={onToggleBookmark}
         opening={!form.fen ? detectOpening(line.slice(0, view)) : null}
         blindfold={blindfold}
         onBlindfoldChange={setBlindfold}

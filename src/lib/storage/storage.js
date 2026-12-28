@@ -55,6 +55,20 @@ export function normalizePinnedGames(raw) {
   return out;
 }
 
+export function normalizeBookmarkedIds(raw) {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of raw) {
+    if (typeof item !== "string") continue;
+    const id = item.trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
 export function loadSettings(accountId = null) {
   const merged = { ...DEFAULT_SETTINGS };
   try {
@@ -72,6 +86,7 @@ export function loadSettings(accountId = null) {
     normalizeHexColor(merged.accentColor) || DEFAULT_ACCENT_COLOR;
   merged.plugins = normalizePlugins(merged.plugins);
   merged.pinnedGames = normalizePinnedGames(merged.pinnedGames);
+  merged.bookmarkedIds = normalizeBookmarkedIds(merged.bookmarkedIds);
   merged.chessComUsername =
     typeof merged.chessComUsername === "string"
       ? merged.chessComUsername.trim()

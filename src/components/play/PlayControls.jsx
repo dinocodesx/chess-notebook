@@ -5,6 +5,7 @@ import { openPrintableStudySheet } from "../../lib/pgn/printSheet.js";
 import BlindfoldSelect from "../chess/BlindfoldSelect.jsx";
 import MoveList from "../chess/MoveList.jsx";
 import OpeningBadge from "../chess/OpeningBadge.jsx";
+import BookmarkIcon from "../ui/BookmarkIcon.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import SoundToggleButton from "../ui/SoundToggleButton.jsx";
 import GameEditForm from "./GameEditForm.jsx";
@@ -29,6 +30,8 @@ export default function PlayControls({
   drawing,
   settings,
   onToggleSound,
+  isBookmarked = false,
+  onToggleBookmark,
   opening,
   blindfold = "off",
   onBlindfoldChange,
@@ -66,9 +69,30 @@ export default function PlayControls({
         <h2 className="m-0 min-w-0 flex-1 text-[1.1rem] font-bold leading-snug md:text-[1.28rem]">
           {title}
         </h2>
-        {onToggleSound && (
-          <SoundToggleButton soundOn={+settings.sound} onToggle={onToggleSound} />
-        )}
+        <div className="flex flex-none items-center gap-1.5">
+          {gameId && !drill && onToggleBookmark && (
+            <button
+              type="button"
+              aria-label={
+                isBookmarked ? "Remove bookmark" : "Bookmark variation"
+              }
+              aria-pressed={isBookmarked}
+              title={isBookmarked ? "Remove bookmark" : "Bookmark variation"}
+              className={`btn flex h-[38px] w-[38px] flex-none items-center justify-center px-0 ${
+                isBookmarked ? "border-accent text-accent" : ""
+              }`}
+              onClick={() => onToggleBookmark(gameId)}
+            >
+              <BookmarkIcon filled={isBookmarked} size={16} />
+            </button>
+          )}
+          {onToggleSound && (
+            <SoundToggleButton
+              soundOn={+settings.sound}
+              onToggle={onToggleSound}
+            />
+          )}
+        </div>
       </div>
 
       <OpeningBadge opening={opening} className="w-full" />

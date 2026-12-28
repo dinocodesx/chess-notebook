@@ -60,6 +60,8 @@ export const DEFAULT_SETTINGS = {
   reviewShowBadge: 1,
   // Sidebar pinned games (up to MAX_PINNED_GAMES)
   pinnedGames: [],
+  // Bookmarked individual variation IDs
+  bookmarkedIds: [],
 };
 
 export const ON_OFF = [
