@@ -1,10 +1,10 @@
 import { countryCodeToFlag } from "../../lib/data/countries.js";
 import { isDueForReview } from "../../lib/storage/review.js";
 import BackButton from "../ui/BackButton.jsx";
-import BookmarkIcon from "../ui/BookmarkIcon.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
 import PinIcon from "../ui/PinIcon.jsx";
+import VariationRow from "./VariationRow.jsx";
 
 export default function GroupSubpage({
   name,
@@ -179,119 +179,24 @@ export default function GroupSubpage({
 
       <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
         {shown.map((g) => {
-          const isSelected = activePicked.has(g.id);
-          const showDue = reviewEnabled && reviewShowBadge && isDueForReview(g);
           const meta =
             g.white || g.black
               ? `${countryCodeToFlag(g.whiteFlag)} ${g.white || "?"} vs ${countryCodeToFlag(g.blackFlag)} ${g.black || "?"}${g.place ? ` · ${g.place}` : ""}${g.year ? ` ${g.year}` : ""}`
               : "";
           return (
-            <div
+            <VariationRow
               key={g.id}
-              className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 sm:flex-nowrap sm:justify-start ${
-                isSelected ? "bg-elevated" : "hover:bg-hover"
-              }`}
-            >
-              <div className="flex w-full min-w-0 items-center gap-2 sm:contents">
-                {renderCheckbox([g.id], `${name}, ${g.vari}`)}
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 basis-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink max-sm:basis-auto sm:basis-auto"
-                  onClick={() => onOpenGame(g, "study")}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <strong className="item-title truncate text-[14.5px] max-sm:whitespace-normal">
-                      {g.vari || "Main line"}
-                    </strong>
-                    {showDue && (
-                      <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                        Due
-                      </span>
-                    )}
-                  </div>
-                  {meta && (
-                    <div className="mt-0.5 truncate text-[12px] text-muted">
-                      {meta}
-                    </div>
-                  )}
-                </button>
-              </div>
-              <button
-                type="button"
-                className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
-                onClick={() => onOpenGame(g, "practice")}
-              >
-                Practise
-              </button>
-              <button
-                type="button"
-                className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
-                onClick={() => onOpenGame(g, "study")}
-              >
-                Study
-              </button>
-              {onToggleBookmark && (() => {
-                const isBookmarked = !!bookmarkedSet?.has(g.id);
-                return (
-                  <button
-                    type="button"
-                    aria-label={
-                      isBookmarked
-                        ? `Remove bookmark for ${name}, ${g.vari}`
-                        : `Bookmark ${name}, ${g.vari}`
-                    }
-                    aria-pressed={isBookmarked}
-                    title={
-                      isBookmarked ? "Remove bookmark" : "Bookmark variation"
-                    }
-                    className={`flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent transition-colors ${
-                      isBookmarked
-                        ? "text-accent hover:bg-line"
-                        : "text-muted opacity-55 hover:bg-line hover:text-ink hover:opacity-100"
-                    }`}
-                    onClick={() => onToggleBookmark(g.id)}
-                  >
-                    <BookmarkIcon filled={isBookmarked} size={15} />
-                  </button>
-                );
-              })()}
-              <MoreMenu label={`${name}, ${g.vari}`}>
-                {(close) => (
-                  <>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="menu-item"
-                      onClick={() => {
-                        close();
-                        onOpenGame(g, "record");
-                      }}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="menu-item"
-                      onClick={() => {
-                        close();
-                        onExportPgn([g.id]);
-                      }}
-                    >
-                      Export PGN
-                    </button>
-                    <DangerButton
-                      label="Delete variation"
-                      className="menu-item"
-                      onConfirm={() => {
-                        close();
-                        onDeleteIds([g.id]);
-                      }}
-                    />
-                  </>
-                )}
-              </MoreMenu>
-            </div>
+              game={g}
+              subtitle={meta}
+              isSelected={activePicked.has(g.id)}
+              showDue={reviewEnabled && reviewShowBadge && isDueForReview(g)}
+              isBookmarked={!!bookmarkedSet?.has(g.id)}
+              onToggleBookmark={onToggleBookmark}
+              onOpenGame={onOpenGame}
+              onExportPgn={onExportPgn}
+              onDeleteIds={onDeleteIds}
+              renderCheckbox={renderCheckbox}
+            />
           );
         })}
 

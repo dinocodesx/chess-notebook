@@ -424,6 +424,27 @@ export default function App() {
     );
   }, [trash, commitItems]);
 
+  const commitSettings = useCallback(
+    (patch) => {
+      const nextSettings = { ...settingsRef.current, ...patch };
+      setSettings(nextSettings);
+      settingsRef.current = nextSettings;
+      if (!saveSettings(nextSettings, accountId)) {
+        showStatus("This browser can’t save settings.");
+        return false;
+      }
+      return true;
+    },
+    [accountId, showStatus],
+  );
+
+  const resetNotebookView = useCallback(() => {
+    setHomeFilter("all");
+    setPhaseFilter("");
+    setActiveGroup(null);
+    setSearchQuery("");
+  }, []);
+
   const handleRenameGroup = useCallback(
     (oldName, newName) => {
       commitItems(
@@ -434,36 +455,25 @@ export default function App() {
       setActiveGroup((prev) => (prev === oldName ? newName : prev));
       const curPins = normalizePinnedGames(settingsRef.current.pinnedGames);
       if (curPins.includes(oldName)) {
-        const nextPins = normalizePinnedGames(
-          curPins.map((n) => (n === oldName ? newName : n)),
-        );
-        const nextSettings = { ...settingsRef.current, pinnedGames: nextPins };
-        setSettings(nextSettings);
-        settingsRef.current = nextSettings;
-        if (!saveSettings(nextSettings, accountId)) {
-          showStatus("This browser can’t save settings.");
-        }
+        commitSettings({
+          pinnedGames: normalizePinnedGames(
+            curPins.map((n) => (n === oldName ? newName : n)),
+          ),
+        });
       }
     },
-    [accountId, commitItems, showStatus],
+    [commitItems, commitSettings],
   );
 
   const handleTogglePin = useCallback(
     (name) => {
       const target = String(name || "").trim();
       if (!target) return;
-      const cur = settingsRef.current;
-      const curPins = normalizePinnedGames(cur.pinnedGames);
+      const curPins = normalizePinnedGames(settingsRef.current.pinnedGames);
       if (curPins.includes(target)) {
-        const nextPins = curPins.filter((n) => n !== target);
-        const nextSettings = { ...cur, pinnedGames: nextPins };
-        setSettings(nextSettings);
-        settingsRef.current = nextSettings;
-        if (!saveSettings(nextSettings, accountId)) {
-          showStatus("This browser can’t save settings.");
-          return;
+        if (commitSettings({ pinnedGames: curPins.filter((n) => n !== target) })) {
+          showStatus(`Unpinned "${target}".`);
         }
-        showStatus(`Unpinned "${target}".`);
         return;
       }
 
@@ -475,90 +485,66 @@ export default function App() {
         );
         return;
       }
-      const nextPins = [...livePins, target];
-      const nextSettings = { ...cur, pinnedGames: nextPins };
-      setSettings(nextSettings);
-      settingsRef.current = nextSettings;
-      if (!saveSettings(nextSettings, accountId)) {
-        showStatus("This browser can’t save settings.");
-        return;
+      if (commitSettings({ pinnedGames: [...livePins, target] })) {
+        showStatus(`Pinned "${target}" to sidebar.`);
       }
-      showStatus(`Pinned "${target}" to sidebar.`);
     },
-    [accountId, showStatus],
+    [commitSettings, showStatus],
   );
 
   const handleMovePin = useCallback(
     (name, direction) => {
-      const cur = settingsRef.current;
       const liveNames = new Set(itemsRef.current.map((g) => g.name));
-      const livePins = normalizePinnedGames(cur.pinnedGames).filter((n) =>
-        liveNames.has(n),
-      );
+      const livePins = normalizePinnedGames(
+        settingsRef.current.pinnedGames,
+      ).filter((n) => liveNames.has(n));
       const idx = livePins.indexOf(name);
       const nextIdx = idx + direction;
       if (idx === -1 || nextIdx < 0 || nextIdx >= livePins.length) return;
       const nextPins = livePins.slice();
       [nextPins[idx], nextPins[nextIdx]] = [nextPins[nextIdx], nextPins[idx]];
-      const nextSettings = { ...cur, pinnedGames: nextPins };
-      setSettings(nextSettings);
-      settingsRef.current = nextSettings;
-      if (!saveSettings(nextSettings, accountId)) {
-        showStatus("This browser can’t save settings.");
-      }
+      commitSettings({ pinnedGames: nextPins });
     },
-    [accountId, showStatus],
+    [commitSettings],
   );
 
   const handleClearPins = useCallback(() => {
-    const cur = settingsRef.current;
-    if (!normalizePinnedGames(cur.pinnedGames).length) return;
-    const nextSettings = { ...cur, pinnedGames: [] };
-    setSettings(nextSettings);
-    settingsRef.current = nextSettings;
-    if (!saveSettings(nextSettings, accountId)) {
-      showStatus("This browser can’t save settings.");
-      return;
+    if (!normalizePinnedGames(settingsRef.current.pinnedGames).length) return;
+    if (commitSettings({ pinnedGames: [] })) {
+      showStatus("Unpinned all games.");
     }
-    showStatus("Unpinned all games.");
-  }, [accountId, showStatus]);
+  }, [commitSettings, showStatus]);
 
   const handleToggleBookmark = useCallback(
     (gameId) => {
       const target = String(gameId || "").trim();
       if (!target) return;
-      const cur = settingsRef.current;
-      const curBookmarks = normalizeBookmarkedIds(cur.bookmarkedIds);
+      const curBookmarks = normalizeBookmarkedIds(
+        settingsRef.current.bookmarkedIds,
+      );
       const item = itemsRef.current.find((g) => g.id === target);
       const label = item?.vari || item?.name || "variation";
       if (curBookmarks.includes(target)) {
-        const nextBookmarks = curBookmarks.filter((id) => id !== target);
-        const nextSettings = { ...cur, bookmarkedIds: nextBookmarks };
-        setSettings(nextSettings);
-        settingsRef.current = nextSettings;
-        if (!saveSettings(nextSettings, accountId)) {
-          showStatus("This browser can’t save settings.");
-          return;
+        if (
+          commitSettings({
+            bookmarkedIds: curBookmarks.filter((id) => id !== target),
+          })
+        ) {
+          showStatus(`Removed bookmark: "${label}".`);
         }
-        showStatus(`Removed bookmark: "${label}".`);
         return;
       }
 
       const liveIds = new Set(itemsRef.current.map((g) => g.id));
-      const nextBookmarks = [
-        ...curBookmarks.filter((id) => liveIds.has(id)),
-        target,
-      ];
-      const nextSettings = { ...cur, bookmarkedIds: nextBookmarks };
-      setSettings(nextSettings);
-      settingsRef.current = nextSettings;
-      if (!saveSettings(nextSettings, accountId)) {
-        showStatus("This browser can’t save settings.");
-        return;
+      if (
+        commitSettings({
+          bookmarkedIds: [...curBookmarks.filter((id) => liveIds.has(id)), target],
+        })
+      ) {
+        showStatus(`Bookmarked "${label}".`);
       }
-      showStatus(`Bookmarked "${label}".`);
     },
-    [accountId, showStatus],
+    [commitSettings, showStatus],
   );
 
   const handleChangeSetting = useCallback(
@@ -822,10 +808,7 @@ export default function App() {
         }
       }
       setActiveUser(account);
-      setHomeFilter("all");
-      setPhaseFilter("");
-      setActiveGroup(null);
-      setSearchQuery("");
+      resetNotebookView();
       setSession(null);
       setIsDirty(false);
       setScreen("home");
@@ -835,22 +818,19 @@ export default function App() {
           : `Signed in as "${account.username}".`,
       );
     },
-    [showStatus],
+    [resetNotebookView, showStatus],
   );
 
   const handleSignOut = useCallback(() => {
     signOutAccount();
     setActiveUser(null);
     setAuthNotice("");
-    setHomeFilter("all");
-    setPhaseFilter("");
-    setActiveGroup(null);
-    setSearchQuery("");
+    resetNotebookView();
     setSession(null);
     setIsDirty(false);
     setScreen("auth");
     showStatus("Signed out.");
-  }, [showStatus]);
+  }, [resetNotebookView, showStatus]);
 
   const handleDeleteAccount = useCallback(() => {
     if (!activeUser) return;
@@ -861,15 +841,12 @@ export default function App() {
     deleteAccountRecord(id);
     setActiveUser(null);
     setAuthNotice("");
-    setHomeFilter("all");
-    setPhaseFilter("");
-    setActiveGroup(null);
-    setSearchQuery("");
+    resetNotebookView();
     setSession(null);
     setIsDirty(false);
     setScreen("auth");
     showStatus(`Deleted account "${name}".`);
-  }, [activeUser, showStatus]);
+  }, [activeUser, resetNotebookView, showStatus]);
 
   const reviewEnabled = !!+settings.reviewEnabled;
   const dueCount = useMemo(
@@ -969,12 +946,9 @@ export default function App() {
     setExportStamp(0);
     setBackupAt(0);
     setSettings(loadSettings(accountId));
-    setHomeFilter("all");
-    setPhaseFilter("");
-    setActiveGroup(null);
-    setSearchQuery("");
+    resetNotebookView();
     showStatus("All notebook data and bot game history cleared.");
-  }, [accountId, showStatus]);
+  }, [accountId, resetNotebookView, showStatus]);
 
   const handleToggleSound = useCallback(() => {
     handleChangeSetting("sound", +settings.sound ? 0 : 1);

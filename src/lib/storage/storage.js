@@ -40,34 +40,25 @@ export function saveGames(items, accountId = null) {
   }
 }
 
-export function normalizePinnedGames(raw) {
+function normalizeUniqueStrings(raw, limit = Infinity) {
   if (!Array.isArray(raw)) return [];
   const seen = new Set();
   const out = [];
   for (const item of raw) {
     if (typeof item !== "string") continue;
-    const name = item.trim();
-    if (!name || seen.has(name)) continue;
-    seen.add(name);
-    out.push(name);
-    if (out.length >= MAX_PINNED_GAMES) break;
+    const val = item.trim();
+    if (!val || seen.has(val)) continue;
+    seen.add(val);
+    out.push(val);
+    if (out.length >= limit) break;
   }
   return out;
 }
 
-export function normalizeBookmarkedIds(raw) {
-  if (!Array.isArray(raw)) return [];
-  const seen = new Set();
-  const out = [];
-  for (const item of raw) {
-    if (typeof item !== "string") continue;
-    const id = item.trim();
-    if (!id || seen.has(id)) continue;
-    seen.add(id);
-    out.push(id);
-  }
-  return out;
-}
+export const normalizePinnedGames = (raw) =>
+  normalizeUniqueStrings(raw, MAX_PINNED_GAMES);
+
+export const normalizeBookmarkedIds = (raw) => normalizeUniqueStrings(raw);
 
 export function loadSettings(accountId = null) {
   const merged = { ...DEFAULT_SETTINGS };

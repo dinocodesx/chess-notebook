@@ -7,11 +7,11 @@ import {
 import { INFO_KEYS } from "../../lib/constants.js";
 import { countryCodeToFlag } from "../../lib/data/countries.js";
 import { isDueForReview } from "../../lib/storage/review.js";
-import BookmarkIcon from "../ui/BookmarkIcon.jsx";
 import DangerButton from "../ui/DangerButton.jsx";
 import MoreMenu from "../ui/MoreMenu.jsx";
 import PinIcon from "../ui/PinIcon.jsx";
 import SidebarToggleButton from "../ui/SidebarToggleButton.jsx";
+import BookmarksView from "./BookmarksView.jsx";
 import GroupSubpage from "./GroupSubpage.jsx";
 
 function loadViewMode() {
@@ -269,6 +269,9 @@ export default function HomeView({
   }
 
   const activeGroupExists = activeGroup && allByName.has(activeGroup);
+  const hasResults = isBookmarksView
+    ? filteredItems.length > 0
+    : Object.keys(groups).length > 0;
 
   return (
     <div
@@ -403,205 +406,20 @@ export default function HomeView({
           onDeleteIds={onDeleteIds}
           renderCheckbox={renderCheckbox}
         />
-      ) : !(isBookmarksView
-          ? filteredItems.length
-          : Object.keys(groups).length) ? null : isBookmarksView ? (
-        viewMode === "grid" ? (
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((g) => {
-              const showDue =
-                reviewEnabled && reviewShowBadge && isDueForReview(g);
-              return (
-                <div
-                  key={g.id}
-                  role="button"
-                  tabIndex={0}
-                  className="group flex min-h-[144px] cursor-pointer flex-col justify-between rounded-lg border border-line bg-surface p-4 text-left transition-colors hover:border-line-strong hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  onClick={() => onOpenGame(g, "study")}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      onOpenGame(g, "study");
-                    }
-                  }}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="m-0 line-clamp-2 text-[14.5px] font-bold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">
-                        {g.vari || "Main line"}
-                      </h3>
-                      <button
-                        type="button"
-                        aria-label={`Remove bookmark for ${g.name}, ${g.vari}`}
-                        aria-pressed="true"
-                        title="Remove bookmark"
-                        className="flex h-7 w-7 flex-none cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent text-accent transition-colors hover:bg-line"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleBookmark?.(g.id);
-                        }}
-                      >
-                        <BookmarkIcon filled size={14} />
-                      </button>
-                    </div>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-muted">
-                      <span className="truncate">{g.name}</span>
-                      {g.kind && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span>{g.kind}</span>
-                        </>
-                      )}
-                      {showDue && (
-                        <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                          Due
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2 border-t border-line pt-3">
-                    <button
-                      type="button"
-                      className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenGame(g, "practice");
-                      }}
-                    >
-                      Practise
-                    </button>
-                    <button
-                      type="button"
-                      className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenGame(g, "study");
-                      }}
-                    >
-                      Study
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mt-3 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
-            {filteredItems.map((g) => {
-              const rowSelected = activePicked.has(g.id);
-              const showDue =
-                reviewEnabled && reviewShowBadge && isDueForReview(g);
-              const meta =
-                g.white || g.black
-                  ? `${countryCodeToFlag(g.whiteFlag)} ${g.white || "?"} vs ${countryCodeToFlag(g.blackFlag)} ${g.black || "?"}${g.year ? ` · ${g.year}` : ""}`
-                  : "";
-              return (
-                <div
-                  key={g.id}
-                  className={`item-row relative flex flex-wrap items-center justify-end gap-2 px-4 py-3 transition-colors max-sm:gap-2 max-sm:px-3.5 max-sm:py-2.5 sm:flex-nowrap sm:justify-start ${
-                    rowSelected ? "bg-elevated" : "hover:bg-hover"
-                  }`}
-                >
-                  <div className="flex w-full min-w-0 items-center gap-2 sm:contents">
-                    {renderCheckbox([g.id], `${g.name}, ${g.vari}`)}
-                    <button
-                      type="button"
-                      className="min-w-0 flex-1 basis-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink max-sm:basis-auto sm:basis-auto"
-                      onClick={() => onOpenGame(g, "study")}
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <strong className="item-title truncate text-[14.5px] max-sm:whitespace-normal">
-                          {g.vari || "Main line"}
-                        </strong>
-                        {showDue && (
-                          <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                            Due
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-0.5 truncate text-[12px] text-muted">
-                        {g.name}
-                        {g.kind ? ` · ${g.kind}` : ""}
-                        {meta ? ` · ${meta}` : ""}
-                      </div>
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
-                    onClick={() => onOpenGame(g, "practice")}
-                  >
-                    Practise
-                  </button>
-                  <button
-                    type="button"
-                    className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
-                    onClick={() => onOpenGame(g, "study")}
-                  >
-                    Study
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Remove bookmark for ${g.name}, ${g.vari}`}
-                    aria-pressed="true"
-                    title="Remove bookmark"
-                    className="flex h-[34px] w-[34px] flex-none cursor-pointer items-center justify-center rounded-md border border-transparent bg-transparent text-accent transition-colors hover:bg-line"
-                    onClick={() => onToggleBookmark?.(g.id)}
-                  >
-                    <BookmarkIcon filled size={15} />
-                  </button>
-                  <MoreMenu label={`${g.name}, ${g.vari}`}>
-                    {(close) => (
-                      <>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className="menu-item"
-                          onClick={() => {
-                            close();
-                            setActiveGroup(g.name);
-                          }}
-                        >
-                          Open game
-                        </button>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className="menu-item"
-                          onClick={() => {
-                            close();
-                            onOpenGame(g, "record");
-                          }}
-                        >
-                          Edit
-                        </button>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          className="menu-item"
-                          onClick={() => {
-                            close();
-                            onExportPgn([g.id]);
-                          }}
-                        >
-                          Export PGN
-                        </button>
-                        <DangerButton
-                          label="Delete variation"
-                          className="menu-item"
-                          onConfirm={() => {
-                            close();
-                            onDeleteIds([g.id]);
-                          }}
-                        />
-                      </>
-                    )}
-                  </MoreMenu>
-                </div>
-              );
-            })}
-          </div>
-        )
+      ) : !hasResults ? null : isBookmarksView ? (
+        <BookmarksView
+          items={filteredItems}
+          viewMode={viewMode}
+          reviewEnabled={reviewEnabled}
+          reviewShowBadge={reviewShowBadge}
+          activePicked={activePicked}
+          onToggleBookmark={onToggleBookmark}
+          onOpenGame={onOpenGame}
+          onOpenGroup={setActiveGroup}
+          onExportPgn={onExportPgn}
+          onDeleteIds={onDeleteIds}
+          renderCheckbox={renderCheckbox}
+        />
       ) : viewMode === "grid" ? (
         <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(groups).map(([name, shown]) => {
@@ -915,8 +733,7 @@ export default function HomeView({
         </div>
       )}
 
-      {!activeGroupExists &&
-        !(isBookmarksView ? filteredItems.length : Object.keys(groups).length) && (
+      {!activeGroupExists && !hasResults && (
         <div className="flex min-h-[calc(100vh-140px)] flex-col items-center justify-center gap-4 px-4 text-center">
           <p className="m-0 max-w-[380px] text-[15px] text-muted">
             {isBookmarksView
