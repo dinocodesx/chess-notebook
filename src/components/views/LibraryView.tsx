@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GameItem } from "../../types";
+import { scrollPageToTop } from "../../lib/browserUtils";
 import {
   CLASSIC_GAME_PACKS,
   ENDGAME_PACKS,
@@ -295,6 +296,7 @@ export default function LibraryView({
                       onClick={() => {
                         setCategory(id);
                         setFilterOpen(false);
+                        scrollPageToTop();
                       }}
                     >
                       <span className="flex items-center gap-2">

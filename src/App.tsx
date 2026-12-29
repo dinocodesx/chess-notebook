@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type {
   AccountSummary,
   ActivityMap,
@@ -27,6 +34,7 @@ import type {
 } from "./types";
 import AnalyzeView from "./components/analyze/AnalyzeView";
 import BotsView from "./components/bots/BotsView";
+import SearchPalette from "./components/layout/SearchPalette";
 import Sidebar from "./components/layout/Sidebar";
 import PlayView from "./components/play/PlayView";
 import CoordinateTrainerView from "./components/training/CoordinateTrainerView";
@@ -55,7 +63,7 @@ import {
   loadNemesisElo,
   updateNemesisElo,
 } from "./lib/bots/nemesis";
-import { isEditableTarget } from "./lib/browserUtils";
+import { isEditableTarget, scrollPageToTop } from "./lib/browserUtils";
 import { makeBoard } from "./lib/chess/chessUtils";
 import {
   BOARD_COLORS,
@@ -111,6 +119,11 @@ import {
   loadScoutingRecords,
 } from "./lib/storage/scouting";
 import { clearWoodpecker } from "./lib/storage/woodpecker";
+import {
+  loadGuides,
+  saveGuides,
+  type GuidesMap,
+} from "./lib/storage/guides";
 import {
   clearAccountLocalStorage,
   exportGamesToFile,
@@ -181,14 +194,20 @@ export default function App() {
   const [homeFilter, setHomeFilter] = useState<HomeFilter>("all");
   const [phaseFilter, setPhaseFilter] = useState<Phase | "">("");
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  const [activeGroupTab, setActiveGroupTab] = useState<"variations" | "guide">(
+    "variations",
+  );
+  const [guides, setGuides] = useState<GuidesMap>(() => loadGuides(accountId));
   const [searchQuery, setSearchQuery] = useState("");
   const [returnScreen, setReturnScreen] = useState<Screen>("home");
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState<boolean>(() =>
     loadDesktopSidebarPref(),
   );
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [searchPaletteOpen, setSearchPaletteOpen] = useState(false);
   const [session, setSession] = useState<PlaySession | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
+  const [navScrollTick, setNavScrollTick] = useState(0);
   const [statusMsg, setStatusMsg] = useState("");
   const [trash, setTrash] = useState<GameItem[]>([]);
   const [exportStamp, setExportStamp] = useState<number>(() =>
@@ -210,6 +229,8 @@ export default function App() {
   itemsRef.current = items;
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  const guidesRef = useRef(guides);
+  guidesRef.current = guides;
 
   const showStatus = useCallback((msg: string) => {
     setStatusMsg(msg);
@@ -234,7 +255,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!accountId) {
+      setSearchPaletteOpen(false);
+      return;
+    }
+    const onCmdSlash = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey) return;
+      const isMod = (e.metaKey && !e.ctrlKey) || (e.ctrlKey && !e.metaKey);
+      const isSlash = e.key === "/" || (!e.shiftKey && e.code === "Slash");
+      if (!isMod || !isSlash) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setSearchPaletteOpen((prev) => !prev);
+    };
+    window.addEventListener("keydown", onCmdSlash, true);
+    return () => window.removeEventListener("keydown", onCmdSlash, true);
+  }, [accountId]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (searchPaletteOpen) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isEditableTarget(e.target)) return;
       if (
@@ -260,7 +300,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [screen, playingBot, playingRush, toggleSidebar]);
+  }, [screen, playingBot, playingRush, searchPaletteOpen, toggleSidebar]);
 
   useEffect(() => {
     let active = true;
@@ -277,6 +317,9 @@ export default function App() {
     setMoveStats(loadMoveStats(accountId));
     setEndgameProgress(loadEndgameProgress(accountId));
     setScoutingRecords(loadScoutingRecords(accountId));
+    const loadedGuides = loadGuides(accountId);
+    setGuides(loadedGuides);
+    guidesRef.current = loadedGuides;
     setReviewSession(null);
     setPlayingBot(false);
 
@@ -353,10 +396,45 @@ export default function App() {
   }, [settings]);
 
   useEffect(() => {
-    if (screen === "play") {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
-  }, [screen, sessionKey]);
+  }, []);
+
+  useLayoutEffect(() => {
+    scrollPageToTop();
+  }, [
+    screen,
+    sessionKey,
+    homeFilter,
+    phaseFilter,
+    activeGroup,
+    activeGroupTab,
+    navScrollTick,
+  ]);
+
+  useEffect(() => {
+    scrollPageToTop();
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      scrollPageToTop();
+      raf2 = requestAnimationFrame(scrollPageToTop);
+    });
+    const timer = setTimeout(scrollPageToTop, 0);
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+      clearTimeout(timer);
+    };
+  }, [
+    screen,
+    sessionKey,
+    homeFilter,
+    phaseFilter,
+    activeGroup,
+    activeGroupTab,
+    navScrollTick,
+  ]);
 
   useEffect(() => {
     const myKey = accountStorageKey("notebook", accountId);
@@ -526,8 +604,53 @@ export default function App() {
     setHomeFilter("all");
     setPhaseFilter("");
     setActiveGroup(null);
+    setActiveGroupTab("variations");
     setSearchQuery("");
   }, []);
+
+  const activeGroupRef = useRef(activeGroup);
+  activeGroupRef.current = activeGroup;
+
+  const handleActiveGroupChange = useCallback((group: string | null) => {
+    if (activeGroupRef.current !== group) {
+      setActiveGroupTab("variations");
+    }
+    setActiveGroup(group);
+    setNavScrollTick((n) => n + 1);
+    scrollPageToTop();
+  }, []);
+
+  const handleActiveGroupTabChange = useCallback(
+    (tab: "variations" | "guide") => {
+      setActiveGroupTab(tab);
+      setNavScrollTick((n) => n + 1);
+      scrollPageToTop();
+    },
+    [],
+  );
+
+  const handleSaveGuide = useCallback(
+    (gameName: string, content: string) => {
+      const next: GuidesMap = { ...guidesRef.current, [gameName]: content };
+      if (!saveGuides(next, accountId)) return false;
+      guidesRef.current = next;
+      setGuides(next);
+      return true;
+    },
+    [accountId],
+  );
+
+  const handleResetGuide = useCallback(
+    (gameName: string) => {
+      if (!(gameName in guidesRef.current)) return;
+      const next: GuidesMap = { ...guidesRef.current };
+      delete next[gameName];
+      saveGuides(next, accountId);
+      guidesRef.current = next;
+      setGuides(next);
+    },
+    [accountId],
+  );
 
   const handleRenameGroup = useCallback(
     (oldName: string, newName: string) => {
@@ -537,6 +660,14 @@ export default function App() {
         ),
       );
       setActiveGroup((prev) => (prev === oldName ? newName : prev));
+      if (oldName in guidesRef.current) {
+        const next: GuidesMap = { ...guidesRef.current };
+        next[newName] = next[oldName];
+        delete next[oldName];
+        saveGuides(next, accountId);
+        guidesRef.current = next;
+        setGuides(next);
+      }
       const curPins = normalizePinnedGames(settingsRef.current.pinnedGames);
       if (curPins.includes(oldName)) {
         commitSettings({
@@ -546,7 +677,7 @@ export default function App() {
         });
       }
     },
-    [commitItems, commitSettings],
+    [accountId, commitItems, commitSettings],
   );
 
   const handleTogglePin = useCallback(
@@ -780,8 +911,10 @@ export default function App() {
       setPlayReturnScreen(screen === "home" ? "home" : "notebook");
       setSession({ game, mode, drill });
       setSessionKey((k) => k + 1);
+      setNavScrollTick((n) => n + 1);
       setIsDirty(false);
       setScreen("play");
+      scrollPageToTop();
     },
     [requireAuth, screen],
   );
@@ -887,11 +1020,13 @@ export default function App() {
       if (target === "notebook") {
         if (opts.filter !== undefined) setHomeFilter(opts.filter);
         if (opts.phase !== undefined) setPhaseFilter(opts.phase);
-        setActiveGroup(opts.group !== undefined ? opts.group : null);
+        handleActiveGroupChange(opts.group !== undefined ? opts.group : null);
       }
       setScreen(target);
+      setNavScrollTick((n) => n + 1);
+      scrollPageToTop();
     },
-    [screen, settings.plugins, showStatus],
+    [handleActiveGroupChange, screen, settings.plugins, showStatus],
   );
 
   const handleAuthSuccess = useCallback(
@@ -1114,6 +1249,8 @@ export default function App() {
     setMoveStats({});
     setEndgameProgress({});
     setScoutingRecords([]);
+    setGuides({});
+    guidesRef.current = {};
     setReviewSession(null);
     setNemesisElo(DEFAULT_NEMESIS_ELO);
     setTrash([]);
@@ -1280,7 +1417,13 @@ export default function App() {
             homeFilter={homeFilter}
             phaseFilter={phaseFilter}
             activeGroup={activeGroup}
-            onActiveGroupChange={setActiveGroup}
+            onActiveGroupChange={handleActiveGroupChange}
+            activeGroupTab={activeGroupTab}
+            onActiveGroupTabChange={handleActiveGroupTabChange}
+            guides={guides}
+            onSaveGuide={handleSaveGuide}
+            onResetGuide={handleResetGuide}
+            onNotify={showStatus}
             pinnedGames={pinnedGames}
             onTogglePin={handleTogglePin}
             bookmarkedIds={bookmarkedIds}
@@ -1580,6 +1723,43 @@ export default function App() {
           />
         )}
       </div>
+
+      <SearchPalette
+        open={searchPaletteOpen}
+        onClose={() => setSearchPaletteOpen(false)}
+        items={items}
+        pinnedGames={pinnedGames}
+        bookmarkedIds={bookmarkedIds}
+        reviewEnabled={reviewEnabled}
+        dueCount={dueCount}
+        problemCount={problemPositions.length}
+        plugins={settings.plugins}
+        soundEnabled={!!+settings.sound}
+        theme={settings.theme}
+        canToggleSidebar={showSidebar}
+        onOpenGame={(g, mode) => openPlay(g, mode)}
+        onNavigate={handleNavigate}
+        onNewGame={() =>
+          openPlay({ kind: settings.kind, side: settings.side }, "record")
+        }
+        onStartReviewQueue={startReviewQueue}
+        onToggleSidebar={toggleSidebar}
+        onToggleSound={handleToggleSound}
+        onChangeTheme={(theme) => handleChangeSetting("theme", theme)}
+        onExport={() => handleExport()}
+        onExportPgn={() => handleExportPgn()}
+        onImportTrigger={() => fileInputRef.current?.click()}
+        onImportPackUrl={(url, label) => {
+          void handleImportPackUrl(url, label);
+        }}
+        onSearchInNotebook={(q) => {
+          setSearchQuery(q);
+          setActiveGroup(null);
+          setHomeFilter("all");
+          setPhaseFilter("");
+          setScreen("notebook");
+        }}
+      />
 
       <Toasts
         statusMsg={statusMsg}

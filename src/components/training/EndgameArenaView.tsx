@@ -194,7 +194,7 @@ export default function EndgameArenaView({
                   </h3>
                   <div className="flex flex-none items-center gap-1">
                     {passed && (
-                      <span className="rounded border border-good/50 bg-good/15 px-1.5 py-0.5 text-[10.5px] font-semibold text-good">
+                      <span className="badge-good rounded border px-1.5 py-0.5 text-[10.5px] font-semibold">
                         Passed
                       </span>
                     )}

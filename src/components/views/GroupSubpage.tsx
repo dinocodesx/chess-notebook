@@ -1,17 +1,31 @@
 import type { ReactNode } from "react";
 import type { GameItem, MoveStatsMap, PlayMode } from "../../types";
+import { hasBuiltinGuide } from "../../lib/storage/guides";
 import { getGroupMastery } from "../../lib/storage/moveStats";
 import { isDueForReview } from "../../lib/storage/review";
+import AppIcon from "../ui/AppIcon";
 import BackButton from "../ui/BackButton";
 import DangerButton from "../ui/DangerButton";
 import MoreMenu from "../ui/MoreMenu";
 import PinIcon from "../ui/PinIcon";
+import GameGuidePanel from "./GameGuidePanel";
 import VariationRow, { formatMatchMeta } from "./VariationRow";
+
+export type GroupSubpageTab = "variations" | "guide";
 
 interface GroupSubpageProps {
   name: string;
   all: readonly GameItem[];
   shown: readonly GameItem[];
+  allItems: readonly GameItem[];
+  activeTab: GroupSubpageTab;
+  onTabChange: (tab: GroupSubpageTab) => void;
+  customGuide: string | undefined;
+  onSaveGuide: (gameName: string, content: string) => boolean;
+  onResetGuide: (gameName: string) => void;
+  onOpenGroup: (groupName: string) => void;
+  onGuideSplitChange?: (isSplit: boolean) => void;
+  onNotify?: (msg: string) => void;
   isDueView: boolean;
   isPinned?: boolean;
   onTogglePin: () => void;
@@ -41,6 +55,15 @@ export default function GroupSubpage({
   name,
   all,
   shown,
+  allItems,
+  activeTab,
+  onTabChange,
+  customGuide,
+  onSaveGuide,
+  onResetGuide,
+  onOpenGroup,
+  onGuideSplitChange,
+  onNotify,
   isDueView,
   isPinned = false,
   onTogglePin,
@@ -71,6 +94,35 @@ export default function GroupSubpage({
       ? all.filter((x) => isDueForReview(x)).length
       : 0;
   const mastery = getGroupMastery(moveStats, name, all);
+  const hasBuiltin = hasBuiltinGuide(name);
+  const guideSubtitle =
+    customGuide !== undefined
+      ? !customGuide.trim()
+        ? "Empty guide · Click to create or import"
+        : hasBuiltin
+          ? "Custom guide · Read or edit"
+          : "Saved guide · Read or edit"
+      : hasBuiltin
+        ? "Study guide & recommended learning order"
+        : "Add explanations, learning order, images & videos";
+
+  if (activeTab === "guide") {
+    return (
+      <GameGuidePanel
+        gameName={name}
+        variations={all}
+        allItems={allItems}
+        customGuide={customGuide}
+        onBack={() => onTabChange("variations")}
+        onSaveGuide={onSaveGuide}
+        onResetGuide={onResetGuide}
+        onOpenGame={onOpenGame}
+        onOpenGroup={onOpenGroup}
+        onSplitModeChange={onGuideSplitChange}
+        onNotify={onNotify}
+      />
+    );
+  }
 
   return (
     <div>
@@ -119,12 +171,12 @@ export default function GroupSubpage({
                     </span>
                   )}
                   {mastery.masteredPct !== null && (
-                    <span className="rounded border border-good/40 bg-good/10 px-1.5 py-0.5 text-[11px] font-medium text-good">
+                    <span className="badge-good rounded border px-1.5 py-0.5 text-[11px] font-medium">
                       {mastery.masteredPct}% mastered
                     </span>
                   )}
                   {mastery.leeches > 0 && (
-                    <span className="rounded border border-blunder/40 bg-blunder/10 px-1.5 py-0.5 text-[11px] font-medium text-blunder">
+                    <span className="badge-blunder rounded border px-1.5 py-0.5 text-[11px] font-medium">
                       {mastery.leeches} leech{mastery.leeches === 1 ? "" : "es"}
                     </span>
                   )}
@@ -218,6 +270,33 @@ export default function GroupSubpage({
             )}
           </MoreMenu>
         </div>
+      </div>
+
+      <div className="item-row mb-3 flex items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3 transition-colors hover:bg-hover max-sm:px-3.5 max-sm:py-2.5">
+        <button
+          type="button"
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 border-0 bg-transparent p-0 text-left text-inherit"
+          onClick={() => onTabChange("guide")}
+        >
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-md border border-line bg-bg text-accent">
+            <AppIcon name="guide" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <strong className="item-title block truncate text-[14.5px]">
+              GUIDE.md
+            </strong>
+            <small className="block truncate text-[12px] text-muted">
+              {guideSubtitle}
+            </small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
+          onClick={() => onTabChange("guide")}
+        >
+          Open
+        </button>
       </div>
 
       <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">

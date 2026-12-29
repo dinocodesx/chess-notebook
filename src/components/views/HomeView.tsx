@@ -6,7 +6,7 @@ import type {
   Phase,
   PlayMode,
 } from "../../types";
-import { isEditableTarget } from "../../lib/browserUtils";
+import { isEditableTarget, scrollPageToTop } from "../../lib/browserUtils";
 import {
   matchesMoveQuery,
   normalizeMoveTokens,
@@ -20,7 +20,7 @@ import MoreMenu from "../ui/MoreMenu";
 import PinIcon from "../ui/PinIcon";
 import SidebarToggleButton from "../ui/SidebarToggleButton";
 import BookmarksView from "./BookmarksView";
-import GroupSubpage from "./GroupSubpage";
+import GroupSubpage, { type GroupSubpageTab } from "./GroupSubpage";
 import { formatMatchMeta } from "./VariationRow";
 
 type ViewMode = "list" | "grid";
@@ -39,6 +39,12 @@ interface HomeViewProps {
   phaseFilter: Phase | "";
   activeGroup: string | null;
   onActiveGroupChange: (group: string | null) => void;
+  activeGroupTab?: GroupSubpageTab;
+  onActiveGroupTabChange?: (tab: GroupSubpageTab) => void;
+  guides?: Record<string, string>;
+  onSaveGuide?: (gameName: string, content: string) => boolean;
+  onResetGuide?: (gameName: string) => void;
+  onNotify?: (msg: string) => void;
   pinnedGames?: readonly string[];
   onTogglePin: (name: string) => void;
   bookmarkedIds?: readonly string[];
@@ -67,6 +73,12 @@ export default function HomeView({
   phaseFilter,
   activeGroup,
   onActiveGroupChange,
+  activeGroupTab = "variations",
+  onActiveGroupTabChange,
+  guides = {},
+  onSaveGuide,
+  onResetGuide,
+  onNotify,
   pinnedGames = [],
   onTogglePin,
   bookmarkedIds = [],
@@ -93,6 +105,7 @@ export default function HomeView({
   const [renameVal, setRenameVal] = useState("");
   const [viewMode, setViewMode] = useState<ViewMode>(loadViewMode);
   const [tagFilter, setTagFilter] = useState("");
+  const [guideSplit, setGuideSplit] = useState(false);
   const lastPickedRef = useRef<string | null>(null);
   const shiftHeldRef = useRef(false);
   const pinnedSet = useMemo(() => new Set(pinnedGames), [pinnedGames]);
@@ -100,6 +113,7 @@ export default function HomeView({
 
   const changeViewMode = (mode: ViewMode) => {
     setViewMode(mode);
+    scrollPageToTop();
     try {
       localStorage.setItem("homeViewMode", mode);
     } catch {
@@ -114,6 +128,8 @@ export default function HomeView({
       if (e.key === "Escape") {
         if (picked.size) {
           setPicked(new Set());
+        } else if (activeGroup && activeGroupTab === "guide") {
+          onActiveGroupTabChange?.("variations");
         } else if (activeGroup) {
           onActiveGroupChange(null);
         }
@@ -121,7 +137,13 @@ export default function HomeView({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [picked.size, activeGroup, onActiveGroupChange]);
+  }, [
+    picked.size,
+    activeGroup,
+    activeGroupTab,
+    onActiveGroupChange,
+    onActiveGroupTabChange,
+  ]);
 
   const q = searchQuery.trim().toLowerCase();
   const moveQuery = useMemo(
@@ -349,11 +371,15 @@ export default function HomeView({
   return (
     <div
       id="notebook"
-      className={`mx-auto px-4 ${
-        !activeGroupExists && viewMode === "grid"
-          ? "max-w-[1040px]"
-          : "max-w-[780px]"
-      } ${hasSelection ? "has-selection pb-24" : "pb-8"}`}
+      className={`mx-auto ${
+        activeGroupExists && activeGroupTab === "guide" && guideSplit
+          ? "max-w-[1600px] px-4 md:px-6"
+          : activeGroupExists && activeGroupTab === "guide"
+            ? "max-w-[960px] px-4"
+            : !activeGroupExists && viewMode === "grid"
+              ? "max-w-[1040px] px-4"
+              : "max-w-[780px] px-4"
+      } ${hasSelection && !(activeGroupExists && activeGroupTab === "guide") ? "has-selection pb-24" : "pb-8"}`}
     >
       {!activeGroupExists && (
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-line bg-bg pb-3.5 pt-6 max-sm:pb-3 max-sm:pt-4 min-[900px]:pt-12">
@@ -460,10 +486,13 @@ export default function HomeView({
                   type="button"
                   className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
                     !tagFilter
-                      ? "border-accent bg-accent/15 text-accent"
+                      ? "chip-accent"
                       : "border-line bg-surface text-muted hover:text-ink"
                   }`}
-                  onClick={() => setTagFilter("")}
+                  onClick={() => {
+                    setTagFilter("");
+                    scrollPageToTop();
+                  }}
                 >
                   All tags
                 </button>
@@ -473,10 +502,13 @@ export default function HomeView({
                     type="button"
                     className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
                       tagFilter === tag
-                        ? "border-accent bg-accent/15 text-accent"
+                        ? "chip-accent"
                         : "border-line bg-surface text-muted hover:text-ink"
                     }`}
-                    onClick={() => setTagFilter(tagFilter === tag ? "" : tag)}
+                    onClick={() => {
+                      setTagFilter(tagFilter === tag ? "" : tag);
+                      scrollPageToTop();
+                    }}
                   >
                     #{tag}
                   </button>
@@ -514,6 +546,15 @@ export default function HomeView({
           name={activeGroup}
           all={allByName.get(activeGroup) || []}
           shown={groups[activeGroup] || allByName.get(activeGroup) || []}
+          allItems={items}
+          activeTab={activeGroupTab}
+          onTabChange={(t) => onActiveGroupTabChange?.(t)}
+          customGuide={guides[activeGroup]}
+          onSaveGuide={onSaveGuide || (() => false)}
+          onResetGuide={onResetGuide || (() => {})}
+          onOpenGroup={onActiveGroupChange}
+          onGuideSplitChange={setGuideSplit}
+          onNotify={onNotify}
           isDueView={isDueView}
           isPinned={pinnedSet.has(activeGroup)}
           onTogglePin={() => onTogglePin(activeGroup)}
@@ -593,7 +634,7 @@ export default function HomeView({
                         </span>
                       )}
                       {mastery.leeches > 0 && (
-                        <span className="rounded border border-blunder/40 bg-blunder/10 px-1.5 py-0.5 text-[10px] font-medium text-blunder">
+                        <span className="badge-blunder rounded border px-1.5 py-0.5 text-[10px] font-medium">
                           {mastery.leeches} leech
                         </span>
                       )}
@@ -737,7 +778,7 @@ export default function HomeView({
                           </span>
                         )}
                         {mastery.leeches > 0 && (
-                          <span className="ml-1.5 flex-none rounded border border-blunder/40 bg-blunder/10 px-1.5 py-0.5 text-[10px] font-medium text-blunder">
+                          <span className="badge-blunder ml-1.5 flex-none rounded border px-1.5 py-0.5 text-[10px] font-medium">
                             {mastery.leeches} leech
                           </span>
                         )}
@@ -902,7 +943,7 @@ export default function HomeView({
         </div>
       )}
 
-      {hasSelection && (
+      {hasSelection && !(activeGroupExists && activeGroupTab === "guide") && (
         <div
           role="toolbar"
           aria-label="Selection actions"

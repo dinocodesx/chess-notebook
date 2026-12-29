@@ -19,7 +19,7 @@ import {
 } from "../../lib/browserUtils";
 import Chess from "../../lib/chess/chess.js";
 import { generateChess960Fen } from "../../lib/chess/chess960";
-import { isValidFen, makeBoard } from "../../lib/chess/chessUtils";
+import { isValidFen, makeBoard, uid } from "../../lib/chess/chessUtils";
 import { computeAttackHeatmap } from "../../lib/chess/coachNotes";
 import { STARTING_FEN } from "../../lib/chess/fenUtils";
 import {
@@ -58,7 +58,7 @@ import PgnReviewPanel from "./PgnReviewPanel";
 
 const MODE_TABS: ReadonlyArray<readonly ["pgn" | "fen", string]> = [
   ["pgn", "Review PGN"],
-  ["fen", "Analyze FEN"],
+  ["fen", "Explore / FEN"],
 ];
 
 interface AnalyzeViewProps {
@@ -381,6 +381,11 @@ export default function AnalyzeView({
     setPgnDeepResult(null);
     setOnlineDbState({ masters: null, tablebase: null, loading: null, error: "" });
   }, [pgnPly]);
+
+  useEffect(() => {
+    if (tab !== "fen") return;
+    setOnlineDbState({ masters: null, tablebase: null, loading: null, error: "" });
+  }, [tab, activeFen]);
 
   useEffect(() => {
     if (!autoPlaying || tab !== "pgn" || !parsedGame || altLine) return;
@@ -785,8 +790,67 @@ export default function AnalyzeView({
     setPgnPly(retryQueue[nextIdx].ply - 1);
   };
 
+  const startDefaultExplore = useCallback(() => {
+    stopAllAnalysis();
+    setSel(null);
+    setTab("fen");
+    setFenInput(STARTING_FEN);
+    setFenError("");
+    setFenBase(STARTING_FEN);
+    setFenMoves([]);
+    setFenPly(0);
+    setFlipped(false);
+    setFenAuto(true);
+    setFenResult(null);
+    setOnlineDbState({ masters: null, tablebase: null, loading: null, error: "" });
+  }, [stopAllAnalysis]);
+
+  const handleSaveExploredLine = useCallback(
+    ({
+      name,
+      vari,
+      side,
+    }: {
+      name: string;
+      vari: string;
+      side: ChessColor;
+    }) => {
+      if (!onSaveGame || !fenMoves.length) return false;
+      const cleanName =
+        name.trim() || currentOpening?.name || "Prepared Opening";
+      const cleanVari = vari.trim() || "Main line";
+      const item: GameItem = {
+        id: uid(),
+        name: cleanName,
+        vari: cleanVari,
+        kind: fenBase === STARTING_FEN ? "Opening" : "Middlegame",
+        side,
+        fen: fenBase === STARTING_FEN ? "" : fenBase,
+        moves: fenMoves.join(" "),
+        notes: "",
+        white: "",
+        black: "",
+        whiteFlag: "",
+        blackFlag: "",
+        place: "",
+        year: String(new Date().getFullYear()),
+        branches: [],
+        marks: {},
+        comments: {},
+      };
+      const ok = onSaveGame(item);
+      if (ok) {
+        onNotify?.(`Saved "${cleanName} — ${cleanVari}" to your notebook.`);
+      } else {
+        onNotify?.("Could not save line.");
+      }
+      return ok;
+    },
+    [currentOpening?.name, fenBase, fenMoves, onNotify, onSaveGame],
+  );
+
   const handleFetchMasters = async () => {
-    const fen = parsedGame?.fens[pgnPly];
+    const fen = tab === "fen" ? activeFen : parsedGame?.fens[pgnPly];
     if (!fen) return;
     setOnlineDbState((prev) => ({ ...prev, loading: "masters", error: "" }));
     try {
@@ -802,7 +866,7 @@ export default function AnalyzeView({
   };
 
   const handleFetchTablebase = async () => {
-    const fen = parsedGame?.fens[pgnPly];
+    const fen = tab === "fen" ? activeFen : parsedGame?.fens[pgnPly];
     if (!fen) return;
     setOnlineDbState((prev) => ({ ...prev, loading: "tablebase", error: "" }));
     try {
@@ -1203,6 +1267,7 @@ export default function AnalyzeView({
               setAltPly(0);
               setAltResult(null);
             }}
+            onStartDefault={startDefaultExplore}
             onGo={go}
             onJumpMistake={jumpMistake}
             onAnalyzeCurrentPos={() => {
@@ -1264,8 +1329,10 @@ export default function AnalyzeView({
             fenInput={fenInput}
             onFenInputChange={setFenInput}
             fenError={fenError}
+            fenBase={fenBase}
             fenChess={fenChess}
             activeFen={activeFen}
+            flipped={flipped}
             fenMoves={fenMoves}
             fenPly={fenPly}
             fenDepth={fenDepth}
@@ -1276,15 +1343,16 @@ export default function AnalyzeView({
             onToggleFenAuto={setFenAuto}
             fenResult={fenResult}
             fenSearching={fenSearching}
+            currentOpening={currentOpening}
+            notebookMoves={notebookMoves}
+            onlineDbState={onlineDbState}
+            canSave={!!onSaveGame}
             onLoadAndAnalyze={() => {
               if (applyFenInput(fenInput)) {
                 runFenAnalysis(fenInput.trim() || STARTING_FEN);
               }
             }}
-            onLoadStart={() => {
-              setFenInput(STARTING_FEN);
-              applyFenInput(STARTING_FEN);
-            }}
+            onLoadStart={startDefaultExplore}
             onResetLine={() => {
               setFenMoves([]);
               setFenPly(0);
@@ -1293,6 +1361,10 @@ export default function AnalyzeView({
             onAnalyzeNow={() => runFenAnalysis(activeFen)}
             onStop={stopAllAnalysis}
             onPlaySuggestedUci={playSuggestedUci}
+            onPlaySuggestedSan={playSuggestedSan}
+            onFetchMasters={() => void handleFetchMasters()}
+            onFetchTablebase={() => void handleFetchTablebase()}
+            onSaveLine={handleSaveExploredLine}
             onGo={go}
           />
         )}

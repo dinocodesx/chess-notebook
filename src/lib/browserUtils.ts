@@ -118,3 +118,20 @@ export function formatDurationClock(sec: number): string {
   const r = s % 60;
   return `${m}:${String(r).padStart(2, "0")}`;
 }
+
+/**
+ * Scrolls the viewport back to the top across browsers and scrolling roots,
+ * including Safari/WebKit and Chromium scroll-anchoring quirks.
+ */
+export function scrollPageToTop(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  const scrolling = document.scrollingElement;
+  if (scrolling) scrolling.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}

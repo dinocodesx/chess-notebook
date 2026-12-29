@@ -15,11 +15,7 @@ import {
   formatPvLine,
   MOVE_BADGES,
 } from "../../lib/engine/evaluation";
-import {
-  countPiecesInFen,
-  type ExplorerDbResult,
-  type TablebaseResult,
-} from "../../lib/online/externalLookups";
+import { countPiecesInFen } from "../../lib/online/externalLookups";
 import { formatClockCompact } from "../../lib/pgn/clockUtils";
 import OpeningBadge from "../chess/OpeningBadge";
 import AltLineCard from "./AltLineCard";
@@ -30,6 +26,11 @@ import {
   type ReviewSummary,
 } from "./analyzeUtils";
 import OnlineImportDrawer from "./OnlineImportDrawer";
+import {
+  NotebookMovesCard,
+  OnlineDbResults,
+  type OnlineDbState,
+} from "./PositionLookups";
 import ReviewSummaryCard from "./ReviewSummaryCard";
 
 interface PgnReviewPanelProps {
@@ -71,6 +72,7 @@ interface PgnReviewPanelProps {
   onSaveMistakePuzzles: () => void;
   onSaveSinglePuzzle: (rv: MoveReview) => void;
   onClear: () => void;
+  onStartDefault?: () => void;
   onGo: (ply: number) => void;
   onJumpMistake: (dir: number) => void;
   onAnalyzeCurrentPos: () => void;
@@ -97,12 +99,7 @@ interface PgnReviewPanelProps {
   onRetrySkip?: () => void;
   onRetryHint?: () => void;
   onRetryExit?: () => void;
-  onlineDbState?: {
-    masters: ExplorerDbResult | null;
-    tablebase: TablebaseResult | null;
-    loading: "masters" | "tablebase" | null;
-    error: string;
-  };
+  onlineDbState?: OnlineDbState;
   onFetchMasters?: () => void;
   onFetchTablebase?: () => void;
   currentFen?: string;
@@ -147,6 +144,7 @@ export default function PgnReviewPanel({
   onSaveMistakePuzzles,
   onSaveSinglePuzzle,
   onClear,
+  onStartDefault,
   onGo,
   onJumpMistake,
   onAnalyzeCurrentPos,
@@ -529,65 +527,12 @@ export default function PgnReviewPanel({
             )}
           </div>
 
-          {onlineDbState?.error && (
-            <div className="mt-2 text-[12px] text-blunder">
-              {onlineDbState.error}
-            </div>
-          )}
-
-          {onlineDbState?.masters && (
-            <div className="mt-2 rounded-md border border-line bg-elevated p-2 text-[12px]">
-              <div className="mb-1 flex justify-between text-[11px] text-muted">
-                <span className="font-semibold uppercase">
-                  Masters DB ({onlineDbState.masters.total}g)
-                </span>
-                {onlineDbState.masters.fromCache && <span>Cached offline</span>}
-              </div>
-              <div className="grid gap-1">
-                {onlineDbState.masters.moves.slice(0, 4).map((m) => (
-                  <button
-                    key={m.san}
-                    type="button"
-                    className="flex items-center justify-between rounded border-0 bg-bg px-2 py-1 text-left font-mono text-[11.5px] text-ink hover:bg-hover"
-                    onClick={() => onPlaySuggestedUci(m.uci)}
-                  >
-                    <strong>{m.san}</strong>
-                    <span className="text-muted">
-                      {m.total}g (W:{m.white} D:{m.draws} B:{m.black})
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {onlineDbState?.tablebase && (
-            <div className="mt-2 rounded-md border border-line bg-elevated p-2 text-[12px]">
-              <div className="mb-1 flex justify-between text-[11px] text-muted">
-                <span className="font-semibold uppercase">
-                  Syzygy: {onlineDbState.tablebase.category}
-                  {onlineDbState.tablebase.dtm !== null
-                    ? ` (DTM ${onlineDbState.tablebase.dtm})`
-                    : onlineDbState.tablebase.dtz !== null
-                      ? ` (DTZ ${onlineDbState.tablebase.dtz})`
-                      : ""}
-                </span>
-                {onlineDbState.tablebase.fromCache && <span>Cached offline</span>}
-              </div>
-              <div className="flex flex-wrap gap-1">
-                {onlineDbState.tablebase.moves.slice(0, 5).map((m) => (
-                  <button
-                    key={m.san}
-                    type="button"
-                    className="rounded border border-line bg-bg px-2 py-0.5 font-mono text-[11.5px] text-ink hover:border-line-strong"
-                    onClick={() => onPlaySuggestedUci(m.uci)}
-                  >
-                    {m.san} <span className="text-muted">{m.category}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          <OnlineDbResults
+            state={onlineDbState}
+            mastersLimit={4}
+            variant="embedded"
+            onPlaySuggestedUci={onPlaySuggestedUci}
+          />
 
           {pgnDeepResult?.fen === parsedGame.fens[pgnPly] &&
             pgnDeepResult.lines?.length > 0 && (
@@ -615,32 +560,10 @@ export default function PgnReviewPanel({
         </div>
       )}
 
-      {notebookMoves?.length > 0 && (
-        <div className="rounded-lg border border-line bg-bg px-2.5 py-2 text-[12px]">
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted">
-            In your notebook
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {notebookMoves.map((m) => (
-              <button
-                key={m.san}
-                type="button"
-                className="cursor-pointer rounded border border-line bg-elevated px-2 py-0.5 font-mono text-ink hover:border-line-strong"
-                title={`${m.names.join(", ")}${m.isTransposition ? " (transposition)" : ""}`}
-                onClick={() => onPlaySuggestedSan(m.san)}
-              >
-                {m.isTransposition && (
-                  <span className="mr-0.5 text-accent" aria-label="transposition">
-                    ⇄
-                  </span>
-                )}
-                {m.san}{" "}
-                <span className="text-[10.5px] text-muted">×{m.count}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      <NotebookMovesCard
+        moves={notebookMoves}
+        onPlaySuggestedSan={onPlaySuggestedSan}
+      />
 
       {parsedGame ? (
         <div
@@ -755,12 +678,33 @@ export default function PgnReviewPanel({
           )}
         </div>
       ) : (
-        <p className="m-0 text-[13px] text-muted">
-          Paste a PGN, load a <code>.pgn</code> file, or fetch recent games from
-          Chess.com / Lichess above. Shortcuts: <code>←</code>/<code>→</code>{" "}
-          step, <code>E</code> next issue, <code>A</code> auto-play,{" "}
-          <code>F</code> flip.
-        </p>
+        <div className="grid gap-2.5">
+          {onStartDefault && (
+            <button
+              type="button"
+              className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-bg px-3.5 py-2.5 text-left text-ink transition-colors hover:border-line-strong hover:bg-hover"
+              onClick={onStartDefault}
+            >
+              <span className="min-w-0">
+                <strong className="block text-[13.5px]">
+                  Start from default position
+                </strong>
+                <span className="block text-[12px] text-muted">
+                  Move pieces freely to plan openings &amp; counter-lines
+                </span>
+              </span>
+              <span aria-hidden="true" className="flex-none text-muted">
+                →
+              </span>
+            </button>
+          )}
+          <p className="m-0 text-[13px] text-muted">
+            Paste a PGN, load a <code>.pgn</code> file, or fetch recent games from
+            Chess.com / Lichess above. Shortcuts: <code>←</code>/<code>→</code>{" "}
+            step, <code>E</code> next issue, <code>A</code> auto-play,{" "}
+            <code>F</code> flip.
+          </p>
+        </div>
       )}
     </div>
   );

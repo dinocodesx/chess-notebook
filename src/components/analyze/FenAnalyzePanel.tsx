@@ -1,14 +1,30 @@
+import { useMemo, useState } from "react";
 import type { ChessInstance } from "../../lib/chess/chess.js";
-import type { EngineResult } from "../../types";
+import type {
+  ChessColor,
+  EngineResult,
+  NotebookMoveSuggestion,
+  OpeningInfo,
+} from "../../types";
+import { buildMoveRows } from "../../lib/chess/chessUtils";
 import { STARTING_FEN } from "../../lib/chess/fenUtils";
 import { formatPvLine } from "../../lib/engine/evaluation";
+import { countPiecesInFen } from "../../lib/online/externalLookups";
+import OpeningBadge from "../chess/OpeningBadge";
+import {
+  NotebookMovesCard,
+  OnlineDbResults,
+  type OnlineDbState,
+} from "./PositionLookups";
 
 interface FenAnalyzePanelProps {
   fenInput: string;
   onFenInputChange: (val: string) => void;
   fenError: string;
+  fenBase: string;
   fenChess: ChessInstance;
   activeFen: string;
+  flipped: boolean;
   fenMoves: readonly string[];
   fenPly: number;
   fenDepth: number;
@@ -19,12 +35,24 @@ interface FenAnalyzePanelProps {
   onToggleFenAuto: (auto: boolean) => void;
   fenResult: EngineResult | null;
   fenSearching: boolean;
+  currentOpening: OpeningInfo | null;
+  notebookMoves: readonly NotebookMoveSuggestion[];
+  onlineDbState?: OnlineDbState;
+  canSave: boolean;
   onLoadAndAnalyze: () => void;
   onLoadStart: () => void;
   onResetLine: () => void;
   onAnalyzeNow: () => void;
   onStop: () => void;
   onPlaySuggestedUci: (uci: string) => void;
+  onPlaySuggestedSan: (san: string) => void;
+  onFetchMasters?: () => void;
+  onFetchTablebase?: () => void;
+  onSaveLine?: (draft: {
+    name: string;
+    vari: string;
+    side: ChessColor;
+  }) => boolean;
   onGo: (ply: number) => void;
 }
 
@@ -32,8 +60,10 @@ export default function FenAnalyzePanel({
   fenInput,
   onFenInputChange,
   fenError,
+  fenBase,
   fenChess,
   activeFen,
+  flipped,
   fenMoves,
   fenPly,
   fenDepth,
@@ -44,15 +74,50 @@ export default function FenAnalyzePanel({
   onToggleFenAuto,
   fenResult,
   fenSearching,
+  currentOpening,
+  notebookMoves,
+  onlineDbState,
+  canSave,
   onLoadAndAnalyze,
   onLoadStart,
   onResetLine,
   onAnalyzeNow,
   onStop,
   onPlaySuggestedUci,
+  onPlaySuggestedSan,
+  onFetchMasters,
+  onFetchTablebase,
+  onSaveLine,
   onGo,
 }: FenAnalyzePanelProps) {
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [saveName, setSaveName] = useState("");
+  const [saveVari, setSaveVari] = useState("");
+  const [saveSide, setSaveSide] = useState<ChessColor>("w");
+
   const activeLines = fenResult?.fen === activeFen ? fenResult.lines || [] : [];
+  const moveRows = useMemo(
+    () =>
+      fenMoves.length > 0
+        ? buildMoveRows(fenMoves, fenBase === STARTING_FEN ? "" : fenBase)
+        : [],
+    [fenBase, fenMoves],
+  );
+  const showSaveForm = saveOpen && fenMoves.length > 0 && canSave && !!onSaveLine;
+
+  const openSaveForm = () => {
+    setSaveName(currentOpening?.name || "");
+    setSaveVari("");
+    setSaveSide(flipped ? "b" : "w");
+    setSaveOpen(true);
+  };
+
+  const commitSave = () => {
+    if (!onSaveLine) return;
+    if (onSaveLine({ name: saveName, vari: saveVari, side: saveSide })) {
+      setSaveOpen(false);
+    }
+  };
 
   return (
     <div className="grid w-full gap-2.5">
@@ -75,19 +140,32 @@ export default function FenAnalyzePanel({
         >
           Load &amp; analyze
         </button>
-        <button type="button" className="btn text-[12.5px]" onClick={onLoadStart}>
-          Start
+        <button
+          type="button"
+          className="btn text-[12.5px]"
+          title="Reset to the default starting position to plan openings and counters"
+          onClick={() => {
+            setSaveOpen(false);
+            onLoadStart();
+          }}
+        >
+          Start default
         </button>
         {fenMoves.length > 0 && (
           <button
             type="button"
             className="btn text-[12.5px]"
-            onClick={onResetLine}
+            onClick={() => {
+              setSaveOpen(false);
+              onResetLine();
+            }}
           >
             Reset line
           </button>
         )}
       </div>
+
+      <OpeningBadge opening={currentOpening} />
 
       <div className="flex flex-wrap items-center gap-2">
         <select
@@ -113,7 +191,7 @@ export default function FenAnalyzePanel({
         </select>
       </div>
 
-      <div className="flex items-center justify-between gap-2 text-[13px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
         <label className="flex cursor-pointer items-center gap-2 text-ink">
           <input
             type="checkbox"
@@ -123,24 +201,60 @@ export default function FenAnalyzePanel({
           />
           <span>Auto-analyze moves</span>
         </label>
-        {fenSearching ? (
-          <button
-            type="button"
-            className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
-            onClick={onStop}
-          >
-            Stop
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
-            onClick={onAnalyzeNow}
-          >
-            Analyze now
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {onFetchMasters && (
+            <button
+              type="button"
+              className="btn min-h-[32px] px-2.5 py-1 text-[12px]"
+              disabled={onlineDbState?.loading === "masters"}
+              title="Opt-in Lichess Masters lookup cached locally for offline use"
+              onClick={onFetchMasters}
+            >
+              {onlineDbState?.loading === "masters" ? "Loading…" : "Master DB"}
+            </button>
+          )}
+          {onFetchTablebase && countPiecesInFen(activeFen) <= 7 && (
+            <button
+              type="button"
+              className="btn min-h-[32px] px-2.5 py-1 text-[12px]"
+              disabled={onlineDbState?.loading === "tablebase"}
+              title="Opt-in Syzygy 7-piece tablebase lookup (cached locally)"
+              onClick={onFetchTablebase}
+            >
+              {onlineDbState?.loading === "tablebase" ? "Loading…" : "Tablebase"}
+            </button>
+          )}
+          {fenSearching ? (
+            <button
+              type="button"
+              className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
+              onClick={onStop}
+            >
+              Stop
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn min-h-[32px] px-2.5 py-1 text-[12.5px]"
+              onClick={onAnalyzeNow}
+            >
+              Analyze now
+            </button>
+          )}
+        </div>
       </div>
+
+      <OnlineDbResults
+        state={onlineDbState}
+        mastersLimit={5}
+        variant="card"
+        onPlaySuggestedUci={onPlaySuggestedUci}
+      />
+
+      <NotebookMovesCard
+        moves={notebookMoves}
+        onPlaySuggestedSan={onPlaySuggestedSan}
+      />
 
       <div className="rounded-lg border border-line bg-bg p-3">
         <div className="mb-2 flex items-center justify-between text-[12.5px]">
@@ -220,30 +334,117 @@ export default function FenAnalyzePanel({
       </div>
 
       {fenMoves.length > 0 && (
-        <div className="rounded-lg border border-line bg-bg px-2.5 py-2 font-mono text-[12.5px]">
-          <span className="mr-2 font-sans text-[11.5px] uppercase tracking-wide text-muted">
-            Line:
-          </span>
-          {fenMoves.map((san, i) => (
-            <button
-              key={`${i}-${san}`}
-              type="button"
-              className={`mr-1 cursor-pointer rounded border-0 px-1.5 py-0.5 transition-colors ${
-                fenPly === i + 1
-                  ? "mv-on"
-                  : "bg-transparent text-ink hover:bg-hover"
-              }`}
-              onClick={() => onGo(i + 1)}
-            >
-              {san}
-            </button>
-          ))}
+        <div className="rounded-lg border border-line bg-bg p-2.5">
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+              Moves ({fenMoves.length} ply)
+            </span>
+            {canSave && onSaveLine && !showSaveForm && (
+              <button
+                type="button"
+                className="btn min-h-[28px] px-2.5 py-0.5 text-[12px]"
+                onClick={openSaveForm}
+              >
+                Save to notebook
+              </button>
+            )}
+          </div>
+
+          {showSaveForm && (
+            <div className="mb-2 grid gap-2 rounded-md border border-line bg-elevated p-2.5">
+              <input
+                type="text"
+                className="field h-[34px] w-full text-[13px]"
+                placeholder="Opening / game name (e.g. Sicilian Defense)"
+                aria-label="Opening or game name"
+                value={saveName}
+                onChange={(e) => setSaveName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") commitSave();
+                  if (e.key === "Escape") setSaveOpen(false);
+                }}
+              />
+              <div className="flex flex-wrap gap-2">
+                <input
+                  type="text"
+                  className="field h-[34px] min-w-[140px] flex-1 text-[13px]"
+                  placeholder="Variation (e.g. Counter vs Alapin)"
+                  aria-label="Variation name"
+                  value={saveVari}
+                  onChange={(e) => setSaveVari(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") commitSave();
+                    if (e.key === "Escape") setSaveOpen(false);
+                  }}
+                />
+                <select
+                  className="field-select h-[34px] w-[100px] text-[13px]"
+                  aria-label="Side to practice"
+                  value={saveSide}
+                  onChange={(e) => setSaveSide(e.target.value as ChessColor)}
+                >
+                  <option value="w">White</option>
+                  <option value="b">Black</option>
+                </select>
+              </div>
+              <div className="flex justify-end gap-1.5">
+                <button
+                  type="button"
+                  className="btn min-h-[30px] px-2.5 py-1 text-[12px]"
+                  onClick={() => setSaveOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary min-h-[30px] px-3 py-1 text-[12px]"
+                  onClick={commitSave}
+                >
+                  Save line
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="grid max-h-[220px] grid-cols-[34px_1fr_1fr] content-start gap-y-0.5 overflow-auto text-[13px]">
+            {moveRows.map((item) => {
+              if (item.type === "num") {
+                return (
+                  <span key={item.key} className="py-0.5 text-muted">
+                    {item.label}
+                  </span>
+                );
+              }
+              if (item.type === "ellipsis") {
+                return (
+                  <span key={item.key} className="text-muted">
+                    …
+                  </span>
+                );
+              }
+              const ply = item.index + 1;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={`cursor-pointer rounded-md border-0 px-2 py-1 text-left transition-colors ${
+                    fenPly === ply
+                      ? "mv-on"
+                      : "bg-transparent text-ink hover:bg-hover"
+                  }`}
+                  onClick={() => onGo(ply)}
+                >
+                  {item.san}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
       <p className="m-0 text-[12px] text-muted">
-        Tip: drag or click pieces on the board to test “what if” moves —
-        Stockfish updates automatically.
+        Tip: move pieces on the board to plan openings and counter-lines — click
+        any earlier move to branch and test replies.
       </p>
     </div>
   );

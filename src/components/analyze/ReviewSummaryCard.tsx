@@ -76,7 +76,7 @@ export default function ReviewSummaryCard({
       )}
 
       {timeTroubleCount > 0 && (
-        <div className="rounded border border-blunder/40 bg-blunder/10 px-2.5 py-1.5 text-[12px] text-blunder">
+        <div className="badge-blunder rounded border px-2.5 py-1.5 text-[12px]">
           {timeTroubleCount} blunder{timeTroubleCount === 1 ? "" : "s"} in time
           trouble (&lt; 60s left)
         </div>

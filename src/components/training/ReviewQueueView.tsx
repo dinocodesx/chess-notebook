@@ -419,7 +419,7 @@ export default function ReviewQueueView({
               )}
             </div>
             {isProblemMode && activeProblem && isLeechPosition(activeProblem) && (
-              <span className="shrink-0 rounded-full border border-blunder/40 bg-blunder/15 px-2 py-0.5 text-[11px] font-semibold text-blunder">
+              <span className="badge-blunder shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold">
                 Leech
               </span>
             )}

@@ -161,6 +161,7 @@ const ACCOUNT_STORAGE_KEYS = [
   "endgameProgress",
   "scoutingReviews",
   "woodpecker",
+  "guides",
 ] as const;
 
 export function clearAccountLocalStorage(
