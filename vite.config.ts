@@ -21,6 +21,29 @@ function offlineServiceWorkerPlugin(): Plugin {
       const precache = new Set<string>(["/", "/index.html"]);
       const hash = crypto.createHash("sha256");
 
+      const addFileToHash = (relPath: string) => {
+        const full = path.join(outDir, relPath);
+        if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return;
+        const urlPath = `/${relPath.replace(/\\/g, "/")}`;
+        hash.update(urlPath);
+        hash.update(fs.readFileSync(full));
+      };
+
+      const walkDir = (dir: string, onFile: (relPath: string) => void) => {
+        if (!fs.existsSync(dir)) return;
+        const entries = fs
+          .readdirSync(dir, { withFileTypes: true })
+          .sort((a, b) => a.name.localeCompare(b.name));
+        for (const entry of entries) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            walkDir(full, onFile);
+          } else if (entry.isFile()) {
+            onFile(path.relative(outDir, full));
+          }
+        }
+      };
+
       const addFileIfPresent = (relPath: string) => {
         const full = path.join(outDir, relPath);
         if (!fs.existsSync(full) || !fs.statSync(full).isFile()) return;
@@ -39,21 +62,9 @@ function offlineServiceWorkerPlugin(): Plugin {
       addFileIfPresent("icon-192.png");
       addFileIfPresent("icon-512.png");
 
-      const assetsDir = path.join(outDir, "assets");
-      if (fs.existsSync(assetsDir)) {
-        const walk = (dir: string) => {
-          for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-            const full = path.join(dir, entry.name);
-            if (entry.isDirectory()) {
-              walk(full);
-            } else if (entry.isFile()) {
-              const rel = path.relative(outDir, full);
-              addFileIfPresent(rel);
-            }
-          }
-        };
-        walk(assetsDir);
-      }
+      walkDir(path.join(outDir, "assets"), addFileIfPresent);
+      // Include guide files in cache version hash so guide edits invalidate old SW caches
+      walkDir(path.join(outDir, "guides"), addFileToHash);
 
       const version = hash.digest("hex").slice(0, 12);
       const urls = [...precache].sort();
@@ -127,6 +138,22 @@ self.addEventListener('fetch', (event) => {
             return res;
           }),
       ),
+    );
+    return;
+  }
+
+  // Guide files: network-first so deployed GUIDE.md updates show immediately, fallback to cache offline
+  if (url.pathname.startsWith('/guides/')) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request)),
     );
     return;
   }

@@ -20,7 +20,7 @@ The **Queen's Gambit Declined** (`1. d4 d5 2. c4 e6`) is the timeless fortress a
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **18 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

@@ -67,6 +67,13 @@ export function hasBuiltinGuide(name: string): boolean {
   return getBuiltinGuideUrl(name) !== null;
 }
 
+const NOT_ALPHABETICAL_HEADING_RE =
+  /^(#{1,6}[ \t]+Recommended Learning Order)[ \t]+\(Not Alphabetical\)/gim;
+
+function normalizeStoredGuide(content: string): string {
+  return content.replace(NOT_ALPHABETICAL_HEADING_RE, "$1");
+}
+
 export async function fetchBuiltinGuide(name: string): Promise<string | null> {
   const url = getBuiltinGuideUrl(name);
   if (!url) return null;
@@ -74,7 +81,9 @@ export async function fetchBuiltinGuide(name: string): Promise<string | null> {
     return builtinCache.get(url) ?? null;
   }
   try {
-    const res = await fetch(url, import.meta.env.DEV ? { cache: "no-store" } : undefined);
+    const res = await fetch(url, {
+      cache: import.meta.env.DEV ? "no-store" : "no-cache",
+    });
     if (!res.ok) {
       if (!import.meta.env.DEV) builtinCache.set(url, null);
       return null;
@@ -89,13 +98,19 @@ export async function fetchBuiltinGuide(name: string): Promise<string | null> {
 
 export function loadGuides(accountId: string | null = null): GuidesMap {
   try {
-    const raw: unknown = JSON.parse(
-      localStorage.getItem(accountStorageKey("guides", accountId)) || "null",
-    );
+    const storageKey = accountStorageKey("guides", accountId);
+    const raw: unknown = JSON.parse(localStorage.getItem(storageKey) || "null");
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
     const out: GuidesMap = {};
+    let migrated = false;
     for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-      if (typeof v === "string") out[k] = v;
+      if (typeof v !== "string") continue;
+      const normalized = normalizeStoredGuide(v);
+      if (normalized !== v) migrated = true;
+      out[k] = normalized;
+    }
+    if (migrated) {
+      saveGuides(out, accountId);
     }
     return out;
   } catch {

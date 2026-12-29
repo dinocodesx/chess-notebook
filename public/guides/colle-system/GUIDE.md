@@ -20,7 +20,7 @@ The **Colle System** (`1. d4 d5 2. Nf3 Nf6 3. e3`) is a harmonious, easy-to-lear
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

@@ -20,7 +20,7 @@ The **King's Indian Attack (KIA)** is Bobby Fischer's favorite universal systemâ
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

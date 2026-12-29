@@ -20,7 +20,7 @@ The **Slav Defense** (`1. d4 d5 2. c4 c6`) defends `d5` with the `c`-pawn—keep
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **9 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

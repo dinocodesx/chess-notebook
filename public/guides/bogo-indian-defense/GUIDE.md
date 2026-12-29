@@ -20,7 +20,7 @@ The **Bogo-Indian Defense** (`1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+`) is Black's ultra-
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

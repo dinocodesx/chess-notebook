@@ -25,7 +25,7 @@ The **London System** (`1. d4 d5 2. Bf4`) lets White develop smoothly and safely
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **20 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

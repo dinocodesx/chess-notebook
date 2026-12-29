@@ -20,7 +20,7 @@ The **English Opening** (`1. c4`) is a hypermodern powerhouse that controls `d5`
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **9 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

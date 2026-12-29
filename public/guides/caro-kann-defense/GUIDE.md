@@ -25,7 +25,7 @@ The **Caro-Kann Defense** (`1. e4 c6 2. d4 d5`) is one of the most resilient, pr
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **40 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

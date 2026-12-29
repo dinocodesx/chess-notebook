@@ -20,7 +20,7 @@ The **Catalan Opening** (`1. d4 Nf6 2. c4 e6 3. g3 d5 4. Bg2`) is a world-champi
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **20 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

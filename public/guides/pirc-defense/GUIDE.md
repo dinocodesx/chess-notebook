@@ -20,7 +20,7 @@ The **Pirc Defense** (`1. e4 d6 2. d4 Nf6 3. Nc3 g6`) invites White to seize cen
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

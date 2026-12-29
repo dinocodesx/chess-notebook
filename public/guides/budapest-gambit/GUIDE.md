@@ -20,7 +20,7 @@ The **Budapest Gambit** (`1. d4 Nf6 2. c4 e5`) meets White's classical `d4 + c4`
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

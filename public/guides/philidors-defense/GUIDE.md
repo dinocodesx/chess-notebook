@@ -20,7 +20,7 @@ The **Philidor's Defense** (`1. e4 e5 2. Nf3 d6`) builds a compact, tough fortre
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

@@ -21,7 +21,7 @@ The **Ruy Lopez (Spanish Opening)** (`1. e4 e5 2. Nf3 Nc6 3. Bb5`) is the king o
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **22 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

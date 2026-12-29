@@ -21,7 +21,7 @@ The **Trompowsky Attack** (`1. d4 Nf6 2. Bg5`) cuts out Nimzo-Indian, Grünfeld,
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **32 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

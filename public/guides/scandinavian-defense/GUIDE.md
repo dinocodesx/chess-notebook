@@ -24,7 +24,7 @@ The **Scandinavian Defense** (`1. e4 d5`) blows up the center on move 1 and drag
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

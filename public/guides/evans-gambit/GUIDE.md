@@ -20,7 +20,7 @@ The **Evans Gambit** (`1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4!`) is one of the gre
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

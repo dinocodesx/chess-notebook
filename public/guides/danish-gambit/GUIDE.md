@@ -24,7 +24,7 @@ The **Danish Gambit** (`1. e4 e5 2. d4 exd4 3. c3`) is pure romantic chess: afte
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **19 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

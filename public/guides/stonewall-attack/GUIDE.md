@@ -20,7 +20,7 @@ The **Stonewall Attack** (`d4, e3, f4, c3, Bd3, Nf3`) builds an unmistakable for
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

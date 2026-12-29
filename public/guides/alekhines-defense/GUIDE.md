@@ -21,7 +21,7 @@ The **Alekhine's Defense** (`1. e4 Nf6`) invites White to chase your knight acro
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **9 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

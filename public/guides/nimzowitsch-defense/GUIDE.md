@@ -19,7 +19,7 @@ The **Nimzowitsch Defense** (`1. e4 Nc6`) steers straight out of mainstream `1. 
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

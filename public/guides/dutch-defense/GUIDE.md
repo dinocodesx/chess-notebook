@@ -21,7 +21,7 @@ The **Dutch Defense** (`1. d4 f5`) refuses to play passively against `1. d4`. Fr
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **20 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

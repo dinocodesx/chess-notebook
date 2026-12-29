@@ -25,7 +25,7 @@ The **Vienna Game** begins with **`1. e4 e5 2. Nc3`**. Instead of rushing the ki
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Learn these **32 variations** from top to bottom. Each phase builds on the tactical ideas of the previous one so you quickly become dangerous in real games before layering on deep sidelines.
 

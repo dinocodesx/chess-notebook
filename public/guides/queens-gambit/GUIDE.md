@@ -24,7 +24,7 @@ The **Queen's Gambit** (`1. d4 d5 2. c4`) is the gold standard of classical `1. 
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **22 variations** (White repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

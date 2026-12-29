@@ -24,7 +24,7 @@ The **King's Indian Defense** (`1. d4 Nf6 2. c4 g6 3. Nc3 Bg7`) is the ultimate 
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **10 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

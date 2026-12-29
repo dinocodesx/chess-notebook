@@ -20,7 +20,7 @@ The **Benoni Defense** (`1. d4 Nf6 2. c4 c5 3. d5`) creates one of chess's riche
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

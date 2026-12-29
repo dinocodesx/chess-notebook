@@ -20,7 +20,7 @@ The **Nimzo-Indian Defense** (`1. d4 Nf6 2. c4 e6 3. Nc3 Bb4`) is widely conside
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **9 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 

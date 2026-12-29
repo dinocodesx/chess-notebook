@@ -19,7 +19,7 @@ The **Wade Defense** (`1. d4 d6 2. Nf3 Bg4`)—championed by Magnus Carlsen, Jul
 
 ---
 
-## Recommended Learning Order (Not Alphabetical)
+## Recommended Learning Order
 
 Study these **8 variations** (Black repertoire) in order from top to bottom. Each phase builds on the core structures and plans of the previous one.
 
