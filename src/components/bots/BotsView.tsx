@@ -50,6 +50,7 @@ interface BotsViewProps {
   onSaveGame?: (game: GameItem) => boolean;
   onNotify?: (msg: string) => void;
   onPlayingChange?: (playing: boolean) => void;
+  onExitMatch?: () => void;
 }
 
 export default function BotsView({
@@ -69,6 +70,7 @@ export default function BotsView({
   onSaveGame,
   onNotify,
   onPlayingChange,
+  onExitMatch,
 }: BotsViewProps) {
   const [tab, setTab] = useState<"play" | "archive">("play");
   const [colorPref, setColorPref] = useState<ChessColor | "random">("w");
@@ -81,9 +83,9 @@ export default function BotsView({
 
   useEffect(() => {
     if (!initialSetup) return;
-    setPendingSetup(initialSetup);
     if (initialSetup.endgame) {
       const stockfish = BOTS[BOTS.length - 1];
+      setPendingSetup(null);
       setActiveMatch({
         bot: stockfish,
         playerColor: initialSetup.endgame.side || "w",
@@ -93,6 +95,8 @@ export default function BotsView({
         endgame: initialSetup.endgame,
       });
       onPlayingChange?.(true);
+    } else {
+      setPendingSetup(initialSetup);
     }
     onClearInitialSetup?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,7 +152,15 @@ export default function BotsView({
             : undefined
         }
         onSaveGame={onSaveGame}
-        onBack={exitMatch}
+        onBack={() => {
+          if (activeMatch.endgame && onExitMatch) {
+            setActiveMatch(null);
+            onPlayingChange?.(false);
+            onExitMatch();
+          } else {
+            exitMatch();
+          }
+        }}
         onNotify={onNotify}
       />
     );

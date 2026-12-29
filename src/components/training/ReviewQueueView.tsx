@@ -330,7 +330,7 @@ export default function ReviewQueueView({
             className="btn btn-primary mt-6 px-6"
             onClick={onBack}
           >
-            Back to notebook
+            Back
           </button>
         </div>
       </div>

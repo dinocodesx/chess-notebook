@@ -570,7 +570,6 @@ export default function BotGameView({
       <div className="play-board-col min-w-0 max-w-full">
         <BackButton
           className="btn mb-4 inline-flex items-center gap-1.5 whitespace-nowrap"
-          label="Back to bots"
           onClick={() => {
             engine.stop();
             onBack();

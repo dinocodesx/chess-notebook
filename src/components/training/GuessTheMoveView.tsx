@@ -120,6 +120,7 @@ export default function GuessTheMoveView({
     setPly(0);
     setSel(null);
     setBad(null);
+    setPromo(null);
     setExact(0);
     setAttempts(0);
     setStreak(0);
@@ -279,9 +280,15 @@ export default function GuessTheMoveView({
     <main className="play-root flex flex-wrap items-start justify-center gap-7 px-4 py-8">
       <div className="play-board-col min-w-0 max-w-full">
         <BackButton
-          label="All games"
           className="btn mb-4 inline-flex items-center gap-1.5"
-          onClick={() => setActiveGame(null)}
+          onClick={() => {
+            if (timerRef.current !== null) clearTimeout(timerRef.current);
+            setPromo(null);
+            setSel(null);
+            setBad(null);
+            setShowHint(false);
+            setActiveGame(null);
+          }}
         />
         <PlayerBar
           chess={currentChess}

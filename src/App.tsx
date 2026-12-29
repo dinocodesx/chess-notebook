@@ -164,7 +164,7 @@ export default function App() {
     loadSettings(accountId),
   );
   const [screen, setScreen] = useState<Screen>("home");
-  const [playReturnScreen, setPlayReturnScreen] = useState<Screen>("notebook");
+  const [returnStack, setReturnStack] = useState<Screen[]>([]);
   const [analyzeInitial, setAnalyzeInitial] =
     useState<AnalyzeInitialData | null>(null);
   const [botArchive, setBotArchive] = useState<BotArchiveEntry[]>(() =>
@@ -189,6 +189,8 @@ export default function App() {
     useState<ReviewQueueSession | null>(null);
   const [botInitialSetup, setBotInitialSetup] =
     useState<BotInitialSetup | null>(null);
+  const [botMatchReturnScreen, setBotMatchReturnScreen] =
+    useState<Screen | null>(null);
   const [playingBot, setPlayingBot] = useState(false);
   const [playingRush, setPlayingRush] = useState(false);
   const [homeFilter, setHomeFilter] = useState<HomeFilter>("all");
@@ -199,7 +201,6 @@ export default function App() {
   );
   const [guides, setGuides] = useState<GuidesMap>(() => loadGuides(accountId));
   const [searchQuery, setSearchQuery] = useState("");
-  const [returnScreen, setReturnScreen] = useState<Screen>("home");
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState<boolean>(() =>
     loadDesktopSidebarPref(),
   );
@@ -231,6 +232,69 @@ export default function App() {
   settingsRef.current = settings;
   const guidesRef = useRef(guides);
   guidesRef.current = guides;
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const reviewSessionRef = useRef(reviewSession);
+  reviewSessionRef.current = reviewSession;
+  const returnStackRef = useRef<Screen[]>(returnStack);
+  returnStackRef.current = returnStack;
+  const botMatchReturnScreenRef = useRef<Screen | null>(botMatchReturnScreen);
+  botMatchReturnScreenRef.current = botMatchReturnScreen;
+
+  const setBotReturnTarget = useCallback((target: Screen | null) => {
+    botMatchReturnScreenRef.current = target;
+    setBotMatchReturnScreen(target);
+  }, []);
+
+  const clearReturnStack = useCallback(() => {
+    returnStackRef.current = [];
+    setReturnStack([]);
+  }, []);
+
+  const pushReturnScreen = useCallback((from: Screen) => {
+    const prev = returnStackRef.current;
+    if (prev[prev.length - 1] === from) return;
+    const next = [...prev, from];
+    returnStackRef.current = next;
+    setReturnStack(next);
+  }, []);
+
+  const popReturnScreen = useCallback(
+    (current: Screen, fallback: Screen = "home"): Screen => {
+      const stack = returnStackRef.current;
+      for (let i = stack.length - 1; i >= 0; i -= 1) {
+        const candidate = stack[i];
+        if (candidate === current) continue;
+        if (
+          TOOL_PLUGIN_IDS.has(candidate) &&
+          !isPluginEnabled(settingsRef.current.plugins, candidate)
+        ) {
+          continue;
+        }
+        if (candidate === "play" && !sessionRef.current) continue;
+        if (candidate === "review" && !reviewSessionRef.current) continue;
+        const next = stack.slice(0, i);
+        returnStackRef.current = next;
+        setReturnStack(next);
+        return candidate;
+      }
+      returnStackRef.current = [];
+      setReturnStack([]);
+      return fallback;
+    },
+    [],
+  );
+
+  const getCurrentReturnSource = useCallback((): Screen => {
+    if (
+      screen === "bots" &&
+      botMatchReturnScreenRef.current === "endgames" &&
+      isPluginEnabled(settingsRef.current.plugins, "endgames")
+    ) {
+      return "endgames";
+    }
+    return screen;
+  }, [screen]);
 
   const showStatus = useCallback((msg: string) => {
     setStatusMsg(msg);
@@ -321,7 +385,11 @@ export default function App() {
     setGuides(loadedGuides);
     guidesRef.current = loadedGuides;
     setReviewSession(null);
+    setBotInitialSetup(null);
+    setBotReturnTarget(null);
     setPlayingBot(false);
+    setPlayingRush(false);
+    clearReturnStack();
 
     void idbLoadGames(accountId).then((idbGames) => {
       if (!active) return;
@@ -453,7 +521,8 @@ export default function App() {
       const fen = decodeURIComponent(hash.slice(5)).trim();
       if (fen) {
         setAnalyzeInitial({ tab: "fen", fen });
-        setReturnScreen("home");
+        returnStackRef.current = ["home"];
+        setReturnStack(["home"]);
         setScreen("analyze");
       }
     } catch {
@@ -803,12 +872,19 @@ export default function App() {
       });
       if (!enabled) {
         if (screen === pluginId) setScreen("home");
-        if (returnScreen === pluginId) setReturnScreen("home");
+        if (returnStackRef.current.includes(pluginId)) {
+          const nextStack = returnStackRef.current.filter((s) => s !== pluginId);
+          returnStackRef.current = nextStack;
+          setReturnStack(nextStack);
+        }
+        if (pluginId === "bots" || botMatchReturnScreenRef.current === pluginId) {
+          setBotReturnTarget(null);
+        }
         if (pluginId === "bots") setPlayingBot(false);
         if (pluginId === "rush") setPlayingRush(false);
       }
     },
-    [accountId, returnScreen, screen, showStatus],
+    [accountId, screen, setBotReturnTarget, showStatus],
   );
 
   const handleSetAllPlugins = useCallback(
@@ -828,12 +904,17 @@ export default function App() {
       });
       if (!enabled) {
         if (TOOL_PLUGIN_IDS.has(screen)) setScreen("home");
-        if (TOOL_PLUGIN_IDS.has(returnScreen)) setReturnScreen("home");
+        const nextStack = returnStackRef.current.filter(
+          (s) => !TOOL_PLUGIN_IDS.has(s),
+        );
+        returnStackRef.current = nextStack;
+        setReturnStack(nextStack);
+        setBotReturnTarget(null);
         setPlayingBot(false);
         setPlayingRush(false);
       }
     },
-    [accountId, returnScreen, screen, showStatus],
+    [accountId, screen, setBotReturnTarget, showStatus],
   );
 
   const handleExport = useCallback(
@@ -906,9 +987,23 @@ export default function App() {
   );
 
   const openPlay = useCallback(
-    (game: GameDraft, mode: PlayMode, drill: string[][] | null = null) => {
+    (
+      game: GameDraft,
+      mode: PlayMode,
+      drill: string[][] | null = null,
+      explicitReturn?: Screen,
+    ) => {
       if (!requireAuth("open or create games")) return;
-      setPlayReturnScreen(screen === "home" ? "home" : "notebook");
+      const fromScreen = getCurrentReturnSource();
+      setPlayingBot(false);
+      setPlayingRush(false);
+      setBotReturnTarget(null);
+      if (explicitReturn) {
+        returnStackRef.current = [explicitReturn];
+        setReturnStack([explicitReturn]);
+      } else if (screen !== "play") {
+        pushReturnScreen(fromScreen);
+      }
       setSession({ game, mode, drill });
       setSessionKey((k) => k + 1);
       setNavScrollTick((n) => n + 1);
@@ -916,7 +1011,13 @@ export default function App() {
       setScreen("play");
       scrollPageToTop();
     },
-    [requireAuth, screen],
+    [
+      getCurrentReturnSource,
+      pushReturnScreen,
+      requireAuth,
+      screen,
+      setBotReturnTarget,
+    ],
   );
 
   const handlePractiseAll = useCallback(
@@ -983,12 +1084,13 @@ export default function App() {
             : prev.find(
                 (a) => a.moves === games[0].moves && a.name === games[0].name,
               ) || games[0];
-        openPlay(target, "study");
+        openPlay(target, "study", null, "notebook");
       } else {
+        clearReturnStack();
         setScreen("notebook");
       }
     },
-    [commitItems, openPlay, requireAuth, showStatus],
+    [clearReturnStack, commitItems, openPlay, requireAuth, showStatus],
   );
 
   const handleNavigate = useCallback(
@@ -1003,16 +1105,25 @@ export default function App() {
         );
         return;
       }
-      if (target !== "bots") setPlayingBot(false);
+      const fromScreen = getCurrentReturnSource();
+      if (target !== "bots") {
+        setPlayingBot(false);
+        setBotReturnTarget(null);
+      }
+      if (target !== "rush") {
+        setPlayingRush(false);
+      }
       if (
         target === "pgn" ||
         target === "fen" ||
         target === "auth" ||
         target === "analyze"
       ) {
-        setReturnScreen(
-          screen === "play" || screen === "analyze" ? "home" : screen,
-        );
+        if (screen !== target) {
+          pushReturnScreen(fromScreen);
+        }
+      } else {
+        clearReturnStack();
       }
       if (target === "analyze") {
         setAnalyzeInitial(opts.analyzeInitial || null);
@@ -1026,7 +1137,16 @@ export default function App() {
       setNavScrollTick((n) => n + 1);
       scrollPageToTop();
     },
-    [handleActiveGroupChange, screen, settings.plugins, showStatus],
+    [
+      clearReturnStack,
+      getCurrentReturnSource,
+      handleActiveGroupChange,
+      pushReturnScreen,
+      screen,
+      setBotReturnTarget,
+      settings.plugins,
+      showStatus,
+    ],
   );
 
   const handleAuthSuccess = useCallback(
@@ -1048,6 +1168,11 @@ export default function App() {
       setActiveUser(account);
       resetNotebookView();
       setSession(null);
+      setBotInitialSetup(null);
+      setBotReturnTarget(null);
+      setPlayingBot(false);
+      setPlayingRush(false);
+      clearReturnStack();
       setIsDirty(false);
       setScreen("home");
       showStatus(
@@ -1056,7 +1181,7 @@ export default function App() {
           : `Signed in as "${account.username}".`,
       );
     },
-    [resetNotebookView, showStatus],
+    [clearReturnStack, resetNotebookView, setBotReturnTarget, showStatus],
   );
 
   const handleSignOut = useCallback(() => {
@@ -1065,10 +1190,15 @@ export default function App() {
     setAuthNotice("");
     resetNotebookView();
     setSession(null);
+    setBotInitialSetup(null);
+    setBotReturnTarget(null);
+    setPlayingBot(false);
+    setPlayingRush(false);
+    clearReturnStack();
     setIsDirty(false);
     setScreen("auth");
     showStatus("Signed out.");
-  }, [resetNotebookView, showStatus]);
+  }, [clearReturnStack, resetNotebookView, setBotReturnTarget, showStatus]);
 
   const handleDeleteAccount = useCallback(() => {
     if (!activeUser) return;
@@ -1081,10 +1211,21 @@ export default function App() {
     setAuthNotice("");
     resetNotebookView();
     setSession(null);
+    setBotInitialSetup(null);
+    setBotReturnTarget(null);
+    setPlayingBot(false);
+    setPlayingRush(false);
+    clearReturnStack();
     setIsDirty(false);
     setScreen("auth");
     showStatus(`Deleted account "${name}".`);
-  }, [activeUser, resetNotebookView, showStatus]);
+  }, [
+    activeUser,
+    clearReturnStack,
+    resetNotebookView,
+    setBotReturnTarget,
+    showStatus,
+  ]);
 
   const reviewEnabled = !!+settings.reviewEnabled;
   const dueCount = useMemo(
@@ -1180,6 +1321,13 @@ export default function App() {
   const startReviewQueue = useCallback(
     (mode: "due" | "problems") => {
       if (!requireAuth("run the review queue")) return;
+      const fromScreen = getCurrentReturnSource();
+      setPlayingBot(false);
+      setPlayingRush(false);
+      setBotReturnTarget(null);
+      if (screen !== "review") {
+        pushReturnScreen(fromScreen);
+      }
       if (mode === "problems") {
         setReviewSession({
           mode: "problems",
@@ -1195,7 +1343,15 @@ export default function App() {
       }
       setScreen("review");
     },
-    [moveStats, requireAuth, settings.reviewOrder],
+    [
+      getCurrentReturnSource,
+      moveStats,
+      pushReturnScreen,
+      requireAuth,
+      screen,
+      setBotReturnTarget,
+      settings.reviewOrder,
+    ],
   );
 
   const handleArchiveBotGame = useCallback(
@@ -1273,19 +1429,23 @@ export default function App() {
         );
         return;
       }
+      setPlayingBot(false);
+      setPlayingRush(false);
+      setBotReturnTarget(null);
       setBotInitialSetup(setup);
       setScreen("bots");
     },
-    [settings.plugins, showStatus],
+    [setBotReturnTarget, settings.plugins, showStatus],
   );
 
   useEffect(() => {
     if (TOOL_PLUGIN_IDS.has(screen) && !isPluginEnabled(settings.plugins, screen)) {
+      setBotReturnTarget(null);
       setPlayingBot(false);
       setPlayingRush(false);
       setScreen("home");
     }
-  }, [screen, settings.plugins]);
+  }, [screen, setBotReturnTarget, settings.plugins]);
 
   const botsEnabled = isPluginEnabled(settings.plugins, "bots");
   const rushEnabled = isPluginEnabled(settings.plugins, "rush");
@@ -1476,7 +1636,7 @@ export default function App() {
             onSetAllPlugins={handleSetAllPlugins}
             onToggleSidebar={toggleSidebar}
             onOpenAuth={() => {
-              setReturnScreen("settings");
+              pushReturnScreen("settings");
               setScreen("auth");
             }}
             onSignOut={handleSignOut}
@@ -1513,7 +1673,13 @@ export default function App() {
             onAnalyze={
               analyzeEnabled
                 ? (data) => {
-                    setReturnScreen("bots");
+                    const fromScreen =
+                      botMatchReturnScreenRef.current === "endgames" &&
+                      endgamesEnabled
+                        ? "endgames"
+                        : "bots";
+                    setBotReturnTarget(null);
+                    pushReturnScreen(fromScreen);
                     setAnalyzeInitial(data);
                     setScreen("analyze");
                   }
@@ -1522,6 +1688,19 @@ export default function App() {
             onSaveGame={handleSaveGame}
             onNotify={showStatus}
             onPlayingChange={setPlayingBot}
+            onExitMatch={
+              botMatchReturnScreen
+                ? () => {
+                    const target = botMatchReturnScreen;
+                    setBotReturnTarget(null);
+                    setPlayingBot(false);
+                    const allowed =
+                      !TOOL_PLUGIN_IDS.has(target) ||
+                      isPluginEnabled(settingsRef.current.plugins, target);
+                    setScreen(allowed ? target : "home");
+                  }
+                : undefined
+            }
           />
         )}
 
@@ -1551,6 +1730,9 @@ export default function App() {
                 );
                 return;
               }
+              setPlayingRush(false);
+              setPlayingBot(true);
+              setBotReturnTarget("endgames");
               setBotInitialSetup({ endgame });
               setScreen("bots");
             }}
@@ -1568,7 +1750,7 @@ export default function App() {
             onAnalyze={
               analyzeEnabled
                 ? (data) => {
-                    setReturnScreen("guess");
+                    pushReturnScreen("guess");
                     setAnalyzeInitial(data);
                     setScreen("analyze");
                   }
@@ -1584,14 +1766,14 @@ export default function App() {
               void handleAuthSuccess(acc, isSignup, opts);
             }}
             onSignOut={handleSignOut}
-            onClose={() => setScreen(returnScreen)}
+            onClose={() => setScreen(popReturnScreen("auth"))}
           />
         )}
 
         {screen === "pgn" && pgnEnabled && (
           <PgnImportView
             defaultSide={settings.side}
-            onClose={() => setScreen(returnScreen)}
+            onClose={() => setScreen(popReturnScreen("pgn"))}
             onImportGames={(games) => handleImportPgnGames(games, false)}
             onOpenImportedGame={(game) => handleImportPgnGames([game], true)}
           />
@@ -1599,7 +1781,7 @@ export default function App() {
 
         {screen === "fen" && fenEnabled && (
           <FenBuilderView
-            onClose={() => setScreen(returnScreen)}
+            onClose={() => setScreen(popReturnScreen("fen"))}
             onNotify={showStatus}
             onPlayFromPosition={botsEnabled ? handlePlayFromPosition : undefined}
             onOpenPosition={(fen, turn) =>
@@ -1665,7 +1847,7 @@ export default function App() {
               if (window.location.hash.startsWith("#fen=")) {
                 window.history.replaceState(null, "", window.location.pathname);
               }
-              setScreen(returnScreen === "analyze" ? "home" : returnScreen);
+              setScreen(popReturnScreen("analyze", "home"));
             }}
             onNotify={showStatus}
           />
@@ -1677,7 +1859,7 @@ export default function App() {
             settings={settings}
             onBack={() => {
               setReviewSession(null);
-              setScreen("notebook");
+              setScreen(popReturnScreen("review", "notebook"));
             }}
             onToggleSound={handleToggleSound}
             onRecordReview={(id, misses) => {
@@ -1708,7 +1890,7 @@ export default function App() {
             onAnalyze={
               analyzeEnabled
                 ? (data) => {
-                    setReturnScreen("play");
+                    pushReturnScreen("play");
                     setAnalyzeInitial(data);
                     setScreen("analyze");
                   }
@@ -1716,7 +1898,7 @@ export default function App() {
             }
             onBack={() => {
               setIsDirty(false);
-              setScreen(playReturnScreen);
+              setScreen(popReturnScreen("play", "notebook"));
             }}
             onDirtyChange={setIsDirty}
             onNotify={showStatus}
