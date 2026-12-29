@@ -104,12 +104,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isHtmlResponse = (res) =>
+    (res.headers.get('content-type') || '').toLowerCase().includes('text/html');
+
   // SPA navigation: network-first so deployments update quickly, fallback to cached index.html offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && isHtmlResponse(res)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
           }
@@ -124,20 +127,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Hashed Vite assets: cache-first
+  // Hashed Vite assets: cache-first, never cache or serve SPA HTML fallbacks
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
-      caches.match(request).then(
-        (cached) =>
-          cached ||
-          fetch(request).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-            }
+      caches.match(request).then((cached) => {
+        if (cached && !isHtmlResponse(cached)) return cached;
+        if (cached && isHtmlResponse(cached)) {
+          caches.open(CACHE_NAME).then((cache) => cache.delete(request));
+        }
+        return fetch(request).then((res) => {
+          if (res.ok && !isHtmlResponse(res)) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
             return res;
-          }),
-      ),
+          }
+          if (res.ok && isHtmlResponse(res)) {
+            return new Response('', { status: 404, statusText: 'Not Found' });
+          }
+          return res;
+        });
+      }),
     );
     return;
   }
@@ -147,7 +156,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !isHtmlResponse(res)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
@@ -163,7 +172,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !isHtmlResponse(res)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
