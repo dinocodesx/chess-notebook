@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StockfishEngine } from "../lib/engine/engine";
 
 /**
@@ -36,14 +36,17 @@ export function useStockfish() {
     };
   }, []);
 
-  return {
-    getEngine,
-    stop,
-    nextRunId,
-    isCurrentRun,
-    busy,
-    setBusy,
-    error,
-    setError,
-  };
+  return useMemo(
+    () => ({
+      getEngine,
+      stop,
+      nextRunId,
+      isCurrentRun,
+      busy,
+      setBusy,
+      error,
+      setError,
+    }),
+    [getEngine, stop, nextRunId, isCurrentRun, busy, error],
+  );
 }

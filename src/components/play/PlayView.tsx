@@ -194,6 +194,7 @@ export default function PlayView({
   const [blindfold, setBlindfold] = useState<BlindfoldMode>("off");
   const [checkBusy, setCheckBusy] = useState(false);
   const engine = useStockfish();
+  const { stop: stopEngine } = engine;
 
   const autoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -209,11 +210,11 @@ export default function PlayView({
 
   useEffect(
     () => () => {
-      engine.stop();
+      stopEngine();
       if (autoTimerRef.current !== null) clearTimeout(autoTimerRef.current);
       if (leaveTimerRef.current !== null) clearTimeout(leaveTimerRef.current);
     },
-    [engine],
+    [stopEngine],
   );
 
   const currentChess = useMemo(
