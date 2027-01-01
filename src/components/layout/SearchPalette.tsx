@@ -29,7 +29,6 @@ import {
   type LibraryPack,
 } from "../../lib/data/libraryCatalog";
 import { isPluginEnabled, TOOL_PLUGINS } from "../../lib/plugins";
-import { isDueForReview } from "../../lib/storage/review";
 import AppIcon, { type AppIconName } from "../ui/AppIcon";
 import BookmarkIcon from "../ui/BookmarkIcon";
 import PinIcon from "../ui/PinIcon";
@@ -45,7 +44,6 @@ interface PaletteItem {
   title: string;
   subtitle?: string;
   badge?: string;
-  due?: boolean;
   bookmarked?: boolean;
   pinned?: boolean;
   icon: PaletteIconName;
@@ -126,9 +124,6 @@ interface SearchPaletteProps {
   items: readonly GameItem[];
   pinnedGames: readonly string[];
   bookmarkedIds: readonly string[];
-  reviewEnabled: boolean;
-  dueCount: number;
-  problemCount: number;
   plugins: PluginMap;
   soundEnabled: boolean;
   theme: ThemeMode;
@@ -136,7 +131,6 @@ interface SearchPaletteProps {
   onOpenGame: (game: GameItem, mode: PlayMode) => void;
   onNavigate: (target: Screen, opts?: NavigateOptions) => void;
   onNewGame: () => void;
-  onStartReviewQueue: (mode: "due" | "problems") => void;
   onToggleSidebar: () => void;
   onToggleSound: () => void;
   onChangeTheme: (theme: ThemeMode) => void;
@@ -157,9 +151,6 @@ function SearchPaletteDialog({
   items,
   pinnedGames,
   bookmarkedIds,
-  reviewEnabled,
-  dueCount,
-  problemCount,
   plugins,
   soundEnabled,
   theme,
@@ -167,7 +158,6 @@ function SearchPaletteDialog({
   onOpenGame,
   onNavigate,
   onNewGame,
-  onStartReviewQueue,
   onToggleSidebar,
   onToggleSound,
   onChangeTheme,
@@ -355,20 +345,6 @@ function SearchPaletteDialog({
         onSelect: () =>
           onNavigate("notebook", { filter: "all", phase, group: null }),
       })),
-      ...(reviewEnabled
-        ? [
-            {
-              id: "page-due",
-              title: "Due for review",
-              subtitle: `${dueCount} variation${dueCount === 1 ? "" : "s"} due today`,
-              badge: "Notebook",
-              icon: "due" as PaletteIconName,
-              keywords: "spaced repetition review due today",
-              onSelect: () =>
-                onNavigate("notebook", { filter: "due", phase: "", group: null }),
-            },
-          ]
-        : []),
       ...TOOL_PLUGINS.filter((p) => isPluginEnabled(plugins, p.id)).map((p) => ({
         id: `tool-${p.id}`,
         title: p.name,
@@ -408,32 +384,6 @@ function SearchPaletteDialog({
         keywords: "create add record new game variation",
         onSelect: onNewGame,
       },
-      ...(reviewEnabled && dueCount > 0
-        ? [
-            {
-              id: "action-review-due",
-              title: "Start due review queue",
-              subtitle: `Drill ${dueCount} due line${dueCount === 1 ? "" : "s"} back-to-back`,
-              badge: "Action",
-              icon: "due" as PaletteIconName,
-              keywords: "practice drill due review queue",
-              onSelect: () => onStartReviewQueue("due"),
-            },
-          ]
-        : []),
-      ...(problemCount > 0
-        ? [
-            {
-              id: "action-review-problems",
-              title: "Drill problem moves",
-              subtitle: `${problemCount} missed position${problemCount === 1 ? "" : "s"}`,
-              badge: "Action",
-              icon: "rush" as PaletteIconName,
-              keywords: "mistakes leeches problem moves drill practice",
-              onSelect: () => onStartReviewQueue("problems"),
-            },
-          ]
-        : []),
       ...(canToggleSidebar
         ? [
             {
@@ -516,7 +466,6 @@ function SearchPaletteDialog({
   }, [
     bookmarkedIds.length,
     canToggleSidebar,
-    dueCount,
     items.length,
     onChangeTheme,
     onExport,
@@ -524,12 +473,9 @@ function SearchPaletteDialog({
     onImportTrigger,
     onNavigate,
     onNewGame,
-    onStartReviewQueue,
     onToggleSidebar,
     onToggleSound,
     plugins,
-    problemCount,
-    reviewEnabled,
     soundEnabled,
     theme,
   ]);
@@ -592,7 +538,6 @@ function SearchPaletteDialog({
         section: "variations",
         title: entry.title,
         subtitle: parts.join(" · "),
-        due: reviewEnabled && isDueForReview(g),
         bookmarked: bookmarkedSet.has(g.id),
         icon: "variation",
         score,
@@ -731,7 +676,6 @@ function SearchPaletteDialog({
     onSearchInNotebook,
     pinnedSet,
     resultsQuery,
-    reviewEnabled,
     staticEntries,
   ]);
 
@@ -937,11 +881,6 @@ function SearchPaletteDialog({
                                         size={12}
                                         className="text-accent"
                                       />
-                                    )}
-                                    {item.due && (
-                                      <span className="flex-none rounded border border-inaccuracy px-1 py-px text-[10px] font-medium leading-tight text-inaccuracy">
-                                        Due
-                                      </span>
                                     )}
                                   </span>
                                   {item.subtitle && (

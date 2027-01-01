@@ -327,9 +327,8 @@ export default function AuthView({
         </p>
       ) : (
         <p className="mb-4 text-[13px] leading-relaxed opacity-75">
-          Each account has its own private notebook, settings, and review
-          history on this device. Passwords are protected with salted
-          PBKDF2-SHA256 hashing.
+          Each account has its own private notebook, settings, and stats on this
+          device. Passwords are protected with salted PBKDF2-SHA256 hashing.
         </p>
       )}
 

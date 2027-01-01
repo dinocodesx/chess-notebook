@@ -30,7 +30,7 @@ src/
 │   ├── engine/                     # Stockfish UCI worker wrapper & move evaluation/badges
 │   ├── bots/                       # 1000–3500 Elo bot roster, adaptive Nemesis & game archive
 │   ├── pgn/                        # PGN import/export, annotated PGN, online lookup & PDF print sheet
-│   ├── storage/                    # Local accounts, IndexedDB, localStorage, SRS review & activity streaks
+│   ├── storage/                    # Local accounts, IndexedDB, localStorage & activity streaks
 │   └── data/                       # Countries, theoretical endgames & library pack catalog
 └── components/
     ├── ui/                         # Shared primitives (BackButton, DangerButton, MoreMenu, Toasts, etc.)

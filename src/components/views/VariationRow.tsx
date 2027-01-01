@@ -19,7 +19,6 @@ interface VariationRowProps {
   game: GameItem;
   subtitle?: string;
   isSelected?: boolean;
-  showDue?: boolean;
   isBookmarked?: boolean;
   onToggleBookmark?: (gameId: string) => void;
   onOpenGame: (game: GameItem, mode: PlayMode) => void;
@@ -33,7 +32,6 @@ export default function VariationRow({
   game,
   subtitle = "",
   isSelected = false,
-  showDue = false,
   isBookmarked = false,
   onToggleBookmark,
   onOpenGame,
@@ -61,11 +59,6 @@ export default function VariationRow({
             <strong className="item-title truncate text-[14.5px] max-sm:whitespace-normal">
               {game.vari || "Main line"}
             </strong>
-            {showDue && (
-              <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                Due
-              </span>
-            )}
             {game.tags?.slice(0, 3).map((tag) => (
               <span
                 key={tag}

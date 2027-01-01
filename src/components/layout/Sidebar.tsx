@@ -24,10 +24,6 @@ interface SidebarProps {
   phaseCounts: Record<string, number>;
   totalCount: number;
   bookmarkCount?: number;
-  dueCount: number;
-  problemCount?: number;
-  reviewEnabled: boolean;
-  onStartReviewQueue?: (mode: "due" | "problems") => void;
   plugins: PluginMap;
   activeUser: AccountSummary | null;
   searchQuery: string;
@@ -52,10 +48,6 @@ export default function Sidebar({
   phaseCounts,
   totalCount,
   bookmarkCount = 0,
-  dueCount,
-  problemCount = 0,
-  reviewEnabled,
-  onStartReviewQueue,
   plugins,
   activeUser,
   searchQuery,
@@ -364,41 +356,6 @@ export default function Sidebar({
               </button>
             );
           })}
-
-          {reviewEnabled && (
-            <button
-              type="button"
-              className={itemClass(
-                activeScreen === "notebook" && homeFilter === "due",
-                isMobileDrawer,
-              )}
-              onClick={() => go("notebook", { filter: "due", phase: "" })}
-            >
-              <span className="flex items-center gap-2">
-                <AppIcon name="due" />
-                <span>Due for review</span>
-              </span>
-              <span className="text-[11.5px] opacity-75">{dueCount}</span>
-            </button>
-          )}
-          {problemCount > 0 && onStartReviewQueue && (
-            <button
-              type="button"
-              className={itemClass(activeScreen === "review", isMobileDrawer)}
-              onClick={() => {
-                onStartReviewQueue("problems");
-                onCloseMobile();
-              }}
-            >
-              <span className="flex items-center gap-2">
-                <AppIcon name="rush" />
-                <span>Problem moves</span>
-              </span>
-              <span className="text-[11.5px] text-blunder opacity-90">
-                {problemCount}
-              </span>
-            </button>
-          )}
         </div>
 
         {TOOL_PLUGIN_GROUPS.map((group) => {

@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import type { GameItem, MoveStatsMap, PlayMode } from "../../types";
+import type { GameItem, PlayMode } from "../../types";
 import { hasBuiltinGuide } from "../../lib/storage/guides";
-import { getGroupMastery } from "../../lib/storage/moveStats";
-import { isDueForReview } from "../../lib/storage/review";
 import AppIcon from "../ui/AppIcon";
 import BackButton from "../ui/BackButton";
 import DangerButton from "../ui/DangerButton";
@@ -26,14 +24,10 @@ interface GroupSubpageProps {
   onOpenGroup: (groupName: string) => void;
   onGuideSplitChange?: (isSplit: boolean) => void;
   onNotify?: (msg: string) => void;
-  isDueView: boolean;
   isPinned?: boolean;
   onTogglePin: () => void;
   bookmarkedSet?: ReadonlySet<string> | null;
   onToggleBookmark?: (gameId: string) => void;
-  reviewEnabled: boolean;
-  reviewShowBadge: boolean;
-  moveStats?: MoveStatsMap;
   activePicked: ReadonlySet<string>;
   renaming: string | null;
   renameVal: string;
@@ -64,14 +58,10 @@ export default function GroupSubpage({
   onOpenGroup,
   onGuideSplitChange,
   onNotify,
-  isDueView,
   isPinned = false,
   onTogglePin,
   bookmarkedSet = null,
   onToggleBookmark,
-  reviewEnabled,
-  reviewShowBadge,
-  moveStats = {},
   activePicked,
   renaming,
   renameVal,
@@ -89,11 +79,6 @@ export default function GroupSubpage({
   renderCheckbox,
 }: GroupSubpageProps) {
   const sample = shown[0] || all[0];
-  const groupDueCount =
-    reviewEnabled && reviewShowBadge
-      ? all.filter((x) => isDueForReview(x)).length
-      : 0;
-  const mastery = getGroupMastery(moveStats, name, all);
   const hasBuiltin = hasBuiltinGuide(name);
   const guideSubtitle =
     customGuide !== undefined
@@ -165,21 +150,6 @@ export default function GroupSubpage({
                       {sample.kind}
                     </span>
                   )}
-                  {groupDueCount > 0 && (
-                    <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[11px] font-medium text-inaccuracy">
-                      {groupDueCount} due
-                    </span>
-                  )}
-                  {mastery.masteredPct !== null && (
-                    <span className="badge-good rounded border px-1.5 py-0.5 text-[11px] font-medium">
-                      {mastery.masteredPct}% mastered
-                    </span>
-                  )}
-                  {mastery.leeches > 0 && (
-                    <span className="badge-blunder rounded border px-1.5 py-0.5 text-[11px] font-medium">
-                      {mastery.leeches} leech{mastery.leeches === 1 ? "" : "es"}
-                    </span>
-                  )}
                 </div>
               </>
             )}
@@ -191,9 +161,9 @@ export default function GroupSubpage({
             <button
               type="button"
               className="btn btn-primary whitespace-nowrap text-[13px] max-sm:min-h-[34px] max-sm:px-2.5 max-sm:py-1 max-sm:text-[12.5px]"
-              onClick={() => onPractiseAll(isDueView ? shown : all)}
+              onClick={() => onPractiseAll(all)}
             >
-              {isDueView ? "Practise due" : "Practise all"}
+              Practise all
             </button>
           )}
           {sample && (
@@ -309,7 +279,6 @@ export default function GroupSubpage({
               separator: " · ",
             })}
             isSelected={activePicked.has(g.id)}
-            showDue={reviewEnabled && reviewShowBadge && isDueForReview(g)}
             isBookmarked={!!bookmarkedSet?.has(g.id)}
             onToggleBookmark={onToggleBookmark}
             onOpenGame={onOpenGame}

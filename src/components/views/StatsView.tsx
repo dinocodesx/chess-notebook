@@ -3,7 +3,6 @@ import type {
   ActivityMap,
   BotArchiveEntry,
   GameItem,
-  MoveStatsMap,
   ScoutingGameRecord,
 } from "../../types";
 import { computeArchiveStats } from "../../lib/bots/botArchive";
@@ -11,7 +10,6 @@ import { loadAccountNumber } from "../../lib/browserUtils";
 import { loadPuzzleRating } from "../../lib/chess/puzzleUtils";
 import { PHASES } from "../../lib/constants";
 import { buildHeatmapWeeks, computeStreak } from "../../lib/storage/activity";
-import { getDueGames } from "../../lib/storage/review";
 import SidebarToggleButton from "../ui/SidebarToggleButton";
 import OpeningTreePanel from "./OpeningTreePanel";
 import ScoutingReportPanel from "./ScoutingReportPanel";
@@ -20,13 +18,11 @@ interface StatsViewProps {
   items: readonly GameItem[];
   botArchive: readonly BotArchiveEntry[];
   activityMap?: ActivityMap;
-  moveStats?: MoveStatsMap;
   scoutingRecords?: readonly ScoutingGameRecord[];
   onClearScouting?: () => void;
   nemesisElo?: number;
   dailyGoal?: number;
   accountId: string | null;
-  reviewEnabled: boolean;
   sidebarDesktopOpen: boolean;
   onToggleSidebar: () => void;
 }
@@ -35,13 +31,11 @@ export default function StatsView({
   items,
   botArchive,
   activityMap = {},
-  moveStats = {},
   scoutingRecords = [],
   onClearScouting = () => {},
   nemesisElo = 1400,
   dailyGoal = 10,
   accountId,
-  reviewEnabled,
   sidebarDesktopOpen,
   onToggleSidebar,
 }: StatsViewProps) {
@@ -59,10 +53,6 @@ export default function StatsView({
   const heatmap = useMemo(
     () => buildHeatmapWeeks(activityMap, 52),
     [activityMap],
-  );
-  const dueCount = useMemo(
-    () => (reviewEnabled ? getDueGames(items).length : 0),
-    [items, reviewEnabled],
   );
 
   const highestWinElo = useMemo(() => {
@@ -175,7 +165,6 @@ export default function StatsView({
           records={scoutingRecords}
           botArchive={botArchive}
           items={items}
-          moveStats={moveStats}
           onClearScouting={onClearScouting}
         />
       ) : tab === "tree" ? (
@@ -216,10 +205,7 @@ export default function StatsView({
           <div className="mt-1 font-mono text-[1.6rem] font-bold">
             {puzzleRating}
           </div>
-          <div className="text-[11.5px] text-muted">
-            Rush best: {rushBest}
-            {reviewEnabled ? ` · ${dueCount} due` : ""}
-          </div>
+          <div className="text-[11.5px] text-muted">Rush best: {rushBest}</div>
         </div>
       </div>
 

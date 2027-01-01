@@ -12,7 +12,6 @@ import type {
   PlayMode,
   PlaySession,
   PromoState,
-  ReviewState,
   Settings,
   SidePreference,
 } from "../../types";
@@ -33,7 +32,6 @@ import {
 import { STARTING_FEN } from "../../lib/chess/fenUtils";
 import { detectOpening } from "../../lib/chess/openingDetector";
 import { classifyMove, formatEval } from "../../lib/engine/evaluation";
-import type { RecordMoveAttemptInput } from "../../lib/storage/moveStats";
 import {
   getMoveSoundKind,
   playChessSound,
@@ -81,8 +79,6 @@ interface PlayViewProps {
   onSaveGame: (game: GameItem) => boolean;
   onUpdateMarks: (gameId: string, marks: MarksMap) => boolean;
   onUpdateComments?: (gameId: string, comments: CommentsMap) => boolean;
-  onRecordReview?: (gameId: string, misses: number) => ReviewState | null;
-  onRecordMoveAttempt?: (input: RecordMoveAttemptInput) => void;
   onExportPgn?: (target: string[]) => void;
   onAnalyze?: (data: AnalyzeInitialData) => void;
   onPlayFromPosition?: (setup: BotInitialSetup) => void;
@@ -102,8 +98,6 @@ export default function PlayView({
   onSaveGame,
   onUpdateMarks,
   onUpdateComments,
-  onRecordReview,
-  onRecordMoveAttempt,
   onExportPgn,
   onAnalyze,
   onPlayFromPosition,
@@ -306,28 +300,12 @@ export default function PlayView({
               [x.moves, ...(x.branches || [])].includes(chosenLine.join(" ")),
           )
         : null;
-      const reviewTargetId = drill ? hit?.id : gameId;
-      let reviewSuffix = "";
-      if (+settings.reviewEnabled && reviewTargetId && onRecordReview) {
-        const rev = onRecordReview(reviewTargetId, curMisses);
-        if (rev?.interval) {
-          reviewSuffix = ` Next review in ${rev.interval} day${rev.interval === 1 ? "" : "s"}.`;
-        }
-      }
       playSoundIfEnabled("complete");
       setMsg(
-        `Line complete${drill ? ` (${hit ? hit.vari : ""})` : ""}. Wrong moves: ${curMisses}.${reviewSuffix}`,
+        `Line complete${drill ? ` (${hit ? hit.vari : ""})` : ""}. Wrong moves: ${curMisses}.`,
       );
     },
-    [
-      drill,
-      items,
-      form.name,
-      gameId,
-      settings.reviewEnabled,
-      onRecordReview,
-      playSoundIfEnabled,
-    ],
+    [drill, items, form.name, playSoundIfEnabled],
   );
 
   const copyCurrentFen = useCallback(async () => {
@@ -774,20 +752,6 @@ export default function PlayView({
       return;
     }
 
-    const fenBeforeMove = getBoardAt(form.fen, activeLine, done).fen();
-    if (want && gameId && onRecordMoveAttempt) {
-      onRecordMoveAttempt({
-        fenKey: getChessPositionKey(getBoardAt(form.fen, activeLine, done)),
-        expectedSan: want.san,
-        correct: mv.san === want.san,
-        gameId,
-        gameName: form.name.trim(),
-        vari: form.vari.trim(),
-        fen: fenBeforeMove,
-        side: want.color,
-      });
-    }
-
     if (!want || mv.san !== want.san) {
       const nm = misses + 1;
       playSoundIfEnabled("wrong");
@@ -970,7 +934,6 @@ export default function PlayView({
       blackFlag: form.blackFlag || "",
       place: form.place.trim(),
       year: form.year.trim(),
-      ...(asNew || !initialGame.review ? {} : { review: initialGame.review }),
       branches: tree
         .slice(1)
         .filter((l) => l.length && !parseMoves(l.join(" "), fen).error)

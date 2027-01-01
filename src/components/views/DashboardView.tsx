@@ -4,7 +4,6 @@ import type {
   ActivityMap,
   BotArchiveEntry,
   GameItem,
-  MoveStatsMap,
   NavigateOptions,
   PluginMap,
   Screen,
@@ -14,8 +13,6 @@ import { loadAccountNumber } from "../../lib/browserUtils";
 import { MAX_PINNED_GAMES, PHASES } from "../../lib/constants";
 import { isPluginEnabled } from "../../lib/plugins";
 import { computeStreak } from "../../lib/storage/activity";
-import { computeMasterySummary } from "../../lib/storage/moveStats";
-import { getDueGames, isDueForReview } from "../../lib/storage/review";
 import PinIcon from "../ui/PinIcon";
 import SidebarToggleButton from "../ui/SidebarToggleButton";
 
@@ -127,18 +124,15 @@ interface DashboardViewProps {
   groupKinds?: Record<string, string>;
   botArchive: readonly BotArchiveEntry[];
   activityMap?: ActivityMap;
-  moveStats?: MoveStatsMap;
   nemesisElo?: number;
   dailyGoal?: number;
   accountId: string | null;
-  reviewEnabled: boolean;
   plugins: PluginMap;
   showReminder: boolean;
   sidebarDesktopOpen: boolean;
   onToggleSidebar: () => void;
   onNewGame: () => void;
   onNavigate: (target: Screen, opts?: NavigateOptions) => void;
-  onStartReviewQueue?: (mode: "due" | "problems") => void;
   onExport: () => void;
 }
 
@@ -151,39 +145,23 @@ export default function DashboardView({
   groupKinds = {},
   botArchive,
   activityMap = {},
-  moveStats = {},
   nemesisElo = 1400,
   dailyGoal = 10,
   accountId,
-  reviewEnabled,
   plugins,
   showReminder,
   sidebarDesktopOpen,
   onToggleSidebar,
   onNewGame,
   onNavigate,
-  onStartReviewQueue,
   onExport,
 }: DashboardViewProps) {
   const streak = useMemo(() => computeStreak(activityMap), [activityMap]);
   const botStats = useMemo(() => computeArchiveStats(botArchive), [botArchive]);
-  const mastery = useMemo(() => computeMasterySummary(moveStats), [moveStats]);
   const rushBest = useMemo(
     () => loadAccountNumber("puzzleRushBest", accountId, 0),
     [accountId],
   );
-  const dueCount = useMemo(
-    () => (reviewEnabled ? getDueGames(items).length : 0),
-    [items, reviewEnabled],
-  );
-  const dueByGroup = useMemo(() => {
-    if (!reviewEnabled || !pinnedGames.length) return {} as Record<string, number>;
-    const counts: Record<string, number> = {};
-    for (const g of items) {
-      if (isDueForReview(g)) counts[g.name] = (counts[g.name] || 0) + 1;
-    }
-    return counts;
-  }, [items, reviewEnabled, pinnedGames.length]);
 
   const goalPct = Math.min(
     100,
@@ -195,40 +173,16 @@ export default function DashboardView({
       : null;
 
   const allQuickActions: QuickAction[] = [
-    ...(onStartReviewQueue && dueCount > 0
-      ? [
-          {
-            id: "practice" as ActionIconName,
-            title: "Start due review queue",
-            description: `Drill all ${dueCount} due line${dueCount === 1 ? "" : "s"} back-to-back.`,
-            onClick: () => onStartReviewQueue("due"),
-            always: true,
-          },
-        ]
-      : []),
-    ...(onStartReviewQueue && mastery.problemCount > 0
-      ? [
-          {
-            id: "rush" as ActionIconName,
-            title: "Drill problem moves",
-            description: `${mastery.problemCount} missed position${mastery.problemCount === 1 ? "" : "s"} (${mastery.leechCount} leech${mastery.leechCount === 1 ? "" : "es"}).`,
-            onClick: () => onStartReviewQueue("problems"),
-            always: true,
-          },
-        ]
-      : []),
     {
       id: "practice",
-      title: dueCount > 0 ? "Review due lines" : "Practice",
+      title: "Practice",
       description:
-        dueCount > 0
-          ? `${dueCount} variation${dueCount === 1 ? "" : "s"} due for review.`
-          : items.length > 0
-            ? `Drill your ${items.length} saved variation${items.length === 1 ? "" : "s"}.`
-            : "Browse and drill your saved lines.",
+        items.length > 0
+          ? `Drill your ${items.length} saved variation${items.length === 1 ? "" : "s"}.`
+          : "Browse and drill your saved lines.",
       onClick: () =>
         onNavigate("notebook", {
-          filter: dueCount > 0 ? "due" : "all",
+          filter: "all",
           phase: "",
         }),
       always: true,
@@ -324,9 +278,7 @@ export default function DashboardView({
             </h2>
             <p className="m-0 mt-1 text-[13.5px] text-muted">
               {items.length > 0
-                ? `${items.length} variation${items.length === 1 ? "" : "s"} in your practice notebook${
-                    reviewEnabled ? ` · ${dueCount} due today` : ""
-                  }`
+                ? `${items.length} variation${items.length === 1 ? "" : "s"} in your practice notebook`
                 : "Start by creating a game or loading a pack from Library packs."}
             </p>
           </div>
@@ -357,20 +309,16 @@ export default function DashboardView({
           className="cursor-pointer rounded-lg border border-line bg-surface p-4 text-left transition-colors hover:border-line-strong hover:bg-elevated"
           onClick={() =>
             onNavigate("notebook", {
-              filter: reviewEnabled && dueCount > 0 ? "due" : "all",
+              filter: "all",
               phase: "",
             })
           }
         >
-          <div className="text-[12px] text-muted">
-            {reviewEnabled ? "Due for review" : "Saved lines"}
-          </div>
+          <div className="text-[12px] text-muted">Saved lines</div>
           <div className="mt-1 text-[1.5rem] font-bold text-ink">
-            {reviewEnabled ? dueCount : items.length}
+            {items.length}
           </div>
-          <div className="text-[11.5px] text-muted">
-            {reviewEnabled ? `${items.length} total saved` : "Open practice"}
-          </div>
+          <div className="text-[11.5px] text-muted">Open practice</div>
         </button>
 
         <div className="rounded-lg border border-line bg-surface p-4">
@@ -384,16 +332,10 @@ export default function DashboardView({
         </div>
 
         <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-[12px] text-muted">
-            {mastery.totalTracked > 0 ? "Mastery" : "Puzzle Rush best"}
-          </div>
-          <div className="mt-1 text-[1.5rem] font-bold">
-            {mastery.totalTracked > 0 ? `${mastery.masteryPct}%` : rushBest}
-          </div>
+          <div className="text-[12px] text-muted">Puzzle Rush best</div>
+          <div className="mt-1 text-[1.5rem] font-bold">{rushBest}</div>
           <div className="text-[11.5px] text-muted">
-            {mastery.totalTracked > 0
-              ? `${mastery.leechCount} leech${mastery.leechCount === 1 ? "" : "es"} · Rush ${rushBest}`
-              : `Nemesis Elo: ${nemesisElo}`}
+            Nemesis Elo: {nemesisElo}
           </div>
         </div>
       </div>
@@ -420,7 +362,6 @@ export default function DashboardView({
             {pinnedGames.map((name) => {
               const count = groupCounts[name] || 0;
               const kind = groupKinds[name] || "Games";
-              const groupDue = dueByGroup[name] || 0;
               return (
                 <button
                   key={name}
@@ -437,11 +378,6 @@ export default function DashboardView({
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <PinIcon filled size={14} className="text-accent" />
-                    {groupDue > 0 && (
-                      <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                        {groupDue} due
-                      </span>
-                    )}
                   </div>
                   <div className="w-full min-w-0">
                     <div className="truncate text-[14px] font-bold text-ink group-hover:underline group-hover:underline-offset-4">

@@ -4,7 +4,6 @@ export type AppIconName =
   | "home"
   | "all"
   | "bookmarks"
-  | "due"
   | "library"
   | "user"
   | "settings"
@@ -114,13 +113,6 @@ export default function AppIcon({
       return (
         <svg {...common}>
           <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
-        </svg>
-      );
-    case "due":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="9" />
-          <polyline points="12 7 12 12 15 15" />
         </svg>
       );
     case "coords":

@@ -1,4 +1,4 @@
-import type { CommentsMap, GameItem, ReviewState, Settings } from "../../types";
+import type { CommentsMap, GameItem, Settings } from "../../types";
 import { downloadFile } from "../browserUtils";
 import {
   cleanMarks,
@@ -358,9 +358,6 @@ export async function parseImportFiles(
         marks: cleanMarks(x?.marks),
         comments,
         ...(tags.length ? { tags } : {}),
-        ...(x?.review && typeof x.review === "object"
-          ? { review: x.review as ReviewState }
-          : {}),
       });
     }
     const merged = mergeGamesWithDedup(validGames, next);

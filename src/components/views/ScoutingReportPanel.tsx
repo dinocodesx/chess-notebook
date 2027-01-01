@@ -2,10 +2,8 @@ import { useMemo } from "react";
 import type {
   BotArchiveEntry,
   GameItem,
-  MoveStatsMap,
   ScoutingGameRecord,
 } from "../../types";
-import { computeMasterySummary } from "../../lib/storage/moveStats";
 import { buildScoutingReport } from "../../lib/storage/scouting";
 import DangerButton from "../ui/DangerButton";
 
@@ -13,7 +11,6 @@ interface ScoutingReportPanelProps {
   records: readonly ScoutingGameRecord[];
   botArchive: readonly BotArchiveEntry[];
   items: readonly GameItem[];
-  moveStats: MoveStatsMap;
   onClearScouting: () => void;
 }
 
@@ -40,19 +37,17 @@ export default function ScoutingReportPanel({
   records,
   botArchive,
   items,
-  moveStats,
   onClearScouting,
 }: ScoutingReportPanelProps) {
   const report = useMemo(
     () => buildScoutingReport(records, botArchive, items),
     [records, botArchive, items],
   );
-  const mastery = useMemo(() => computeMasterySummary(moveStats), [moveStats]);
 
   return (
     <div className="mt-5 grid gap-4">
       {/* Top KPI strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-line bg-surface p-4">
           <div className="text-[11.5px] uppercase text-muted">Analyzed</div>
           <div className="mt-1 text-[1.6rem] font-bold">
@@ -78,17 +73,6 @@ export default function ScoutingReportPanel({
             {report.timeTroubleBlunders > 0
               ? `${report.timeTroubleBlunders} in <60s`
               : "local Stockfish"}
-          </div>
-        </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <div className="text-[11.5px] uppercase text-muted">
-            Repertoire Mastery
-          </div>
-          <div className="mt-1 text-[1.6rem] font-bold text-good">
-            {mastery.totalTracked ? `${mastery.masteryPct}%` : "—"}
-          </div>
-          <div className="text-[11.5px] text-muted">
-            {mastery.leechCount} leech{mastery.leechCount === 1 ? "" : "es"}
           </div>
         </div>
       </div>

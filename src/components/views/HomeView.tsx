@@ -1,11 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type {
-  GameItem,
-  HomeFilter,
-  MoveStatsMap,
-  Phase,
-  PlayMode,
-} from "../../types";
+import type { GameItem, HomeFilter, Phase, PlayMode } from "../../types";
 import { isEditableTarget, scrollPageToTop } from "../../lib/browserUtils";
 import {
   matchesMoveQuery,
@@ -13,8 +7,6 @@ import {
   parseMoveSearchQuery,
 } from "../../lib/chess/chessUtils";
 import { INFO_KEYS } from "../../lib/constants";
-import { getGroupMastery, getProblemPositions } from "../../lib/storage/moveStats";
-import { isDueForReview } from "../../lib/storage/review";
 import DangerButton from "../ui/DangerButton";
 import MoreMenu from "../ui/MoreMenu";
 import PinIcon from "../ui/PinIcon";
@@ -50,10 +42,6 @@ interface HomeViewProps {
   bookmarkedIds?: readonly string[];
   onToggleBookmark?: (gameId: string) => void;
   searchQuery: string;
-  reviewEnabled: boolean;
-  reviewShowBadge: boolean;
-  moveStats?: MoveStatsMap;
-  onStartReviewQueue?: (mode: "due" | "problems") => void;
   sidebarDesktopOpen: boolean;
   onToggleSidebar: () => void;
   onOpenGame: (game: GameItem, mode: PlayMode) => void;
@@ -84,10 +72,6 @@ export default function HomeView({
   bookmarkedIds = [],
   onToggleBookmark,
   searchQuery,
-  reviewEnabled,
-  reviewShowBadge,
-  moveStats = {},
-  onStartReviewQueue,
   sidebarDesktopOpen,
   onToggleSidebar,
   onOpenGame,
@@ -151,8 +135,7 @@ export default function HomeView({
     [searchQuery],
   );
   const isBookmarksView = homeFilter === "bookmarks";
-  const isDueView = reviewEnabled && homeFilter === "due";
-  const phase = isDueView || isBookmarksView ? "" : phaseFilter;
+  const phase = isBookmarksView ? "" : phaseFilter;
 
   const allTags = useMemo(() => {
     const s = new Set<string>();
@@ -161,14 +144,6 @@ export default function HomeView({
     }
     return [...s].sort();
   }, [items]);
-  const problemCount = useMemo(
-    () => getProblemPositions(moveStats).length,
-    [moveStats],
-  );
-  const dueCountAll = useMemo(
-    () => (reviewEnabled ? items.filter((g) => isDueForReview(g)).length : 0),
-    [items, reviewEnabled],
-  );
 
   const searchIndex = useMemo(() => {
     const map = new Map<string, { hay: string; lines: string[][] }>();
@@ -198,7 +173,6 @@ export default function HomeView({
     const filtered = items
       .filter((g) => {
         if (isBookmarksView && !bookmarkedSet.has(g.id)) return false;
-        if (isDueView && !isDueForReview(g)) return false;
         if (phase && g.kind !== phase) return false;
         if (tagFilter && !(g.tags || []).includes(tagFilter)) return false;
         if (!q) return true;
@@ -237,7 +211,6 @@ export default function HomeView({
     q,
     moveQuery,
     searchIndex,
-    isDueView,
     isBookmarksView,
     bookmarkedSet,
   ]);
@@ -392,11 +365,7 @@ export default function HomeView({
               onClick={onToggleSidebar}
             />
             <span className="truncate text-[1.1rem] font-bold">
-              {isBookmarksView
-                ? "Bookmarks"
-                : isDueView
-                  ? "Due for review"
-                  : phaseFilter || "All games"}
+              {isBookmarksView ? "Bookmarks" : phaseFilter || "All games"}
             </span>
           </div>
 
@@ -477,67 +446,39 @@ export default function HomeView({
         </p>
       )}
 
-      {!activeGroupExists && (allTags.length > 0 || (onStartReviewQueue && ((isDueView && dueCountAll > 0) || problemCount > 0))) && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {allTags.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
-                    !tagFilter
-                      ? "chip-accent"
-                      : "border-line bg-surface text-muted hover:text-ink"
-                  }`}
-                  onClick={() => {
-                    setTagFilter("");
-                    scrollPageToTop();
-                  }}
-                >
-                  All tags
-                </button>
-                {allTags.slice(0, 12).map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
-                      tagFilter === tag
-                        ? "chip-accent"
-                        : "border-line bg-surface text-muted hover:text-ink"
-                    }`}
-                    onClick={() => {
-                      setTagFilter(tagFilter === tag ? "" : tag);
-                      scrollPageToTop();
-                    }}
-                  >
-                    #{tag}
-                  </button>
-                ))}
-              </>
-            )}
-          </div>
-          {onStartReviewQueue && (
-            <div className="flex flex-wrap gap-1.5">
-              {isDueView && dueCountAll > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-primary min-h-[30px] px-3 py-1 text-[12px]"
-                  onClick={() => onStartReviewQueue("due")}
-                >
-                  Start due review queue ({dueCountAll})
-                </button>
-              )}
-              {problemCount > 0 && (
-                <button
-                  type="button"
-                  className="btn min-h-[30px] px-3 py-1 text-[12px]"
-                  onClick={() => onStartReviewQueue("problems")}
-                >
-                  Drill problem moves ({problemCount})
-                </button>
-              )}
-            </div>
-          )}
+      {!activeGroupExists && allTags.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
+              !tagFilter
+                ? "chip-accent"
+                : "border-line bg-surface text-muted hover:text-ink"
+            }`}
+            onClick={() => {
+              setTagFilter("");
+              scrollPageToTop();
+            }}
+          >
+            All tags
+          </button>
+          {allTags.slice(0, 12).map((tag) => (
+            <button
+              key={tag}
+              type="button"
+              className={`rounded-full border px-2.5 py-0.5 text-[11.5px] ${
+                tagFilter === tag
+                  ? "chip-accent"
+                  : "border-line bg-surface text-muted hover:text-ink"
+              }`}
+              onClick={() => {
+                setTagFilter(tagFilter === tag ? "" : tag);
+                scrollPageToTop();
+              }}
+            >
+              #{tag}
+            </button>
+          ))}
         </div>
       )}
 
@@ -555,14 +496,10 @@ export default function HomeView({
           onOpenGroup={onActiveGroupChange}
           onGuideSplitChange={setGuideSplit}
           onNotify={onNotify}
-          isDueView={isDueView}
           isPinned={pinnedSet.has(activeGroup)}
           onTogglePin={() => onTogglePin(activeGroup)}
           bookmarkedSet={bookmarkedSet}
           onToggleBookmark={onToggleBookmark}
-          reviewEnabled={reviewEnabled}
-          reviewShowBadge={reviewShowBadge}
-          moveStats={moveStats}
           activePicked={activePicked}
           renaming={renaming}
           renameVal={renameVal}
@@ -583,8 +520,6 @@ export default function HomeView({
         <BookmarksView
           items={filteredItems}
           viewMode={viewMode}
-          reviewEnabled={reviewEnabled}
-          reviewShowBadge={reviewShowBadge}
           activePicked={activePicked}
           onToggleBookmark={onToggleBookmark}
           onOpenGame={onOpenGame}
@@ -598,11 +533,6 @@ export default function HomeView({
           {Object.entries(groups).map(([name, shown]) => {
             const all = allByName.get(name) || shown;
             const sample = shown[0] || all[0];
-            const groupDueCount =
-              reviewEnabled && reviewShowBadge
-                ? all.filter((x) => isDueForReview(x)).length
-                : 0;
-            const mastery = getGroupMastery(moveStats, name, all);
             const singleMeta =
               all.length === 1 && sample
                 ? formatMatchMeta({ ...sample, place: "" }, { includePlace: false })
@@ -628,16 +558,6 @@ export default function HomeView({
                       {name}
                     </h3>
                     <div className="flex flex-none items-center gap-1.5">
-                      {groupDueCount > 0 && (
-                        <span className="rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                          {groupDueCount} due
-                        </span>
-                      )}
-                      {mastery.leeches > 0 && (
-                        <span className="badge-blunder rounded border px-1.5 py-0.5 text-[10px] font-medium">
-                          {mastery.leeches} leech
-                        </span>
-                      )}
                       <button
                         type="button"
                         aria-label={
@@ -695,14 +615,10 @@ export default function HomeView({
                     onClick={(e) => {
                       e.stopPropagation();
                       if (all.length === 1) onOpenGame(sample, "practice");
-                      else onPractiseAll(isDueView ? shown : all);
+                      else onPractiseAll(all);
                     }}
                   >
-                    {all.length === 1
-                      ? "Practise"
-                      : isDueView
-                        ? "Practise due"
-                        : "Practise all"}
+                    {all.length === 1 ? "Practise" : "Practise all"}
                   </button>
                   <span className="text-[12px] font-medium text-muted transition-colors group-hover:text-ink">
                     Open →
@@ -720,11 +636,6 @@ export default function HomeView({
             const isSingle = all.length === 1;
             const rowSelected =
               all.length > 0 && all.every((x) => activePicked.has(x.id));
-            const groupDueCount =
-              reviewEnabled && reviewShowBadge
-                ? all.filter((x) => isDueForReview(x)).length
-                : 0;
-            const mastery = getGroupMastery(moveStats, name, all);
             const singleMeta =
               isSingle && sample
                 ? formatMatchMeta(sample, { includePlace: true })
@@ -772,16 +683,6 @@ export default function HomeView({
                             variations
                           </small>
                         )}
-                        {groupDueCount > 0 && (
-                          <span className="ml-2 flex-none rounded border border-inaccuracy px-1.5 py-0.5 text-[10.5px] font-medium text-inaccuracy">
-                            {isSingle ? "Due" : `${groupDueCount} due`}
-                          </span>
-                        )}
-                        {mastery.leeches > 0 && (
-                          <span className="badge-blunder ml-1.5 flex-none rounded border px-1.5 py-0.5 text-[10px] font-medium">
-                            {mastery.leeches} leech
-                          </span>
-                        )}
                         {singleMeta && (
                           <small className="ml-2 truncate text-[12px] text-muted">
                             {singleMeta}
@@ -821,9 +722,9 @@ export default function HomeView({
                   <button
                     type="button"
                     className="btn min-h-[34px] whitespace-nowrap px-3 py-1 text-[13px]"
-                    onClick={() => onPractiseAll(isDueView ? shown : all)}
+                    onClick={() => onPractiseAll(all)}
                   >
-                    {isDueView ? "Practise due" : "Practise all"}
+                    Practise all
                   </button>
                 )}
                 <button
@@ -925,13 +826,11 @@ export default function HomeView({
               ? q
                 ? "No bookmarks match. Clear the search."
                 : "No bookmarked variations yet. Tap the bookmark icon on any variation or while studying to save it here."
-              : isDueView
-                ? "Nothing due for review right now."
-                : items.length
-                  ? "Nothing matches. Clear the search or switch section."
-                  : "No games yet. Press New game or load a pack from Library packs."}
+              : items.length
+                ? "Nothing matches. Clear the search or switch section."
+                : "No games yet. Press New game or load a pack from Library packs."}
           </p>
-          {!items.length && !isDueView && !isBookmarksView && (
+          {!items.length && !isBookmarksView && (
             <button
               type="button"
               className="btn btn-primary px-4"

@@ -20,13 +20,11 @@ import type {
   GameResult,
   HomeFilter,
   MarksMap,
-  MoveStatsMap,
   NavigateOptions,
   Phase,
   PlayMode,
   PlaySession,
   PluginMap,
-  ReviewQueueSession,
   ScoutingGameRecord,
   Screen,
   Settings,
@@ -41,7 +39,6 @@ import CoordinateTrainerView from "./components/training/CoordinateTrainerView";
 import EndgameArenaView from "./components/training/EndgameArenaView";
 import GuessTheMoveView from "./components/training/GuessTheMoveView";
 import PuzzleRushView from "./components/training/PuzzleRushView";
-import ReviewQueueView from "./components/training/ReviewQueueView";
 import Toasts from "./components/ui/Toasts";
 import AuthView from "./components/views/AuthView";
 import DashboardView from "./components/views/DashboardView";
@@ -101,18 +98,6 @@ import {
   loadEndgameProgress,
   recordEndgameResult,
 } from "./lib/storage/endgameProgress";
-import {
-  clearMoveStats,
-  getProblemPositions,
-  loadMoveStats,
-  recordMoveAttempt,
-  type RecordMoveAttemptInput,
-} from "./lib/storage/moveStats";
-import {
-  getDueGames,
-  recordReviewResult,
-  sortForReview,
-} from "./lib/storage/review";
 import {
   appendScoutingRecord,
   clearScoutingRecords,
@@ -176,17 +161,12 @@ export default function App() {
   const [activityMap, setActivityMap] = useState<ActivityMap>(() =>
     loadActivity(accountId),
   );
-  const [moveStats, setMoveStats] = useState<MoveStatsMap>(() =>
-    loadMoveStats(accountId),
-  );
   const [endgameProgress, setEndgameProgress] = useState<EndgameProgressMap>(
     () => loadEndgameProgress(accountId),
   );
   const [scoutingRecords, setScoutingRecords] = useState<ScoutingGameRecord[]>(
     () => loadScoutingRecords(accountId),
   );
-  const [reviewSession, setReviewSession] =
-    useState<ReviewQueueSession | null>(null);
   const [botInitialSetup, setBotInitialSetup] =
     useState<BotInitialSetup | null>(null);
   const [botMatchReturnScreen, setBotMatchReturnScreen] =
@@ -234,8 +214,6 @@ export default function App() {
   guidesRef.current = guides;
   const sessionRef = useRef(session);
   sessionRef.current = session;
-  const reviewSessionRef = useRef(reviewSession);
-  reviewSessionRef.current = reviewSession;
   const returnStackRef = useRef<Screen[]>(returnStack);
   returnStackRef.current = returnStack;
   const botMatchReturnScreenRef = useRef<Screen | null>(botMatchReturnScreen);
@@ -272,7 +250,6 @@ export default function App() {
           continue;
         }
         if (candidate === "play" && !sessionRef.current) continue;
-        if (candidate === "review" && !reviewSessionRef.current) continue;
         const next = stack.slice(0, i);
         returnStackRef.current = next;
         setReturnStack(next);
@@ -378,13 +355,11 @@ export default function App() {
     setBotArchive(loadBotArchive(accountId));
     setNemesisElo(loadNemesisElo(accountId));
     setActivityMap(loadActivity(accountId));
-    setMoveStats(loadMoveStats(accountId));
     setEndgameProgress(loadEndgameProgress(accountId));
     setScoutingRecords(loadScoutingRecords(accountId));
     const loadedGuides = loadGuides(accountId);
     setGuides(loadedGuides);
     guidesRef.current = loadedGuides;
-    setReviewSession(null);
     setBotInitialSetup(null);
     setBotReturnTarget(null);
     setPlayingBot(false);
@@ -615,20 +590,6 @@ export default function App() {
     [commitItems],
   );
 
-  const handleRecordReview = useCallback(
-    (gameId: string, misses: number) => {
-      if (!+settings.reviewEnabled) return null;
-      const prev = itemsRef.current;
-      const target = prev.find((x) => x.id === gameId);
-      if (!target) return null;
-      const review = recordReviewResult(target, misses, settings);
-      const next = prev.map((x) => (x.id === gameId ? { ...x, review } : x));
-      commitItems(next);
-      return review;
-    },
-    [commitItems, settings],
-  );
-
   const handleDeleteIds = useCallback(
     (ids: string[], customMsg?: string) => {
       const gone = itemsRef.current.filter((x) => ids.includes(x.id));
@@ -849,11 +810,8 @@ export default function App() {
         }
         return next;
       });
-      if (key === "reviewEnabled" && !+value && homeFilter === "due") {
-        setHomeFilter("all");
-      }
     },
-    [accountId, homeFilter, showStatus],
+    [accountId, showStatus],
   );
 
   const handleTogglePlugin = useCallback(
@@ -1025,15 +983,12 @@ export default function App() {
       const sideOf = (g: GameItem) => g.side || makeBoard(g.fen || "").turn();
       const first = all[0];
       if (!first) return;
-      let set = all.filter(
+      const set = all.filter(
         (g) => g.moves && g.fen === first.fen && sideOf(g) === sideOf(first),
       );
       if (!set.length) {
         showStatus("Add some moves to these variations first.");
         return;
-      }
-      if (+settings.reviewEnabled) {
-        set = sortForReview(set, settings.reviewOrder);
       }
       const drillLines = set
         .flatMap((g) => [g.moves, ...(g.branches || [])])
@@ -1055,7 +1010,7 @@ export default function App() {
         );
       }
     },
-    [openPlay, settings.reviewEnabled, settings.reviewOrder, showStatus],
+    [openPlay, showStatus],
   );
 
   const handleImportPgnGames = useCallback(
@@ -1227,16 +1182,6 @@ export default function App() {
     showStatus,
   ]);
 
-  const reviewEnabled = !!+settings.reviewEnabled;
-  const dueCount = useMemo(
-    () => (reviewEnabled ? getDueGames(items).length : 0),
-    [items, reviewEnabled],
-  );
-  const problemPositions = useMemo(
-    () => getProblemPositions(moveStats),
-    [moveStats],
-  );
-
   const phaseCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const g of items) {
@@ -1285,14 +1230,6 @@ export default function App() {
     [accountId],
   );
 
-  const handleRecordMoveAttempt = useCallback(
-    (input: RecordMoveAttemptInput) => {
-      if (!accountId) return;
-      setMoveStats(recordMoveAttempt(accountId, input));
-    },
-    [accountId],
-  );
-
   const handleEndgameFinished = useCallback(
     (endgame: EndgameChallenge, result: GameResult, moveCount: number) => {
       if (!accountId) return;
@@ -1317,42 +1254,6 @@ export default function App() {
     setScoutingRecords([]);
     showStatus("Cleared scouting report history.");
   }, [accountId, showStatus]);
-
-  const startReviewQueue = useCallback(
-    (mode: "due" | "problems") => {
-      if (!requireAuth("run the review queue")) return;
-      const fromScreen = getCurrentReturnSource();
-      setPlayingBot(false);
-      setPlayingRush(false);
-      setBotReturnTarget(null);
-      if (screen !== "review") {
-        pushReturnScreen(fromScreen);
-      }
-      if (mode === "problems") {
-        setReviewSession({
-          mode: "problems",
-          items: [],
-          problemPositions: getProblemPositions(moveStats),
-        });
-      } else {
-        const dueItems = sortForReview(
-          getDueGames(itemsRef.current),
-          settings.reviewOrder,
-        );
-        setReviewSession({ mode: "due", items: dueItems });
-      }
-      setScreen("review");
-    },
-    [
-      getCurrentReturnSource,
-      moveStats,
-      pushReturnScreen,
-      requireAuth,
-      screen,
-      setBotReturnTarget,
-      settings.reviewOrder,
-    ],
-  );
 
   const handleArchiveBotGame = useCallback(
     (entry: BotArchiveEntry) => {
@@ -1389,7 +1290,6 @@ export default function App() {
     clearBotArchive(accountId);
     clearActivity(accountId);
     clearNemesisElo(accountId);
-    clearMoveStats(accountId);
     clearEndgameProgress(accountId);
     clearScoutingRecords(accountId);
     clearWoodpecker(accountId);
@@ -1402,12 +1302,10 @@ export default function App() {
     itemsRef.current = [];
     setBotArchive([]);
     setActivityMap({});
-    setMoveStats({});
     setEndgameProgress({});
     setScoutingRecords([]);
     setGuides({});
     guidesRef.current = {};
-    setReviewSession(null);
     setNemesisElo(DEFAULT_NEMESIS_ELO);
     setTrash([]);
     setExportStamp(0);
@@ -1460,7 +1358,6 @@ export default function App() {
   const showSidebar =
     screen !== "play" &&
     screen !== "analyze" &&
-    screen !== "review" &&
     !(screen === "rush" && playingRush) &&
     !(screen === "bots" && playingBot);
 
@@ -1518,10 +1415,6 @@ export default function App() {
           phaseCounts={phaseCounts}
           totalCount={items.length}
           bookmarkCount={bookmarkedIds.length}
-          dueCount={dueCount}
-          problemCount={problemPositions.length}
-          reviewEnabled={reviewEnabled}
-          onStartReviewQueue={startReviewQueue}
           plugins={settings.plugins}
           activeUser={activeUser}
           searchQuery={searchQuery}
@@ -1553,11 +1446,9 @@ export default function App() {
             groupKinds={groupKinds}
             botArchive={botArchive}
             activityMap={activityMap}
-            moveStats={moveStats}
             nemesisElo={nemesisElo}
             dailyGoal={settings.dailyGoal || 10}
             accountId={accountId}
-            reviewEnabled={reviewEnabled}
             plugins={settings.plugins}
             showReminder={showReminder}
             sidebarDesktopOpen={desktopSidebarOpen}
@@ -1566,7 +1457,6 @@ export default function App() {
               openPlay({ kind: settings.kind, side: settings.side }, "record")
             }
             onNavigate={handleNavigate}
-            onStartReviewQueue={startReviewQueue}
             onExport={handleExport}
           />
         )}
@@ -1589,10 +1479,6 @@ export default function App() {
             bookmarkedIds={bookmarkedIds}
             onToggleBookmark={handleToggleBookmark}
             searchQuery={searchQuery}
-            reviewEnabled={reviewEnabled}
-            reviewShowBadge={!!+settings.reviewShowBadge}
-            moveStats={moveStats}
-            onStartReviewQueue={startReviewQueue}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
             onOpenGame={(g, mode) => openPlay(g, mode)}
@@ -1816,13 +1702,11 @@ export default function App() {
             items={items}
             botArchive={botArchive}
             activityMap={activityMap}
-            moveStats={moveStats}
             scoutingRecords={scoutingRecords}
             onClearScouting={handleClearScouting}
             nemesisElo={nemesisElo}
             dailyGoal={settings.dailyGoal || 10}
             accountId={accountId}
-            reviewEnabled={reviewEnabled}
             sidebarDesktopOpen={desktopSidebarOpen}
             onToggleSidebar={toggleSidebar}
           />
@@ -1853,23 +1737,6 @@ export default function App() {
           />
         )}
 
-        {screen === "review" && reviewSession && (
-          <ReviewQueueView
-            session={reviewSession}
-            settings={settings}
-            onBack={() => {
-              setReviewSession(null);
-              setScreen(popReturnScreen("review", "notebook"));
-            }}
-            onToggleSound={handleToggleSound}
-            onRecordReview={(id, misses) => {
-              handleRecordReview(id, misses);
-            }}
-            onRecordMoveAttempt={handleRecordMoveAttempt}
-            onActivity={handleRecordActivity}
-          />
-        )}
-
         {screen === "play" && session && (
           <PlayView
             key={sessionKey}
@@ -1880,8 +1747,6 @@ export default function App() {
             onSaveGame={handleSaveGame}
             onUpdateMarks={handleUpdateMarks}
             onUpdateComments={handleUpdateComments}
-            onRecordReview={handleRecordReview}
-            onRecordMoveAttempt={handleRecordMoveAttempt}
             onExportPgn={handleExportPgn}
             onToggleSound={handleToggleSound}
             bookmarkedIds={bookmarkedIds}
@@ -1912,9 +1777,6 @@ export default function App() {
         items={items}
         pinnedGames={pinnedGames}
         bookmarkedIds={bookmarkedIds}
-        reviewEnabled={reviewEnabled}
-        dueCount={dueCount}
-        problemCount={problemPositions.length}
         plugins={settings.plugins}
         soundEnabled={!!+settings.sound}
         theme={settings.theme}
@@ -1924,7 +1786,6 @@ export default function App() {
         onNewGame={() =>
           openPlay({ kind: settings.kind, side: settings.side }, "record")
         }
-        onStartReviewQueue={startReviewQueue}
         onToggleSidebar={toggleSidebar}
         onToggleSound={handleToggleSound}
         onChangeTheme={(theme) => handleChangeSetting("theme", theme)}

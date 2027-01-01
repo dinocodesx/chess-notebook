@@ -10,11 +10,10 @@ export type BoardTheme = "brown" | "blue" | "green";
 export type PieceStyle = "classic" | "neo" | "minimal";
 export type SoundPack = "classic" | "wood" | "retro";
 export type WrongMoveBehavior = "retry" | "show";
-export type ReviewOrder = "due" | "weak" | "random";
 export type OnlinePlatform = "chess.com" | "lichess";
 export type BlindfoldMode = "off" | "fade" | "hidden";
 export type PlayMode = "practice" | "study" | "record";
-export type HomeFilter = "all" | "due" | "bookmarks";
+export type HomeFilter = "all" | "bookmarks";
 
 export type ToolPluginId =
   | "bots"
@@ -36,25 +35,12 @@ export type Screen =
   | "library"
   | "settings"
   | "auth"
-  | "review"
   | ToolPluginId;
 
 export type MarkColorIndex = 0 | 1 | 2;
 export type Mark = [from: string, to: string, color: MarkColorIndex];
 export type MarksMap = Record<string, Mark[]>;
 export type CommentsMap = Record<string, string>;
-
-export interface ReviewState {
-  reps: number;
-  interval: number;
-  ease: number;
-  streak: number;
-  dueAt: number;
-  lastAt: number;
-  lastMisses: number;
-  bestMisses: number;
-  totalAttempts: number;
-}
 
 export interface GameInfo {
   white: string;
@@ -78,7 +64,6 @@ export interface GameItem extends GameInfo {
   marks: MarksMap;
   comments: CommentsMap;
   tags?: string[];
-  review?: ReviewState;
 }
 
 export type GameDraft = Partial<Omit<GameItem, "id">> & {
@@ -108,11 +93,6 @@ export interface Settings {
   side: ChessColor;
   kind: Phase;
   remind: number;
-  reviewEnabled: number;
-  reviewInterval: number;
-  reviewMaxMistakes: number;
-  reviewOrder: ReviewOrder;
-  reviewShowBadge: number;
   pinnedGames: string[];
   bookmarkedIds: string[];
 }
@@ -399,23 +379,6 @@ export interface NotebookMoveSuggestion {
   isTransposition?: boolean;
 }
 
-export interface MovePositionStat {
-  fenKey: string;
-  expectedSan: string;
-  gameId: string;
-  gameName: string;
-  vari: string;
-  fen: string;
-  side: ChessColor;
-  attempts: number;
-  misses: number;
-  streak: number;
-  lastAt: number;
-  lastMissedAt: number;
-}
-
-export type MoveStatsMap = Record<string, MovePositionStat>;
-
 export interface EndgameProgressEntry {
   id: string;
   attempts: number;
@@ -484,9 +447,3 @@ export type PuzzleTheme =
   | "review-mistake";
 
 export type PuzzleDifficulty = "all" | "easy" | "medium" | "hard";
-
-export interface ReviewQueueSession {
-  mode: "due" | "problems";
-  items: GameItem[];
-  problemPositions?: MovePositionStat[];
-}

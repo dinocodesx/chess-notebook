@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import featureDoc from "../../../FEATURE.md?raw";
 import type {
   AccountSummary,
   GameItem,
   Settings,
   ToolPluginId,
 } from "../../types";
+import { copyText } from "../../lib/browserUtils";
 import {
   APP_VERSION,
   MAX_PINNED_GAMES,
   ON_OFF,
-  REVIEW_SETTINGS_ROWS,
   SETTINGS_SCHEMA,
   type SettingRowDef,
 } from "../../lib/constants";
@@ -28,7 +29,9 @@ import {
   DEFAULT_ACCENT_COLOR,
   normalizeHexColor,
 } from "../../lib/themeColor";
+import BackButton from "../ui/BackButton";
 import DangerButton from "../ui/DangerButton";
+import MarkdownGuide from "../ui/MarkdownGuide";
 import PinIcon from "../ui/PinIcon";
 import SidebarToggleButton from "../ui/SidebarToggleButton";
 import ToggleSwitch from "../ui/ToggleSwitch";
@@ -108,6 +111,34 @@ export default function SettingsView({
   const [swReady, setSwReady] = useState(false);
   const [storageInfo, setStorageInfo] = useState<StorageUsageInfo | null>(null);
   const [selectedPinToAdd, setSelectedPinToAdd] = useState("");
+  const [showFeatures, setShowFeatures] = useState(false);
+  const [featuresRaw, setFeaturesRaw] = useState(false);
+  const [featuresCopied, setFeaturesCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showFeatures) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowFeatures(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showFeatures]);
+
+  const handleCopyFeatures = async () => {
+    const ok = await copyText(featureDoc);
+    if (!ok) return;
+    setFeaturesCopied(true);
+    if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setFeaturesCopied(false), 2000);
+  };
 
   const availableToPin = useMemo(() => {
     const pinnedSet = new Set(pinnedGames);
@@ -297,6 +328,80 @@ export default function SettingsView({
       placeholder: "e.g. DrNykterstein",
     },
   ];
+
+  if (showFeatures) {
+    return (
+      <div id="feature-guide" className="mx-auto max-w-[840px] px-4 pb-12">
+        <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-bg pb-3.5 pt-6 min-[900px]:pt-12">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BackButton
+              label="Settings"
+              onClick={() => setShowFeatures(false)}
+            />
+            <h1 className="m-0 truncate font-mono text-[1.25rem] font-bold">
+              FEATURE.md
+            </h1>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div
+              role="group"
+              aria-label="Document view"
+              className="flex gap-0.5 rounded-lg border border-line bg-surface p-0.5 text-[12.5px]"
+            >
+              <button
+                type="button"
+                aria-pressed={!featuresRaw}
+                className={`cursor-pointer rounded-md border-0 px-2.5 py-1 font-medium ${
+                  !featuresRaw
+                    ? "bg-elevated text-ink shadow-sm"
+                    : "bg-transparent text-muted hover:text-ink"
+                }`}
+                onClick={() => setFeaturesRaw(false)}
+              >
+                Formatted
+              </button>
+              <button
+                type="button"
+                aria-pressed={featuresRaw}
+                className={`cursor-pointer rounded-md border-0 px-2.5 py-1 font-medium ${
+                  featuresRaw
+                    ? "bg-elevated text-ink shadow-sm"
+                    : "bg-transparent text-muted hover:text-ink"
+                }`}
+                onClick={() => setFeaturesRaw(true)}
+              >
+                Raw
+              </button>
+            </div>
+            <button
+              type="button"
+              className="btn min-h-[34px] px-3 py-1 text-[12.5px]"
+              onClick={() => {
+                void handleCopyFeatures();
+              }}
+            >
+              {featuresCopied ? "Copied" : "Copy"}
+            </button>
+          </div>
+        </div>
+
+        <article className="mt-5 rounded-xl border border-line bg-surface p-5 sm:p-6">
+          {featuresRaw ? (
+            <pre className="m-0 overflow-x-auto whitespace-pre-wrap break-words font-mono text-[12.5px] leading-relaxed text-ink">
+              {featureDoc}
+            </pre>
+          ) : (
+            <MarkdownGuide
+              content={featureDoc}
+              allItems={items}
+              onOpenGame={() => {}}
+              onOpenGroup={() => {}}
+            />
+          )}
+        </article>
+      </div>
+    );
+  }
 
   return (
     <div id="settings" className="mx-auto max-w-[760px] px-4 pb-12">
@@ -577,35 +682,6 @@ export default function SettingsView({
             <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
               {goalsRows.map(renderSettingRow)}
               {defaultGameRows.map(renderSettingRow)}
-            </div>
-          </div>
-
-          <div>
-            <GroupHeader label="Spaced Repetition Review" />
-            <div className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
-              <div className="flex items-center justify-between gap-3 px-4 py-3">
-                <div>
-                  <label
-                    htmlFor="setting-reviewEnabled"
-                    className="cursor-pointer text-[14px]"
-                  >
-                    Enable review scheduling
-                  </label>
-                  <div className="text-[12px] text-muted">
-                    Track weak lines and surface what is due in the sidebar
-                  </div>
-                </div>
-                <ToggleSwitch
-                  id="setting-reviewEnabled"
-                  checked={!!+settings.reviewEnabled}
-                  label="Enable review scheduling"
-                  onChange={(next) =>
-                    onChangeSetting("reviewEnabled", next ? 1 : 0)
-                  }
-                />
-              </div>
-              {!!+settings.reviewEnabled &&
-                REVIEW_SETTINGS_ROWS.map(renderSettingRow)}
             </div>
           </div>
         </div>
@@ -906,6 +982,30 @@ export default function SettingsView({
               onConfirm={onClearAllData}
             />
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3.5">
+          <div className="min-w-0">
+            <div className="text-[14px] font-semibold text-ink">
+              Feature guide
+            </div>
+            <div className="text-[12.5px] text-muted">
+              Browse the full documentation and shortcuts in{" "}
+              <code className="font-mono text-[12px]">FEATURE.md</code>.
+            </div>
+          </div>
+          <button
+            type="button"
+            className="btn whitespace-nowrap text-[13px]"
+            onClick={() => {
+              setFeaturesRaw(false);
+              setShowFeatures(true);
+            }}
+          >
+            View FEATURE.md
+          </button>
         </div>
       </section>
     </div>

@@ -83,11 +83,6 @@ export const DEFAULT_SETTINGS: Settings = {
   side: "w",
   kind: "Opening",
   remind: 7,
-  reviewEnabled: 0,
-  reviewInterval: 1,
-  reviewMaxMistakes: 0,
-  reviewOrder: "due",
-  reviewShowBadge: 1,
   pinnedGames: [],
   bookmarkedIds: [],
 };
@@ -232,37 +227,6 @@ export const SETTINGS_SCHEMA: readonly SettingSectionDef[] = [
   ],
 ];
 
-export const REVIEW_SETTINGS_ROWS: readonly SettingRowDef[] = [
-  ["reviewShowBadge", "Show due badge on rows", ON_OFF],
-  [
-    "reviewInterval",
-    "Starting interval",
-    [
-      [1, "1 day"],
-      [2, "2 days"],
-      [3, "3 days"],
-    ],
-  ],
-  [
-    "reviewMaxMistakes",
-    "Max mistakes to pass",
-    [
-      [0, "Perfect only (0)"],
-      [1, "Up to 1"],
-      [2, "Up to 2"],
-    ],
-  ],
-  [
-    "reviewOrder",
-    "Drill order",
-    [
-      ["due", "Due first"],
-      ["weak", "Weakest first"],
-      ["random", "Random"],
-    ],
-  ],
-];
-
 export const NUMERIC_SETTING_KEYS = [
   "autoFetchOnlineGames",
   "coords",
@@ -274,10 +238,6 @@ export const NUMERIC_SETTING_KEYS = [
   "hints",
   "speed",
   "remind",
-  "reviewEnabled",
-  "reviewInterval",
-  "reviewMaxMistakes",
-  "reviewShowBadge",
 ] as const;
 
 export type NumericSettingKey = (typeof NUMERIC_SETTING_KEYS)[number];
